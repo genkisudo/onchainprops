@@ -127,7 +127,7 @@ This repo is a **static site**: vanilla HTML, CSS, and JavaScript, deployed to *
 node build.js
 ```
 
-A GitHub Actions workflow runs the same script on every push to `main` and commits the result if files changed. To add or update a firm, edit `firms.json` only — not the generated regions marked `GEN:BEGIN` / `GEN:END`.
+A GitHub Actions workflow runs the same script on every push to `main` and commits the result if files changed. Generated regions are marked `GEN:BEGIN` / `GEN:END`. Edit `firms.json`, `faq.json`, or `posts/`, then run the build. The steps for a firm, a post, or a fix are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 **Run locally:**
 
@@ -145,6 +145,7 @@ Some links on the site are affiliate links. The site may earn a commission if yo
 
 ## Links
 
+- Contributing: [CONTRIBUTING.md](CONTRIBUTING.md)
 - Website: [https://onchainprops.xyz/](https://onchainprops.xyz/)
 - Compare firms: [https://onchainprops.xyz/compare.html](https://onchainprops.xyz/compare.html)
 - Payout verification guide: [https://onchainprops.xyz/blog/are-onchain-prop-firms-legit](https://onchainprops.xyz/blog/are-onchain-prop-firms-legit)

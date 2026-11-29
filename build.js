@@ -177,7 +177,7 @@ const detailPath = (f) => {
 const displayDomain = (f) =>
     new URL(publicUrl(f)).hostname.replace(/^(www|app|waitlist)\./, '');
 /** Google requires `rel="sponsored"` on paid/affiliate links; only add it when the rendered URL is actually the monetized one (firms with a `publicUrl` override show the clean canonical link instead). */
-const relFor = (f, href) => f.isAffiliate && href === f.website ? 'sponsored noopener noreferrer' : 'noopener noreferrer';
+const relFor = (f, href) => f.isAffiliate === true && href === f.website ? 'sponsored noopener noreferrer' : 'noopener noreferrer';
 
 const joinNames = (arr) =>
     arr.length <= 1 ? (arr[0] ?? '')
@@ -202,6 +202,10 @@ const splitGroups = (() => {
 const ranked = splitGroups.filter((g) => g.parsed);
 const tbc = splitGroups.filter((g) => !g.parsed);
 const splitPhrase = (g) => (g.parsed.upTo ? `up to ${g.parsed.max}%` : `${g.parsed.max}%`);
+// Groups that share the top max split are tied for highest, e.g. "up to 100%" and a flat "100%".
+const tiedTop = ranked.length ? ranked.filter((g) => g.parsed.max === ranked[0].parsed.max) : [];
+const tiedTopNames = tiedTop.flatMap((g) => g.names);
+const tiedTopPhrase = tiedTop.length === 1 ? (g) => splitPhrase(g) : () => `${ranked[0].parsed.max}%`;
 
 const maxLeaders = (() => {
     let amount = 0, names = [];
@@ -227,10 +231,10 @@ const highestSplitAnswer = () => {
     const top = ranked[0];
     const parts = [];
     parts.push(
-        `As of ${monthYear}, ${joinNames(top.names.map((n) => `<strong>${n}</strong>`))} ` +
-        `${top.names.length === 1 ? 'offers' : 'offer'} the highest profit split at <strong>${splitPhrase(top)}</strong>.`
+        `As of ${monthYear}, ${joinNames(tiedTopNames.map((n) => `<strong>${n}</strong>`))} ` +
+        `${tiedTopNames.length === 1 ? 'offers' : (tiedTop.length > 1 ? 'tie for' : 'offer')} the highest profit split at <strong>${tiedTopPhrase(top)}</strong>.`
     );
-    const rest = ranked.slice(1).map((g) => {
+    const rest = ranked.slice(tiedTop.length).map((g) => {
         const verb = g.names.length === 1 ? 'offers' : 'offer';
         const phrase = g.parsed.upTo ? `up to ${g.parsed.max}%` : `a flat ${g.parsed.max}%`;
         const all = g.names.length > 2 && !g.parsed.upTo ? ' all' : '';
@@ -445,8 +449,8 @@ const llmsTxt = () => {
         return [header, sep, ...rows].join('\n');
     };
     const top = ranked[0];
-    const second = ranked[1];
-    const highestFact = `${joinNames(top.names)} at ${splitPhrase(top)}` +
+    const second = ranked[tiedTop.length];
+    const highestFact = `${joinNames(tiedTopNames)} ${tiedTop.length > 1 ? 'tied ' : ''}at ${tiedTopPhrase(top)}` +
         (second ? `, followed by ${joinNames(second.names)} at ${splitPhrase(second)}` : '');
     const scaledNote = scaledFirms.length
         ? ` (${joinNames(scaledFirms)} ${scaledFirms.length === 1 ? 'uses' : 'use'} a scaled account model)` : '';
