@@ -1,0 +1,51 @@
+name: New firm request
+description: Ask for a prop firm to be added to the directory
+title: "New firm: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Look through `firms.json` and the open pull requests before opening this. A listing is not an endorsement. If you can add the firm yourself, the steps are in CONTRIBUTING.md.
+  - type: input
+    id: firm
+    attributes:
+      label: Firm name
+      placeholder: Proportion
+    validations:
+      required: true
+  - type: input
+    id: website
+    attributes:
+      label: Website
+      description: The firm's own site or docs. An affiliate link is optional and only if you have a real one.
+      placeholder: https://
+    validations:
+      required: true
+  - type: dropdown
+    id: group
+    attributes:
+      label: Which table should it sit in?
+      options:
+        - Onchain prop firms (propFirms)
+        - Prediction market prop firms (predictionMarketFirms)
+        - Crypto prop firms (cryptoPropFirms)
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: known
+    attributes:
+      label: What you already know
+      description: Split, max account, chain, drawdown, and whether payouts can be checked. Write TBC where you do not know. Link a source for each figure.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Source links
+      description: Docs, rulebook, pricing page, or a block explorer transaction.
+      placeholder: |
+        https://docs.example.com/rules
+    validations:
+      required: true

@@ -1,0 +1,47 @@
+name: Data correction
+description: A listed figure is wrong or out of date
+title: "Data correction: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Figures come from `firms.json`. Name the firm and the field, and link the page that shows the correct value.
+  - type: input
+    id: firm
+    attributes:
+      label: Firm
+      description: Name as it appears in firms.json.
+      placeholder: Iceberg
+    validations:
+      required: true
+  - type: input
+    id: field
+    attributes:
+      label: Field
+      description: For example split, maxAccount, dailyDrawdown, payoutsVerified.
+      placeholder: split
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: Wrong value
+      description: What the site says today, and where you saw it (homepage table, firm page, compare card, README).
+    validations:
+      required: true
+  - type: textarea
+    id: correct
+    attributes:
+      label: Correct value
+      description: Quote the firm's wording. Leave a conditional split as "up to", and use TBC if the new value is unknown.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source link
+      description: Docs, rulebook, pricing page, or a block explorer transaction that shows the correct value.
+      placeholder: https://
+    validations:
+      required: true
