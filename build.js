@@ -1524,6 +1524,7 @@ ${tiles.split('\n').map((l) => '        ' + l).join('\n')}
     </div>
     <p class="hn-foot">Challenge revenue <strong>${fmtUsd(revenue)}</strong> · average payout <strong>${fmtUsd(paid / count)}</strong> · lifetime paid to traders <strong>${fmtUsd(propr.lifetime.payoutsUsd)}</strong></p>
     <p class="hn-source">Source: Propr public stats (<a href="https://www.propr.xyz/transparency" target="_blank" rel="noopener noreferrer">propr.xyz/transparency</a>), refreshed daily. Complete UTC days only. Paid to traders is the trader share (80%) of processed payouts; traders are counted by anonymised payout-feed username. Last updated <time datetime="${escAttr(propr.updatedAt)}">${fmtDate(updated)}</time>.</p>
+    <p class="hn-source hn-powered">Powered by Etherscan.io APIs</p>
 </section>`;
 };
 

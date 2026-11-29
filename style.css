@@ -2248,3 +2248,8 @@ footer {
     margin-bottom: 1rem;
     font-size: 1.3rem;
 }
+
+.hn-powered {
+    font-size: 0.7rem;
+    opacity: 0.7;
+}
