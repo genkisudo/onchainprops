@@ -1,6 +1,6 @@
 # Contributing
 
-The site is static HTML, CSS, and JavaScript. Firm facts live in `firms.json`, FAQ copy in `faq.json`, and posts in `posts/`. `node build.js` writes the pages and data files that are derived from those. Nothing needs `npm install` to preview the site.
+The site is static HTML, CSS, and JavaScript. Firm facts live in `firms.json`, FAQ copy in `faq.json`, and posts in `posts/`. `node build.js` writes the pages and data files that are derived from those. Nothing needs `npm install` to preview the site. Conduct is in [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
 ## Preview
 
@@ -18,7 +18,19 @@ The build and the Node tests need Node. GitHub Actions uses Node 22.
 
 `node build.js` rewrites every region marked `<!-- GEN:BEGIN key -->` … `<!-- GEN:END key -->` in HTML, and `// GEN:BEGIN key` … `// GEN:END key` in `script.js`. It also rewrites `llms.txt`, `llms-full.txt`, `sitemap.xml`, `feed.xml`, and every file in `blog/`.
 
-Change the source, then run the build. The next build overwrites a hand-edit inside a marker. On `main`, `.github/workflows/build.yml` runs the same script and commits whatever it produces.
+Change the source, then run the build. The next build overwrites a hand-edit inside a marker.
+
+`.github/workflows/build.yml` runs only on a push to `main`. It runs `node build.js` and commits a fixed list: `index.html`, `compare.html`, `discount-codes.html`, `script.js`, `llms.txt`, `llms-full.txt`, `sitemap.xml`, `feed.xml`, `firms/`, `blog.html`, `blog/`, and the IndexNow key file. It does not run on pull requests, so the PR should already contain the build output.
+
+These snapshot files belong to scheduled Actions. Leave them alone. Do not edit one to "fix" it, do not commit a diff of one, and do not run the fetch script:
+
+- `payouts.json` — `.github/workflows/payouts.yml` (`payouts.js`)
+- `hypernova.json` — `.github/workflows/hypernova.yml` (`hypernova.js`)
+- `propr.json` — `.github/workflows/propr.yml` (`propr.js`)
+- `buyback.json` — `.github/workflows/buyback.yml` (`buyback.js`)
+- `balance.json` — `.github/workflows/balance.yml` (`balance.js`)
+
+`node build.js` warns when `payouts.json`, `hypernova.json`, `propr.json`, or `buyback.json` is stale and names the fetch script. Ignore that warning. The scheduled job refreshes the file.
 
 ## Add or update a firm
 
@@ -36,13 +48,13 @@ A new firm is four edits and a build. [Pull request #67](https://github.com/genk
 
 1. **`firms.json`.** Add the object, and set `lastUpdated` at the top of the file when the directory changes. Fields you will usually fill in: `name`, `country`, `split`, `maxAccount`, `profitTarget`, `dailyDrawdown`, `maxDrawdown`, `website`, `publicUrl`, `chain`, `chainPhrase`, `token`, `payoutSpeed`, `rulesOnchain`, `payoutsVerified`, `maxLeverage`, `lastVerified`, `pageHook`. Leave a text field out, or write `TBC` or `soon`, when you do not know the value. `pageHook` is one short sentence for the meta description. Keep the split and the account size out of it; the build adds those. Copy a split the way the firm writes it, so "up to 90%" stays "up to 90%".
 
-   `website` is the link readers click. Put an affiliate URL there only when you have one, and set `isAffiliate` to the boolean `true`. Otherwise set it to `false`. Do not write `TBC` or `soon` for it. The build adds `rel="sponsored"` only when `isAffiliate` is `true`. `publicUrl` is the ordinary homepage.
+   `website` is the link readers click. Put an affiliate URL there only when you have one, and set `isAffiliate` to the boolean `true`. Otherwise set it to `false`. Do not write `TBC` or `soon` for it. The build adds `rel="sponsored"` only when `isAffiliate` is `true` and the link's href is that firm's `website` (`relFor` in `build.js`). A link to `publicUrl` or to docs stays `noopener noreferrer`. `publicUrl` is the ordinary homepage.
 
    A discount is `discount` (for example `20% off`) and, when the trader has to type a code, `discountCode`. Leave `discountCode` off when the offer rides on the link. Add a code only after the firm has confirmed it.
 
-2. **`firms/<slug>.html`.** Copy a recent page such as `firms/northbook.html` and replace the writing. The build stops if any of these marker pairs is missing: `firm-description`, `firm-og-description`, `firm-twitter`, `firm-stats`, `firm-breadcrumb`. Hypernova, Propr, and Vanta have extra markers for live stats. Leave those off a new page.
+2. **`firms/<slug>.html`.** Copy a recent page such as `firms/northbook.html` and replace the writing. The build stops if any of these marker pairs is missing: `firm-description`, `firm-og-description`, `firm-stats`, `firm-breadcrumb`. It inserts `firm-twitter` itself, next to the `og:image` tag (`ensureGenMarker`). Hypernova, Propr, and Vanta have extra markers for live stats. Leave those off a new page.
 
-   You write the `<title>`, the review, and the FAQ JSON-LD. The build fills the meta description, the stats pills, and the breadcrumb. On a page with no `class="firm-aside"` Key Facts card, it also adds a Visit button inside `firm-stats`. A page that has the aside should include its own visit link in that card. When `isAffiliate` is true, hand-written outbound links need `rel="sponsored noopener noreferrer"`.
+   You write the `<title>`, the review, and the FAQ JSON-LD. The build fills the meta description, the stats pills, and the breadcrumb. On a page with no `class="firm-aside"` Key Facts card, it also adds a Visit button inside `firm-stats`. A page that has the aside should include its own visit link in that card. A hand-written Visit or signup link that points at the affiliate `website` needs `rel="sponsored noopener noreferrer"`. A link to `publicUrl`, the docs, or the rulebook stays `rel="noopener noreferrer"`.
 
    The build warns when a `%` or `$` figure in the `<title>` no longer matches `firms.json`.
 
@@ -56,7 +68,7 @@ Run `node build.js` and commit the regenerated files with the rest.
 
 Link the page you used: the firm's docs, rulebook, pricing page, or a block explorer transaction. Record the day you checked in `lastVerified`, as `YYYY-MM-DD`. That date is a maintainer record. Firm pages do not show it. Bump it when you re-check a firm, including when the terms have not changed.
 
-Say what you could not verify. `payoutsVerified: "Yes"` means you can point at payouts a reader can check. `"No"` means not checked yet.
+Say what you could not verify. `payoutsVerified` is `"Yes"`, `"No"`, or `"Work in progress"`. `"Yes"` means payouts were found that a reader can check. It is not a safety guarantee. `"No"` means not checked yet. `"Work in progress"` means verification is incomplete.
 
 ## Blog posts
 
@@ -73,7 +85,7 @@ node build.js
 node --test
 ```
 
-`node --test` runs `indexnow.test.js` and does not use the network. Read what `build.js` prints. It warns about a missing compare-card marker, a missing `lastVerified`, and a title that has drifted from the data.
+`node --test` runs `indexnow.test.js` and does not use the network. Read what `build.js` prints. It warns about a missing compare-card marker, a missing `lastVerified`, and a title that has drifted from the data. A warning that `payouts.json`, `hypernova.json`, `propr.json`, or `buyback.json` is old is for the scheduled job. Ignore it.
 
 The PubSub tests live in `tests.js`. With the local server running, open http://localhost:8000/tests.html.
 

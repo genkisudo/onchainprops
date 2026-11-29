@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Look through `firms.json` and the open pull requests before opening this. A listing is not an endorsement. If you can add the firm yourself, the steps are in CONTRIBUTING.md.
+        Look through `firms.json` and the open pull requests before opening this. A listing is not an endorsement. If you can add the firm yourself, the steps are in [CONTRIBUTING.md](https://github.com/genkisudo/onchainprops/blob/main/CONTRIBUTING.md).
   - type: input
     id: firm
     attributes:
