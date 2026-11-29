@@ -64,6 +64,18 @@ const loadBuyback = () => {
     }
 };
 const buyback = loadBuyback();
+// Vanta Hyperliquid vault snapshot fetched by vault.js (optional: the section is hidden without it)
+const { isValidVault } = require('./vault');
+const loadVault = () => {
+    if (!fs.existsSync(path.join(ROOT, 'vault.json'))) return null;
+    try {
+        const data = JSON.parse(read('vault.json'));
+        return isValidVault(data) ? data : { invalid: true };
+    } catch (e) {
+        return { invalid: true, error: e.message };
+    }
+};
+const vault = loadVault();
 // Hypernova 30-day stats fetched by hypernova.js (optional: the section is hidden without it)
 const { isValidHypernova } = require('./hypernova');
 const loadHypernova = () => {
@@ -1317,6 +1329,40 @@ const firmBuybackBlock = () => {
 };
 
 /**
+ * Vanta's Hyperliquid vault snapshot from vault.json. Empty (section hidden)
+ * when the file is missing or invalid.
+ * @returns {string}
+ */
+const firmVaultBlock = () => {
+    if (!vault || vault.invalid) {
+        firmPageWarnings.push(`vault.json ${vault ? 'is invalid' : 'not found'} — Vanta Hyperliquid vault section hidden`);
+        return '';
+    }
+    const updated = vault.asOf.slice(0, 10);
+    if (Date.now() - Date.parse(vault.asOf) > 7 * 86400e3) {
+        firmPageWarnings.push(`Vanta Trading: vault.json is older than 7 days (${updated}) — run vault.js`);
+    }
+    const signed = (n) => (n === null ? 'n/a' : `${n < 0 ? '−' : '+'}${fmtUsdExact(Math.abs(n))}`);
+    const pct = (n) => `${Number((n * 100).toFixed(2))}%`;
+    const link = `https://app.hyperliquid.xyz/vaults/${vault.vaultAddress}`;
+    const items = [
+        ['Vault value', fmtUsdExact(vault.accountValueUsd)],
+        ['PnL all time', signed(vault.pnlAllTimeUsd)],
+        ['PnL 30 days', signed(vault.pnl30dUsd)],
+        vault.leaderCommission !== null && ['Leader commission', pct(vault.leaderCommission)],
+        ['Depositors', String(vault.depositors)]
+    ].filter(Boolean);
+    return `<div class="firm-buyback">
+    <h3>Hyperliquid Vault</h3>
+    <p>Vanta runs the <a href="${escAttr(link)}" target="_blank" rel="noopener noreferrer">${escAttr(vault.name)}</a> on Hyperliquid. Anyone can check its balance and PnL onchain.${vault.isClosed ? ' The vault is closed to new deposits.' : ''}</p>
+    <div class="firm-meta">
+${items.map(([k, v]) => `        <span class="firm-meta-item">${k}: <strong>${v}</strong></span>`).join('\n')}
+    </div>
+    <p class="firm-buyback-source">Last updated <time datetime="${escAttr(vault.asOf)}">${fmtDate(updated)}</time>. Source: <a href="${escAttr(link)}" target="_blank" rel="noopener noreferrer">Hyperliquid</a>.</p>
+</div>`;
+};
+
+/**
  * Hypernova lifetime payout figure from hypernova.json, for running text. Empty string
  * when the data is missing or invalid so callers can fall back or hide the sentence.
  */
@@ -1678,7 +1724,10 @@ const buildFirmPages = () => {
                     p, title, panelDate, f.name === 'Vanta Trading' ? vantaBuybackHash() : null
                 ));
             }
-            if (f.name === 'Vanta Trading') page = inject(page, 'firm-buyback', firmBuybackBlock());
+            if (f.name === 'Vanta Trading') {
+                page = inject(page, 'firm-buyback', firmBuybackBlock());
+                page = inject(page, 'firm-hl-vault', firmVaultBlock());
+            }
             if (f.name === 'Propr') {
                 page = inject(page, 'firm-propr-stats', firmProprBlock());
                 page = inject(page, 'firm-propr-lifetime', firmProprLifetimeText(), 'inline');
@@ -1690,7 +1739,7 @@ const buildFirmPages = () => {
         } catch (e) {
             const markers = 'firm-description, firm-og-description, firm-twitter, firm-stats and firm-breadcrumb'
                 + (DAILY_PANEL_FIRMS.has(f.name) ? ' and firm-webpage' : '')
-                + (f.name === 'Vanta Trading' ? ' and firm-buyback' : '')
+                + (f.name === 'Vanta Trading' ? ' and firm-buyback and firm-hl-vault' : '')
                 + (f.name === 'Propr' ? ' and firm-propr-stats and firm-propr-lifetime' : '')
                 + (f.name === 'Hypernova' ? ' and firm-hypernova-stats and firm-hypernova-lifetime' : '');
             throw new Error(`${file}: ${e.message} — add the ${markers} GEN markers (copy them from firms/hypernova.html)`);
