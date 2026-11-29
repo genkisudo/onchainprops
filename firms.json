@@ -119,6 +119,7 @@
     },
     {
       "name": "Vest Capital",
+      "hidden": true,
       "country": "TBC",
       "split": "Up to 95%",
       "maxAccount": "$25,000",

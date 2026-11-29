@@ -41,7 +41,6 @@ These are the core onchain funding firms in the directory. Most that are live to
 | Bungee Funded Perps | [Review](https://onchainprops.xyz/firms/bungee-funded-perps) | Base / Hyperliquid | 80% | $100,000 | No | No | 2026-11-27 |
 | Vanta Trading | [Review](https://onchainprops.xyz/firms/vanta-trading) | Bittensor / Hyperliquid | Up to 100% | $100,000 | Work in progress | No | 2026-11-21 |
 | Iceberg | [Review](https://onchainprops.xyz/firms/iceberg) | Hyperliquid | 80% | $100,000 | No | No | 2026-10-16 |
-| Vest Capital | [Review](https://onchainprops.xyz/firms/vest-capital) | Arbitrum / Base | Up to 95% | $25,000 | No | No | 2026-11-06 |
 | Cashed | [Review](https://onchainprops.xyz/firms/cashed) | Hyperliquid / Polymarket | Up to 90% | $322,500 | No | No | 2026-10-29 |
 | Carrot Funding | [Review](https://onchainprops.xyz/firms/carrot-funding) | gTrade, Hyperliquid (soon) | 80% | $50k ($100k soon) | Yes | No | 2026-07-08 |
 | DojiFunded | [Review](https://onchainprops.xyz/firms/dojifunded) | Arbitrum | Up to 90% | $100,000 | Yes | No | 2026-08-27 |
@@ -49,7 +48,7 @@ These are the core onchain funding firms in the directory. Most that are live to
 | Northbook | [Review](https://onchainprops.xyz/firms/northbook) | Hyperliquid (prices only) | 80% (90% add-on) | $50,000 | No | No | 2026-11-27 |
 | o2 Turbo | [Review](https://onchainprops.xyz/firms/o2-turbo) | Fuel | 100% | $20,000 | No | Yes | 2026-11-28 |
 
-As of November 2026, the directory’s own FAQ states that Vanta Trading offers the highest listed profit split (up to 100%), Vest Capital offers up to 95%, and Cashed has the largest listed max account ($322,500). Those are snapshot figures from the comparison table, not a recommendation.
+As of November 2026, the directory’s own FAQ states that Vanta Trading offers the highest listed profit split (up to 100%) and Cashed has the largest listed max account ($322,500). Those are snapshot figures from the comparison table, not a recommendation.
 
 ### Prediction market prop firms
 
