@@ -177,7 +177,7 @@ const detailPath = (f) => {
 const displayDomain = (f) =>
     new URL(publicUrl(f)).hostname.replace(/^(www|app|waitlist)\./, '');
 /** Google requires `rel="sponsored"` on paid/affiliate links; only add it when the rendered URL is actually the monetized one (firms with a `publicUrl` override show the clean canonical link instead). */
-const relFor = (f, href) => f.isAffiliate && href === f.website ? 'sponsored noopener noreferrer' : 'noopener noreferrer';
+const relFor = (f, href) => f.isAffiliate === true && href === f.website ? 'sponsored noopener noreferrer' : 'noopener noreferrer';
 
 const joinNames = (arr) =>
     arr.length <= 1 ? (arr[0] ?? '')

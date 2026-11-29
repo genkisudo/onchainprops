@@ -34,9 +34,9 @@ The slug is the firm name, lowercased, with spaces and slashes turned into hyphe
 
 A new firm is four edits and a build. [Pull request #67](https://github.com/genkisudo/onchainprops/pull/67) (o2 Turbo) is a recent pass at the whole set.
 
-1. **`firms.json`.** Add the object, and set `lastUpdated` at the top of the file when the directory changes. Fields you will usually fill in: `name`, `country`, `split`, `maxAccount`, `profitTarget`, `dailyDrawdown`, `maxDrawdown`, `website`, `publicUrl`, `chain`, `chainPhrase`, `isAffiliate`, `token`, `payoutSpeed`, `rulesOnchain`, `payoutsVerified`, `maxLeverage`, `lastVerified`, `pageHook`. Leave a field out, or write `TBC` or `soon`, when you do not know the value. `pageHook` is one short sentence for the meta description. Keep the split and the account size out of it; the build adds those. Copy a split the way the firm writes it, so "up to 90%" stays "up to 90%".
+1. **`firms.json`.** Add the object, and set `lastUpdated` at the top of the file when the directory changes. Fields you will usually fill in: `name`, `country`, `split`, `maxAccount`, `profitTarget`, `dailyDrawdown`, `maxDrawdown`, `website`, `publicUrl`, `chain`, `chainPhrase`, `token`, `payoutSpeed`, `rulesOnchain`, `payoutsVerified`, `maxLeverage`, `lastVerified`, `pageHook`. Leave a text field out, or write `TBC` or `soon`, when you do not know the value. `pageHook` is one short sentence for the meta description. Keep the split and the account size out of it; the build adds those. Copy a split the way the firm writes it, so "up to 90%" stays "up to 90%".
 
-   `website` is the link readers click. Put an affiliate URL there only when you have one, and set `isAffiliate` to match. `publicUrl` is the ordinary homepage.
+   `website` is the link readers click. Put an affiliate URL there only when you have one, and set `isAffiliate` to the boolean `true`. Otherwise set it to `false`. Do not write `TBC` or `soon` for it. The build adds `rel="sponsored"` only when `isAffiliate` is `true`. `publicUrl` is the ordinary homepage.
 
    A discount is `discount` (for example `20% off`) and, when the trader has to type a code, `discountCode`. Leave `discountCode` off when the offer rides on the link. Add a code only after the firm has confirmed it.
 
