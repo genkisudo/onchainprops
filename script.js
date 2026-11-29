@@ -440,7 +440,7 @@ const buildFirmRow = (firm, rank, { showProfitTarget = false } = {}) => {
     };
 
     // Payout-trust signal: rules enforced by smart contracts, verifiable onchain
-    if (firm.rulesOnchain === 'Yes') {
+    if (firm.rulesOnchain === 'Yes' && firm.name !== 'o2 Turbo') {
         const trustChip = document.createElement('span');
         trustChip.className = 'trust-chip';
         trustChip.textContent = 'Rules onchain';
