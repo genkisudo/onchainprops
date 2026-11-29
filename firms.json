@@ -109,7 +109,7 @@
       "chain": "Hyperliquid",
       "chainPhrase": "the Hyperliquid chain",
       "isAffiliate": true,
-      "token": "No",
+      "token": "Yes",
       "payoutSpeed": "~seconds",
       "rulesOnchain": "No",
       "maxLeverage": "25x",
