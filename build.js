@@ -1687,6 +1687,40 @@ const ensureGenMarker = (src, key, anchor) => {
     return src.slice(0, at) + `\n    ${begin}\n    <!-- GEN:END ${key} -->` + src.slice(at);
 };
 
+const FIRM_WEBPAGE_BEGIN = '<!-- GEN:BEGIN firm-webpage -->';
+const FIRM_WEBPAGE_END = '<!-- GEN:END firm-webpage -->';
+
+/**
+ * Drop a firm-webpage region the firm is no longer eligible for. Panel
+ * comments stay put, outside the markers, so a later rebuild can still read
+ * the buyback date.
+ * @param {string} src
+ * @returns {string}
+ */
+const removeFirmWebPage = (src) => {
+    const bi = src.indexOf(FIRM_WEBPAGE_BEGIN);
+    const ei = src.indexOf(FIRM_WEBPAGE_END);
+    if (bi === -1 || ei === -1 || ei < bi) return src;
+    const notes = src.slice(bi + FIRM_WEBPAGE_BEGIN.length, ei)
+        .match(/<!-- panel-(?:hash:[a-f0-9]{64}|date:\d{4}-\d{2}-\d{2}) -->/g) ?? [];
+    const lineStart = src.lastIndexOf('\n', bi) + 1;
+    const indent = src.slice(lineStart, bi);
+    let after = ei + FIRM_WEBPAGE_END.length;
+    if (src[after] === '\n') after += 1;
+    const kept = notes.length ? notes.map((n) => indent + n).join('\n') + '\n' : '';
+    return src.slice(0, lineStart) + kept + src.slice(after);
+};
+
+/** Drop panel comments that sit outside the firm-webpage block. */
+const stripLoosePanelNotes = (src) => {
+    const bi = src.indexOf(FIRM_WEBPAGE_BEGIN);
+    const ei = src.indexOf(FIRM_WEBPAGE_END);
+    if (bi === -1 || ei === -1 || ei < bi) return src;
+    const end = ei + FIRM_WEBPAGE_END.length;
+    const drop = (chunk) => chunk.replace(/^[ \t]*<!-- panel-(?:hash:[a-f0-9]{64}|date:\d{4}-\d{2}-\d{2}) -->\n/gm, '');
+    return drop(src.slice(0, bi)) + src.slice(bi, end) + drop(src.slice(end));
+};
+
 /** Twitter card for a firm page. `desc` is already attribute-escaped. */
 const firmTwitterBlock = (title, desc) => `<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="${TWITTER_SITE}">
@@ -1745,6 +1779,7 @@ const buildFirmPages = () => {
             // Date is read from the page on disk before markers are inserted, so it
             // matches the lastmod sitemapXml() already wrote from the same file.
             const contentDate = wantsWebPage ? firmSitemapLastmod(f) : null;
+            if (!wantsWebPage) page = removeFirmWebPage(page);
             page = ensureGenMarker(page, 'firm-twitter',
                 '<meta property="og:image" content="https://onchainprops.xyz/og-image.png">');
             if (contentDate) page = ensureGenMarker(page, 'firm-webpage', '<!-- GEN:END firm-breadcrumb -->');
@@ -1767,6 +1802,7 @@ const buildFirmPages = () => {
                 // Pass that day through so dateModified can move without rewriting it.
                 const panelStamp = hash ? firmPanelDate(f, page) : null;
                 page = inject(page, 'firm-webpage', firmWebPageBlock(p, title, contentDate, hash, panelStamp));
+                page = stripLoosePanelNotes(page);
             }
             if (f.name === 'Vanta Trading') {
                 page = inject(page, 'firm-buyback', firmBuybackBlock());

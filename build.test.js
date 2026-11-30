@@ -291,3 +291,41 @@ test('every firm in firms.json reaches the generated files', () => {
     }
     assert.deepEqual(problems, []);
 });
+
+test('build drops a firm-webpage block once the firm is no longer eligible', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'onchainprops-webpage-'));
+    try {
+        fs.cpSync(ROOT, dir, { recursive: true, filter: (src) => !SKIP_DIRS.has(path.basename(src)) });
+        const northbook = path.join(dir, 'firms/northbook.html');
+        const original = fs.readFileSync(northbook, 'utf8');
+        const anchor = '<!-- GEN:END firm-breadcrumb -->';
+        assert.equal(original.includes('firm-webpage'), false);
+        fs.writeFileSync(northbook, original.replace(
+            anchor,
+            `${anchor}\n    <!-- GEN:BEGIN firm-webpage -->\n    <script type="application/ld+json">{"@type":"WebPage"}</script>\n    <!-- GEN:END firm-webpage -->`
+        ));
+        runBuild(dir);
+        assert.equal(fs.readFileSync(northbook, 'utf8'), original);
+
+        const vantaPath = path.join(dir, 'firms/vanta-trading.html');
+        const vantaOriginal = fs.readFileSync(vantaPath, 'utf8');
+        const firmsPath = path.join(dir, 'firms.json');
+        const firms = JSON.parse(fs.readFileSync(firmsPath, 'utf8'));
+        const vanta = firms.propFirms.find((f) => f.name === 'Vanta Trading');
+        delete vanta.updated;
+        vanta.hidden = true;
+        fs.writeFileSync(firmsPath, JSON.stringify(firms, null, 2) + '\n');
+        runBuild(dir);
+        const hidden = fs.readFileSync(vantaPath, 'utf8');
+        assert.equal(hidden.includes('firm-webpage'), false);
+        assert.equal(hidden.includes('"@type": "WebPage"'), false);
+        assert.match(hidden, /<!-- panel-hash:[a-f0-9]{64} -->/);
+        assert.match(hidden, /<!-- panel-date:2026-11-26 -->/);
+
+        fs.copyFileSync(path.join(ROOT, 'firms.json'), firmsPath);
+        runBuild(dir);
+        assert.equal(fs.readFileSync(vantaPath, 'utf8'), vantaOriginal);
+    } finally {
+        fs.rmSync(dir, { recursive: true, force: true });
+    }
+});
