@@ -40,6 +40,7 @@
       "bestSplit": "Yes",
       "payoutsVerified": "Work in progress",
       "lastVerified": "2026-11-21",
+      "updated": "2026-11-29",
       "pageHook": "prop firm from Taoshi, the team behind Bittensor Subnet 8, with a trader-selectable reward split and automatic promotion to larger Pro accounts."
     },
     {
@@ -115,6 +116,7 @@
       "maxLeverage": "25x",
       "payoutsVerified": "No",
       "lastVerified": "2026-10-16",
+      "updated": "2026-11-29",
       "pageHook": "Instant Funding or 1-Step Unlimited accounts, with USDC payouts from a public Arbitrum pool."
     },
     {
@@ -237,6 +239,7 @@
       "payoutsVerified": "No",
       "maxLeverage": "3x",
       "lastVerified": "2026-11-28",
+      "updated": "2026-11-29",
       "pageHook": "Fuel spot exchange that funds traders from its own pool."
     },
     {
