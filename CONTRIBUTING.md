@@ -68,6 +68,8 @@ Run `node build.js` and commit the regenerated files with the rest.
 
 Link the page you used: the firm's docs, rulebook, pricing page, or a block explorer transaction. Record the day you checked in `lastVerified`, as `YYYY-MM-DD`. That date is a maintainer record. Firm pages do not show it. Bump it when you re-check a firm, including when the terms have not changed.
 
+Bump optional `updated` (`YYYY-MM-DD`) only when the firm page's visible content changes; not for head-only, homepage-table or compare-only changes.
+
 Say what you could not verify. `payoutsVerified` is `"Yes"`, `"No"`, or `"Work in progress"`. `"Yes"` means payouts were found that a reader can check. It is not a safety guarantee. `"No"` means not checked yet. `"Work in progress"` means verification is incomplete.
 
 ## Blog posts

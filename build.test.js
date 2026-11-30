@@ -183,6 +183,89 @@ test('affiliate links carry rel="sponsored"; new-tab links carry noopener', () =
     assert.deepEqual(problems, []);
 });
 
+/** Real UTC calendar day, same rule as isRealIsoDay in build.js. */
+const isRealIsoDay = (value) => {
+    if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+    const [y, m, d] = value.split('-').map(Number);
+    const dt = new Date(Date.UTC(y, m - 1, d));
+    return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+};
+
+/** First HTML file a sitemap path resolves to, or null for non-HTML URLs. */
+const htmlFileForPath = (urlPath) => {
+    const p = decodeURIComponent(urlPath).replace(/^\/+/, '');
+    const candidates = p === '' || p.endsWith('/')
+        ? [path.join(p, 'index.html')]
+        : [p, `${p}.html`, path.join(p, 'index.html')];
+    return candidates.find((c) => c.endsWith('.html')
+        && fs.existsSync(path.join(tmp, c))
+        && fs.statSync(path.join(tmp, c)).isFile()) ?? null;
+};
+
+test('firm updated dates are real, not in the future, and absent on hidden firms', () => {
+    const today = new Date().toISOString().slice(0, 10);
+    const problems = [];
+    for (const f of allFirms()) {
+        if (f.updated == null) continue;
+        if (!isRealIsoDay(f.updated)) problems.push(`${f.name}: updated is not a real YYYY-MM-DD date`);
+        else if (f.updated > today) problems.push(`${f.name}: updated ${f.updated} is in the future`);
+        if (f.hidden) problems.push(`${f.name}: hidden firm must not set updated`);
+    }
+    assert.deepEqual(problems, []);
+});
+
+test('firm WebPage dateModified matches that URL sitemap lastmod', () => {
+    const daily = new Set(['Hypernova', 'Propr', 'Vanta Trading']);
+    const lastmod = new Map();
+    for (const block of readTmp('sitemap.xml').matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+        const loc = /<loc>([^<]+)<\/loc>/.exec(block[1])?.[1];
+        const day = /<lastmod>([^<]+)<\/lastmod>/.exec(block[1])?.[1];
+        if (loc) lastmod.set(loc, day ?? null);
+    }
+    const problems = [];
+    for (const f of allFirms()) {
+        const page = `firms/${firmSlug(f)}.html`;
+        if (!fs.existsSync(path.join(tmp, page))) continue;
+        const html = readTmp(page);
+        const has = html.includes('<!-- GEN:BEGIN firm-webpage -->');
+        const expect = !f.hidden && (daily.has(f.name) || f.updated != null);
+        if (has !== expect) {
+            problems.push(`${f.name}: WebPage block ${has ? 'present' : 'missing'}`);
+            if (!has) continue;
+        }
+        if (!has) continue;
+        let web = null;
+        for (const [, json] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+            const data = JSON.parse(json);
+            if (data['@type'] === 'WebPage') web = data;
+        }
+        const mod = lastmod.get(`${SITE}/firms/${firmSlug(f)}`);
+        if (!web) problems.push(`${f.name}: no WebPage JSON-LD`);
+        else if (web.dateModified !== mod) problems.push(`${f.name}: dateModified ${web.dateModified} != sitemap ${mod}`);
+    }
+    assert.deepEqual(problems, []);
+});
+
+test('every sitemap HTML page meta description is at most 160 characters', () => {
+    const locs = [...readTmp('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+    const problems = [];
+    for (const loc of locs) {
+        let pathname;
+        try { pathname = new URL(loc).pathname; } catch { problems.push(`bad sitemap loc ${loc}`); continue; }
+        const file = htmlFileForPath(pathname);
+        if (!file) continue;
+        const tag = /<meta\s+name="description"[^>]*>/i.exec(readTmp(file));
+        const content = tag && /\bcontent="([^"]*)"/i.exec(tag[0]);
+        if (!content) {
+            problems.push(`${file}: no meta description`);
+            continue;
+        }
+        const text = decodeEntities(content[1]).replace(/\s+/g, ' ').trim();
+        if (text.length > 160) problems.push(`${file}: meta description is ${text.length} characters`);
+    }
+    assert.deepEqual(problems, []);
+});
+
 test('every firm in firms.json reaches the generated files', () => {
     const script = readTmp('script.js');
     const llms = readTmp('llms.txt');

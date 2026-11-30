@@ -16,8 +16,11 @@
  *                   CollectionPage dateModified use the latest content date
  *                   (firms.json lastUpdated, firm lastVerified, post dates,
  *                   payouts.json generatedAt). Each post keeps its own lastmod.
- *                   Hypernova, Propr and Vanta Trading use their panel content
- *                   date, which matches the WebPage dateModified on those pages.
+ *                   A firm URL's lastmod is the latest of lastUpdated, that
+ *                   firm's optional `updated` date, and (Hypernova, Propr,
+ *                   Vanta) the panel content date. WebPage dateModified on
+ *                   those daily-panel pages, and on any firm with `updated`,
+ *                   is that same day. `updated` does not move the homepage date.
  *   - compare.html — Review/Visit links under each firm card (compare-cta-<slug>)
  *   - discount-codes.html — table of live discount codes (firms.json discount/discountCode)
  *   - blog.html   — article cards (from posts/*.md)
@@ -25,8 +28,9 @@
  *                   (how-to-check-onchain-prop-firm-payouts also gets HowTo JSON-LD)
  *   - firms/*.html — stats header + "Data from <explorer>" source line, meta/og/twitter
  *                   descriptions, breadcrumb, and (Vanta Trading) the buyback block
- *                   from buyback.json. Hypernova, Propr and Vanta also get a WebPage
- *                   dateModified that matches their sitemap lastmod.
+ *                   from buyback.json. Daily-panel firms and any firm with
+ *                   `updated` get a WebPage dateModified that matches their
+ *                   sitemap lastmod. Hidden firms do not.
  *                   (title, review prose and FAQ JSON-LD stay hand-written)
  *   - {key}.txt — IndexNow key file, copied from _indexnow/key.txt. The key is
  *                 public. This script does not notify IndexNow.
@@ -699,6 +703,7 @@ const isoDay = (value) => {
  * firm's lastVerified, each post's published/updated date, and the payout
  * snapshot date. Homepage CollectionPage dateModified and the matching
  * sitemap lastmod use this instead of the stale firms.json lastUpdated.
+ * A firm's optional `updated` date is not included.
  */
 const siteContentDate = [
     lastUpdated,
@@ -1032,16 +1037,46 @@ const firmPanelDate = (f, pageSrc) => {
     return null;
 };
 
+/** True when `value` is a real UTC calendar day, YYYY-MM-DD. */
+const isRealIsoDay = (value) => {
+    if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+    const [y, m, d] = value.split('-').map(Number);
+    const dt = new Date(Date.UTC(y, m - 1, d));
+    return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+};
+
 /**
- * Sitemap lastmod for a firm URL. Daily panels use {@link firmPanelDate}
- * (falling back to firms.json lastUpdated). Every other firm stays on lastUpdated.
+ * Optional per-firm content date (`firms.json` `updated`). Throws when it is
+ * not a real day, is in the future, or is set on a hidden firm. It is not
+ * part of {@link siteContentDate}.
+ * @param {object} f
+ */
+const assertFirmUpdated = (f) => {
+    if (f.updated == null) return;
+    if (!isRealIsoDay(f.updated)) throw new Error(`${f.name}: updated must be a real YYYY-MM-DD date`);
+    const today = new Date().toISOString().slice(0, 10);
+    if (f.updated > today) throw new Error(`${f.name}: updated ${f.updated} is in the future`);
+    if (f.hidden) throw new Error(`${f.name}: hidden firms must not set updated`);
+};
+
+/**
+ * Sitemap lastmod for a firm URL: the latest of firms.json lastUpdated, the
+ * optional per-firm `updated` date, and (daily-panel firms) {@link firmPanelDate}.
+ * Hypernova and Propr stay on the panel day when that day is the latest.
+ * Does not change firmPanelDate, the buyback hash, or the panel-date comment.
  * @param {object} f
  * @returns {string}
  */
 const firmSitemapLastmod = (f) => {
-    if (!DAILY_PANEL_FIRMS.has(f.name)) return lastUpdated;
-    const rel = detailPath(f);
-    return firmPanelDate(f, rel ? read(`${rel}.html`) : '') ?? lastUpdated;
+    assertFirmUpdated(f);
+    const dates = [isoDay(lastUpdated)];
+    if (isRealIsoDay(f.updated)) dates.push(f.updated);
+    if (DAILY_PANEL_FIRMS.has(f.name)) {
+        const rel = detailPath(f);
+        const panel = firmPanelDate(f, rel ? read(`${rel}.html`) : '');
+        if (panel) dates.push(panel);
+    }
+    return dates.filter(Boolean).sort().pop();
 };
 
 const sitemapXml = () => {
@@ -1049,8 +1084,9 @@ const sitemapXml = () => {
     // where JSON-LD dateModified uses that same date (the homepage), and for
     // privacy.html which has no separate content date. Post <lastmod> stays
     // p.updated so it matches each BlogPosting dateModified.
-    // A fresher firm lastmod is passed only for Hypernova, Propr and Vanta,
-    // and only alongside a WebPage dateModified of that same day (firmPanelDate).
+    // A fresher firm lastmod is the latest of lastUpdated, optional `updated`,
+    // and the daily-panel date. It is emitted only with a WebPage dateModified
+    // of that same day. firmPanelDate and the panel-date comment stay as they are.
     const url = (loc, changefreq, priority, comment, lastmod = lastUpdated) => `
   <!-- ${comment} -->
   <url>
@@ -1662,14 +1698,16 @@ const firmTwitterBlock = (title, desc) => `<meta name="twitter:card" content="su
 /**
  * WebPage JSON-LD whose dateModified is the sitemap lastmod for this URL.
  * Vanta also stores the buyback-figure hash so a later timestamp-only refresh
- * can keep this date.
+ * can keep the panel date. `panelDate` is that remembered day. It is written
+ * only into the panel-date comment, so a newer `updated` does not move it.
  * @param {string} urlPath
  * @param {string} title
  * @param {string} date
  * @param {string|null} hash
+ * @param {string|null} [panelDate]
  * @returns {string}
  */
-const firmWebPageBlock = (urlPath, title, date, hash) => {
+const firmWebPageBlock = (urlPath, title, date, hash, panelDate = null) => {
     const script = ldScript({
         '@context': 'https://schema.org',
         '@type': 'WebPage',
@@ -1680,7 +1718,8 @@ const firmWebPageBlock = (urlPath, title, date, hash) => {
         isPartOf: { '@id': WEBSITE_ID },
         publisher: { '@id': ORG_ID }
     });
-    return hash ? `${script}\n<!-- panel-hash:${hash} -->\n<!-- panel-date:${date} -->` : script;
+    if (!hash) return script;
+    return `${script}\n<!-- panel-hash:${hash} -->\n<!-- panel-date:${panelDate || date} -->`;
 };
 
 const firmPageWarnings = [];
@@ -1691,6 +1730,8 @@ const buildFirmPages = () => {
         if (!p) continue;
         const file = `${p}.html`;
         let page = read(file);
+        // Daily panels, and firms whose visible page changed (`updated`). Never hidden firms.
+        const wantsWebPage = !f.hidden && (DAILY_PANEL_FIRMS.has(f.name) || f.updated != null);
         try {
             const descText = firmDescription(f);
             if (descText.length > FIRM_DESC_MAX) {
@@ -1703,10 +1744,10 @@ const buildFirmPages = () => {
             if (!title) throw new Error('missing <title>');
             // Date is read from the page on disk before markers are inserted, so it
             // matches the lastmod sitemapXml() already wrote from the same file.
-            const panelDate = DAILY_PANEL_FIRMS.has(f.name) ? firmSitemapLastmod(f) : null;
+            const contentDate = wantsWebPage ? firmSitemapLastmod(f) : null;
             page = ensureGenMarker(page, 'firm-twitter',
                 '<meta property="og:image" content="https://onchainprops.xyz/og-image.png">');
-            if (panelDate) page = ensureGenMarker(page, 'firm-webpage', '<!-- GEN:END firm-breadcrumb -->');
+            if (contentDate) page = ensureGenMarker(page, 'firm-webpage', '<!-- GEN:END firm-breadcrumb -->');
             page = inject(page, 'firm-description', `<meta name="description"\n    content="${desc}">`);
             page = inject(page, 'firm-og-description', `<meta property="og:description"\n    content="${desc}">`);
             page = inject(page, 'firm-twitter', firmTwitterBlock(title, desc));
@@ -1720,10 +1761,12 @@ const buildFirmPages = () => {
                     { '@type': 'ListItem', position: 3, name: `${f.name} Review`, item: `${SITE}/${p}` }
                 ]
             }));
-            if (panelDate) {
-                page = inject(page, 'firm-webpage', firmWebPageBlock(
-                    p, title, panelDate, f.name === 'Vanta Trading' ? vantaBuybackHash() : null
-                ));
+            if (contentDate) {
+                const hash = f.name === 'Vanta Trading' ? vantaBuybackHash() : null;
+                // The in-memory page still holds the previous panel-date comment.
+                // Pass that day through so dateModified can move without rewriting it.
+                const panelStamp = hash ? firmPanelDate(f, page) : null;
+                page = inject(page, 'firm-webpage', firmWebPageBlock(p, title, contentDate, hash, panelStamp));
             }
             if (f.name === 'Vanta Trading') {
                 page = inject(page, 'firm-buyback', firmBuybackBlock());
@@ -1739,7 +1782,7 @@ const buildFirmPages = () => {
             }
         } catch (e) {
             const markers = 'firm-description, firm-og-description, firm-twitter, firm-stats and firm-breadcrumb'
-                + (DAILY_PANEL_FIRMS.has(f.name) ? ' and firm-webpage' : '')
+                + (wantsWebPage ? ' and firm-webpage' : '')
                 + (f.name === 'Vanta Trading' ? ' and firm-buyback and firm-hl-vault' : '')
                 + (f.name === 'Propr' ? ' and firm-propr-stats and firm-propr-lifetime' : '')
                 + (f.name === 'Hypernova' ? ' and firm-hypernova-stats and firm-hypernova-lifetime' : '');
@@ -1757,6 +1800,8 @@ const buildFirmPages = () => {
 // -----------------------------------------
 // Run
 // -----------------------------------------
+for (const f of [...allPropFirms, ...predictionMarketFirms, ...cryptoPropFirms]) assertFirmUpdated(f);
+
 let html = read('index.html');
 html = inject(html, 'head-meta',
     `<meta name="description"\n    content="${escAttr(metaDescription())}">\n<meta name="keywords"\n    content="${escAttr(metaKeywords())}">`);
