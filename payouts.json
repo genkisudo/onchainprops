@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T15:47:08.248Z",
+  "generatedAt": "2026-11-30T19:37:38.502Z",
   "firms": {
     "Propr": [
       {
@@ -8,19 +8,19 @@
         "address": "0x0353f53BD55b8011BAD3dE1D939FF4D8335cbB1d",
         "token": "USDC",
         "windowDays": 30,
-        "paidOut": 968691.39,
-        "payoutCount": 1474,
-        "uniqueRecipients": 359,
-        "medianPayout": 286.44,
+        "paidOut": 990986.82,
+        "payoutCount": 1504,
+        "uniqueRecipients": 362,
+        "medianPayout": 286.89,
         "largestPayout": {
           "amount": 13776.68,
           "hash": "0xd5bea710a591c1fa5a2904f978ced7bcba5c6711e74b99ed4cf7927bc23cc058",
           "date": "2026-11-09"
         },
-        "lastPayout": "2026-11-29",
-        "fundedIn": 1123707.48,
+        "lastPayout": "2026-11-30",
+        "fundedIn": 1113707.48,
         "excludedTransfers": 3,
-        "balance": 70692.48
+        "balance": 93822.28
       }
     ]
   }
