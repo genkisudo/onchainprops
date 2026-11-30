@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-27",
+  "lastUpdated": "2026-11-30",
   "propFirms": [
     {
       "name": "Hypernova",
@@ -19,6 +19,7 @@
       "rulesOnchain": "Yes",
       "payoutsVerified": "Yes",
       "lastVerified": "2026-11-17",
+      "updated": "2026-11-30",
       "pageHook": "Rules and payouts in smart contracts on Arbitrum."
     },
     {
@@ -47,7 +48,7 @@
       "name": "Propr",
       "country": "BVI",
       "split": "80%",
-      "maxAccount": "Up to $300k",
+      "maxAccount": "$300,000",
       "profitTarget": "9-12%",
       "dailyDrawdown": "3-5%",
       "maxDrawdown": "3-8%",
@@ -61,6 +62,7 @@
       "aiAgents": "Yes",
       "payoutsVerified": "Yes",
       "lastVerified": "2026-11-17",
+      "updated": "2026-11-30",
       "pageHook": "Hyperliquid perps firm that publishes payouts and reserve wallets.",
       "payoutWallets": [
         {
@@ -116,7 +118,7 @@
       "maxLeverage": "25x",
       "payoutsVerified": "No",
       "lastVerified": "2026-10-16",
-      "updated": "2026-11-29",
+      "updated": "2026-11-30",
       "pageHook": "Instant Funding or 1-Step Unlimited accounts, with USDC payouts from a public Arbitrum pool."
     },
     {
@@ -160,6 +162,7 @@
       "bestLeverage": "Yes",
       "payoutsVerified": "Yes",
       "lastVerified": "2026-07-08",
+      "updated": "2026-11-30",
       "pageHook": "onchain prop firm on gTrade with Proof of Reserves, NFT-based Proof of Skill, and payouts verifiable on Dune."
     },
     {
@@ -200,6 +203,7 @@
       "rulesOnchain": "No",
       "payoutsVerified": "No",
       "lastVerified": "2026-06-26",
+      "updated": "2026-11-30",
       "pageHook": "Challenge Funding and Flash Funding paths, with Hyperliquid support coming soon."
     },
     {
@@ -280,6 +284,7 @@
       "payoutSpeed": "Weekly",
       "rulesOnchain": "TBC",
       "lastVerified": "2026-08-27",
+      "updated": "2026-11-30",
       "pageHook": "prediction markets prop firm on Polymarket, backed by MyFundedFutures.",
       "discountCode": "ONCHAINPROPS",
       "discount": "20% off"
@@ -323,6 +328,7 @@
       "maxLeverage": "40x",
       "payoutsVerified": "No",
       "lastVerified": "2026-11-17",
+      "updated": "2026-11-30",
       "pageHook": "Kraken-owned crypto firm with static drawdowns."
     },
     {
@@ -340,6 +346,7 @@
       "rulesOnchain": "No",
       "payoutsVerified": "No",
       "lastVerified": "2026-08-21",
+      "updated": "2026-11-30",
       "pageHook": "multi-asset crypto prop firm backed by Igloo Inc (Pudgy Penguins).",
       "discountCode": "ONCHAINPROPS",
       "discount": "10% off"
@@ -361,6 +368,7 @@
       "rulesOnchain": "No",
       "payoutsVerified": "No",
       "lastVerified": "2026-11-04",
+      "updated": "2026-11-30",
       "pageHook": "Crypto futures firm with Zero, One and Two-Step plans.",
       "discountCode": "DED5IJB",
       "discount": "5% off"
