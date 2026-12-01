@@ -162,6 +162,7 @@ Last updated: 2026-12-01
 - Rules enforced onchain: Yes
 - Payouts verified onchain: Yes
 - Token: No
+- Published payout wallets: arbitrum undefined 0x920973eebffd3bf7da14dd9fb52bd3bea1664c67; arbitrum undefined 0x43c5f0a81d538a527dbf35d27faa583ac7fada07; arbitrum undefined 0x429d8f223acb622e5e748f6a7bdf1235b2334fcb; arbitrum undefined 0x761483b729517b88c0f368935910a519dd00f201; arbitrum undefined 0x88ee7cb41813639cac63f2f3209502d75388a44c; arbitrum undefined 0x924e3ed4fc2130b103470270b403b2a4ac808240
 - Last verified: 2026-11-17
 
 #### Vanta Trading
@@ -199,7 +200,7 @@ Last updated: 2026-12-01
 - Rules enforced onchain: No
 - Payouts verified onchain: Yes
 - Token: Planned
-- Published payout wallets: Ethereum USDC 0x0353f53BD55b8011BAD3dE1D939FF4D8335cbB1d
+- Published payout wallets: ethereum undefined 0x6E810d5c33a4355cE1b4107F5722787bFD7AcF24; ethereum undefined 0x0353f53BD55b8011BAD3dE1D939FF4D8335cbB1d; hyperliquid undefined 0x3b9e9c9f82eb1C321535FD2Bc48d8DB9E8E8c503
 - Last verified: 2026-11-17
 
 #### Bungee Funded Perps
@@ -220,6 +221,7 @@ Last updated: 2026-12-01
 - Rules enforced onchain: No
 - Payouts verified onchain: Not yet
 - Token: No
+- Published payout wallets: base undefined 0xf0d112cAE1147Ec8AFcD09D83195625D30F172c0
 - Last verified: 2026-11-27
 
 #### Iceberg
@@ -240,6 +242,7 @@ Last updated: 2026-12-01
 - Rules enforced onchain: No
 - Payouts verified onchain: Not yet
 - Token: Yes
+- Published payout wallets: arbitrum undefined 0x8c7b159c64afe387bc9dce19aa75c01ba75520e5; arbitrum undefined 0xcc3278659a5b221af51752d50b441d02f9da0d9b; arbitrum undefined 0x1851f8946E57Ad1Db9D87378ABAE939856c47354; arbitrum undefined 0x0249E679C50E2149Bb05F970E082fBe050Ab273C; arbitrum undefined 0x3C0f9570DfEd500a5938b61813ba39858Ef95140
 - Last verified: 2026-10-16
 
 #### Carrot Funding
@@ -429,6 +432,7 @@ Last updated: 2026-12-01
 - Payouts verified onchain: Not yet
 - Token: No
 - Discount: 5% off with code DED5IJB
+- Published payout wallets: solana undefined Gry8B7fxWo6qce15A1ULPM7bC8YSkWghNDWQgYMNPCsS
 - Last verified: 2026-11-04
 
 ---
