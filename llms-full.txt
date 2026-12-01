@@ -22,7 +22,7 @@ The following table lists all tracked onchain prop firms:
 | Propr | BVI | 80% | $300,000 | On demand ($20 min; processed within 24h) | Hyperliquid | https://www.propr.xyz/ | https://onchainprops.xyz/firms/propr |
 | Bungee Funded Perps | TBC | 80% | $100,000 | On demand ($50 min; daily payout allowance) | Base / Hyperliquid | https://www.bungee.exchange/funded-perps | https://onchainprops.xyz/firms/bungee-funded-perps |
 | Iceberg | TBC | 80% | $100,000 | On demand (Varies by plan; pool liquidity) | Hyperliquid | https://www.iceberg.cash/ | https://onchainprops.xyz/firms/iceberg |
-| Carrot Funding | UAE | 80% | $100,000 | On demand (Terms §8.3: max weekly) | gTrade, Hyperliquid (soon) | https://app.carrotfunding.io/join/2VSSOTXBQZ | https://onchainprops.xyz/firms/carrot-funding |
+| Carrot Funding | UAE | 80% | $100,000 | On demand (Terms §8.3: max weekly) | gTrade, Hyperliquid (soon) | https://carrotfunding.io/ | https://onchainprops.xyz/firms/carrot-funding |
 | FUNDED by FOXIFY | BVI | Up to 90% | $10,000 | At each level (Paid when points + profit target hit) | Hyperliquid (soon) | https://www.foxify.trade/ | https://onchainprops.xyz/firms/funded-by-foxify |
 | Northbook | TBC | 80% (90% add-on) | $100,000 | On demand ($10 min; no waiting period) | Hyperliquid (prices only) | https://northbook.xyz/ | https://onchainprops.xyz/firms/northbook |
 | o2 Turbo | TBC | 100% | $20,000 | Instant (Orders and positions must be closed) | Fuel | https://o2.app/ | https://onchainprops.xyz/firms/o2-turbo |
@@ -138,3 +138,1522 @@ Canonical: https://onchainprops.xyz
 GitHub: https://github.com/genkisudo/onchainprops
 Community: https://t.me/wtfonchain
 Last updated: 2026-12-01
+
+---
+
+## Detailed Firm Profiles
+
+### Onchain Prop Firms
+
+#### Hypernova
+- Summary: Rules and payouts in smart contracts on Arbitrum.
+- Review page: https://onchainprops.xyz/firms/hypernova
+- Official website: https://hypernova.xyz/
+- Country: Cayman Islands
+- Chain / markets: the Hyperliquid chain
+- Profit split: 80% (90% add-on)
+- Max account: $300,000
+- $100k evaluation price: From $400 (checked 2026-12-01)
+- Profit target: 9-10%
+- Daily drawdown: 3-5%
+- Max drawdown: 3-8%
+- Payout frequency: Instant ($10K/day cap; account must be flat) (https://hypernova.xyz/docs/payouts)
+- Payout speed: ~6s
+- Rules enforced onchain: Yes
+- Payouts verified onchain: Yes
+- Token: No
+- Last verified: 2026-11-17
+
+#### Vanta Trading
+- Summary: prop firm from Taoshi, the team behind Bittensor Subnet 8, with a trader-selectable reward split and automatic promotion to larger Pro accounts.
+- Review page: https://onchainprops.xyz/firms/vanta-trading
+- Official website: https://vantatrading.io/
+- Country: Cayman Islands
+- Chain / markets: Bittensor Subnet 8 (Vanta Network), with prices from Hyperliquid
+- Profit split: Up to 100%
+- Max account: $100,000
+- $100k evaluation price: From $549 (checked 2026-12-01)
+- Profit target: 10%
+- Daily drawdown: 3% or 5%
+- Max drawdown: 5%
+- Payout frequency: Weekly (https://www.vantatrading.io/rules)
+- Payout speed: Weekly
+- Rules enforced onchain: No
+- Payouts verified onchain: In progress
+- Token: No
+- Last verified: 2026-11-21
+
+#### Propr
+- Summary: Hyperliquid perps firm that publishes payouts and reserve wallets.
+- Review page: https://onchainprops.xyz/firms/propr
+- Official website: https://www.propr.xyz/
+- Country: BVI
+- Chain / markets: the Hyperliquid chain
+- Profit split: 80%
+- Max account: $300,000
+- $100k evaluation price: From $450 (checked 2026-12-01)
+- Profit target: 9-12%
+- Daily drawdown: 3-5%
+- Max drawdown: 3-8%
+- Payout frequency: On demand ($20 min; processed within 24h) (https://www.propr.xyz/rules)
+- Rules enforced onchain: No
+- Payouts verified onchain: Yes
+- Token: Planned
+- Published payout wallets: Ethereum USDC 0x0353f53BD55b8011BAD3dE1D939FF4D8335cbB1d
+- Last verified: 2026-11-17
+
+#### Bungee Funded Perps
+- Summary: One-step perps program from the team behind Socket.
+- Review page: https://onchainprops.xyz/firms/bungee-funded-perps
+- Official website: https://www.bungee.exchange/funded-perps
+- Country: TBC
+- Chain / markets: Base (USDC payouts), with prices from Hyperliquid
+- Profit split: 80%
+- Max account: $100,000
+- $100k evaluation price: From $360 (checked 2026-12-01)
+- Profit target: 9-12%
+- Daily drawdown: 3%
+- Max drawdown: 3-6%
+- Max leverage: 20x
+- Payout frequency: On demand ($50 min; daily payout allowance) (https://www.bungee.exchange/funded-perps/rules)
+- Payout speed: ~1 business day
+- Rules enforced onchain: No
+- Payouts verified onchain: Not yet
+- Token: No
+- Last verified: 2026-11-27
+
+#### Iceberg
+- Summary: Instant Funding or 1-Step Unlimited accounts, with USDC payouts from a public Arbitrum pool.
+- Review page: https://onchainprops.xyz/firms/iceberg
+- Official website: https://www.iceberg.cash/
+- Country: TBC
+- Chain / markets: the Hyperliquid chain
+- Profit split: 80%
+- Max account: $100,000
+- $100k evaluation price: Coming soon (checked 2026-12-01)
+- Profit target: None / 10%
+- Daily drawdown: 3%
+- Max drawdown: 6%
+- Max leverage: 25x
+- Payout frequency: On demand (Varies by plan; pool liquidity) (https://docs.iceberg.cash/payout-requests)
+- Payout speed: ~seconds
+- Rules enforced onchain: No
+- Payouts verified onchain: Not yet
+- Token: Yes
+- Last verified: 2026-10-16
+
+#### Carrot Funding
+- Summary: onchain prop firm on gTrade with Proof of Reserves, NFT-based Proof of Skill, and payouts verifiable on Dune.
+- Review page: https://onchainprops.xyz/firms/carrot-funding
+- Official website: https://carrotfunding.io/
+- Country: UAE
+- Chain / markets: gTrade with Hyperliquid coming soon
+- Profit split: 80%
+- Max account: $100,000
+- $100k evaluation price: From $309 (checked 2026-12-01)
+- Profit target: 5%/8%
+- Daily drawdown: 4-5%
+- Max drawdown: 8-10%
+- Max leverage: 200x
+- Payout frequency: On demand (Terms §8.3: max weekly) (https://carrotfunding.io/rulebook/)
+- Payout speed: Within 24h
+- Rules enforced onchain: No
+- Payouts verified onchain: Yes
+- Token: Yes
+- Last verified: 2026-07-08
+
+#### FUNDED by FOXIFY
+- Summary: Challenge Funding and Flash Funding paths, with Hyperliquid support coming soon.
+- Review page: https://onchainprops.xyz/firms/funded-by-foxify
+- Official website: https://www.foxify.trade/
+- Country: BVI
+- Chain / markets: Hyperliquid (coming soon)
+- Profit split: Up to 90%
+- Max account: $10,000
+- $100k evaluation price: Coming soon (checked 2026-12-01)
+- Profit target: 15%
+- Daily drawdown: N/A
+- Max drawdown: 10-20%
+- Payout frequency: At each level (Paid when points + profit target hit) (https://docs.foxify.trade/)
+- Payout speed: Soon
+- Rules enforced onchain: No
+- Payouts verified onchain: Not yet
+- Token: Yes
+- Last verified: 2026-06-26
+
+#### Northbook
+- Summary: Invite-only beta; no payout wallet published yet.
+- Review page: https://onchainprops.xyz/firms/northbook
+- Official website: https://northbook.xyz/
+- Country: TBC
+- Chain / markets: an internal simulated book priced from Hyperliquid, with the payout chain not yet published
+- Profit split: 80% (90% add-on)
+- Max account: $100,000
+- $100k evaluation price: From $425 (checked 2026-12-01)
+- Profit target: 9-10%
+- Daily drawdown: 3%
+- Max drawdown: 3-8%
+- Payout frequency: On demand ($10 min; no waiting period) (https://northbook.xyz/rulebook/rules)
+- Payout speed: On demand
+- Rules enforced onchain: No
+- Payouts verified onchain: Not yet
+- Token: No
+- Last verified: 2026-11-27
+
+#### o2 Turbo
+- Summary: Fuel spot exchange that funds traders from its own pool.
+- Review page: https://onchainprops.xyz/firms/o2-turbo
+- Official website: https://o2.app/
+- Country: TBC
+- Chain / markets: the Fuel blockchain, trading spot markets on o2 Exchange
+- Profit split: 100%
+- Max account: $20,000
+- $100k evaluation price: No $100k (checked 2026-12-01)
+- Profit target: 9%
+- Daily drawdown: 3% (challenge only)
+- Max drawdown: 4-6%
+- Max leverage: 3x
+- Payout frequency: Instant (Orders and positions must be closed) (https://docs.o2.app/turbo)
+- Payout speed: Instant
+- Rules enforced onchain: Yes
+- Payouts verified onchain: Not yet
+- Token: TBC
+- Last verified: 2026-11-28
+
+#### Cashed
+- Summary: deposit-multiplier funding across perps and prediction markets, with USDC payouts on BNB Smart Chain.
+- Review page: https://onchainprops.xyz/firms/cashed
+- Official website: https://www.cashed.fun/
+- Country: TBC
+- Chain / markets: Hyperliquid and Polymarket
+- Profit split: Up to 90%
+- Max account: $322,500
+- $100k evaluation price: From $466 (checked 2026-12-01)
+- Profit target: None / 8-12%
+- Daily drawdown: 2-5%
+- Max drawdown: 3-8%
+- Max leverage: 10x
+- Payout frequency: Daily (1 per account per 24h; paid Mon–Fri) (https://www.cashed.fun/rulebook)
+- Payout speed: 24h
+- Rules enforced onchain: No
+- Payouts verified onchain: Not yet
+- Token: No
+- Last verified: 2026-10-29
+
+### Prediction Markets Prop Firms
+
+#### Funding Predicts
+- Summary: prediction markets prop firm on Polymarket, backed by MyFundedFutures.
+- Review page: https://onchainprops.xyz/firms/funding-predicts
+- Official website: https://fundingpredicts.com/
+- Country: USA
+- Chain / markets: Polymarket
+- Profit split: Up to 90%
+- Max account: $150,000
+- Payout frequency: Weekly (Varies by plan; Elite on demand) (https://fundingpredicts.com/)
+- Payout speed: Weekly
+- Rules enforced onchain: TBC
+- Token: No
+- Discount: 20% off with code ONCHAINPROPS
+- Last verified: 2026-08-27
+
+#### Catalyst
+- Summary: Polymarket prop firm with low one-time fees, simulated accounts, and a fixed payout instead of a profit split.
+- Review page: https://onchainprops.xyz/firms/catalyst
+- Official website: https://www.tradecatalyst.com/
+- Country: TBC
+- Chain / markets: Polymarket
+- Profit split: Fixed payout
+- Max account: $50,000
+- Profit target: 12-15%
+- Daily drawdown: None
+- Max drawdown: 4-5% trailing
+- Payout frequency: One-time on pass (https://help.tradecatalyst.com/en/articles/14895329-how-do-payouts-and-my-wallet-work)
+- Payout speed: Instant on pass
+- Rules enforced onchain: No
+- Payouts verified onchain: Not yet
+- Token: No
+- Last verified: 2026-11-03
+
+### Crypto Prop Firms
+
+#### Breakout
+- Summary: Kraken-owned crypto firm with static drawdowns.
+- Review page: https://onchainprops.xyz/firms/breakout
+- Official website: https://www.breakoutprop.com/
+- Country: TBC
+- Chain / markets: simulated crypto perpetuals plus select commodities and indices (Kraken-owned)
+- Profit split: 80% (90% add-on)
+- Max account: $200,000
+- Profit target: 9-12%
+- Daily drawdown: 3%
+- Max drawdown: 3-6%
+- Max leverage: 40x
+- Payout frequency: On demand (24/7 requests) (https://www.breakoutprop.com/)
+- Payout speed: 12-24h
+- Rules enforced onchain: No
+- Payouts verified onchain: Not yet
+- Token: No
+- Last verified: 2026-11-17
+
+#### SizeProp
+- Summary: multi-asset crypto prop firm backed by Igloo Inc (Pudgy Penguins).
+- Review page: https://onchainprops.xyz/firms/sizeprop
+- Official website: https://www.sizeprop.com/
+- Country: TBC
+- Chain / markets: crypto, stocks, forex, and commodities markets
+- Profit split: Up to 95%
+- Max account: $100,000
+- Payout frequency: On demand (24/7; KYC, positions closed) (https://help.sizeprop.com/en/articles/13414614-can-i-request-a-payout-at-any-time)
+- Payout speed: ~24h
+- Rules enforced onchain: No
+- Payouts verified onchain: Not yet
+- Token: No
+- Discount: 10% off with code ONCHAINPROPS
+- Last verified: 2026-08-21
+
+#### HyroTrader
+- Summary: Crypto futures firm with Zero, One and Two-Step plans.
+- Review page: https://onchainprops.xyz/firms/hyrotrader
+- Official website: https://www.hyrotrader.com/
+- Country: UAE / BVI
+- Chain / markets: crypto perpetual futures (Bybit, BloFin, and the Hyro platform)
+- Profit split: Up to 90%
+- Max account: $200,000
+- Profit target: 10%
+- Daily drawdown: 3-5%
+- Max drawdown: 5-10%
+- Payout frequency: On demand ($25 min after split) (https://www.hyrotrader.com/)
+- Payout speed: ~24h
+- Rules enforced onchain: No
+- Payouts verified onchain: Not yet
+- Token: No
+- Discount: 5% off with code DED5IJB
+- Last verified: 2026-11-04
+
+---
+
+## Frequently Asked Questions (Full Answers)
+
+### What is Onchain Props?
+
+Onchain Props (onchainprops.xyz) is an independent comparison directory for onchain crypto prop firms. It compares evaluations, profit splits and payout rules. It is not a prop firm and not an analytics or whale-tracking tool.
+
+### What is an onchain prop firm?
+
+An onchain prop trading firm provides capital to traders, typically in cryptocurrency, requiring them to pass an evaluation phase by trading on decentralized exchanges (DEXs) or specific onchain protocols rather than legacy brokers.
+
+### Are onchain prop firm payouts safe?
+
+Payout safety is the number one concern for funded traders — and it's where onchain firms have a structural advantage over traditional prop firms. Because payouts settle on a public blockchain, every outgoing payout is permanently visible on a block explorer. You don't have to trust screenshots or testimonials: you can look up the firm's payout wallet and verify for yourself that real traders are being paid, how often, and in what amounts.
+
+Some firms go further and make their revenue transparent onchain as well, and publish their treasury address so anyone can confirm they hold enough funds to cover future payouts. A firm with a visible payout history, transparent revenue, and a funded treasury gives you verifiable evidence — not promises — that it is able and willing to pay.
+
+### How can I verify a firm actually pays traders?
+
+Before paying an evaluation fee, do this onchain due diligence: find the firm's payout wallet address (firms usually share it, or you can trace it from a known trader payout) and check its outgoing transfer history on a block explorer — regular stablecoin transfers to many distinct wallets are a strong signal of genuine payouts. If the firm publishes a treasury address, confirm its balance comfortably exceeds outstanding trader obligations.
+
+Complement the onchain evidence with the usual checks: smart contract audit status, community feedback on Discord or X, and whether the team is publicly known. Most onchain prop firms are not regulated like traditional brokers, so due diligence is on you. Start with a smaller account size to test the payout process end-to-end before committing to a larger evaluation.
+
+### How do crypto payouts work?
+
+Most onchain prop firms pay directly to your non-custodial wallet via stablecoins (like USDC or USDT) on networks such as Arbitrum, Optimism, or Solana — offering fast, transparent settlement without traditional bank delays, and a public onchain record you can verify yourself.
+
+A minority of firms pay differently: Vanta Trading, for example, now pays rewards as USDC on Base with public transaction hashes or in Vanta Network alpha, but some earlier rewards went out as bank transfers via Stripe, which cannot be verified onchain. Always check a firm's payout method before signing up if self-custody settlement matters to you.
+
+### Why trade onchain compared to traditional prop firms?
+
+Trading onchain eliminates opaque broker risk (like B-booking or platform manipulation), offers 24/7 global markets, ensures transparent execution verified by smart contracts, and provides immediate self-custody of your split payouts. Firms with "Rules Verified Onchain" enforce evaluation criteria through smart contracts rather than opaque backend systems, reducing the risk of rule manipulation or payout disputes.
+
+### Which onchain prop firm has the highest profit split?
+
+As of December 2026, Vanta Trading and o2 Turbo tie for the highest profit split at 100%. Hypernova, FUNDED by FOXIFY, Northbook, and Cashed offer up to 90%, while Propr, Bungee Funded Perps, Iceberg, and Carrot Funding all offer a flat 80%. For maximum account size, Cashed leads at $322,500. See the full comparison table above for current figures.
+
+### What chains do onchain prop firms use?
+
+Most onchain prop firms listed here operate on Hyperliquid. Hypernova, Propr, and Iceberg all use Hyperliquid. Carrot Funding currently operates on gTrade with Hyperliquid support coming soon and FUNDED by FOXIFY is launching on Hyperliquid soon. Vanta Trading uses Bittensor / Hyperliquid, Bungee Funded Perps uses Base / Hyperliquid, Northbook uses Hyperliquid (prices only), and Cashed uses Hyperliquid / Polymarket. o2 Turbo operates on Fuel.
+
+### What is A-booking?
+
+A-booking means your orders are routed to the real exchange — for example, Hyperliquid's live order books. The firm does not take the other side of your trade; your profits and losses come entirely from live market conditions. The firm earns revenue through fees and spread rather than from trader losses. A-booking is typically reserved for traders who have demonstrated a statistically validated edge.
+
+### What is B-booking?
+
+B-booking means your orders are executed against a simulated environment that mirrors real market prices. The firm acts as the counterparty — taking the other side of every trade. Because most traders lose money, the firm retains those losses as revenue. The experience looks identical to live trading since prices replicate the real exchange, but no orders actually touch the market. B-booking is used for traders without a proven edge or sufficient trading history.
+
+## Blog Posts (Full Text)
+
+### Glitch AI Trading Review: Can It Turn Your Idea Into a Tested Strategy?
+- URL: https://onchainprops.xyz/blog/glitch-ai-trading-review
+- Category: Guides
+- Published: 2026-11-26
+- TL;DR: Glitch is an AI strategy builder that turns a plain-English trading idea into coded, backtested versions. The beta is free by invitation, paid plans run $19 to $79 a month at launch, and the $79 Builder plan includes a $1M simulated Pro account evaluation on Vanta Trading. We haven't tested it hands-on, and we found no published large-scale live or forward-test results.
+
+Glitch is an AI strategy builder that takes a trading idea written in plain English, then codes and backtests it. We haven't tested it hands-on, and we found no published large-scale live or forward-test results for the current product.
+
+Details were checked on November 26, 2026.
+
+## Quick verdict
+
+- **May suit you if:** you want to test ideas without writing code and you're interested in [Vanta Trading](what-is-vanta-trading).
+- **Wait if:** you need to see live results or a list of supported exchanges first. Glitch's homepage names no exchanges.
+- **Price:** the beta is free by invitation. At launch, backtests start on the $39 Operator plan. The agent swarm and out-of-sample checks need the $79 Builder plan.
+- **Connection to know about:** Glitch and Vanta are linked. Taoshi announced Glitch as its subsidiary in 2024, and Vanta says it was built by the team behind Taoshi.
+
+[Try Glitch](https://tradewithglitch.com/?ref=onchainprops)
+
+## What is Glitch?
+
+Glitch is subscription software that uses AI agents to build, test and run trading strategies (see also our [Glitch tool page](../tools/glitch)). For now it's a free beta, with invites sent in waves.
+
+## How does the Glitch AI strategy builder work?
+
+1. **Describe your idea in plain English.** Operator and Builder users can also import Pine Script, the coding language used on TradingView.
+2. **Build versions.** On Builder, a group of AI agents (a "swarm") writes and codes several versions of your idea.
+3. **Backtest them** on past data with fees and slippage included. Slippage is the gap between the price you expect and the price you get.
+4. **Stress-test them.** Builder adds out-of-sample checks on data held back from development. A separate "Skeptic" agent looks for overfitting and look-ahead bias. Look-ahead bias means a test used information you wouldn't have had at the time.
+5. **Choose a version.** Nothing trades until you deploy it.
+
+Every plan includes Lead Quant, a chat agent that can turn plain English into alerts. You can receive them in the app, by email or on Telegram. During the beta, users can also try the agent swarm.
+
+## Glitch pricing
+
+| Plan | Monthly launch price | Main features |
+|------|----------------------|---------------|
+| Explore | Free | Lead Quant, 3 live alerts |
+| Signals | $19 | 25 alerts, 1-minute bars, TradingView webhooks |
+| Operator | $39 | Backtests, Pine Script import, automated strategies |
+| Builder | $79 | Agent swarm, out-of-sample checks, automation, $1M Vanta Pro account evaluation |
+
+Glitch's FAQ also lists Builder at $59 a month when billed annually, plus a 7-day trial. Plans include 50 to 450 credits a week for agent work. Live alerts and running strategies don't use credits. Check how many credits your plan includes and how quickly testing uses them.
+
+Full plans and 1-minute data are due at launch. So are connections to your own CryptoQuant, Coinglass and Glassnode accounts. Check the [Glitch website](https://tradewithglitch.com/?ref=onchainprops) for current terms.
+
+## How does Glitch connect to Vanta Trading?
+
+What sets Glitch apart in this comparison is the route from testing a strategy to having it evaluated. Builder includes a $1M Pro account evaluation on Vanta Trading. The team also says you can buy Vanta accounts inside Glitch and run strategies in them without exporting code.
+
+Vanta Trading is a simulated prop trading platform linked to Bittensor Subnet 8, known as Vanta Network. Bittensor is a blockchain made up of specialized networks called subnets. The team says Glitch subscription revenue goes back to the network. Because the two products are connected, don't read the Vanta integration as an outside endorsement of Glitch.
+
+## What does "$1M" mean?
+
+It isn't $1 million in cash. Vanta's accounts are simulated, although its rewards are real. Pro accounts go up to $1 million in demo capital.
+
+Vanta's rules page lists these main Pro conditions:
+
+- **Daily loss limit:** equity can't fall more than 5% below where it started the day.
+- **Trailing loss limit:** equity can't fall more than 8% below its highest end-of-day level.
+- **Calmar ratio:** you must maintain at least 1.75. This compares your return with your largest drawdown. If you fall below it, rewards are deferred until you resolve it.
+- **Martingale detection:** Vanta flags repeated increases to a losing position. A first flag is a warning. A later second flag can lead to review and account closure.
+
+Breaking either loss limit ends the account. The rules table applies the daily-return consistency limit to Grow, the stage before Pro, and lists none for Pro. Vanta's FAQ also mentions consistency rules in connection with Pro, so confirm this with Vanta.
+
+Vanta's standard route starts with a one-step Classic evaluation, followed by promotion to Grow and then Pro. Grow lasts at least 90 days and has a 6% return target. Instant Funded accounts have a separate Pro challenge.
+
+Glitch's homepage doesn't say where the Builder evaluation begins on this route. Before you subscribe, ask which stage you enter, what you need to pass, what reward split you get and what happens if you cancel Builder. For the full rule set, see [what is Vanta Trading](what-is-vanta-trading).
+
+## Glitch vs. other AI trading tools
+
+Here are four AI tools compared on the same points. This is based on published information, not hands-on testing. "Not confirmed" means we couldn't verify the detail in the pages we checked. It doesn't mean the feature is missing.
+
+| Tool | Markets or venues | No-code input | Testing details found | Price |
+|------|-------------------|---------------|-----------------------|-------|
+| Glitch | No exchanges named on homepage | Plain English | Fees and slippage; Builder adds out-of-sample and Skeptic checks | Free beta; at launch, backtests from $39/month |
+| Keel | Hyperliquid perpetual futures | Plain words or blocks | Fees, slippage and funding; walk-forward and Monte Carlo tools | Limited free plan; paid from $49/month |
+| CoinQuant | Crypto exchanges; Interactive Brokers also reported | Plain English | Fees and slippage; tick-level testing on top plan | Pro $39.99/month; top plan $220/month |
+| 3Commas QuantPilot | Hyperliquid, according to a third-party review | Plain English | Backtesting and optimization; cost treatment not confirmed | Free plan and paid AI token top-ups, according to the same review |
+
+Notes on the table:
+
+- Keel says it can't withdraw your funds and uses the same compiled strategy for backtests and live trading. Its Python package is labeled alpha. Its materials list walk-forward tools, but its walk-forward guide says there is no built-in scheduler for those runs. Its free plan limits how many backtests you can run.
+- CoinQuant uses credits. Its top plan appears as both Elite and Max Power. A 2026 third-party comparison described its live automation as an invite-only beta.
+- QuantPilot opened to the public in June 2026.
+
+If you'd rather work in code, look at Freqtrade, Hummingbot or QuantConnect. You'll have more control, but you'll need to write or maintain the code.
+
+## How to test the testing
+
+A good-looking backtest is easy to trust too early. Costs, unseen data and changing markets can all erase an apparent edge. When you try Glitch, start with one or two ideas you already understand and check the following:
+
+- Are fees, slippage and any funding costs shown clearly?
+- How many trades support the result?
+- Did the final test data stay untouched while you made changes?
+- How large was the worst drawdown, or fall from a peak?
+- Do small rule changes break the strategy?
+- Does paper or forward testing look like the backtest?
+
+If an idea fails these checks, you've learned that before putting money behind it.
+
+## Key risks
+
+- **Overfitting:** the more versions you create, the more likely one looks good by luck.
+- **Limited evidence:** we found no published large-scale live or forward-test results for the current product, and we didn't test it ourselves.
+- **Live trading:** data errors, outages and poor fills can change results.
+- **Vanta dependence:** if the evaluation is your reason to subscribe, changes to Vanta's rules or operations could affect you.
+
+## The bottom line
+
+Glitch is worth watching if you want to test ideas without code, especially if you also plan to use Vanta. Before paying for Builder, get the evaluation terms in writing and check that the testing reports answer the questions above. Live results are still the main missing evidence.
+
+[Get started with Glitch](https://tradewithglitch.com/?ref=onchainprops)
+
+*This article is for information only and isn't financial advice. Trading involves risk. The Glitch links on this page are referral links.*
+
+## FAQ
+
+### Can AI build a trading strategy without coding?
+
+Glitch says its Builder agents can turn a plain-English idea into coded versions and backtest them. You still need to check the rules, results and risks.
+
+### Is Glitch free?
+
+The current beta is free by invitation. Launch plans include a free Explore tier. Monthly paid plans run from $19 to $79.
+
+### Does the $1M Vanta evaluation give me $1M in cash?
+
+No. Vanta accounts use simulated capital. Rewards are real, but you need to meet the rules to earn and keep access to them.
+
+### Will a good backtest pass the Vanta evaluation or make money?
+
+Neither is guaranteed. Past and simulated results can't tell you how a strategy will perform in the future.
+
+---
+
+### How to Check If an Onchain Prop Firm Is Still Paying Out (Red-Flag Checklist)
+- URL: https://onchainprops.xyz/blog/how-to-check-onchain-prop-firm-payouts
+- Category: Payout Safety
+- Published: 2026-11-22
+- TL;DR: Onchain prop firms pay on public blockchains, so you can check real transfers instead of trusting screenshots. Find the payout wallet, have an AI agent summarize its outgoing transfers, scan X for recent complaints, check Dune dashboards, Onchain Props and Discord, and test with a small account first.
+
+Onchain firms pay out on public blockchains, so you can check the real transfers instead of trusting screenshots or Trustpilot. Here is a fast way to do it before you pay for a challenge.
+
+## 30-Second Red-Flag Check
+
+If any of these apply, slow down:
+
+- **No public payout wallet**, or the firm won't share one when you ask
+- **Payouts slowed or stopped** in the last 2 weeks
+- **Payouts go to only a few wallets** instead of many different traders
+- **Treasury is undisclosed** or looks too small to cover what is owed to traders
+- **A wave of complaints on X** about delays, denials or bans in the last 7 days
+- **Anonymous team, inactive Discord, no audit**
+
+## 1. Have an AI Agent Check the Payout Wallet
+
+Find a payout wallet address. Connect your AI agent (Claude, Cursor, or any other client that supports MCP) to a blockchain data MCP server like Etherscan. Then ask in plain English:
+
+> Check the outgoing USDC transfers from 0x… over the last 30 days. How many unique wallets got paid, what's the total, and what were the biggest payouts?
+
+The agent pulls the transactions and gives you a summary. Another option is to give the agent a free public RPC endpoint and let it query the wallet. Most chains offer free public RPCs, and the agent can find and use one itself.
+
+## 2. Ask Grok What Traders Are Saying on X
+
+Many traders are on X. When a firm blocks payouts, there is a high chance people post about it there first. Paste this into Grok:
+
+> Compile all X posts from the last 30 days about [firm name and X handle] and its payouts. Include posts mentioning payout delays, denials, account bans, rule changes, or successful payouts.
+
+To check only the latest week, change "30 days" to "7 days."
+
+## 3. Check Dune Dashboards
+
+Search [dune.com](https://dune.com) for the firm's name. Some of the top firms have dashboards that track payouts, volume and treasury flows over time.
+
+## 4. Check Onchain Props
+
+This is what we do. [Onchain Props](https://onchainprops.xyz/) tracks onchain prop firms and checks the payout data for you. The [comparison table](https://onchainprops.xyz/#firms) shows whether each firm's payouts are verified, whether its rules live onchain and how fast it pays. Firm pages with payout data link to the real transfers on Etherscan or the chain explorer, so you can confirm them yourself. Follow [@onchain_props](https://x.com/onchain_props) for updates.
+
+## 5. Check Their Discord
+
+The team should actively reply to users' questions. An empty Discord is a red flag.
+
+## Use Common Sense, and Start Small
+
+Test the payout process with a small account before buying a larger evaluation. For a fuller verification routine, see [are onchain prop firms legit](are-onchain-prop-firms-legit), and compare firms in the [live table](https://onchainprops.xyz/#firms).
+
+Not financial advice. Always do your own research.
+
+## FAQ
+
+### How can I check if an onchain prop firm is paying traders?
+
+Find its payout wallet and look at the outgoing transfers on a block explorer, or ask an AI agent connected to a blockchain data MCP server to summarize them. Check how many unique wallets were paid, the total, and the biggest payouts.
+
+### What are the red flags that a prop firm has stopped paying?
+
+No public payout wallet, payouts that slowed or stopped in the last 2 weeks, payouts going to only a few wallets, an undisclosed or tiny treasury, and a wave of X complaints about delays, denials or bans.
+
+### Can an AI agent verify prop firm payouts?
+
+Yes. Connect Claude, Cursor or another MCP client to a blockchain data server such as Etherscan, or give it a public RPC endpoint, and ask it to summarize a wallet's outgoing transfers over the last 30 days.
+
+### How do I find out what traders are saying about a prop firm?
+
+Ask Grok to compile X posts from the last 30 days (or 7 days) about the firm and its payouts, covering delays, denials, bans, rule changes and successful payouts.
+
+### Where can I see which onchain prop firms have verified payouts?
+
+On [Onchain Props](https://onchainprops.xyz/). The comparison table marks each firm's payout verification and onchain rules, and firm pages link to the underlying onchain payout data.
+
+### Should I buy a large challenge right away?
+
+No. Test the payout process with a small account first.
+
+---
+
+### Hyperliquid Trading Tips: 11 Rules From Founder Jeff Yan
+- URL: https://onchainprops.xyz/blog/hyperliquid-trading-tips-jeff-yan
+- Category: Guides
+- Published: 2026-11-15
+- TL;DR: In 2023, Hyperliquid founder Jeff Yan (@chameleon_jeff) posted long threads on how professional crypto traders make money. His core advice: know who pays you, trade only where the order book is enforced onchain, cross the spread when you have a signal, collect funding but hedge it, and keep positions small while you prove your edge with markouts.
+
+## Hyperliquid trading tips at a glance
+
+**Short answer:** In 2023, Hyperliquid founder Jeff Yan (@chameleon_jeff) posted long threads on how professional crypto traders make money. His core advice: know who pays you, trade only where the order book is enforced onchain, cross the spread when you have a signal, collect funding but hedge it, and keep positions small while you prove your edge with markouts.
+
+This guide turns those posts into 11 rules. Every quote is his, word for word, with a link to the original post. The commentary between quotes is ours. Jeff founded Hyperliquid, so many of his examples come from it. All figures are from 2023 and have probably changed since.
+
+| # | Rule | Who it helps most |
+| --- | --- | --- |
+| 1 | Figure out who is paying you | Every trader |
+| 2 | Only trade on books enforced onchain | Anyone choosing a venue |
+| 3 | If you have a signal, cross the spread | Discretionary and medium-frequency traders |
+| 4 | Get paid funding, and hedge it | Basis and carry traders |
+| 5 | Mine the public onchain data | Quant and data-driven traders |
+| 6 | Learn who gets the liquidations | Perps traders on long-tail assets |
+| 7 | Measure latency before you optimize it | Bot builders |
+| 8 | Keep positions small and lean toward flat | New market makers, funded traders |
+| 9 | Research with simple priors and expect decay | Strategy researchers |
+| 10 | To move size, announce it | Large traders and funds |
+| 11 | Start small and get to live pnl | Beginners in algo trading |
+
+## Who is Jeff Yan?
+
+Jeff Yan is the co-founder of Hyperliquid, an onchain order book exchange for perpetual futures, and the founder of the crypto market-making firm Chameleon Trading. [In a May 2023 post](https://x.com/chameleon_jeff/status/1660079528054595584) he described Chameleon as "the crypto MM firm I built and have been leading for more than 3 years".
+
+That year he wrote long threads on latency, making vs taking, MEV, funding, liquidations and research. We read all of his 2023 posts and pulled out the advice that still holds up.
+
+## 1. Figure out who is paying you
+
+Before you can have an edge, you need to know who is on the other side of your trade. In his first serious thread, Jeff split a market into four groups: retail, makers, HFT takers ("toxic flow") and arbitrageurs. "Retail" describes how the flow behaves. It isn't an insult:
+
+> "Retail doesn't mean "dumb," but rather that HFT actors want to trade against their flow."
+
+— [Jeff Yan on X, Feb 17, 2023](https://x.com/chameleon_jeff/status/1626665946269257728)
+
+The edge comes from seeing what the other side needs:
+
+> "often your alpha is someone else's undesired risk."
+
+— [Jeff Yan on X, Apr 25, 2023](https://x.com/chameleon_jeff/status/1650868940728582146)
+
+**Takeaway:** if you can't name who pays you and why, it's probably you.
+
+## 2. Only trade on order books that are enforced onchain
+
+Your venue sets the quality of your fills. Jeff's main structural argument of the year:
+
+> "Order books offer more competitive liquidity than AMMs, but they must live onchain."
+
+— [Jeff Yan on X, Jun 24, 2023](https://x.com/chameleon_jeff/status/1672715768470044673)
+
+The reason is MEV (maximal extractable value). If the book lives offchain, whoever runs the matching engine decides who gets filled:
+
+> "MEV for offchain order books is at the level of matching, not just tx ordering."
+
+— [Jeff Yan on X, Jun 24, 2023](https://x.com/chameleon_jeff/status/1672715760140161024)
+
+With an onchain book, a validator can't skip the best, earliest order. Filling anyone else is an invalid state transition, so the block gets rejected.
+
+Centralized exchanges deserve the same check. Jeff publicly called out an exchange where his team watched trades print through their own top-of-book order:
+
+> "literally see trades executing at farther prices while our order chilled there."
+
+— [Jeff Yan on X, Apr 5, 2023](https://x.com/chameleon_jeff/status/1643610606082334720)
+
+**Takeaway:** before you size up anywhere, check that your fills, the public prints and the order book all agree.
+
+## 3. Limit or market order? If you have a signal, cross the spread
+
+Resting a limit order inside a wide spread looks cheaper. Usually it isn't, because you get filled when you're wrong and miss the fill when you're right.
+
+> "Just like in poker, if you make a bet, you tend to get called by better hand than those that fold."
+
+— [Jeff Yan on X, Mar 10, 2023](https://x.com/chameleon_jeff/status/1634021058469826561)
+
+Resting orders make money based on queue position, and the fastest traders win that race. So his advice for anyone who isn't running HFT:
+
+> "if you're looking at medium frequency or longer, just take liquidity to start."
+
+— [Jeff Yan on X, Mar 21, 2023](https://x.com/chameleon_jeff/status/1637986814748397569)
+
+He gives two exceptions: heavily skewed fee schedules, and resting orders far from the price to catch big wicks.
+
+**Takeaway:** if you're not HFT and you have a view, take liquidity. Either way, put a limit price on every order so a thin book can't fill you at a terrible price.
+
+## 4. Hyperliquid funding arbitrage: get paid funding, and hedge it
+
+Funding is one of the clearest edges in onchain perps. When a venue is crowded on one side, funding pays you to take the other side, and you can hedge on a venue where funding is flat. In October 2023, Jeff wrote:
+
+> "Super juicy BTC funding arb available in 7 figs on @HyperliquidX"
+>
+> "Almost 400% annualized to short, while CEXs are flat for an easy hedge."
+
+— [Jeff Yan on X, Oct 23, 2023](https://x.com/chameleon_jeff/status/1716588460033647020)
+
+When funding gets extreme, a precise hedge matters less:
+
+> "When funding pays up to 1%/hr all you need is a rough beta hedge."
+
+— [Jeff Yan on X, Aug 21, 2023](https://x.com/chameleon_jeff/status/1693649491889443147)
+
+These trades pay for a reason. On Hyperliquid, funding is what pays someone to take a large one-sided position off the main liquidity provider. That makes funding arb a service you are paid to provide:
+
+> "alpha is a service you provide to the market."
+
+— [Jeff Yan on X, May 31, 2023](https://x.com/chameleon_jeff/status/1663968386681012224)
+
+**Our caution, not Jeff's:** funding arb is not risk-free. Before you call it an arb, count trading fees, slippage on both legs, funding flipping sign, the liquidation buffer on each leg and the cost of moving collateral between venues.
+
+## 5. Mine the public onchain data
+
+On a centralized exchange you see anonymous prints. On a fully onchain venue like Hyperliquid you also see addresses, positions and vaults. Jeff labeled addresses as retail or market maker by their rolling 30-day volume, then plotted retail trades against the best bid and offer. He called that chart
+
+> "something that you could never see with CEX feed data."
+
+— [Jeff Yan on X, May 23, 2023](https://x.com/chameleon_jeff/status/1660835008318423041)
+
+Why it matters:
+
+> "retail flow can be a strong predictor of medium-term price movements."
+
+— [Jeff Yan on X, May 23, 2023](https://x.com/chameleon_jeff/status/1660835014471487488)
+
+One of his favorite medium-frequency signals came from his own firm's HFT pnl. When it spiked, retail was usually piling in, and the price impact tended to partly revert. His lesson:
+
+> "If you have a unique insight into markets through your interacting with them, use it."
+
+— [Jeff Yan on X, Mar 24, 2023](https://x.com/chameleon_jeff/status/1639081540612411392)
+
+**Takeaway:** onchain, much of the data that used to be private is public. The edge goes to whoever builds tools to read it.
+
+## 6. Learn who gets the liquidations
+
+Liquidation flow is some of the most profitable flow in perps, and someone always captures it:
+
+> "Who gets the juicy liquidation flow?"
+>
+> "Answer: DMMs/internal desks on CEXs, MEV bots on DEXs."
+
+— [Jeff Yan on X, Apr 24, 2023](https://x.com/chameleon_jeff/status/1650293672808792067)
+
+How a venue liquidates decides how much you lose when it happens to you. On Hyperliquid, liquidations used to mean the protocol took over the position and its collateral. Then they moved to the order book. After that change, a liquidated user lost only slippage and fees, not the whole maintenance margin. Jeff said the switch
+
+> "can be a 100x improvement on illiquid assets with strict margin requirements."
+
+— [Jeff Yan on X, Oct 15, 2023](https://x.com/chameleon_jeff/status/1713551137020706897)
+
+Design also limits what manipulators can do on thin markets. [After the YFI incident on dYdX](https://x.com/chameleon_jeff/status/1726091053491470408), he described isolated-only perps and auto-deleveraging (ADL) as defenses. He also noted that some CEX-style rules fail onchain because "DEX attackers can always split positions".
+
+**Takeaway:** read a venue's margin, liquidation and backstop rules before you trade its long-tail perps.
+
+## 7. Building a trading bot? Measure latency before you optimize it
+
+Crypto is slow compared with traditional HFT. [In Jeff's words](https://x.com/chameleon_jeff/status/1650875274341359619), "Time scales are orders of magnitude larger than tradfi HFT."
+
+So start simple:
+
+> "Even today, you can write a large class of profitable crypto HFT strategies in python."
+
+— [Jeff Yan on X, Apr 9, 2023](https://x.com/chameleon_jeff/status/1645071425731170304)
+
+His setup: one event loop, one state machine that turns feed messages into orders and cancels, and PyPy for speed. Rewrite in a compiled language only once working strategies show what the system needs. [Run it in the cloud, not at home](https://x.com/chameleon_jeff/status/1649776559555747840): "I wouldn't try from your mac unless you live in the relevant AWS datacenter."
+
+Then measure:
+
+- Plot your clock against the matching engine's timestamp.
+- Watch round-trip latency during volatile periods.
+- Overlay how many messages per second your strategy is processing, so you can tell when you are the bottleneck.
+
+[When his team did this](https://x.com/chameleon_jeff/status/1649770620953980930), the fix was simple: "get a lot more boxes and split up the symbols."
+
+## 8. Keep positions small and lean toward flat
+
+When you start market making, only a few things have to be exactly right: model, strategy and latency. Inventory, sizing and hedging can be 80/20. His starter rule:
+
+> "Keep a small position limit, and bias towards flattening."
+
+— [Jeff Yan on X, Jun 30, 2023](https://x.com/chameleon_jeff/status/1674922359214465024)
+
+Don't assume your buys and sells will even out. They won't:
+
+> "With this strategy you always hit your risk limit on one side. This is why your threshold and/or fair should scale with your position."
+
+— [Jeff Yan on X, Jun 27, 2023](https://x.com/chameleon_jeff/status/1673720508607594496)
+
+To find out whether you have an edge at all, Jeff's same post says to "Compute markouts to determine if you have edge". A markout measures how the price moved in your favor or against you at set intervals after each fill.
+
+**Takeaway:** if your fills don't come out profitable shortly afterward, better sizing won't save you.
+
+## 9. Research with simple priors and expect your edge to decay
+
+Start every idea from a simple story, or you'll end up fitting noise:
+
+> "Your hypotheses should be based on simple priors, or you will just overfit to noise."
+
+— [Jeff Yan on X, Mar 24, 2023](https://x.com/chameleon_jeff/status/1639081516356739072)
+
+Be suspicious of easy wins. Strategies that are easy to backtest draw the most competition:
+
+> "There is no free lunch. Edge and inconvenience are often correlated."
+
+— [Jeff Yan on X, May 15, 2023](https://x.com/chameleon_jeff/status/1658249142551076864)
+
+Every trick stops working eventually. Your research process is what lasts:
+
+> "the most important alpha is the research process. Any specific effect will decay"
+
+— [Jeff Yan on X, Mar 13, 2023](https://x.com/chameleon_jeff/status/1635101000548913153)
+
+## 10. To move size, announce it
+
+Retail threads often cast big buyers as victims of front-running. Jeff argued the opposite:
+
+> "If you want to execute large size, often the best thing to do is announce it."
+
+— [Jeff Yan on X, Mar 13, 2023](https://x.com/chameleon_jeff/status/1635313678013841410)
+
+Once quants know the flow is coming, they compete to supply it. The price still moves, but you pay something close to the "correct" impact. His traditional-finance example is leveraged ETFs, which rebalance predictably at the close.
+
+He also argues that market makers and quants make markets thicker (more "viscous", in his words), so shocks fade faster. That's in his ["viscous fluid" thread](https://x.com/chameleon_jeff/status/1636350311974715393).
+
+## 11. Start small and get to live pnl
+
+You don't need a fund to start:
+
+> "HFT is high enough ROI that it can be tiny. I started with <$10k personally."
+
+— [Jeff Yan on X, May 24, 2023](https://x.com/chameleon_jeff/status/1661237273009029123)
+
+Aim for live pnl first. Polish can wait:
+
+> "The zero to one moment of live pnl should be your first goal."
+
+— [Jeff Yan on X, Mar 21, 2023](https://x.com/chameleon_jeff/status/1637986806749872128)
+
+Start with whatever programming language you already know:
+
+> "If I had started with rust or C++ from day 1, there would've been no trading."
+
+— [Jeff Yan on X, Apr 9, 2023](https://x.com/chameleon_jeff/status/1645071422480617473)
+
+Then put in the hours. [His most-liked thread of the year](https://x.com/chameleon_jeff/status/1632001038772506629) was about work, not markets. While building an automated trading system from scratch, he worked "5am-10pm 7days/week" for months. He says himself that most people don't need to live that way, but it's an honest picture of what it took him.
+
+## What these rules mean for funded traders
+
+This section is our commentary, not Jeff's. If you trade a funded account from an onchain prop firm, several of his rules map directly onto the firm's rules:
+
+- **Small position limits (rule 8)** matter even more when a daily drawdown limit can end the account in one bad session. Size so that a normal losing day stays well inside the limit.
+- **Check your fills (rule 2)** applies to the firm as well as the exchange. Find out whether your account trades on the live Hyperliquid book or on a simulated feed, and whether payouts can be checked on a block explorer.
+- **Know who pays you (rule 1)** applies to the firm's business model too. Learn whether it earns from your trading or from challenge fees ([how prop firms make money](https://onchainprops.xyz/blog/how-do-prop-firms-make-money)).
+- **Liquidation rules (rule 6)** and the firm's own stop-out rules both decide how much a bad trade costs you.
+
+To compare firms on profit split, drawdown rules and payout proof, see our [Hyperliquid prop firm comparison](https://onchainprops.xyz/#firms).
+
+## Key takeaways
+
+- Know who pays you. Your edge is a service.
+- Trade where matching is enforced onchain, and check that fills match the book.
+- If you have a signal and you're not HFT, cross the spread.
+- Collect funding, and hedge it with every cost counted.
+- Onchain transparency is data you can trade on.
+- Know how a venue liquidates before you size up.
+- Measure latency first. Python is fine to start.
+- Use small position limits, lean toward flat, and judge your edge by markouts.
+- Use simple priors, expect decay, and invest in the research process.
+- Start small and get to live pnl.
+
+## FAQ
+
+### Who is Jeff Yan (@chameleon_jeff)?
+
+Jeff Yan is the co-founder of Hyperliquid, an onchain order book exchange for perpetual futures, and the founder of the crypto market-making firm Chameleon Trading. He posts as @chameleon_jeff on X.
+
+### Should I use limit or market orders on Hyperliquid?
+
+Jeff Yan's 2023 advice for traders who aren't running HFT was to take liquidity when you have a signal, because resting orders tend to fill when you're wrong. He made exceptions for skewed fee schedules and orders resting far from the price. Either way, set a limit price on every order.
+
+### Is Hyperliquid funding arbitrage risk-free?
+
+No. Funding can pay well when one side is crowded, but fees, slippage on both legs, funding flipping sign, liquidation risk and the cost of moving collateral can all eat the return.
+
+### Can you build a crypto trading bot in Python?
+
+Jeff Yan said in 2023 that a large class of profitable crypto HFT strategies can be written in Python, using one event loop, one state machine and PyPy for speed, moving to a compiled language only once working strategies show what the system needs.
+
+### How much money do you need to start algorithmic crypto trading?
+
+Jeff Yan said he personally started with under $10,000. His advice was to aim for live pnl first and improve the system later.
+
+### Do these tips apply to prop firm accounts?
+
+Mostly, yes. Small position limits, checking your fills and knowing the liquidation rules matter even more under a prop firm's drawdown limits. Also check whether the firm's accounts trade on the live order book and whether its payouts can be verified onchain.
+
+---
+
+*Credit: compiled from the public 2023 X posts of Jeff Yan (@chameleon_jeff), co-founder of Hyperliquid and founder of Chameleon Trading. Quotes are his, linked to each post. Commentary between quotes is ours. All figures are from 2023. This article is for education only and is not financial advice.*
+
+---
+
+### Are Onchain Prop Firms Legit? How to Verify a Payout Before You Buy a Challenge
+- URL: https://onchainprops.xyz/blog/are-onchain-prop-firms-legit
+- Category: Payout Safety
+- Published: 2026-11-01
+- TL;DR: Some onchain prop firms are legit and some aren't, and you can check before you pay. Look for payouts with public transaction hashes, a visible treasury or reserve, rules enforced by smart contracts, public hedging, and a named team. The fewer of these a firm can show, the more you are taking its word for it.
+
+Before you pay for a challenge, ask one question: are onchain prop firms legit, and can I prove it before I pay? Profit split and account size are easy to compare. Whether the firm actually pays out is the part that costs traders money, and onchain it is something you can check.
+
+## Are Onchain Prop Firms Legit?
+
+Some are, and some aren't. "Onchain prop firm" is a loose label. It covers firms whose rules and payouts live in smart contracts, and firms that trade on a blockchain venue like Hyperliquid but run everything else on their own servers.
+
+The label alone proves nothing. What matters is how much of the firm you can verify without trusting it. A firm that shows its payouts, its treasury and its rules publicly asks for less trust than one that shows a nice dashboard.
+
+## Why Payout Verification Matters More Than Profit Split
+
+A 90% split means nothing if the payout never arrives. The failure mode in prop trading is rarely a bad split. It is a firm that reviews your payout request, finds a reason to reject it, or pauses operations after collecting fees.
+
+The problem is structural: in most prop firms, the company that took your fee also decides whether your payout is valid. Onchain, parts of that decision can move into public code and public transactions, which is why I rank payout proof above every other column in the table.
+
+## 6-Step Checklist: How to Verify an Onchain Prop Firm
+
+1. **Find real payouts with transaction hashes.** Ask for payout proof you can open on a block explorer. A screenshot of a payout is not proof. A transaction hash is. Payouts sent in stablecoins to wallets leave a public trail.
+2. **Check the treasury or reserve.** A visible onchain wallet or reserve shows whether there is money behind the promises. Compare its size to the payouts the firm advertises.
+3. **See where the rules live.** If payout eligibility is enforced by a smart contract, no one has to approve it by hand. If rules sit in the firm's database, you are trusting the firm to apply them fairly.
+4. **Know which dashboard you're reading.** Onchain dashboards read from smart contracts and blockchain transactions. Offchain dashboards pull from the firm's own database, so you are taking its word for it.
+5. **Check how the firm makes money.** Does it earn when you win, or when you fail? A firm that lives on evaluation fees and B-books its traders does not need you to succeed. See [how prop firms make money](how-do-prop-firms-make-money) for the A-book vs B-book breakdown.
+6. **Look at the team and the entity.** Check whether the founders are named, and where the company is registered. An anonymous team with no entity gives you nowhere to go if a payout is refused.
+
+No firm passes all six perfectly, and nothing guarantees safety. The goal is to know exactly what you are trusting before you pay.
+
+## Red Flags to Watch For
+
+- **Payout "proof" without transaction hashes.** Screenshots and testimonials are easy to fake.
+- **A payout ledger you can't cross-check.** If entries can't be matched to a chain, they are the firm's claims, not data.
+- **No visible treasury.** You can't tell if funded traders can actually be paid.
+- **Vague account type.** The firm calls an account "funded" but won't say whether your trades are simulated or hedged.
+- **Rules that change after you pay.** Look for versioned, public rules rather than a page that can be edited quietly.
+- **Pressure to buy now.** Countdown timers and "last discount" banners do not tell you anything about solvency.
+
+## Where Each Firm Stands on Payout Verification
+
+Our [comparison table](https://onchainprops.xyz/#firms) marks each firm's payout verification and whether its rules live onchain. Here is how some of the listed firms stood when this was written:
+
+| Firm | Payouts verified | Rules onchain |
+|------|------------------|---------------|
+| [Hypernova](../firms/hypernova) | Yes | Yes |
+| [Propr](../firms/propr) | Yes | No |
+| [DojiFunded](../firms/dojifunded) | Yes | No (evaluation data onchain) |
+| [Carrot Funding](../firms/carrot-funding) | Yes | No |
+| [Vanta Trading](../firms/vanta-trading) | Work in progress | No |
+| [Iceberg](../firms/iceberg) | No | No |
+| [Cashed](../firms/cashed) | No | No |
+
+A "Yes" means we found payouts we could verify. It is not a safety guarantee, and a "No" does not mean a firm is a scam. It means we have not been able to verify its payouts yet, so you would be relying on trust. Statuses change, so check the live table before you buy.
+
+[Hypernova](../firms/hypernova) is currently the furthest along on this checklist: payout eligibility lives in smart contracts, and traders are paid from an onchain reserve with no manual approval. For a firm that is still building its verification, read [what is Vanta Trading](what-is-vanta-trading) to see which parts of its pitch you can check today and which you can't.
+
+## A Simple Pre-Purchase Routine
+
+Before paying for any challenge:
+
+1. Open the firm's payout page and pick three recent payouts.
+2. Look each one up on a block explorer and confirm the amount, the date and the receiving wallet.
+3. Find the treasury or reserve and see whether it can cover what has been paid.
+4. Read the rules for payout approval and note who decides.
+5. Start with the smallest account size. Keep your first fee small until the firm has paid you.
+
+It takes about ten minutes, and it is the cheapest risk control a prop trader has.
+
+## FAQ
+
+### Are onchain prop firms legit?
+
+Some are, some aren't. Verify payouts with transaction hashes, check the treasury, and see whether rules are enforced by smart contracts before you buy.
+
+### How can I verify an onchain prop firm's payouts?
+
+Ask for payout transaction hashes and look them up on a block explorer. Confirm the amount, date and receiving wallet. Screenshots are not proof.
+
+### Are onchain prop firm funded accounts real?
+
+Often they are simulated, with real payouts on top. Ask whether your account is hedged in the market, and look for the hedges on a public venue like Hyperliquid.
+
+### What is the biggest red flag in a prop firm?
+
+Payout "proof" you can't check. If you can't match a payout to a blockchain transaction, you are relying on the firm's word.
+
+### Is a high profit split a sign of a good prop firm?
+
+No. A high split only matters if payouts arrive. Check payout proof first, then compare splits.
+
+Want to compare onchain prop firms by chain, profit split and payout proof? Browse [onchainprops.xyz](https://onchainprops.xyz/) and follow [@onchain_props](https://x.com/onchain_props). No black boxes, just blockchain data.
+
+---
+
+### What Is Vanta Trading?
+- URL: https://onchainprops.xyz/blog/what-is-vanta-trading
+- Category: Guides
+- Published: 2026-10-31
+- TL;DR: Vanta Trading is a prop trading evaluation platform built on Bittensor Subnet 8 (Vanta Network). You pay a one-time fee, pass a one-step challenge with a 10% profit target on a simulated account, and earn weekly rewards in USDC or Vanta Network alpha, with a 100% profit split by default.
+
+## What Is Vanta?
+
+To understand Vanta Trading, start with Bittensor. Bittensor is a blockchain made of independent subnets, each producing a digital commodity such as compute, AI inference, storage or predictions. The chain pays participants in its token, TAO, according to the value they add.
+
+Each subnet has four kinds of participant. Subnet creators define the rules and rewards, miners produce the commodity, validators score the miners, and stakers back validators with TAO. Vanta runs on Subnet 8, where the commodity is trading performance: miners compete as traders, and the best results earn rewards.
+
+**Vanta Trading** is a prop trading evaluation platform. You pay a one-time fee, pass a one-step challenge on a simulated account, and then earn weekly rewards on your simulated profit, with a 100% profit split by default. Rewards are paid in USDC or Vanta Network alpha and listed on a public Payout Ledger. See the full [Vanta Trading firm page](https://onchainprops.xyz/firms/vanta-trading) for current pricing.
+
+## Why Vanta Says It Is Different: Open Source, Onchain, Decentralized
+
+Founder and CEO Arrash Yasavolian argues that the core problem with prop firms is trust: the firm that took your fee also decides whether your payout is valid. He points to The Funded Trader, which blocked over $2M in withdrawals and then paused operations.
+
+His answer has three parts:
+
+- **Open source:** Vanta Network's rules are public code that anyone can read.
+- **Onchain:** activity and payouts can be checked independently.
+- **Decentralized:** independent validators receive every order, apply the rules and reach consensus on payouts, so no single company has the final say.
+
+That is the pitch. In practice, only part of it is verifiable today: USDC rewards settle on Base with public transaction hashes, but some earlier rewards were bank transfers via Stripe that cannot be checked onchain, and the evaluation rules themselves are enforced by Vanta rather than a smart contract. Read the Payout Ledger yourself before relying on the claim.
+
+He also separates the two brands. Vanta Network (SN8) is the open infrastructure. Vanta Trading is one prop firm built on it. Other firms can build on SN8 too, and traders can join the network directly as miners.
+
+At the network level, payouts are made in SN8's alpha token (theta) based on profit, and prop firms pay the network in theta to fund their traders. Vanta Trading then pays its own customers in USDC or Vanta Network alpha. Validators, in turn, get access to the trading data, which gives them a reason to help find the best traders.
+
+## Vanta Tokenomics: Buybacks, Burns and Locked Emissions
+
+Vanta Trading supports the SN8 (theta) token in three ways: it buys theta, burns it to register traders, and locks its own emissions. The figures below come from CEO Arrash Yasavolian.
+
+### $160,000 of SN8 buybacks in one month
+
+Vanta Trading bought about $160,000 of SN8 alpha in a single month, valued in TAO at the time of purchase. Every trader Vanta Trading registers on the network needs collateral, and that collateral is burned. So more traders means more buybacks and more burns.
+
+### Emissions locked in conviction
+
+Vanta Trading has locked its share of miner emissions in conviction: about 40,000 alpha, worth roughly $300,000 at the time (transaction on Taostats). It keeps only what it needs to pay traders and cover operations.
+
+Counting that lock, buybacks covered 76% of miner emissions for the month. Vanta has no owner emissions, since it cut them to 0% and locked them too. The team says it will keep locking its Vanta Trading emissions and fund trader collateral from buybacks.
+
+### What's next: 2,500 miners and an agentic trading platform
+
+Two upcoming changes are meant to raise demand for theta:
+
+- **Null Consensus** will expand SN8 to 2,500 miner slots. Vanta plans to fill each one with a trader posting collateral, which means more buybacks and burns.
+- An **agentic trading SaaS platform** will give traders AI-driven tooling to compete on Vanta. It will also run its own buybacks and burns.
+
+The stated goal is for demand for funding to cover 100% or more of miner emissions. Live figures are on the Vanta Network metrics and tokenomics dashboards.
+
+These are the team's own claims and plans. Check the dashboards and onchain data, and remember that theta is a volatile token; nothing here is investment advice.
+
+## What Is a Bittensor Subnet?
+
+Bittensor is a blockchain network that pays computers for useful work, judged by other computers. Its native token is TAO. The network is split into subnets, each with its own task and its own scoring rules (Vanta repo).
+
+You can track Subnet 8 live (emissions, miners, validators and price) on [SubnetRadar](https://subnetradar.com/subnet/8).
+
+Other places to follow Subnet 8:
+
+- [Taostats](https://taostats.io/subnets/8): main explorer page for SN8
+- [Bittensor.ai](https://bittensor.ai/subnets/8): subnet overview
+- [TaoMarketCap](https://taomarketcap.com/subnets/8): market data and trading
+- [Subnet Metrics](https://subnetmetrics.com/subnets/8): burns, emissions and more
+
+The three roles that matter most here:
+
+- **Miners** do the work. On Subnet 8, the work is trading signals.
+- **Validators** check the work, score each miner and set weights on the chain.
+- **The subnet owner** writes the rules. For Subnet 8 that is Taoshi.
+
+Since the dynamic TAO (dTAO) upgrade in 2025, each subnet also has its own token, called its alpha. Subnet tokens are named after Greek letters in order, and people buy them with TAO (Taostats). Subnet 8's token is therefore theta (θ).
+
+## How Vanta Network Miners Work
+
+On Subnet 8 (testnet 116), miners are traders or trading bots. They send LONG, SHORT or FLAT signals on forex, crypto, equities or commodities, and validators track each miner's simulated portfolio (README).
+
+The miner rules look a lot like a prop firm challenge:
+
+- **Registration:** a miner registers a hotkey on Bittensor for under 1 TAO.
+- **Collateral:** a miner deposits 300 to 1,000 theta. Each theta unlocks $500 of trading capacity, so account sizes run from $150,000 to $500,000 (miner docs).
+- **One asset class:** each miner picks crypto, forex, equities or commodities and trades only that.
+- **Challenge period:** within 90 days, a miner needs 61+ trading days, returns above 10% (8% for forex), no breach of a 5% intraday or 5% end-of-day drawdown, and a rank in the top 25 of its asset class.
+- **Eliminations:** in the main competition, a miner is removed for a 5% intraday or 8% end-of-day drawdown, 60 days without an order, or copying another miner. An eliminated hotkey is blacklisted for good.
+- **Real trading costs:** carry fees (10.95% a year for crypto at 1x, or live Hyperliquid funding rates), spread fees and slippage are all charged.
+
+Miners are paid in network emissions (theta, tracked in TAO and USD), not in cash. Since December 2025 Vanta uses debt-based scoring: last week's profit, scaled by penalties, sets what each miner is owed, and validator weights pay it out by midnight UTC on Sunday. Average daily PnL currently carries 100% of the score. Unused weight goes to a burn address.
+
+### Entity miners: how Vanta Trading plugs in
+
+The repo also defines entity miners. An entity pays 1,000 theta once to register, then opens many subaccounts, each trading like its own miner (entity miner docs). At most 10 entities can exist on the network.
+
+This is the plumbing behind a prop firm on Subnet 8. Subaccounts have challenge, funded, Instant Funded and pro stages, with the same 5% static or daily loss rules seen on Vanta Trading. Hyperliquid-linked subaccounts are also supported. Each subaccount's registration fee is paid in theta and burned, for example 66.67 theta for a $100,000 account at a 5% daily limit.
+
+## What Is the Theta (θ) Token?
+
+Theta is Subnet 8's alpha token, also listed as SN8. You get it by staking TAO into the Subnet 8 pool, using the Vanta CLI or any Bittensor wallet (Vanta CLI docs).
+
+Theta has four main uses on the network:
+
+| Use | Amount |
+|-----|--------|
+| Miner collateral | 300 to 1,000 theta ($500 of capacity each) |
+| Validator stake | 1,000 theta minimum |
+| Entity registration | 1,000 theta, burned |
+| Subaccount and pro promotion fees | Set by account size; burned |
+
+Theta is also how the network pays: emissions go to miners, validators, the owner and stakers. The supply model caps alpha at 21 million, with a first halving at 10.5 million minted. In a late-August 2026 snapshot, theta traded near $8.45, with about 5.45 million in circulation (Yellow).
+
+Vanta Trading users do not need theta. Classic evaluations are paid by card or crypto, and rewards come in USDC, with Vanta Network alpha as an option. Theta matters to miners, validators and investors in the subnet, not to retail traders. It is a volatile token, and this is not investment advice.
+
+## How the Vanta Trading Evaluation Works
+
+The Classic evaluation is one step at every size. Hit a 10% profit target without breaching either loss limit, and your scaled account activates immediately.
+
+- **Static loss limit:** equity may never fall more than 5% below your starting balance.
+- **Daily loss limit:** equity may never fall more than 3% or 5% below the start-of-day balance (UTC). You choose at purchase; 3% is the default.
+- Both limits use equity, so open losses count. Breach either and the account closes.
+- No time limit, no minimum days, no consistency rule. Trade at least once every 60 days to stay active.
+
+Any style is allowed on Classic: manual, algorithmic, intraday, swing and news trading, as long as the strategy is yours. Third-party copy trading means disqualification.
+
+You trade on the Vanta Trading Desk with real-time data, across 500+ instruments in crypto, forex, equities, indices and commodities. Accounts are simulated; there is no real money in your account.
+
+## Latest Vanta Trading News
+
+Vanta Trading has passed $1,000,000 in trader payouts, and celebrated with a $100,000 Classic challenge giveaway. Other recent updates:
+
+- Vanta Trading locked its share of miner emissions in conviction, about 40,000 alpha (~$300,000), keeping only what it needs for payouts and operations.
+- Buybacks covered 76% of miner emissions for the month; future collateral deposits will be funded by buybacks and burns.
+- Owner emissions were cut to 0% and locked in conviction, and Vanta Trading bought about $160,000 of SN8 alpha in one month.
+- A coming change called Null Consensus is set to expand the network to 2,500 miners.
+- The founder set out why prop firms need to be open source, onchain and decentralized.
+- Vanta's tokenomics are tracked on the public tokenomics dashboard.
+
+## FAQ
+
+### Is Vanta Trading a Bittensor subnet?
+
+Vanta Trading is a product built on Bittensor Subnet 8, the Vanta Network. The subnet handles performance tracking and rule enforcement.
+
+### Do I trade real money on Vanta?
+
+No. Accounts are simulated; rewards are real and paid weekly.
+
+### What is the Vanta Trading profit split?
+
+100% by default. You can choose 60/40 to 90/10 for a cheaper fee.
+
+### Does Vanta Trading require KYC?
+
+Yes, once, when your scaled account is activated and before rewards are paid.
+
+### What is the Vanta (SN8) token?
+
+Theta (θ), Subnet 8's alpha token. Miners and validators stake it as collateral; Vanta Trading customers never need it.
+
+### Can I mine on Vanta Network?
+
+Yes. Register a hotkey on Subnet 8, deposit 300 to 1,000 theta, pick an asset class and pass the 90-day challenge period.
+
+### How do I contact Vanta?
+
+Through Discord or support@vantatrading.io.
+
+---
+
+### How Do Crypto Prop Firms Make Money? A-Book vs B-Book Explained
+- URL: https://onchainprops.xyz/blog/how-do-prop-firms-make-money
+- Category: Guides
+- Published: 2026-10-29
+- TL;DR: Prop firms make money from evaluation fees, their share of the profit split on funded accounts, and extras like resets. On a B-book, traders sit on simulated accounts and the firm takes the other side, so trader losses are firm revenue. On an A-book, trader flow is hedged in the market and the firm earns when traders do.
+
+Before you pay for a challenge, ask: how do prop firms make money? The answer tells you whether the firm wants you to win or needs you to lose. In crypto, where books can live onchain, you can increasingly check it yourself.
+
+## How Do Prop Firms Make Money? The Main Revenue Streams
+
+Prop firms typically combine a few income sources:
+
+- **Evaluation fees.** You pay upfront for a challenge, and the firm keeps the fee pass or fail. For many legacy firms, it's the main revenue source.
+- **Profit split.** Once you're funded, you keep most of the profit and the firm keeps the rest. That share only exists if traders make money.
+- **Resets and add-ons.** Retrying a failed challenge usually costs another fee.
+- **Trader flow and signals.** A hedging firm can use trader activity as an input. [Propr](../firms/propr), for example, says each trader's signals feed into its hedging algorithm.
+
+The mix matters. A firm that lives on evaluation fees has very different incentives from one that lives on funded traders' profits.
+
+## Prop Firm A-Book vs B-Book: What's the Difference?
+
+### B-Book: The Firm Takes the Other Side
+
+On a B-book, your trades never reach the market: you're on a simulated account, and the firm is your counterparty. Every dollar you win comes straight out of the firm's pocket, and every dollar you lose stays there.
+
+That creates a structural conflict: when the business runs on evaluation fees and trader losses, the firm doesn't need its traders to succeed.
+
+### A-Book: Flow Hedged in the Market
+
+On an A-book, trader flow is actually hedged in the market. If you go long, the firm puts on a matching position, so it earns its profit split when you win. That aligns the platform with the trader instead of pitting them against each other.
+
+### Hybrid Models
+
+Many firms run a hybrid: evaluations stay simulated, and only funded or consistently profitable traders get hedged. Hybrid isn't automatically bad. What matters is whether the firm tells you which model applies to your account, and whether you can check it.
+
+## Are Funded Accounts Simulated?
+
+Often, yes. At many prop firms, both the challenge and the "funded" account run in a simulated environment. Payouts are real money, but your trades may never touch an order book.
+
+That isn't a scam by itself; it's how much of the industry works. The issue is disclosure. If a firm calls an account "funded" without saying whether your trades are hedged, ask. Onchain prop firms make this easier: Propr, for instance, hedges publicly on Hyperliquid.
+
+## Are Crypto Prop Firms Legit? How to Check
+
+"Crypto prop firm" covers everything from legacy firms that just added crypto deposits to firms running their rules and payouts onchain. Here's how I'd judge one:
+
+1. **Follow the incentives.** Ask how the firm makes money. Heavy reliance on evaluation fees plus B-booking is a red flag, even if payouts arrive.
+2. **Verify hedging onchain.** If a firm says it A-books, look for the hedges on a public venue like Hyperliquid.
+3. **Verify payouts onchain.** Payouts sent in stablecoins to wallets leave a public trail. [Hypernova](../firms/hypernova) goes further: payout eligibility lives in smart contracts, and traders are paid from an onchain reserve with no manual approval.
+4. **Check the treasury.** A visible onchain wallet or reserve shows whether there's money behind the promises.
+5. **Know which dashboard you're reading.** Onchain dashboards read from smart contracts and blockchain transactions. Offchain dashboards pull from the firm's own database, so you're taking its word for it.
+
+Nothing guarantees safety, but the more that lives onchain, the less trust you need to extend.
+
+## FAQ
+
+### How do prop firms make money?
+
+Evaluation fees, a share of funded traders' profits, and resets. B-book firms also profit when traders lose.
+
+### What is A-book vs B-book in prop trading?
+
+B-book: simulated accounts, with the firm taking the other side. A-book: trader flow hedged in the real market.
+
+### Are prop firm funded accounts simulated?
+
+At many firms, yes. Ask whether your account is hedged, or verify it onchain.
+
+### Are crypto prop firms legit?
+
+Some are, some aren't. Check the business model, and verify hedging, payouts and treasuries onchain where possible.
+
+Want to compare onchain prop firms by chain, profit split and payout proof? Browse [onchainprops.xyz](https://onchainprops.xyz/) and follow [@onchain_props](https://x.com/onchain_props). No black boxes, just blockchain data.
+
+---
+
+### Onchain Prop Trading: Why the Books Are Finally Opening
+- URL: https://onchainprops.xyz/blog/onchain-prop-trading
+- Category: General
+- Published: 2026-10-29
+- TL;DR: Onchain prop trading means anyone can audit the code and check the data themselves. Onchain prop firms move hedging, account rules, payouts and revenue onto the blockchain, so traders verify the firm instead of taking its word for it.
+
+Traditional prop trading has a structural problem: the incentives are broken from day one.
+
+## The Problem With Legacy Prop Firms: B-Booking and Evaluation Fees
+
+Most legacy prop firms don't actually need their traders to succeed. Their revenue comes mainly from evaluation fees, and most accounts are heavily B-booked. That means traders are on simulated accounts, and the firm takes the other side, so every dollar a trader wins comes straight out of the firm's pocket. When your business model depends on traders failing, it's hard to claim you're on their side.
+
+A different story is spreading through my feed right now: onchain prop trading.
+
+## What Is Onchain Prop Trading? The Crypto Prop Firm Landscape
+
+The core idea is simple. Onchain prop trading means anyone can audit the code and check the data for themselves. But "crypto prop firm" covers very different businesses. Today crypto prop firms fall roughly into three groups:
+
+- **Legacy rebrands.** Same old model with crypto deposits and withdrawals added. No smart contracts, no new transparency.
+- **CEX-based props (e.g., Breakout).** Crypto-native, but built on centralized exchange infrastructure.
+- **Onchain prop firms.** The focus of this article.
+
+Over the past few weeks I've been digging into how these onchain prop firms actually work under the hood. Approaches vary a lot. Some teams are shipping genuinely new infrastructure, while others have already shut down.
+
+In my view, [Hypernova](../firms/hypernova) and [Propr](../firms/propr) are the current market leaders among onchain prop firms. Elsewhere, a recent podcast with the [Vanta](../firms/vanta-trading) founder went viral on X, [Doji Funded](../firms/dojifunded) is recording every closed trade on the blockchain, and a number of new protocols are building quietly in stealth.
+
+## Onchain vs Offchain: Not All Prop Firm Transparency Dashboards Are Equal
+
+"Transparency dashboard" has become a buzzword, so it's worth being precise. There are two kinds of prop firm transparency dashboard, and they are not the same:
+
+- **Onchain dashboards** read from smart contracts and blockchain transactions. The data is already public, and anyone can verify it independently.
+- **Offchain dashboards** pull from the firm's own internal database. No smart contracts, so you're still taking the firm's word for it.
+
+In practice it isn't black and white. If a trader pays for an evaluation with a credit card, that payment will never be onchain. Not everything can live on a blockchain, but the direction matters: the more of a prop firm that moves onchain, the less trust traders need to extend. Open-sourcing code is another encouraging trend.
+
+## Infrastructure and Access to Capital: Why Onchain Prop Firms Work Now
+
+### A-Book vs B-Book: Aligning the Firm With the Trader
+
+The trust problem is being solved one component at a time, by moving more of the business onchain and making it verifiable. A-booking, where trader flow is actually hedged in the market, aligns the platform with the trader instead of pitting them against each other.
+
+### Hyperliquid and Low-Fee L2s
+
+The infrastructure has finally caught up too. Hyperliquid gives traders CEX-level performance and liquidity with zero gas fees on execution, and fees on L2s like Arbitrum are now low as well.
+
+### Access to Capital for More Traders
+
+There's also an access story. Traders in jurisdictions that never had access to capital or professional infrastructure can now trade, including RWA perps.
+
+## Propr vs Hypernova: How the Leading Onchain Prop Firms Approach Transparency
+
+### Propr: Open Books, Public Hedging on Hyperliquid
+
+Propr's position is that hedging is the single most important part of a prop firm, so it's the part they've made public. Today, Propr offers:
+
+- **Onchain hedging** on Hyperliquid, publicly visible and verifiable
+- **Traceable flows**, with revenue and payouts trackable onchain
+- **Financial and operational reporting**, including published financials, revenue attribution and active user numbers
+
+Next on their roadmap are a fully onchain simulated order book (CLOB), onchain trade state and fully automated hedging PnL. The stated aim is to shrink the amount of trust traders have to place in the firm.
+
+Those roadmap items aren't live yet. Payout transparency is: every payout is now listed with its onchain transaction hash on Propr's [transparency page](https://www.propr.xyz/transparency), alongside its public reserve wallets, hedging account, revenue and pass rates. Propr reports over $4M paid to traders, with a median payout time of about 20 minutes (Nov 2026).
+
+The longer-term goal is to back traders whose results would hold up on a live account just as well as in a prop program. Propr's team says that in conversations with other prop firm CEOs, more of them are moving the same way. Prop trading gets far more powerful when the books are open.
+
+### Hypernova: Prop Firm Business Logic in Smart Contracts
+
+Hypernova went further down the stack. Its account rules, account state and payout eligibility all live in smart contracts. Traders interact with those contracts directly and get paid from an onchain reserve, with no manual approval step.
+
+The hard part, as the team explains it, was risk. With instant settlement there's no withdrawal review queue to catch abuse after the fact, so it has to be caught during trading. Hypernova built its in-flight risk checks from scratch for exactly that reason.
+
+Making sure this holds up at scale is a big part of why they've stayed in closed alpha/beta. The results so far are striking: September payouts averaged 5.9 seconds from click to wallet, the fastest in the prop space by a wide margin. There's more work ahead, but it's a clear case of choosing the harder path and having it pay off.
+
+## Why I'm Building Onchain Props
+
+My background explains a lot of this. Back in 2017–2018 I was running spot arbitrage between CEXs and early DEXs, and I got hacked twice on centralized exchanges (Cryptopia, I'm looking at you). So I understand on a gut level why traders prefer Hyperliquid to CEXs, and why they don't trust legacy props.
+
+### The Onchain Paradox: Transparent but Unreadable
+
+But there's a catch. Onchain data is open, yet raw blockchain data isn't useful to most traders. Transparency you can't read isn't much better than no transparency at all. MCP and newer tooling make it easier, but there's still a gap.
+
+That's what we're closing at @onchain_props. We've built a dedicated data tools section to help traders navigate onchain prop firms, and I've been working on analytics covering the whole space. No black boxes, just blockchain data.
+
+## FAQ
+
+### What is onchain prop trading?
+
+Onchain prop trading means anyone can audit the code and check the data for themselves. Onchain prop firms move parts of the business, such as hedging, account rules, payouts and revenue, onto the blockchain so traders can verify them instead of taking the firm's word for it.
+
+### What's wrong with the traditional prop firm model?
+
+Most legacy prop firms earn mainly from evaluation fees, and most accounts are heavily B-booked: traders are on simulated accounts and the firm takes the other side, so every dollar a trader wins comes out of the firm's pocket.
+
+### What is the difference between A-book and B-book at a prop firm?
+
+On a B-book, traders are on simulated accounts and the firm takes the other side of their trades. With A-booking, trader flow is actually hedged in the market, which aligns the platform with the trader instead of pitting them against each other.
+
+### What types of crypto prop firms are there?
+
+Crypto prop firms fall roughly into three groups: legacy rebrands (the old model with crypto deposits and withdrawals added), CEX-based props built on centralized exchange infrastructure (e.g., Breakout), and onchain prop firms.
+
+### Are all prop firm transparency dashboards trustworthy?
+
+No. Onchain dashboards read from smart contracts and blockchain transactions, so anyone can verify the data independently. Offchain dashboards pull from the firm's own internal database, so you're still taking the firm's word for it.
+
+### Propr vs Hypernova: how do they differ?
+
+Propr makes its hedging public, with onchain hedging on Hyperliquid, payouts and revenue trackable onchain, and published financial reporting. Hypernova puts account rules, account state and payout eligibility in smart contracts and pays traders from an onchain reserve with no manual approval step; its September payouts averaged 5.9 seconds from click to wallet.
+
+---
+
+### Polymarket Prop Firms: Funded Prediction Market Trading Compared
+- URL: https://onchainprops.xyz/blog/polymarket-prop-firms
+- Category: Guides
+- Published: 2026-10-29
+- TL;DR: Polymarket prop firms sell a one-time evaluation on simulated event-contract accounts priced off live Polymarket order books, then pay 70–90% of profits on funded accounts. Live today are Funding Predicts, PolyFundr, PropMarket, FundMyPrediction and Cashed. None publishes a treasury or payout wallet, so onchain verification is limited to your own payout transfer.
+
+Every week someone slides into my DMs with the same question: which Polymarket prop firm actually pays? Fair. A year ago this category barely existed. Now a handful of firms sell funded accounts on event contracts. I read every firm's site and docs so you don't have to. Here's what's live, what the rules say, and what you can check onchain.
+
+**What is a prediction market prop firm?** A prediction market prop firm sells a one-time evaluation. You trade event contracts, usually priced off live Polymarket order books, on a simulated balance. Hit the profit target without breaking the loss limits and you get a funded account. Then you keep a share of profits, typically 80–90%, paid in USDC or fiat.
+
+## How It Differs From Perps Prop Trading
+
+Coming from [Hyperliquid prop firms](https://onchainprops.xyz/#firms)? Three things change:
+
+- **Binary outcomes.** A contract settles at $1 or $0. There's no stop-loss on the way to zero. Gravity doesn't negotiate. That's why firms add price bands and per-position caps.
+- **Resolution risk.** Your P&L depends on how a market resolves. Disputed resolutions happen. None of the firms below documents what happens to a funded account when one does.
+- **Liquidity per market.** Every market has its own thin book. Firms either simulate fills against real depth or exclude thin markets entirely.
+
+One more thing. Every firm below runs **simulated** accounts. Your trades never touch Polymarket. If that surprises you, read [how prop firms make money](https://onchainprops.xyz/blog/how-do-prop-firms-make-money) first.
+
+## The Polymarket Prop Firms Live Right Now
+
+### Funding Predicts
+
+- **Evaluation:** single phase. $10K–$150K Standard accounts for $85–$535. 6% target, trailing end-of-day drawdown, daily loss limit, 35% consistency rule, 5 minimum trading days, 10–90¢ entry band. 30 days, extendable to 45 ([pricing](https://fundingpredicts.com/), [FAQ](https://fundingpredicts.com/faq)).
+- **Payouts:** up to 90% split, weekly, through Rise. KYC and a 7-day wait before the first payout. $100,000 lifetime cap per trader. Its FAQ says crypto payouts are "temporarily under maintenance" ([FAQ](https://fundingpredicts.com/faq)).
+- **Onchain:** payout wallet not disclosed. Backed by MyFundedFutures. The site states accounts are simulated and not connected to Polymarket.
+
+Our review: [Funding Predicts](https://onchainprops.xyz/firms/funding-predicts) · [Get a challenge](https://fundingpredicts.com/purchase?ref=ONCHAINPROPS)
+
+### PolyFundr
+
+- **Evaluation:** $5K–$50K for $49–$500. 30% target. 10% daily and 20% total drawdown. 5% max risk per trade. No time limit. No KYC ([tiers](https://support.polyfundr.com/challenges/overview)).
+- **Payouts:** 80% split, 90% with an upgrade. USDC on Polygon to any EVM wallet. First payout unlocks at 2% profit. 7-day cooldown. The cap ladder starts at 5% of the account and tops out at $5,000 per payout ([payouts](https://support.polyfundr.com/faq/payouts)).
+- **Onchain:** each payout is a Polygon USDC transfer you can see on an explorer. Firm treasury/payout wallet: not disclosed.
+
+### PropMarket
+
+- **Evaluation:** $5K–$100K from $59. 20% target in 30 days. 10% trailing drawdown, no daily limit. 10%-per-market consistency rule. 20–80¢ price band. Polymarket and Kalshi markets ([site](https://prop.market/)).
+- **Payouts:** 70/30 split, 90/10 as a paid add-on. Weekly, with a 7-day wait before the first withdrawal. Payout method: not disclosed.
+- **Onchain:** nothing disclosed. Evaluations are run by Prop Account, LLC, per its footer.
+
+### FundMyPrediction
+
+- **Evaluation:** $5K–$150K for $49–$665. 10% target, 2% daily loss, 3% trailing drawdown. 3 minimum trading days. 5–95¢ entry band. No time limit ([FAQ](https://fundmyprediction.com/faq)).
+- **Payouts:** 80% split, 90% as an add-on. $10 minimum. Decisions "within 24 hours." One-time KYC before your first payout. Payout method: not disclosed.
+- **Onchain:** nothing disclosed. Status is mixed. The homepage says "Now open." The FAQ banner still says "launching soon." Schrödinger's prop firm.
+
+### Cashed
+
+- **Evaluation:** no fixed account size. You pay a deposit of $5–$1,500 and it gets multiplied into "Trading Power." The Standard plan is 115×, with a 10% target, 3% daily loss and 6% static drawdown. One account covers Hyperliquid perps and Polymarket markets ([rulebook](https://cashed.fun/rulebook)).
+- **Payouts:** 80% starting split. $20 USDC minimum. One payout per 24h, max $10,000 per trader per rolling 24h. New payouts go out in USDC on BNB Smart Chain.
+- **Onchain:** the payout feed lives on Discord and the firm wallet isn't disclosed. We haven't verified payouts onchain yet.
+
+Our review: [Cashed](https://onchainprops.xyz/firms/cashed) · [Open an account](https://cashed.fun/join?ref=GENKISUD-209C78)
+
+**Not included:** Propr's Polymarket product. It's still only on Propr's [roadmap](https://www.propr.xyz/roadmap), and its old prediction-market page now returns a 404. FundedPoly is winding down. PolyFunded's site is under maintenance.
+
+## Risks I'd Weigh First
+
+- **It's all simulated.** Payouts come from the firm's revenue. Your real counterparty is the firm's balance sheet. Firm solvency is the risk that matters.
+- **Little is verifiable onchain.** No firm here publishes a treasury or payout wallet. PolyFundr's Polygon USDC payouts come closest.
+- **Rules change fast.** Cashed amended its payout limits on October 20, 2026. Re-read the rulebook before every purchase. Yes, every one.
+- **Resolution edge cases** are undocumented everywhere. Hope is not a risk model.
+
+## FAQ
+
+### What is a polymarket prop firm?
+
+A firm that sells an evaluation priced off Polymarket markets and pays a profit share on a funded, usually simulated, account.
+
+### Is a funded Polymarket account real money on Polymarket?
+
+At the firms above, no. Trades are simulated against live prices. The payouts are real.
+
+### Which prediction market prop firm pays in USDC?
+
+PolyFundr pays in USDC on Polygon. Cashed pays in USDC on BNB Chain. Funding Predicts pays through Rise.
+
+### Can I verify a prediction market funded trader's payouts onchain?
+
+Partly. You can see your own USDC transfer. No firm publishes a payout wallet yet.
+
+---
+
+I'm tracking this category as it grows. Compare firms on [onchainprops.xyz](https://onchainprops.xyz/) and follow [@onchain_props](https://x.com/onchain_props) for updates.
+
+---
+
+### What Is Hyperliquid?
+- URL: https://onchainprops.xyz/blog/what-is-hyperliquid
+- Category: Guides
+- Published: 2026-10-29
+- TL;DR: Hyperliquid is a layer-1 blockchain built around an onchain exchange. Its core, HyperCore, runs perpetual futures and spot order books with one-block finality, and HyperEVM adds smart contracts on the same chain. HIP-3 lets anyone deploy perp markets, builder codes let apps earn fees on the trades they route, and HIP-4 adds outcome markets.
+
+*No one competes with the internet.*
+
+Most of the prop firms I track on [onchainprops.xyz](https://onchainprops.xyz/) run on Hyperliquid. So people keep asking me: what is Hyperliquid, really? A perp DEX? A chain? Something bigger? I read the [official docs](https://hyperliquid.gitbook.io/hyperliquid-docs) and the team's TOKEN2049 keynote. Here's my answer.
+
+**What is Hyperliquid?** Hyperliquid is a layer-1 blockchain built for a fully onchain open financial system. Its core, HyperCore, runs perpetual futures and spot order books directly onchain, with one-block finality. HyperEVM adds general-purpose smart contracts on the same chain, so apps can build on that liquidity without bridging.
+
+## How Does Hyperliquid Work?
+
+Per the [About page](https://hyperliquid.gitbook.io/hyperliquid-docs/about-hyperliquid), Hyperliquid is an L1 "written and optimized from first principles." It's secured by HyperBFT, a consensus algorithm inspired by HotStuff. Execution is split in two.
+
+### HyperCore
+
+HyperCore holds the margin and matching engine state. Every order, cancel, trade and liquidation happens onchain. No dark back room. The docs put it bluntly: it "does not rely on the crutch of off-chain order books" ([HyperCore overview](https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/overview)).
+
+- Mainnet supports roughly 200k orders per second.
+- Median end-to-end latency is 0.2 seconds for a co-located client.
+
+### HyperEVM
+
+HyperEVM is not a separate chain. It's secured by the same consensus, so smart contracts can read HyperCore order book prices directly ([HyperEVM](https://hyperliquid.gitbook.io/hyperliquid-docs/hyperevm)). The docs still call it alpha. Read: build, but wear a helmet.
+
+### HIP-1, HIP-2, HLP and HYPE
+
+Around that core sit:
+
+- **[HIP-1](https://hyperliquid.gitbook.io/hyperliquid-docs/hyperliquid-improvement-proposals-hips/hip-1-native-token-standard):** the token standard.
+- **[HIP-2](https://hyperliquid.gitbook.io/hyperliquid-docs/hyperliquid-improvement-proposals-hips/hip-2-hyperliquidity):** an onchain liquidity strategy for new tokens.
+- **[HLP](https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/vaults/protocol-vaults):** a community-owned vault that market-makes, performs liquidations and earns a share of fees.
+
+The [101 page](https://hyperliquid.gitbook.io/hyperliquid-docs/about-hyperliquid/hyperliquid-101-for-non-crypto-audiences) says HYPE secures the network, pays for network costs and gives trading fee discounts. Over $1B in annualized fees goes toward buying HYPE back. Development is fully self-funded. No VCs.
+
+That fits the mission: financial systems open to everyone, and wealth creation as broadly accessible as possible. Ideally, to everyone on the planet.
+
+## Hyperliquid HIP-3: Anyone Can List a Perp
+
+[HIP-3](https://hyperliquid.gitbook.io/hyperliquid-docs/hyperliquid-improvement-proposals-hips/hip-3-builder-deployed-perpetuals) is "permissionless builder-deployed perps." The deployer defines the market, including the oracle and contract specs, and operates it. HIP-3 markets inherit HyperCore's order books and margining.
+
+The requirements, per the docs:
+
+- Deployers must keep 500k HYPE staked.
+- Validators can slash that stake by stake-weighted vote for malicious market operation.
+- Deployers can set an extra fee share of 0–300%.
+
+Permissionless, with a very expensive leash.
+
+HIP-3 is the unlock for real-world asset markets. The reported numbers are striking: BTC and ETH down 30–40% year over year, Hyperliquid volume holding up anyway, and HIP-3 markets at roughly 30–50% of volume by mid-2026. Treat those as unverified. The docs don't include them.
+
+## Hyperliquid Builder Codes and the Unix Philosophy
+
+This is where the subtitle comes from. Fintech usually verticalizes everything into one closed app. Hyperliquid takes the Unix approach instead: small, independent tools plugged into one shared liquidity layer. Nobody competes with the internet. It's just a tool.
+
+The mechanism is documented. [Builder codes](https://hyperliquid.gitbook.io/hyperliquid-docs/trading/builder-codes) let an app earn a fee on fills it sends for a user.
+
+- The user approves a max fee and can revoke it anytime.
+- The cap is 0.1% on perps and 1% on spot.
+- It's all processed onchain.
+
+The 101 page says independent teams (mobile apps, trading terminals, wallets) have earned more than $65M through builder codes. Valor, MetaMask and Phantom are examples. Any of them can tap the deepest onchain markets without breaking their existing user flow.
+
+### Why Builder Codes Matter for Prop Trading
+
+This is why firms like [Propr](https://onchainprops.xyz/firms/propr) and [Hypernova](https://onchainprops.xyz/firms/hypernova) can build on Hyperliquid instead of rebuilding an exchange. It's also why their activity is visible onchain. More on that in [onchain prop trading](https://onchainprops.xyz/blog/onchain-prop-trading).
+
+## Hyperliquid HIP-4: Outcome Markets and Convexity
+
+[HIP-4](https://hyperliquid.gitbook.io/hyperliquid-docs/hyperliquid-improvement-proposals-hips/hip-4-outcome-markets) adds outcome markets: "fully collateralized contracts that settle within a fixed range." Per the docs, outcomes bring "non-linearity, dated contracts, and an alternative form of derivative trading that does not involve leverage or liquidations."
+
+- Yes and No books are merged to share liquidity.
+- Standalone outcomes can settle to a fraction. The [deployer docs](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/hip-4-deployer-actions) call these scalar payouts.
+- The first market is a recurring daily BTC binary.
+
+Call it convexity, without leaving the venue. Outcomes compose with existing HyperCore primitives like portfolio margin and the HyperEVM, rather than living on a separate exchange. One caveat: the HIP-4 deployer actions page is still marked "Testnet-only."
+
+## What's Next: AI Agents and Permissioned Markets
+
+Onchain systems keep data and value at the same level of abstraction. That's exactly what AI agents need to trade on their own.
+
+The documented piece today is [API wallets](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/nonces-and-api-wallets), which the docs also call "agent wallets." They let a separate key sign trades for an account. The robots already have a login.
+
+Next up is HIP-3 Star: permissioned markets aimed at institutions. The docs list [HIP-3\*](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/hip-3-deployer-actions) as testnet-only, adding "an allow-list and proxied user actions" on top of HIP-3. Serving regulated institutions is the stated direction, not a documented commitment.
+
+Where it ends up is hard to predict. Even the team admits that.
+
+## FAQ
+
+### What is Hyperliquid in simple terms?
+
+A blockchain whose core is an onchain exchange for perps and spot, plus an EVM so apps can plug into that liquidity.
+
+### How does Hyperliquid work?
+
+HyperBFT orders transactions. HyperCore matches orders and handles margin onchain. HyperEVM runs smart contracts on the same state.
+
+### What is Hyperliquid HIP-3?
+
+Permissionless, builder-deployed perp markets, backed by 500k staked HYPE that validators can slash.
+
+### What are Hyperliquid builder codes?
+
+User-approved, onchain fees (up to 0.1% on perps and 1% on spot) that let independent frontends earn from the trades they route.
+
+---
+
+Building or trading on Hyperliquid? Compare the [Hyperliquid prop firms](https://onchainprops.xyz/#firms) on onchainprops.xyz, browse [ecosystem resources](https://onchainprops.xyz/resources), and follow [@onchain_props](https://x.com/onchain_props).
+
+*Not financial advice. Docs checked October 29, 2026. Source talk: "Hyperliquid: Rebuilding Finance from First Principles," TOKEN2049 Singapore, 7 October 2026.*

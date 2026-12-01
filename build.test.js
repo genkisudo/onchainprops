@@ -484,3 +484,41 @@ test('llms.txt has the payout frequency column and one source per visible firm',
     }
     assert.deepEqual(problems, []);
 });
+
+test('llms-full.txt extends llms.txt with firm profiles, FAQs, and full blog posts', () => {
+    const llms = readTmp('llms.txt');
+    const full = readTmp('llms-full.txt');
+    assert.ok(full.length > llms.length * 2, `llms-full.txt (${full.length}) should be substantially longer than llms.txt (${llms.length})`);
+    assert.ok(full.includes('## Detailed Firm Profiles'));
+    assert.ok(full.includes('## Frequently Asked Questions (Full Answers)'));
+    assert.ok(full.includes('## Blog Posts (Full Text)'));
+    const firmProfiles = full.split('## Blog Posts (Full Text)')[0];
+    for (const f of visibleFirms()) {
+        assert.ok(full.includes(`#### ${f.name}`), `missing detailed profile for ${f.name}`);
+        if (f.isAffiliate && f.publicUrl && f.publicUrl !== f.website) {
+            assert.equal(firmProfiles.includes(f.website), false, `llms-full.txt firm profile leaked affiliate URL for ${f.name}`);
+        }
+    }
+});
+
+test('index ItemList JSON-LD links to internal firm review pages', () => {
+    const index = readTmp('index.html');
+    const block = /<!-- GEN:BEGIN itemlist-schema -->([\s\S]*?)<!-- GEN:END itemlist-schema -->/.exec(index);
+    assert.ok(block, 'itemlist-schema markers missing');
+    const jsonMatch = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(block[1]);
+    assert.ok(jsonMatch, 'itemlist-schema JSON-LD missing');
+    const list = JSON.parse(jsonMatch[1]);
+    assert.ok(list.itemListElement.length > 0);
+    for (const item of list.itemListElement) {
+        assert.ok(item.url.startsWith(`${SITE}/firms/`), `ItemList ${item.name} url should be internal: ${item.url}`);
+    }
+});
+
+test('sitemap.xml excludes hidden firms', () => {
+    const sitemap = readTmp('sitemap.xml');
+    const hidden = allFirms().filter((f) => f.hidden);
+    assert.ok(hidden.length > 0, 'expected at least one hidden firm in firms.json');
+    for (const f of hidden) {
+        assert.equal(sitemap.includes(`${SITE}/firms/${firmSlug(f)}`), false, `hidden firm ${f.name} leaked into sitemap.xml`);
+    }
+});
