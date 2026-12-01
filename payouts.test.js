@@ -78,7 +78,7 @@ test('windows, lifetime and recipients', () => {
 });
 
 test('two overlapping runs equal one run over the union', () => {
-    const rows = [tx(W, TRADER_A, 10, 5), tx(W, TRADER_B, 20, 4), tx(W, TRADER_A, 0, 3), tx(W, TRADER_B, 40, 2), tx(FUNDER, W, 99, 1)];
+    const rows = [tx(W, TRADER_A, 10, 5), tx(W, TRADER_B, 20, 4), tx(W, TRADER_A, 0, 1.5), tx(W, TRADER_B, 40, 1), tx(FUNDER, W, 99, 0.5)];
     const once = applyRows(emptyState('h'), rows, W, sets, NOW_TS);
     const twice = applyRows(applyRows(emptyState('h'), rows.slice(0, 4), W, sets, NOW_TS), rows.slice(1), W, sets, NOW_TS);
     assert.deepEqual(twice, once);

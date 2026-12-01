@@ -1,27 +1,393 @@
 {
-  "generatedAt": "2026-11-30T19:37:38.502Z",
+  "generatedAt": "2026-12-01T13:26:58.341Z",
   "firms": {
-    "Propr": [
-      {
-        "chainId": 1,
-        "chain": "Ethereum",
-        "address": "0x0353f53BD55b8011BAD3dE1D939FF4D8335cbB1d",
-        "token": "USDC",
-        "windowDays": 30,
-        "paidOut": 990986.82,
-        "payoutCount": 1504,
-        "uniqueRecipients": 362,
-        "medianPayout": 286.89,
-        "largestPayout": {
-          "amount": 13776.68,
-          "hash": "0xd5bea710a591c1fa5a2904f978ced7bcba5c6711e74b99ed4cf7927bc23cc058",
-          "date": "2026-11-09"
+    "Hypernova": {
+      "totals": {
+        "paidOut": {
+          "24h": 0,
+          "7d": 0,
+          "30d": 0,
+          "lifetime": 0
         },
-        "lastPayout": "2026-11-30",
-        "fundedIn": 1113707.48,
-        "excludedTransfers": 3,
-        "balance": 93822.28
-      }
-    ]
+        "payoutCount": {
+          "30d": 0,
+          "lifetime": 0
+        },
+        "uniqueRecipients": {
+          "30d": 0,
+          "lifetime": 0
+        },
+        "reserves": 0,
+        "lastPayout": null
+      },
+      "wallets": [
+        {
+          "chain": "arbitrum",
+          "address": "0x920973eebffd3bf7da14dd9fb52bd3bea1664c67",
+          "role": "payout",
+          "label": "Payout vault",
+          "source": "published",
+          "sourceUrl": "https://hypernova.xyz/docs/smart-contract",
+          "tokens": [
+            "USDC"
+          ],
+          "balances": {},
+          "paidOut": {
+            "24h": 0,
+            "7d": 0,
+            "30d": 0,
+            "lifetime": 0
+          },
+          "payoutCount": {
+            "30d": 0,
+            "lifetime": 0
+          },
+          "uniqueRecipients": {
+            "30d": 0,
+            "lifetime": 0
+          },
+          "tokensPaid30d": [],
+          "medianPayout30d": 0,
+          "largestPayout30d": null,
+          "fundedIn30d": 0,
+          "internalOut30d": 0,
+          "firstActivity": null,
+          "lastPayout": null,
+          "spamDropped": 0,
+          "lastSuccessAt": null,
+          "error": "ETHERSCAN_API_KEY is not set",
+          "historyLimited": false
+        },
+        {
+          "chain": "arbitrum",
+          "address": "0x43c5f0a81d538a527dbf35d27faa583ac7fada07",
+          "role": "reserve",
+          "label": "Payout reserve",
+          "source": "published",
+          "sourceUrl": "https://hypernova.xyz/docs/smart-contract",
+          "tokens": [
+            "USDC"
+          ],
+          "balances": {},
+          "in30d": 0,
+          "out30d": 0,
+          "spamDropped": 0,
+          "lastSuccessAt": null,
+          "error": "ETHERSCAN_API_KEY is not set"
+        }
+      ]
+    },
+    "Vanta Trading": {
+      "totals": {
+        "paidOut": {
+          "24h": 48687.09,
+          "7d": 53101.09,
+          "30d": 206601.55,
+          "lifetime": 325115.64
+        },
+        "payoutCount": {
+          "30d": 138,
+          "lifetime": 183
+        },
+        "uniqueRecipients": {
+          "30d": 73,
+          "lifetime": 89
+        },
+        "reserves": 2519.12,
+        "lastPayout": "2026-11-30T22:06:47.000Z"
+      },
+      "wallets": [
+        {
+          "chain": "base",
+          "address": "0xDfBE85153CEfE647Fd3dfcC1273d2C6C062C1Ab3",
+          "role": "payout",
+          "label": "Reward payout sender",
+          "source": "inferred",
+          "evidence": "Sent the USDC rewards listed on Vanta's public ledger (Nov 2026); Vanta does not publish this address.",
+          "tokens": [
+            "USDC"
+          ],
+          "balances": {
+            "USDC": 2519.12
+          },
+          "paidOut": {
+            "24h": 48687.09,
+            "7d": 53101.09,
+            "30d": 206601.55,
+            "lifetime": 325115.64
+          },
+          "payoutCount": {
+            "30d": 138,
+            "lifetime": 183
+          },
+          "uniqueRecipients": {
+            "30d": 73,
+            "lifetime": 89
+          },
+          "tokensPaid30d": [
+            "USDC"
+          ],
+          "medianPayout30d": 514.65,
+          "largestPayout30d": {
+            "amount": 20000,
+            "hash": "0xe7cbff73ae714ef6940727d68fc867d0836f5eb1ee37fc3b6c833676830761fa",
+            "date": "2026-11-12"
+          },
+          "fundedIn30d": 205400.6,
+          "internalOut30d": 0,
+          "firstActivity": "2026-10-19",
+          "lastPayout": "2026-11-30T22:06:47.000Z",
+          "spamDropped": 852,
+          "lastSuccessAt": "2026-12-01T13:26:58.341Z",
+          "error": null,
+          "historyLimited": true
+        }
+      ]
+    },
+    "Propr": {
+      "totals": {
+        "paidOut": {
+          "24h": 0,
+          "7d": 0,
+          "30d": 0,
+          "lifetime": 0
+        },
+        "payoutCount": {
+          "30d": 0,
+          "lifetime": 0
+        },
+        "uniqueRecipients": {
+          "30d": 0,
+          "lifetime": 0
+        },
+        "reserves": 0,
+        "lastPayout": null
+      },
+      "wallets": [
+        {
+          "chain": "ethereum",
+          "address": "0x0353f53BD55b8011BAD3dE1D939FF4D8335cbB1d",
+          "role": "payout",
+          "label": "Hot reserve and payout wallet",
+          "source": "published",
+          "sourceUrl": "https://www.propr.xyz/transparency",
+          "tokens": [
+            "USDC"
+          ],
+          "balances": {},
+          "paidOut": {
+            "24h": 0,
+            "7d": 0,
+            "30d": 0,
+            "lifetime": 0
+          },
+          "payoutCount": {
+            "30d": 0,
+            "lifetime": 0
+          },
+          "uniqueRecipients": {
+            "30d": 0,
+            "lifetime": 0
+          },
+          "tokensPaid30d": [],
+          "medianPayout30d": 0,
+          "largestPayout30d": null,
+          "fundedIn30d": 0,
+          "internalOut30d": 0,
+          "firstActivity": null,
+          "lastPayout": null,
+          "spamDropped": 0,
+          "lastSuccessAt": null,
+          "error": "ETHERSCAN_API_KEY is not set",
+          "historyLimited": false
+        }
+      ]
+    },
+    "Bungee Funded Perps": {
+      "totals": {
+        "paidOut": {
+          "24h": 19684.89,
+          "7d": 123800.32,
+          "30d": 477687.47,
+          "lifetime": 661456.89
+        },
+        "payoutCount": {
+          "30d": 692,
+          "lifetime": 973
+        },
+        "uniqueRecipients": {
+          "30d": 169,
+          "lifetime": 216
+        },
+        "reserves": 21389.35,
+        "lastPayout": "2026-12-01T11:28:02.000Z"
+      },
+      "wallets": [
+        {
+          "chain": "base",
+          "address": "0xf0d112cAE1147Ec8AFcD09D83195625D30F172c0",
+          "role": "payout",
+          "label": "Payout contract",
+          "source": "inferred",
+          "evidence": "Sent the payout shown on Bungee's funded-perps page; Bungee does not publish this address.",
+          "tokens": [
+            "USDC"
+          ],
+          "balances": {
+            "USDC": 21389.35
+          },
+          "paidOut": {
+            "24h": 19684.89,
+            "7d": 123800.32,
+            "30d": 477687.47,
+            "lifetime": 661456.89
+          },
+          "payoutCount": {
+            "30d": 692,
+            "lifetime": 973
+          },
+          "uniqueRecipients": {
+            "30d": 169,
+            "lifetime": 216
+          },
+          "tokensPaid30d": [
+            "USDC"
+          ],
+          "medianPayout30d": 183.34,
+          "largestPayout30d": {
+            "amount": 12698.73,
+            "hash": "0x92d8443db58d3f6eb5955058e2c87a9a40c9e7ac66d19e6582ff8a42adbd36b6",
+            "date": "2026-11-25"
+          },
+          "fundedIn30d": 464974.37,
+          "internalOut30d": 0,
+          "firstActivity": "2026-10-17",
+          "lastPayout": "2026-12-01T11:28:02.000Z",
+          "spamDropped": 992,
+          "lastSuccessAt": "2026-12-01T13:26:58.341Z",
+          "error": null,
+          "historyLimited": true
+        }
+      ]
+    },
+    "Iceberg": {
+      "totals": {
+        "paidOut": {
+          "24h": 0,
+          "7d": 0,
+          "30d": 0,
+          "lifetime": 0
+        },
+        "payoutCount": {
+          "30d": 0,
+          "lifetime": 0
+        },
+        "uniqueRecipients": {
+          "30d": 0,
+          "lifetime": 0
+        },
+        "reserves": 0,
+        "lastPayout": null
+      },
+      "wallets": [
+        {
+          "chain": "arbitrum",
+          "address": "0x8c7b159c64afe387bc9dce19aa75c01ba75520e5",
+          "role": "payout",
+          "label": "Payout pool",
+          "source": "published",
+          "sourceUrl": "https://docs.iceberg.cash/transparency",
+          "tokens": [
+            "USDC"
+          ],
+          "balances": {},
+          "paidOut": {
+            "24h": 0,
+            "7d": 0,
+            "30d": 0,
+            "lifetime": 0
+          },
+          "payoutCount": {
+            "30d": 0,
+            "lifetime": 0
+          },
+          "uniqueRecipients": {
+            "30d": 0,
+            "lifetime": 0
+          },
+          "tokensPaid30d": [],
+          "medianPayout30d": 0,
+          "largestPayout30d": null,
+          "fundedIn30d": 0,
+          "internalOut30d": 0,
+          "firstActivity": null,
+          "lastPayout": null,
+          "spamDropped": 0,
+          "lastSuccessAt": null,
+          "error": "ETHERSCAN_API_KEY is not set",
+          "historyLimited": false
+        }
+      ]
+    },
+    "HyroTrader": {
+      "totals": {
+        "paidOut": {
+          "24h": 0,
+          "7d": 0,
+          "30d": 0,
+          "lifetime": 0
+        },
+        "payoutCount": {
+          "30d": 0,
+          "lifetime": 0
+        },
+        "uniqueRecipients": {
+          "30d": 0,
+          "lifetime": 0
+        },
+        "reserves": 0,
+        "lastPayout": null
+      },
+      "wallets": [
+        {
+          "chain": "solana",
+          "address": "Gry8B7fxWo6qce15A1ULPM7bC8YSkWghNDWQgYMNPCsS",
+          "role": "payout",
+          "label": "Payout wallet",
+          "source": "published",
+          "sourceUrl": "https://hyrotrader.com/transparency",
+          "tokens": [
+            "USDT",
+            "USDC"
+          ],
+          "balances": null,
+          "paidOut": {
+            "24h": 0,
+            "7d": 0,
+            "30d": 0,
+            "lifetime": 0
+          },
+          "payoutCount": {
+            "30d": 0,
+            "lifetime": 0
+          },
+          "uniqueRecipients": {
+            "30d": 0,
+            "lifetime": 0
+          },
+          "tokensPaid30d": [],
+          "medianPayout30d": 0,
+          "largestPayout30d": null,
+          "fundedIn30d": 0,
+          "internalOut30d": 0,
+          "firstActivity": null,
+          "lastPayout": null,
+          "spamDropped": 0,
+          "lastSuccessAt": null,
+          "error": "HELIUS_API_KEY is not set",
+          "historyLimited": false
+        }
+      ]
+    }
   }
 }

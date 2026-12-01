@@ -323,7 +323,8 @@ const applyRows = (ws, rows, address, sets, nowTs) => {
         }
         if (recent) ws.recent.push({ id: row.id, ts: row.ts, kind, cp, amount: row.amount, token: row.token });
     }
-    ws.recent = ws.recent.filter((r) => r.ts >= nowTs - RECENT_DAYS * DAY).sort((a, b) => a.ts - b.ts || a.id.localeCompare(b.id));
+    // Spam rows only matter for deduping the next run's overlap, so they are kept for 2 days.
+    ws.recent = ws.recent.filter((r) => r.ts >= nowTs - (r.kind === 'spam' ? 2 : RECENT_DAYS) * DAY).sort((a, b) => a.ts - b.ts || a.id.localeCompare(b.id));
     ws.recipients = [...recipients].sort();
     ws.daily = Object.fromEntries(Object.entries(ws.daily).sort(([a], [b]) => a.localeCompare(b)));
     return ws;
