@@ -1920,4 +1920,11 @@ publishIndexNowKey();
 
 if (!/^\d+$/.test(KIT_FORM_ID)) console.warn('⚠ KIT_FORM_ID is not set in build.js — newsletter forms will not work until it is.');
 for (const w of firmPageWarnings) console.warn(`⚠ ${w}`);
+// $100k prices (price100k) are hand-checked on each firm's site; priceCheckedAt
+// is an internal record (not displayed). Nudge a re-check once a month.
+for (const f of propFirms) {
+    if (!f.price100k) continue;
+    const age = f.priceCheckedAt ? (Date.now() - Date.parse(f.priceCheckedAt)) / 864e5 : Infinity;
+    if (age > 31) console.warn(`⚠ ${f.name}: $100k price last checked ${f.priceCheckedAt ?? 'never'}, re-check it and update priceCheckedAt in firms.json.`);
+}
 console.log(`Regenerated index.html, script.js, llms.txt, llms-full.txt, sitemap.xml, feed.xml, ${firmPageCount} firm pages from firms.json (${propFirms.length} firms, ${posts.length} posts, updated ${lastUpdated}).`);
