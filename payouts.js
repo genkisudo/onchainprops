@@ -28,6 +28,10 @@
  *     "startBlock": 123,            // rpc provider only, optional: first backfill starts no earlier
  *                                   // than this (it never goes back more than chain.maxBackfillBlocks)
  *     "showBalance": false,         // optional: never fetch, store or show this wallet's balance
+ *     "rules": [                    // optional: which transactions are trader payouts. With rules,
+ *       { "selector": "0x47afff3b", "kind": "payout" },     // an outflow counts only if its tx
+ *       { "selector": "0xc9d80a52", "kind": "affiliate" }   // matches a rule (selector / txFrom /
+ *     ],                            // txTo); anything else is "otherOut" (not a payout)
  *     "exclude": ["0x..."]          // extra firm-owned addresses
  *   }]
  */
@@ -122,6 +126,7 @@ const etherscanProvider = (chain, { key = process.env.ETHERSCAN_API_KEY, fetchIm
             }
             return { rows: [...rows.values()], cursor: head };
         },
+        txMeta: (hashes) => rpcTxMeta(chain.rpcUrls, hashes, { fetchImpl }),
         async balances(w) {
             const out = {};
             for (const sym of w.tokens) {
@@ -189,6 +194,7 @@ const rpcProvider = (chain, { fetchImpl = fetch, delay = 150 } = {}) => {
             }
             return { rows: [...rows.values()], cursor: head };
         },
+        txMeta: (hashes) => rpcTxMeta(chain.rpcUrls, hashes, { fetchImpl }),
         async balances(w) {
             const out = {};
             for (const sym of w.tokens) {
@@ -258,19 +264,56 @@ const heliusProvider = (chain, { key = process.env.HELIUS_API_KEY, fetchImpl = f
     };
 };
 
+/**
+ * { selector, txFrom, txTo } for each tx hash, from public JSON-RPC eth_getTransactionByHash
+ * (a few lookups in parallel). Used only for wallets with `rules`.
+ * @returns {Promise<Map<string, {selector: string, txFrom: string, txTo: string}>>}
+ */
+const rpcTxMeta = async (rpcUrls, hashes, { fetchImpl = fetch, concurrency = 6 } = {}) => {
+    const out = new Map();
+    const queue = [...new Set(hashes)];
+    const one = async (hash) => {
+        for (let attempt = 1; attempt <= 6; attempt++) {
+            const url = rpcUrls[(attempt - 1) % rpcUrls.length];
+            try {
+                const res = await fetchImpl(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'eth_getTransactionByHash', params: [hash] }) });
+                const body = await res.json();
+                if (body.result) {
+                    out.set(hash, { selector: body.result.input.slice(0, 10).toLowerCase(), txFrom: norm(body.result.from), txTo: norm(body.result.to ?? '') });
+                    return;
+                }
+            } catch {}
+            await sleep(300 * attempt);
+        }
+        throw new Error(`eth_getTransactionByHash failed for ${hash}`);
+    };
+    const workers = Array.from({ length: Math.min(concurrency, queue.length) }, async () => {
+        while (queue.length) await one(queue.shift());
+    });
+    await Promise.all(workers);
+    return out;
+};
+
 const PROVIDERS = { etherscan: etherscanProvider, rpc: rpcProvider, helius: heliusProvider };
 
 // -----------------------------------------
 // Classification and state (pure)
 // -----------------------------------------
 
+/** Does a transfer's tx match a wallet rule ({ selector, txFrom, txTo }, all given fields must match)? */
+const matchesRule = (row, rule) => (!rule.selector || row.selector === rule.selector.toLowerCase())
+    && (!rule.txFrom || row.txFrom === norm(rule.txFrom))
+    && (!rule.txTo || row.txTo === norm(rule.txTo));
+
 /**
  * What a transfer means for wallet `w`.
- * @returns {'payout'|'internalOut'|'fundIn'|'internalIn'|'spam'|null}
- *   payout: out to an address the firm does not own; fundIn: in from outside.
+ * @returns {'payout'|'affiliate'|'otherOut'|'internalOut'|'fundIn'|'internalIn'|'spam'|null}
+ *   payout: out to an address the firm does not own (and, when the wallet has `rules`, sent by a
+ *   tx matching a payout rule); affiliate: matches an affiliate rule; otherOut: an outside outflow
+ *   that matches no rule. fundIn: in from outside.
  *   spam: zero value, a lookalike of a firm address, or inbound dust under 1 unit.
  */
-const classify = (row, address, owned, ownedShort) => {
+const classify = (row, address, owned, ownedShort, rules) => {
     const out = row.from === address;
     if (!out && row.to !== address) return null;
     const cp = out ? row.to : row.from;
@@ -278,7 +321,9 @@ const classify = (row, address, owned, ownedShort) => {
     if (owned.has(cp)) return out ? 'internalOut' : 'internalIn';
     if (ownedShort.has(shortKey(cp))) return 'spam';
     if (!out && row.amount < 1) return 'spam';
-    return out ? 'payout' : 'fundIn';
+    if (!out) return 'fundIn';
+    if (!rules?.length) return 'payout';
+    return rules.find((r) => matchesRule(row, r))?.kind ?? 'otherOut';
 };
 
 /** Firm-owned addresses (every listed wallet plus `exclude`) and their lookalike keys. */
@@ -289,7 +334,7 @@ const ownedSets = (firm) => {
 
 /** Wallet state is reset (full re-backfill) whenever this changes. */
 const configHash = (w, owned) => crypto.createHash('sha256')
-    .update(JSON.stringify([w.chain, norm(w.address), w.role, [...w.tokens].sort(), w.startBlock ?? null, [...owned].sort()]))
+    .update(JSON.stringify([w.chain, norm(w.address), w.role, [...w.tokens].sort(), w.startBlock ?? null, [...owned].sort(), w.rules ?? null]))
     .digest('hex').slice(0, 16);
 
 const emptyState = (hash) => ({ configHash: hash, cursor: null, recent: [], daily: {}, recipients: [], spamDropped: 0, lastPayoutTs: null, balances: {}, lastSuccessAt: null, error: null });
@@ -298,13 +343,13 @@ const emptyState = (hash) => ({ configHash: hash, cursor: null, recent: [], dail
  * Add fetched rows to a wallet's state (dedupes by id against the recent window),
  * then prune `recent` to RECENT_DAYS. Mutates and returns `ws`.
  */
-const applyRows = (ws, rows, address, sets, nowTs) => {
+const applyRows = (ws, rows, address, sets, nowTs, rules) => {
     const seen = new Set(ws.recent.map((r) => r.id));
     const recipients = new Set(ws.recipients);
     for (const row of [...rows].sort((a, b) => a.ts - b.ts || a.id.localeCompare(b.id))) {
         if (seen.has(row.id)) continue;
         seen.add(row.id);
-        const kind = classify(row, address, sets.owned, sets.ownedShort);
+        const kind = classify(row, address, sets.owned, sets.ownedShort, rules);
         if (!kind) continue;
         const cp = row.from === address ? row.to : row.from;
         const recent = row.ts >= nowTs - RECENT_DAYS * DAY;
@@ -315,7 +360,8 @@ const applyRows = (ws, rows, address, sets, nowTs) => {
             continue;
         }
         const d = (ws.daily[isoDay(row.ts)] ??= { payout: 0, payoutCount: 0, internalOut: 0, fundIn: 0, internalIn: 0 });
-        d[kind] = round2(d[kind] + row.amount);
+        d[kind] = round2((d[kind] ?? 0) + row.amount);
+        if (kind === 'affiliate' || kind === 'otherOut') d[`${kind}Count`] = (d[`${kind}Count`] ?? 0) + 1;
         if (kind === 'payout') {
             d.payoutCount++;
             recipients.add(cp);
@@ -345,7 +391,7 @@ const walletSummary = (w, ws, nowTs) => {
         return {
             ...base,
             in30d: round2(sum(of('fundIn', 30)) + sum(of('internalIn', 30))),
-            out30d: round2(sum(of('payout', 30)) + sum(of('internalOut', 30))),
+            out30d: round2(['payout', 'affiliate', 'otherOut', 'internalOut'].reduce((t, k) => t + sum(of(k, 30)), 0)),
             ...status
         };
     }
@@ -360,6 +406,9 @@ const walletSummary = (w, ws, nowTs) => {
         tokensPaid30d: [...new Set(p30.map((r) => r.token))].sort(),
         medianPayout30d: round2(median(p30.map((r) => r.amount))),
         largestPayout30d: largest && { amount: round2(largest.amount), hash: largest.id.split(':')[0], date: isoDay(largest.ts) },
+        // Outflows that are not trader payouts (only with `rules`): referral commissions and other moves
+        affiliatePaid: { '30d': sum(of('affiliate', 30)), count30d: of('affiliate', 30).length, lifetime: round2(days.reduce((s, d) => s + (d.affiliate ?? 0), 0)) },
+        otherOut: { '30d': sum(of('otherOut', 30)), count30d: of('otherOut', 30).length, lifetime: round2(days.reduce((s, d) => s + (d.otherOut ?? 0), 0)) },
         fundedIn30d: sum(of('fundIn', 30)),
         internalOut30d: sum(of('internalOut', 30)),
         firstActivity: Object.keys(ws.daily)[0] ?? null,
@@ -421,7 +470,16 @@ const run = async ({ firmsData, chains, state, providers = PROVIDERS, now = Date
             try {
                 const provider = (made[w.chain] ??= providers[chain.provider](chain));
                 const { rows, cursor } = await provider.fetchNew(w, ws.cursor);
-                applyRows(ws, rows, norm(w.address), sets, nowTs);
+                if (w.rules?.length) {
+                    // Rules match on the tx that moved the funds: look up new outflows only.
+                    const known = new Set(ws.recent.map((r) => r.id));
+                    const addr = norm(w.address);
+                    const need = rows.filter((r) => r.from === addr && r.amount > 0 && !known.has(r.id) && !sets.owned.has(r.to));
+                    if (!provider.txMeta) throw new Error(`${w.chain}: rules need tx metadata, which this provider does not support`);
+                    const meta = await provider.txMeta(need.map((r) => r.hash));
+                    for (const r of need) Object.assign(r, meta.get(r.hash));
+                }
+                applyRows(ws, rows, norm(w.address), sets, nowTs, w.rules);
                 ws.balances = w.showBalance === false ? {} : await provider.balances(w);
                 ws.cursor = cursor ?? ws.cursor;
                 ws.lastSuccessAt = new Date(now).toISOString();
@@ -466,4 +524,4 @@ if (require.main === module) {
     });
 }
 
-module.exports = { classify, applyRows, walletSummary, firmTotals, ownedSets, configHash, emptyState, run, units, shortKey, norm, etherscanProvider, rpcProvider, heliusProvider };
+module.exports = { classify, matchesRule, rpcTxMeta, applyRows, walletSummary, firmTotals, ownedSets, configHash, emptyState, run, units, shortKey, norm, etherscanProvider, rpcProvider, heliusProvider };

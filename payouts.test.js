@@ -10,7 +10,7 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const {
-    classify, applyRows, walletSummary, firmTotals, ownedSets, emptyState, run, units, shortKey,
+    classify, applyRows, walletSummary, firmTotals, ownedSets, emptyState, run, units, shortKey, rpcTxMeta,
     etherscanProvider, rpcProvider, heliusProvider
 } = require('./payouts');
 
@@ -175,6 +175,49 @@ test('helius provider: owner-level transfers of tracked mints, stops at the curs
     assert.deepEqual(rows, [{ id: 's3:0', hash: 's3', ts: NOW_TS - 60, from: OWNER, to: 'TraderA', amount: 390, token: 'USDT' }]);
     assert.equal(page, 2, 'second page read, stopped at the transfer older than cursor minus margin');
     assert.deepEqual(await p.balances({ address: OWNER, tokens: ['USDT'] }), { USDT: 883.97 });
+});
+
+test('rules: only outflows sent through the payout function count; referrals and other moves are split out', async () => {
+    const PAY = '0x47afff3b';
+    const REF = '0xc9d80a52';
+    const ruled = { name: 'Ruled', payoutWallets: [{ chain: 'ethereum', address: W, role: 'payout', tokens: ['USDC'], rules: [{ selector: PAY, kind: 'payout' }, { selector: REF, kind: 'affiliate' }] }] };
+    const rows = [
+        { ...tx(W, TRADER_A, 500, 1, '0xp1:0') },   // via payout()
+        { ...tx(W, TRADER_B, 40, 1, '0xr1:0') },    // via deliver() (referral)
+        { ...tx(W, FUNDER, 10000, 2, '0xo1:0') },   // plain transfer from the wallet itself
+        { ...tx(FUNDER, W, 9000, 3, '0xi1:0') }     // funding: never looked up
+    ];
+    const asked = [];
+    const meta = { '0xp1': { selector: PAY, txFrom: TRADER_A, txTo: HEDGE }, '0xr1': { selector: REF, txFrom: TRADER_A, txTo: W }, '0xo1': { selector: '0xa9059cbb', txFrom: W, txTo: W } };
+    const providers = {
+        etherscan: () => ({
+            fetchNew: async () => ({ rows: rows.map((r) => ({ ...r })), cursor: 1 }),
+            txMeta: async (hashes) => { asked.push(...hashes); return new Map(hashes.map((h) => [h, meta[h]])); },
+            balances: async () => ({ USDC: 0 })
+        })
+    };
+    const { output } = await run({ firmsData: { propFirms: [ruled] }, chains: { ethereum: { provider: 'etherscan' } }, state: { wallets: {} }, providers, now: NOW });
+    const w = output.firms.Ruled.wallets[0];
+    assert.deepEqual(asked.sort(), ['0xo1', '0xp1', '0xr1'], 'only outside outflows are looked up');
+    assert.equal(w.paidOut['30d'], 500);
+    assert.equal(w.payoutCount['30d'], 1);
+    assert.equal(w.uniqueRecipients['30d'], 1);
+    assert.deepEqual(w.affiliatePaid, { '30d': 40, count30d: 1, lifetime: 40 });
+    assert.deepEqual(w.otherOut, { '30d': 10000, count30d: 1, lifetime: 10000 });
+    assert.equal(output.firms.Ruled.totals.paidOut['30d'], 500);
+});
+
+test('rpcTxMeta reads selector/from/to and falls back to the next URL when one has no tx', async () => {
+    const calls = [];
+    const fetchImpl = async (url, init) => {
+        calls.push(url);
+        const { params } = JSON.parse(init.body);
+        if (url === 'https://pruned.test') return json({ result: null });
+        return json({ result: { hash: params[0], input: '0x47AFFF3B' + '0'.repeat(64), from: '0xAbC0000000000000000000000000000000000001', to: '0x6E810d5c33a4355cE1b4107F5722787bFD7AcF24' } });
+    };
+    const meta = await rpcTxMeta(['https://pruned.test', 'https://archive.test'], ['0xaa', '0xaa'], { fetchImpl });
+    assert.deepEqual(meta.get('0xaa'), { selector: '0x47afff3b', txFrom: '0xabc0000000000000000000000000000000000001', txTo: '0x6e810d5c33a4355ce1b4107f5722787bfd7acf24' });
+    assert.deepEqual(calls, ['https://pruned.test', 'https://archive.test'], 'deduped hashes, rotated after a null result');
 });
 
 test('showBalance: false never fetches, stores or outputs a balance', async () => {
