@@ -457,10 +457,21 @@ test('script.js firm-hosts maps visible firms without leaking payoutSource', () 
     const script = readTmp('script.js');
     const block = /\/\/ GEN:BEGIN firm-hosts([\s\S]*?)\/\/ GEN:END firm-hosts/.exec(script);
     assert.ok(block, 'firm-hosts markers missing');
+    const hostsMatch = /const FIRM_HOSTS = (\{.*?\});/.exec(block[1]);
+    const slugsMatch = /const FIRM_SLUGS = (\{.*?\});/.exec(block[1]);
+    assert.ok(hostsMatch && slugsMatch, 'FIRM_HOSTS and FIRM_SLUGS must both be present');
+    const hosts = JSON.parse(hostsMatch[1]);
+    const slugs = JSON.parse(slugsMatch[1]);
     for (const f of visibleFirms()) {
-        assert.ok(block[1].includes(JSON.stringify(f.name)), f.name);
+        assert.equal(slugs[firmSlug(f)], f.name, `FIRM_SLUGS missing ${f.name}`);
+        for (const u of [f.website, f.publicUrl].filter(Boolean)) {
+            const h = new URL(u).hostname.toLowerCase().replace(/^www\./, '');
+            assert.equal(hosts[h] ?? hosts[baseDomain(h)], f.name, `FIRM_HOSTS missing ${h} -> ${f.name}`);
+        }
         if (f.payoutSource) assert.equal(block[1].includes(f.payoutSource), false, `${f.name} leaked payoutSource`);
     }
+    assert.equal(hosts['hn.xyz'], 'Hypernova');
+    assert.equal(hosts['hypernova.xyz'], 'Hypernova');
 });
 
 test('llms.txt has the payout frequency column and one source per visible firm', () => {

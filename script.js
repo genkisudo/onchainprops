@@ -31,7 +31,7 @@ const analytics = {
 };
 
 // GEN:BEGIN firm-hosts
-const FIRM_HOSTS = {"hn.xyz":"Hypernova","hypernova.xyz":"Hypernova","vantatrading.io":"Vanta Trading","propr.xyz":"Propr","bungee.exchange":"Bungee Funded Perps","iceberg.cash":"Iceberg","carrotfunding.io":"Carrot Funding","foxify.trade":"FUNDED by FOXIFY","northbook.xyz":"Northbook","o2.app":"o2 Turbo","cashed.fun":"Cashed","fundingpredicts.com":"Funding Predicts","tradecatalyst.com":"Catalyst","breakoutprop.com":"Breakout","sizeprop.com":"SizeProp","hyrotrader.com":"HyroTrader"};
+const FIRM_HOSTS = {"hn.xyz":"Hypernova","vantatrading.io":"Vanta Trading","app.propr.xyz":"Propr","bungee.exchange":"Bungee Funded Perps","iceberg.cash":"Iceberg","app.carrotfunding.io":"Carrot Funding","foxify.trade":"FUNDED by FOXIFY","northbook.xyz":"Northbook","o2.app":"o2 Turbo","cashed.fun":"Cashed","fundingpredicts.com":"Funding Predicts","tradecatalyst.com":"Catalyst","breakoutprop.com":"Breakout","sizeprop.com":"SizeProp","hyrotrader.com":"HyroTrader","hypernova.xyz":"Hypernova","propr.xyz":"Propr","carrotfunding.io":"Carrot Funding"};
 const FIRM_SLUGS = {"hypernova":"Hypernova","vanta-trading":"Vanta Trading","propr":"Propr","bungee-funded-perps":"Bungee Funded Perps","iceberg":"Iceberg","carrot-funding":"Carrot Funding","funded-by-foxify":"FUNDED by FOXIFY","northbook":"Northbook","o2-turbo":"o2 Turbo","cashed":"Cashed","funding-predicts":"Funding Predicts","catalyst":"Catalyst","breakout":"Breakout","sizeprop":"SizeProp","hyrotrader":"HyroTrader"};
 // GEN:END firm-hosts
 
@@ -183,7 +183,8 @@ const trackFirmLink = (anchor) => {
     const pageFirm = pageSlug
         ? FIRM_SLUGS[pageSlug] ?? document.querySelector('.firm-cta [data-firm]')?.getAttribute('data-firm') ?? null
         : null;
-    const firmName = anchor.dataset.firm ?? FIRM_HOSTS[baseHost(url.hostname)] ?? (isAffiliate ? pageFirm : null);
+    const exactHost = url.hostname.toLowerCase().replace(/^www\./, '');
+    const firmName = anchor.dataset.firm ?? FIRM_HOSTS[exactHost] ?? FIRM_HOSTS[baseHost(exactHost)] ?? (isAffiliate ? pageFirm : null);
     if (!firmName && !isAffiliate) return;
     analytics.track('Firm Link Opened', {
         'firm id': firmName ? toFirmId(firmName) : null,

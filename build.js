@@ -132,7 +132,7 @@ const assertPayoutFrequency = (f) => {
             throw new Error(`${f.name}: payoutNote contains "instant" but payoutFrequency is not instant`);
         }
     }
-    if (!f.payoutSource) {
+    if (f.payoutSource == null || f.payoutSource === '') {
         if (f.payoutFrequency !== 'unknown') throw new Error(`${f.name}: payoutSource is required`);
         return;
     }
@@ -335,12 +335,26 @@ ${middle}
 }).join('\n');
 
 const firmHostsBlock = () => {
-    const hosts = {}, slugs = {};
+    const hosts = {}, slugs = {}, baseOwners = new Map();
+    const normHost = (u) => new URL(u).hostname.toLowerCase().replace(/^www\./, '');
+    const addHost = (u, name, overwrite) => {
+        try {
+            const h = normHost(u);
+            if (overwrite || !(h in hosts)) hosts[h] = name;
+            const b = baseDomain(h);
+            if (!baseOwners.has(b)) baseOwners.set(b, new Set());
+            baseOwners.get(b).add(name);
+        } catch (_) {}
+    };
     for (const f of visibleFirms) {
         slugs[firmSlug(f)] = f.name;
-        for (const u of [f.website, f.publicUrl].filter(Boolean)) {
-            try { hosts[baseDomain(new URL(u).hostname)] = f.name; } catch (_) {}
-        }
+        addHost(f.website, f.name, true);
+    }
+    for (const f of visibleFirms) {
+        if (f.publicUrl) addHost(f.publicUrl, f.name, false);
+    }
+    for (const [b, names] of baseOwners) {
+        if (names.size === 1 && !(b in hosts)) hosts[b] = [...names][0];
     }
     return `const FIRM_HOSTS = ${JSON.stringify(hosts)};\nconst FIRM_SLUGS = ${JSON.stringify(slugs)};`;
 };

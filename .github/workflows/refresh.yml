@@ -38,24 +38,25 @@ jobs:
 
       - name: Fetch public firm stats
         run: |
-          node buyback.js
-          node hypernova.js
-          node propr.js
-          node vault.js
+          for s in buyback.js hypernova.js propr.js vault.js; do
+            node "$s" || echo "::warning::$s failed; keeping existing snapshot"
+          done
 
       - name: Rebuild and commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           FEEDS="balance.json payouts.json buyback.json hypernova.json propr.json vault.json"
-          cp $FEEDS "$RUNNER_TEMP/"
+          CHANGED=$(git diff --name-only -- $FEEDS)
+          if [ -z "$CHANGED" ]; then echo "No feeds changed."; exit 0; fi
+          for f in $CHANGED; do cp "$f" "$RUNNER_TEMP/$f"; done
           for i in 1 2 3; do
             git fetch -q origin main
             git reset -q --hard origin/main
-            for f in $FEEDS; do cp "$RUNNER_TEMP/$f" "$f"; done
+            for f in $CHANGED; do cp "$RUNNER_TEMP/$f" "$f"; done
             node build.js
             key=$(tr -d '[:space:]' < _indexnow/key.txt)
-            git add $FEEDS index.html compare.html discount-codes.html script.js llms.txt llms-full.txt sitemap.xml feed.xml firms blog.html blog "${key}.txt"
+            git add $CHANGED index.html compare.html discount-codes.html script.js llms.txt llms-full.txt sitemap.xml feed.xml firms blog.html blog "${key}.txt"
             if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
             git commit -q -m "chore: daily stats refresh [skip ci]"
             git push -q origin HEAD:main && exit 0
