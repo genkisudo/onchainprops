@@ -310,7 +310,7 @@ const itemDescription = (f) => {
         : null;
     const money = parseMoney(f.maxAccount);
     const moneyPart = money !== null
-        ? `with maximum account sizes up to ${fmtMoney(money)}`
+        ? `with a max account of ${fmtMoney(money)}`
         : `with a scaled account model`;
     const lead = splitPart
         ? `${f.name} offers ${splitPart}`
