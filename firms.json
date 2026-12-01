@@ -129,7 +129,7 @@
       "payoutSource": "https://www.vantatrading.io/rules",
       "payoutsVerified": "Work in progress",
       "bestFor": [
-        { "label": "Best for a large public treasury" },
+        { "label": "Largest public treasury" },
         { "label": "Best for keeping 100%", "check": "split" }
       ],
       "lastVerified": "2026-12-01",
