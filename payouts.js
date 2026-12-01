@@ -527,7 +527,7 @@ const sumDays = (states, days, fields) => round2(states.reduce((t, ws) => t + da
  * @param {{ date: string, payoutUsd: number }[]|null} selfDays
  * @param {[number, number][]|null} llamaChart - DefiLlama totalDataChart ([unix, usd])
  */
-const reconcile = (states, selfDays, llamaChart, nowTs, tolerance = CHECK_TOLERANCE) => {
+const reconcile = (states, selfDays, llamaChart, nowTs, tolerance = CHECK_TOLERANCE, selfFields = ['payout']) => {
     const today = isoDay(nowTs);
     const out = {};
     const check = (ours, reported, days) => {
@@ -537,7 +537,7 @@ const reconcile = (states, selfDays, llamaChart, nowTs, tolerance = CHECK_TOLERA
     const selfWindow = (selfDays ?? []).filter((d) => d.date < today).slice(-30);
     if (selfWindow.length) {
         const days = selfWindow.map((d) => d.date);
-        out.selfReport = check(sumDays(states, days, ['payout']), selfWindow.reduce((s, d) => s + d.payoutUsd, 0), days);
+        out.selfReport = check(sumDays(states, days, selfFields), selfWindow.reduce((s, d) => s + d.payoutUsd, 0), days);
     }
     if (llamaChart?.length) {
         const byDay = new Map(llamaChart.map(([t, v]) => [isoDay(t), v]));
@@ -634,8 +634,10 @@ const run = async ({ firmsData, chains, state, providers = PROVIDERS, now = Date
             if (pc.defillama && llama) {
                 try { chart = await llama(pc.defillama); } catch (e) { llamaError = e.message; }
             }
-            entry.checks = reconcile(payoutStates, pc.selfReport ? selfReports[pc.selfReport]?.days ?? null : null, chart, nowTs);
+            // selfReportCounts: what the firm's own figure includes (Propr's counts affiliates too)
+            entry.checks = reconcile(payoutStates, pc.selfReport ? selfReports[pc.selfReport]?.days ?? null : null, chart, nowTs, CHECK_TOLERANCE, pc.selfReportCounts ?? ['payout']);
             if (pc.selfReport) entry.checks.selfReportSource = pc.selfReport;
+            if (pc.selfReportCounts) entry.checks.selfReportCounts = pc.selfReportCounts;
             if (pc.defillama) entry.checks.defillamaSlug = pc.defillama;
             if (llamaError) entry.checks.defillamaError = llamaError;
             for (const [k, c] of Object.entries(entry.checks)) {

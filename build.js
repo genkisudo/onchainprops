@@ -1384,7 +1384,7 @@ const chainUrl = (chain, kind, value) => (chains[chain]?.[kind] ?? '').replace(/
 const firmPayoutWallets = (f) => (payouts?.firms?.[f.name]?.wallets ?? [])
     .filter((w) => w.role === 'payout' && w.paidOut && w.lastSuccessAt && w.show !== false && w.payoutCount.lifetime > 0);
 
-const CHECK_NAMES = { selfReport: (f) => `${f.name}'s own payout stats`, defillama: () => 'DefiLlama' };
+const CHECK_NAMES = { selfReport: (f) => `${f.name}'s own payout stats${payouts?.firms?.[f.name]?.checks?.selfReportCounts ? ' (traders plus affiliates)' : ''}`, defillama: () => 'DefiLlama' };
 
 /**
  * One sentence on how our figure compares with the firm's own stats and DefiLlama

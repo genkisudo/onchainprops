@@ -195,7 +195,12 @@
       ],
       "payoutChecks": {
         "selfReport": "propr.json",
-        "defillama": "propr"
+        "defillama": "propr",
+        "selfReportCounts": [
+          "payout",
+          "affiliate",
+          "otherOut"
+        ]
       }
     },
     {

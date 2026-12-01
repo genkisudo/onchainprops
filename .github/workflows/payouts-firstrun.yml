@@ -30,5 +30,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A payouts.json payouts-state.json index.html script.js llms.txt llms-full.txt sitemap.xml feed.xml firms blog.html blog
-          git commit -q -m "chore: payout indexer run (full event backfill) [skip ci]"
+          git commit -q -m "chore: payout indexer run (checks with what each source counts) [skip ci]"
           git push -q origin HEAD:ccr-f66e510b-a1u5w3
