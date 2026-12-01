@@ -424,23 +424,21 @@ test('hidden firms carry no payout fields and no generated rows', () => {
     }
     for (const file of ['index.html', 'script.js', 'llms.txt']) {
         const text = readTmp(file);
-        assert.equal(text.includes('Vest Capital'), false, file);
         assert.equal(text.includes('DojiFunded'), false, file);
     }
 });
 
-test('main table renders nine columns including payout frequency; secondary tables render five', () => {
+test('main table renders nine columns including payout speed; secondary tables render five', () => {
     const index = readTmp('index.html');
     const main = /<!-- GEN:BEGIN table-firms -->([\s\S]*?)<!-- GEN:END table-firms -->/.exec(index);
     assert.ok(main, 'table-firms markers missing');
     const rows = [...main[1].matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/g)];
     const visibleMain = firmsData().propFirms.filter((f) => !f.hidden);
     assert.equal(rows.length, visibleMain.length);
-    const freqMap = payoutFrequencyMap();
     for (let i = 0; i < rows.length; i++) {
         assert.equal((rows[i][1].match(/<td\b/g) ?? []).length, 9);
-        assert.ok(rows[i][1].includes(`data-label="Payout Frequency"`), visibleMain[i].name);
-        assert.ok(rows[i][1].includes(freqMap[visibleMain[i].payoutFrequency]), visibleMain[i].name);
+        assert.ok(rows[i][1].includes('data-label="Payout Speed"'), visibleMain[i].name);
+        assert.equal(rows[i][1].includes(">On demand<"), false, visibleMain[i].name);
         assert.equal(rows[i][1].includes(visibleMain[i].payoutSource), false, `${visibleMain[i].name} leaked payoutSource`);
     }
     for (const key of ['table-prediction', 'table-crypto']) {

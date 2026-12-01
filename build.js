@@ -73,6 +73,47 @@ const VERIFIED_LABEL = { Yes: 'Yes', No: 'Not yet', 'Work in progress': 'In prog
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const PAYOUT_FREQUENCY = { instant: 'Instant', 'on-demand': 'On demand', daily: 'Daily', weekly: 'Weekly', biweekly: 'Every 2 weeks', monthly: 'Monthly', milestone: 'At each level', 'one-time': 'One-time on pass', unknown: 'TBC' };
 const PAYOUT_FREQUENCY_RANK = { instant: 1, 'on-demand': 2, daily: 3, weekly: 4, biweekly: 5, monthly: 6, milestone: 7, 'one-time': 8, unknown: 99 };
+// Payout speed (request to wallet), shown in the main table. Sub-minute settlement reads as "Instant".
+const payoutSpeedInfo = (f) => {
+    const raw = String(f.payoutSpeed ?? '').trim();
+    if (/^(instant|~?\d+\s*s|~?seconds)$/i.test(raw)) return { label: 'Instant', secs: 0 };
+    const hours = raw.match(/(\d+)\s*h\b/i);
+    if (hours) return { label: raw.replace(/(\d+)\s*h\b/i, (_, n) => `${n} hours`), secs: Number(hours[1]) * 3600 };
+    if (/^weekly$/i.test(raw)) return { label: 'Weekly', secs: 7 * 86400 };
+    const days = raw.match(/(\d+)\s*(business\s+)?days?\b/i);
+    if (days) return { label: raw, secs: Number(days[1]) * 86400 };
+    return { label: 'TBC', secs: null };
+};
+// Payout categories for the main table: Instant / Within 24h / Scheduled (anything slower than a day).
+const PAYOUT_TIERS = {
+    instant: { label: 'Instant', bars: 3, rank: 1 },
+    day: { label: 'Within 24h', bars: 2, rank: 2 },
+    scheduled: { label: 'Scheduled', bars: 1, rank: 3 }
+};
+const payoutTier = (f) => {
+    const { secs } = payoutSpeedInfo(f);
+    if (secs === null) return null;
+    return secs === 0 ? 'instant' : secs <= 86400 ? 'day' : 'scheduled';
+};
+// The extra line under the badge: what the speed says beyond the category, else the payout note.
+const payoutDetail = (f) => {
+    const tier = payoutTier(f);
+    const raw = String(f.payoutSpeed ?? '').trim();
+    let extra = '';
+    if (tier === 'day') extra = raw.replace(/^(within\s+)?~?\d+\s*h\b[,;]?\s*/i, '');
+    else if (tier === 'scheduled') extra = raw;
+    if (extra) return extra.charAt(0).toUpperCase() + extra.slice(1);
+    return f.payoutNote ?? '';
+};
+const payoutSpeedCell = (f) => {
+    const key = payoutTier(f);
+    const detail = payoutDetail(f);
+    const sub = detail ? `<span class="firm-sub">${escHtml(detail)}</span>` : '';
+    if (!key) return `<span class="payout-tier payout-tier--tbc">TBC</span>${sub}`;
+    const t = PAYOUT_TIERS[key];
+    const bars = [1, 2, 3].map((n) => `<i${n <= t.bars ? ' class="on"' : ''}></i>`).join('');
+    return `<span class="payout-tier payout-tier--${key}"><span class="payout-meter" aria-hidden="true">${bars}</span>${t.label}</span>${sub}`;
+};
 const TOKEN_RANK = { yes: 1, planned: 2, no: 3 };
 
 // Helpers
@@ -340,7 +381,8 @@ const firmChips = (f) => {
 
 const TABLE_FILTERS = [
     { key: 'verified', label: 'Verified payouts', match: (f) => f.payoutsVerified === 'Yes' },
-    { key: 'instant', label: 'Instant payout', match: (f) => f.payoutFrequency === 'instant' },
+    { key: 'instant', label: 'Instant payout', match: (f) => payoutTier(f) === 'instant' },
+    { key: 'within-24h', label: 'Paid within 24h', match: (f) => payoutTier(f) === 'day' },
     { key: 'rules-onchain', label: 'Rules onchain', match: (f) => f.rulesOnchain === 'Yes' },
     { key: 'hyperliquid', label: 'Hyperliquid', match: (f) => /hyperliquid/i.test(f.chain ?? '') },
     { key: 'has-100k', label: 'Has $100k', match: (f) => parsePrice100k(f.price100k) !== null },
@@ -357,13 +399,13 @@ const firmSortDataAttrs = (f, { showProfitTarget = false } = {}) => {
     ];
     if (showProfitTarget) {
         const price = parsePrice100k(f.price100k);
-        const payout = PAYOUT_FREQUENCY_RANK[f.payoutFrequency];
+        const tier = payoutTier(f), speed = tier ? PAYOUT_TIERS[tier].rank * 1e7 + payoutSpeedInfo(f).secs : null;
         const target = parseProfitTargetSort(f.profitTarget);
         const dailyDd = parseDrawdownSort(f.dailyDrawdown);
         const maxDd = parseDrawdownSort(f.maxDrawdown);
         attrs.push(
             ['data-sort-price', price !== null ? String(price) : ''],
-            ['data-sort-payout', payout != null ? String(payout) : ''],
+            ['data-sort-speed', speed !== null ? String(speed) : ''],
             ['data-sort-target', target !== null ? String(target) : ''],
             ['data-sort-daily-dd', dailyDd !== null ? String(dailyDd) : ''],
             ['data-sort-max-dd', maxDd !== null ? String(maxDd) : '']
@@ -396,7 +438,7 @@ const tableControls = (tableId, firms, { showProfitTarget = false } = {}) => {
             ['price:asc', '$100k Price: Low to high'],
             ['split:desc', 'Profit Split: High to low'],
             ['account:desc', 'Max Account: High to low'],
-            ['payout:asc', 'Payout Frequency: Fastest'],
+            ['speed:asc', 'Payout Speed: Fastest'],
             ['target:asc', 'Profit Target: Lowest'],
             ['daily-dd:desc', 'Daily Drawdown: Widest'],
             ['max-dd:desc', 'Max Drawdown: Widest'],
@@ -426,11 +468,9 @@ ${sortOptions.map(([val, label]) => `                <option value="${val}">${es
 
 const firmTableRows = (firms, { showProfitTarget = false } = {}) => firms.map((f, i) => {
     const url = `firms/${firmSlug(f)}`;
-    const freqLabel = PAYOUT_FREQUENCY[f.payoutFrequency] ?? 'TBC';
-    const freqCell = `<span>${escHtml(freqLabel)}${f.payoutNote ? `<span class="firm-sub">${escHtml(f.payoutNote)}</span>` : ''}</span>`;
     const middle = showProfitTarget
         ? `    <td data-label="$100k Price">${escHtml(f.price100k ?? 'TBC')}</td>
-    <td data-label="Payout Frequency">${freqCell}</td>
+    <td data-label="Payout Speed">${payoutSpeedCell(f)}</td>
     <td data-label="Profit Target">${escHtml(f.profitTarget ?? 'TBC')}</td>
     <td data-label="Daily Drawdown">${escHtml(f.dailyDrawdown ?? 'TBC')}</td>
     <td data-label="Max Drawdown">${escHtml(f.maxDrawdown ?? 'TBC')}</td>`
