@@ -1,6 +1,6 @@
 # Spec: hourly payout data for every tracked firm wallet
 
-Status: draft, 2026-12-01, double-checked against live chain data the same day (see section 12). Builds on the research in `payout-wallets.md`.
+Status: draft, 2026-12-01. Verified against live chain data and Etherscan the same day (see section 12). Builds on the research in `payout-wallets.md`.
 
 ## 1. Goal
 
@@ -17,7 +17,7 @@ Out of scope for the MVP: the dashboard page, a homepage or compare column, full
 | Metrics | Aggregates and balances/reserves. No per-transfer ledger in the published output. |
 | Counting rule | Only `role: "payout"` wallets count toward "paid out". Stablecoin outflows to addresses the firm does not own count as payouts. Reserve wallets report balances and flows only. Moves between a firm's own wallets never count. Zero-value and address-poisoning transfers never count (section 5). |
 | Schedule | GitHub Actions, hourly. Replaces the daily `payouts.yml`. |
-| EVM data | Etherscan V2 (free key, existing `ETHERSCAN_API_KEY`) for Ethereum, Arbitrum and HyperEVM. All three are free tier per Etherscan's `/v2/chainlist`; Base is "Paid Plan required". Base uses keyless public RPC `eth_getLogs` (`base-rpc.publicnode.com`, which accepts 50k-block ranges). Blockscout was dropped: its API served a Cloudflare challenge page (HTTP 403) to scripted requests. |
+| EVM data | Etherscan V2 (free key, existing `ETHERSCAN_API_KEY`) for Ethereum and Arbitrum. HyperEVM is not needed in the MVP: Etherscan's chain list says free tier, but the API answered "Free API access is not supported for this chain", and the only HyperEVM firm (Carrot) is out of scope. Base uses keyless public RPC `eth_getLogs` (`base-rpc.publicnode.com`, which accepts 50k-block ranges). Base on Etherscan is "Paid Plan required", and Blockscout served a Cloudflare challenge page (HTTP 403) to scripted requests. |
 | Solana data | Helius, free tier. Needs a new `HELIUS_API_KEY` repo secret. |
 | Bittensor | Not refetched. The Vanta reserve figure keeps coming from `balance.json` (`balance.js`, daily). |
 
@@ -47,7 +47,7 @@ Replace the current per-wallet shape with this one. `chain` is a key into the ch
 
 ### Seed list
 
-Phase 0 must confirm each wallet before it ships.
+Phase 0 is done (section 12). The status column reflects it.
 
 | Firm | Chain | Role | Source | Address |
 |---|---|---|---|---|
@@ -55,14 +55,12 @@ Phase 0 must confirm each wallet before it ships.
 | Hypernova | arbitrum | reserve | published, flows confirmed | `0x43c5f0a81d538a527dbf35d27faa583ac7fada07` (tops up the vault) |
 | Hypernova | arbitrum | internal | published | `0x429d8f223acb622e5e748f6a7bdf1235b2334fcb` (TradingAccounts) |
 | Propr | ethereum | payout | published | `0x0353f53BD55b8011BAD3dE1D939FF4D8335cbB1d` (hot wallet) |
-| Propr | ethereum | payout | published | `0x6E810d5c33a4355cE1b4107F5722787bFD7AcF24` (distributor) |
+| Propr | ethereum | internal | published | `0x6E810d5c33a4355cE1b4107F5722787bFD7AcF24` (distributor contract: it pulls from the hot wallet with `transferFrom` and never holds USDC, so payouts show as hot wallet → trader) |
 | Propr | hyperliquid | internal | published | `0x3b9e9c9f82eb1C321535FD2Bc48d8DB9E8E8c503` (hedging, exclusion only) |
 | Iceberg | arbitrum | payout | published, flows confirmed | `0x8c7b159c64afe387bc9dce19aa75c01ba75520e5` (payout pool) |
-| Iceberg | arbitrum | reserve | published | `0xcc3278659a5b221af51752d50b441d02f9da0d9b` (treasury Safe) |
+| Iceberg | arbitrum | internal | published | `0xcc3278659a5b221af51752d50b441d02f9da0d9b` (treasury Safe: one pass-through of 53,846.90 USDC to the payout pool on 2026-10-05, balance 0) |
 | Iceberg | arbitrum | internal | published | `0x1851…7354`, `0x0249…273C`, `0x3C0f…5140` (depositor, team, infra) |
-| Carrot Funding | hyperevm + arbitrum | payout | published, **flows not found** | `0x77f252b5a4c1192efe09fcd7f9934a39c62ec85e` (executor) |
-| Carrot Funding | hyperevm | reserve | published | `0xb3dca456864678b906854b3d118369c021b0df66` (vault) |
-| Carrot Funding | hyperevm | internal | published | `0xada3…7071`, `0xe081…396d`, `0x9307…f5cc` (multisig, integrations, hedging) |
+| ~~Carrot Funding~~ | — | out of MVP | published | `0x77f252b5a4c1192efe09fcd7f9934a39c62ec85e` (executor) and all Carrot wallets below |
 | HyroTrader | solana | payout | published, active | `Gry8B7fxWo6qce15A1ULPM7bC8YSkWghNDWQgYMNPCsS` |
 | Vanta Trading | base | payout | inferred, flows confirmed | `0xDfBE85153CEfE647Fd3dfcC1273d2C6C062C1Ab3` |
 | Vanta Trading | bittensor | reserve | published | `5EBz…EmuYn` (shown from `balance.json`, not fetched by `payouts.js`) |
@@ -70,9 +68,9 @@ Phase 0 must confirm each wallet before it ships.
 
 Full addresses for the shortened entries are in `payout-wallets.md`.
 
-**Carrot.** The executor has 726 transactions on Arbitrum and 22 on HyperEVM. It sent no USDC on Arbitrum in about 6 days, and its HyperEVM vault holds 0 USDC. The payout token and chain are unknown, so Carrot ships only after Phase 0 lists its token transfers on both chains through Etherscan.
+**Carrot (out of MVP).** On Arbitrum the executor works through Zodiac Roles on two Safes, `0xa628…368f` and `0xaed7…e0d8`. Those Safes only moved USDC between a few firm-side addresses (3 and 2 recipients) and have held 0 since 2026-09-23. The executor itself paid about $64.7K USDC (56 non-zero transfers, pass-through, including poisoning lookalikes) between 2025-03 and 2026-09-25, and nothing since. On HyperEVM, the published executor, multisig, vault and integrations hold $0.32 in total, with nonces of 22, 1, 1 and 1. There is no live payout flow to track, so Carrot shows no wallet data. Re-check when the HyperEVM vault is funded.
 
-**Propr fix.** Today the hot wallet's 13,776.68 USDC transfer to the distributor counts as Propr's "largest payout", but it is an internal move. Once the distributor is registered as a firm wallet, that transfer is excluded and the distributor's own outflows count instead.
+**Propr spam.** Of the hot wallet's 1,537 outgoing USDC transfers in 30 days, 19 are zero-value (to 3 addresses) and 3 ($130K) go to the hedging wallet, which is already excluded. With the filter, the figures are 1,515 payouts to 368 wallets, $1,006,599.80. The current `payouts.js` counts the 19 spam transfers. The 13,776.68 largest payout is genuine (hot wallet → trader through the distributor).
 
 ## 4. Chain registry (new `chains.json`)
 
@@ -80,13 +78,13 @@ Full addresses for the shortened entries are in `payout-wallets.md`.
 {
   "ethereum":  { "provider": "etherscan", "chainId": 1,     "explorer": "https://etherscan.io",      "tokens": { "USDC": { "address": "0xA0b8…eB48", "decimals": 6 }, "USDT": { … } } },
   "arbitrum":  { "provider": "etherscan", "chainId": 42161, "explorer": "https://arbiscan.io",       "tokens": { "USDC": { "address": "0xaf88…5831", "decimals": 6 } } },
-  "hyperevm":  { "provider": "etherscan", "chainId": 999,   "explorer": "https://hyperevmscan.io",  "tokens": { … } },
+  // hyperevm: not in the MVP (no free Etherscan access; add a provider when Carrot goes live)
   "base":      { "provider": "rpc", "rpcUrls": ["https://base-rpc.publicnode.com"], "maxRange": 50000, "explorer": "https://basescan.org", "tokens": { "USDC": { "address": "0x8335…2913", "decimals": 6 } } },
   "solana":    { "provider": "helius", "explorer": "https://solscan.io", "tokens": { "USDC": { "mint": "EPjF…Dt1v", "decimals": 6 }, "USDT": { "mint": "Es9v…nwNYB", "decimals": 6 } } }
 }
 ```
 
-Confirmed by an onchain `symbol()` call, all returning USDC: Ethereum `0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48`, Arbitrum `0xaf88d065e77c8cC2239327C5EDb3A432268e5831`, Base `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`, HyperEVM `0xb88339CB7199b77E23DB6E890353E22632Ba630f`. Carrot's payout token is still open (see section 3).
+Confirmed by an onchain `symbol()` call, all returning USDC: Ethereum `0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48`, Arbitrum `0xaf88d065e77c8cC2239327C5EDb3A432268e5831`, Base `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`, HyperEVM `0xb88339CB7199b77E23DB6E890353E22632Ba630f`. Count only these exact contract addresses and never match on symbol: Carrot's executor received about 30 fake "USDC" tokens with lookalike symbols (`ÚSDС`, `UႽD‬C`, `ꓴꓢꓓС`).
 
 ## 5. Indexer (`payouts.js` rewrite)
 
@@ -166,10 +164,7 @@ Reserve wallets carry the same shape, but the paid-out fields are replaced by `i
 
 ## 10. Phases
 
-0. **Verify.** Mostly done (section 12). What remains needs an Etherscan key:
-   - Carrot: list all token transfers from the executor on Arbitrum and HyperEVM to find its payout token and chain.
-   - Propr: count zero-value transfers in the current 30-day data and correct the figures.
-   - Iceberg treasury: holds 0 USDC on Arbitrum. Find what it holds, or drop it to `internal`.
+0. **Verify.** Done 2026-12-01 (section 12).
 1. **Registry and indexer:** `chains.json`, the new wallet shape in `firms.json`, the three adapters, the state file, `payouts.json`, and tests.
 2. **Rendering:** the `firm-payout-wallets` GEN block, CSS, the marker on each affected firm page, the sitemap lastmod change, and tests.
 3. **Schedule:** switch `payouts.yml` to hourly and add the `HELIUS_API_KEY` secret (you do this in repo settings).
@@ -177,28 +172,28 @@ Reserve wallets carry the same shape, but the paid-out fields are replaced by `i
 
 ## 11. Open items (defaults apply if no answer)
 
-- **Carrot.** No USDC outflows were found (see section 3). Default: leave Carrot out until Phase 0 finds its payout token.
+- **Carrot.** No live payout flow (see section 3). Out of the MVP. Re-check when its HyperEVM vault holds funds.
 - **Propr cold reserve and Hyperliquid margin wallet.** Listed on Propr's transparency dashboard but not captured yet. Default: add them as `reserve` if Phase 0 can read them.
 - **Showing internal wallets.** Default: hidden. They could be listed under a collapsed "Other firm wallets" for transparency.
 - **Bungee.** Resolved: 17 USDC payouts to 10 wallets in about 14 days, which clears the 3-payout bar. Show it with the "Inferred" badge.
 
 ## 12. Verification log (2026-12-01)
 
-Done without an Etherscan key, using public RPCs. Windows are approximate: about 2M Arbitrum blocks is 5.8 days, and 600k Base blocks is 14 days.
+Done with public RPCs, plus two read-only GitHub Actions runs with the repo's `ETHERSCAN_API_KEY` (runs 46651500738 and 46651724561). Windows are approximate: about 2M Arbitrum blocks is 5.8 days, and 600k Base blocks is 14 days.
 
 | Check | Result |
 |---|---|
-| Etherscan V2 free tier | Ethereum (1), Arbitrum One (42161) and HyperEVM (999) are "Free-tier available". Base (8453) is "Paid Plan required". |
+| Etherscan V2 free tier | Ethereum (1) and Arbitrum One (42161) work. HyperEVM (999) is listed as "Free-tier available" but the API refuses it: "Free API access is not supported for this chain". Base (8453) is "Paid Plan required". |
 | Blockscout Base/Arbitrum | Blocked: a Cloudflare challenge on `/api`, HTTP 403 on `/api/v2`. Replaced with public RPC. |
 | Base public RPC | `base-rpc.publicnode.com` served 50k-block `eth_getLogs` without a key. `mainnet.base.org` hit its rate limit. |
 | USDC addresses | All four confirmed by `symbol()`. |
 | Hypernova vault (`0x9209…4c67`) | 350 USDC payouts, 96 recipients, about $356K in 5.8 days. 0 zero-value transfers. Balance about $33.8K. Role confirmed. |
 | Hypernova reserve (`0x43c5…da07`) | 9 real transfers (to the vault and one other) and 9 zero-value poisoning transfers. 81 inflows. Balance about $260K. Reserve role confirmed. |
 | Iceberg pool (`0x8c7b…20e5`) | 33 USDC payouts, 9 recipients, about $11.8K in 5.8 days. Balance about $57.4K. Role confirmed. |
-| Iceberg treasury (`0xcc32…0d9b`) | 0 USDC on Arbitrum. |
-| Carrot executor (`0x77f2…c85e`) | An EOA with nonce 726 on Arbitrum and 22 on HyperEVM. 0 USDC outflows on Arbitrum in 5.8 days. The HyperEVM USDC log query was rate-limited. Multisig and vault are contracts on HyperEVM only, and the vault holds 0 USDC. Unresolved. |
+| Iceberg treasury (`0xcc32…0d9b`) | Only one USDC movement ever: 53,846.90 in from `0x822c…6754` and the same amount out to the payout pool on 2026-10-05. Balance 0 USDC, 0.0036 ETH. Re-roled to `internal`. |
+| Carrot (all wallets) | Arbitrum: the executor paid $64.7K USDC (76 transfers, 20 of them zero-value) from 2025-03-19 to 2026-09-25, then went dormant. It acts through Zodiac Roles on Safes `0xa628…368f` ($263K through it, 3 recipients) and `0xaed7…e0d8`, both at 0 USDC. HyperEVM: all four published wallets are empty. Out of MVP. |
 | Vanta Base sender | 35 USDC payouts to 30 wallets in about 14 days, plus 1 zero-value poisoning transfer. |
 | Bungee Base contract | 17 USDC payouts to 10 wallets in about 14 days. |
 | HyroTrader (Solana) | 1,000 signatures between 2026-10-19 and 2026-11-30. Balances: 93 USDC and 884 USDT. Payouts are paid in both tokens, so track both mints. |
-| Propr (Ethereum) | Not rechecked: the public Ethereum RPCs refused historical log queries. The current `payouts.js` has no zero-value filter, so its figures may include poisoning transfers. Fix in Phase 0 or 1. |
+| Propr (Ethereum, 30 days) | Hot wallet: 1,537 outflows, 19 zero-value, 3 internal ($130K to hedging). Clean figures: 1,515 payouts, 368 recipients, $1,006,599.80, median $289.47, largest $13,776.68. Distributor: no USDC transfers of its own. |
 | Sitemap coupling | Confirmed: `build.js:710` feeds `payouts?.generatedAt` into the sitemap lastmod, so the section 7 change is required. |
