@@ -2637,7 +2637,7 @@ footer {
     .payout-tier--instant { animation: none; }
 }
 
-/* ── "Best for" line under the firm name (main table, computed in build.js) ── */
+/* ── "Best for" line under the firm name (main table, bestFor in firms.json) ── */
 .best-for {
     display: block;
     width: fit-content;
@@ -2645,7 +2645,6 @@ footer {
     color: var(--text-secondary);
     font-size: 0.74rem;
     font-weight: 600;
-    text-decoration: none;
 }
 .best-for::before {
     content: '★ ';

@@ -374,9 +374,8 @@ const firmChips = (f) => {
     if (f.bestSplit === 'Yes') chips.push(['🏆', f.split?.includes('100%') ? '100% reward split' : 'Best profit split', 'Highest profit split among onchain prop firms in this directory']);
     if (f.bestLeverage === 'Yes') chips.push(['⚡', 'Max leverage', `Highest max leverage among onchain prop firms in this directory (${f.maxLeverage})`]);
     if (f.discount) chips.push(['🎟', f.discount, f.discountCode ? `${f.discount} with code ${f.discountCode}` : `${f.discount} through our link`]);
-    return chips.map(([icon, text, title, href]) => href
-        ? `<a class="trust-chip" href="${escAttr(href)}" target="_blank" rel="noopener noreferrer"${icon ? ` data-icon="${icon}"` : ''} title="${escAttr(title)}">${escHtml(text)} ↗</a>`
-        : `<span class="trust-chip"${icon ? ` data-icon="${icon}"` : ''} title="${escAttr(title)}">${escHtml(text)}</span>`
+    return chips.map(([icon, text, title]) =>
+        `<span class="trust-chip"${icon ? ` data-icon="${icon}"` : ''} title="${escAttr(title)}">${escHtml(text)}</span>`
     ).join('');
 };
 
@@ -486,8 +485,7 @@ ${sortOptions.map(([val, label]) => `                <option value="${val}">${es
 </div>`;
 };
 
-const firmTableRows = (firms, { showProfitTarget = false } = {}) => {
-    return firms.map((f, i) => {
+const firmTableRows = (firms, { showProfitTarget = false } = {}) => firms.map((f, i) => {
     const url = `firms/${firmSlug(f)}`;
     const middle = showProfitTarget
         ? `    <td data-label="$100k Price">${escHtml(f.price100k ?? 'TBC')}</td>
@@ -504,8 +502,7 @@ const firmTableRows = (firms, { showProfitTarget = false } = {}) => {
 ${middle}
     <td data-label="Firm"><div class="firm-row-actions"><a href="${url}" class="btn btn-secondary firm-view-btn" aria-label="View ${escAttr(f.name)} review">Review</a>${visitBtn}</div></td>
 </tr>`;
-    }).join('\n');
-};
+}).join('\n');
 
 const firmHostsBlock = () => {
     const hosts = {}, slugs = {}, baseOwners = new Map();
