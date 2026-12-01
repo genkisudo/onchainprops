@@ -196,9 +196,69 @@ const trackFirmLink = (anchor) => {
     });
 };
 
+const copyToClipboard = async (text) => {
+    try {
+        if (navigator.clipboard?.writeText) {
+            await navigator.clipboard.writeText(text);
+            return true;
+        }
+    } catch (_) {}
+    try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;left:-9999px;opacity:0';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        ta.remove();
+        return ok;
+    } catch (_) {
+        return false;
+    }
+};
+
+const handleCopyCode = (el) => {
+    const code = el.dataset.copyCode;
+    if (!code) return;
+    copyToClipboard(code);
+    const firm = el.dataset.firm ?? null;
+    analytics.track('Discount Code Copied', {
+        'firm id': firm ? toFirmId(firm) : null,
+        'firm name': firm,
+        code,
+        placement: el.dataset.placement ?? 'unknown',
+        'page path': location.pathname
+    });
+    const label = el.querySelector('.copy-code-label');
+    clearTimeout(el._copyTimer);
+    if (label) {
+        if (!label.dataset.orig) label.dataset.orig = label.textContent;
+        label.textContent = 'Copied ✓';
+        el.classList.add('is-copied');
+        el._copyTimer = setTimeout(() => {
+            label.textContent = label.dataset.orig;
+            el.classList.remove('is-copied');
+        }, 1800);
+    } else if (el.matches('a') && /copy/i.test(el.textContent)) {
+        if (!el.dataset.origLabel) el.dataset.origLabel = el.textContent;
+        el.textContent = 'Copied ✓ Opening ↗';
+        el.classList.add('is-copied');
+        el._copyTimer = setTimeout(() => {
+            el.textContent = el.dataset.origLabel;
+            el.classList.remove('is-copied');
+        }, 1800);
+    }
+};
+
 const setupEventDelegation = () => {
     document.body.addEventListener('click', (event) => {
         if (!(event.target instanceof HTMLElement)) return;
+        const copyBtn = event.target.closest('button[data-copy-code]');
+        if (copyBtn) {
+            handleCopyCode(copyBtn);
+            return;
+        }
         const anchor = event.target.closest('a');
         if (!anchor) {
             const row = event.target.closest('tr[data-firm-url]');
@@ -224,6 +284,13 @@ const setupEventDelegation = () => {
         }
         const row = anchor.closest('tr[data-firm-url]');
         if (row && anchor.href) {
+            let isExternal = false;
+            try { isExternal = new URL(anchor.href).origin !== location.origin; } catch (_) {}
+            if (isExternal) {
+                if (anchor.dataset.copyCode) handleCopyCode(anchor);
+                trackFirmLink(anchor);
+                return;
+            }
             const name = row.dataset.firmName ?? '';
             const rank = parseInt(row.dataset.firmRank ?? '0', 10);
             if (name) analytics.track('Firm Selected', {
@@ -235,6 +302,7 @@ const setupEventDelegation = () => {
             return;
         }
         if (!anchor.href) return;
+        if (anchor.dataset.copyCode) handleCopyCode(anchor);
         const card = anchor.closest('#resources .resource-item');
         if (card) {
             let hostname = '';
@@ -320,12 +388,137 @@ const setupBlogFilters = () => {
     }));
 };
 
+const setupFirmTables = () => {
+    document.querySelectorAll('table[data-sortable-table]').forEach((table) => {
+        const tbody = table.tBodies[0];
+        if (!tbody) return;
+        const rows = [...tbody.querySelectorAll('tr[data-firm-name]')];
+        if (!rows.length) return;
+        const section = table.dataset.sortableTable ?? table.id;
+        const toolbar = document.querySelector(`.table-toolbar[data-controls-for="${table.id}"]`);
+        const headers = [...table.querySelectorAll('thead th[data-sort-key]')];
+        const filterBtns = toolbar ? [...toolbar.querySelectorAll('.table-filter')] : [];
+        const sortSelect = toolbar?.querySelector('.table-sort-select');
+        const countEl = toolbar?.querySelector('.table-count');
+        const resetBtn = toolbar?.querySelector('.table-reset-btn');
+        const state = { filter: 'all', sortKey: null, sortDir: null };
+
+        const sortTypeFor = (key) => headers.find((h) => h.dataset.sortKey === key)?.dataset.sortType ?? 'num';
+
+        const apply = () => {
+            const ordered = [...rows].sort((a, b) => {
+                const rankDiff = (Number(a.dataset.firmRank) || 0) - (Number(b.dataset.firmRank) || 0);
+                if (!state.sortKey) return rankDiff;
+                const av = a.getAttribute(`data-sort-${state.sortKey}`) ?? '';
+                const bv = b.getAttribute(`data-sort-${state.sortKey}`) ?? '';
+                const aMissing = av === '';
+                const bMissing = bv === '';
+                if (aMissing && bMissing) return rankDiff;
+                if (aMissing) return 1;
+                if (bMissing) return -1;
+                const cmp = sortTypeFor(state.sortKey) === 'text'
+                    ? av.localeCompare(bv)
+                    : Number(av) - Number(bv);
+                if (cmp !== 0) return state.sortDir === 'desc' ? -cmp : cmp;
+                return rankDiff;
+            });
+
+            const frag = document.createDocumentFragment();
+            let visible = 0;
+            for (const row of ordered) {
+                const match = state.filter === 'all'
+                    || (row.dataset.filters ?? '').split(/\s+/).includes(state.filter);
+                row.hidden = !match;
+                if (match) visible++;
+                frag.appendChild(row);
+            }
+            tbody.appendChild(frag);
+
+            headers.forEach((th) => {
+                const active = th.dataset.sortKey === state.sortKey;
+                th.setAttribute('aria-sort', active ? (state.sortDir === 'asc' ? 'ascending' : 'descending') : 'none');
+            });
+            filterBtns.forEach((btn) => {
+                const active = btn.dataset.filter === state.filter;
+                btn.classList.toggle('is-active', active);
+                btn.setAttribute('aria-pressed', String(active));
+            });
+            if (sortSelect) {
+                const val = state.sortKey ? `${state.sortKey}:${state.sortDir}` : 'default';
+                if ([...sortSelect.options].some((o) => o.value === val)) {
+                    sortSelect.value = val;
+                } else {
+                    const fallback = [...sortSelect.options].find((o) => o.value.startsWith(`${state.sortKey}:`));
+                    sortSelect.value = fallback ? fallback.value : 'default';
+                }
+            }
+            if (countEl) {
+                countEl.textContent = state.filter === 'all'
+                    ? `${rows.length} ${rows.length === 1 ? 'firm' : 'firms'}`
+                    : `Showing ${visible} of ${rows.length} firms`;
+            }
+            if (resetBtn) resetBtn.hidden = state.filter === 'all' && !state.sortKey;
+        };
+
+        headers.forEach((th) => {
+            const btn = th.querySelector('.sort-btn');
+            if (!btn) return;
+            btn.addEventListener('click', () => {
+                const key = th.dataset.sortKey;
+                const defDir = th.dataset.defaultDir ?? 'asc';
+                if (state.sortKey !== key) {
+                    state.sortKey = key;
+                    state.sortDir = defDir;
+                } else if (state.sortDir === defDir) {
+                    state.sortDir = defDir === 'asc' ? 'desc' : 'asc';
+                } else {
+                    state.sortKey = null;
+                    state.sortDir = null;
+                }
+                apply();
+                analytics.track('Table Sorted', { section, column: state.sortKey ?? 'default', direction: state.sortDir ?? 'default' });
+            });
+        });
+
+        filterBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const next = btn.dataset.filter;
+                state.filter = state.filter === next && next !== 'all' ? 'all' : next;
+                apply();
+                const visible = rows.filter((r) => !r.hidden).length;
+                analytics.track('Table Filtered', { section, filter: state.filter, 'visible count': visible });
+            });
+        });
+
+        sortSelect?.addEventListener('change', () => {
+            if (sortSelect.value === 'default') {
+                state.sortKey = null;
+                state.sortDir = null;
+            } else {
+                const [key, dir] = sortSelect.value.split(':');
+                state.sortKey = key;
+                state.sortDir = dir;
+            }
+            apply();
+            analytics.track('Table Sorted', { section, column: state.sortKey ?? 'default', direction: state.sortDir ?? 'default' });
+        });
+
+        resetBtn?.addEventListener('click', () => {
+            state.filter = 'all';
+            state.sortKey = null;
+            state.sortDir = null;
+            apply();
+        });
+    });
+};
+
 document.addEventListener('DOMContentLoaded', () => {
     try {
         setupObservers();
         setupMobileNav();
         setupFaq();
         setupEventDelegation();
+        setupFirmTables();
         setupCompareExtras();
         loadVantaReserve();
         setupBlogFilters();

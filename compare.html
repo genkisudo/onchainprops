@@ -588,8 +588,33 @@
         .ca-firm-link { color: var(--text-primary); text-decoration: none; }
         .ca-firm-link:hover { color: var(--accent); }
         .ca-firm-link--out { color: var(--accent); }
-        .ca-firm-offer { color: var(--text-secondary); font-weight: 500; }
+        .ca-firm-offer { color: var(--text-secondary); font-weight: 500; display: inline-flex; align-items: center; gap: 0.35rem; flex-wrap: wrap; }
         .ca-firm-offer strong { color: var(--accent); }
+        .copy-code-inline {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.15rem 0.5rem;
+            background: var(--accent-soft);
+            border: 1px dashed var(--accent-line);
+            border-radius: 6px;
+            color: var(--accent);
+            font: inherit;
+            font-size: 0.85em;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .copy-code-inline:hover { border-style: solid; }
+        .copy-code-inline .copy-code-label {
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+        }
+        .copy-code-inline.is-copied { border-style: solid; background: var(--accent); color: var(--accent-ink); }
+        .copy-code-inline.is-copied strong,
+        .copy-code-inline.is-copied .copy-code-label { color: var(--accent-ink); }
 
         /* ── CTA card ────────────────────────────── */
         .ca-cta-card {
@@ -701,6 +726,7 @@
             <nav aria-label="Main navigation">
                 <ul class="nav-links">
                     <li><a href="./#firms">Prop Firms</a></li>
+                    <li><a href="discount-codes">Discounts</a></li>
                     <li><a href="blog.html">Blog</a></li>
                     <li><a href="./#resources">Resources</a></li>
                     <li><a href="./#faq">FAQ</a></li>
@@ -717,6 +743,7 @@
     <nav class="mobile-nav" id="mobile-nav" aria-hidden="true">
         <ul>
             <li><a href="./#firms">Prop Firms</a></li>
+            <li><a href="discount-codes">Discounts</a></li>
             <li><a href="blog.html">Blog</a></li>
             <li><a href="./#resources">Resources</a></li>
             <li><a href="./#faq">FAQ</a></li>
@@ -1093,8 +1120,8 @@
                                     <!-- GEN:BEGIN compare-cta-funding-predicts -->
                                     <div class="ca-firm-actions">
                                         <a href="firms/funding-predicts" class="ca-firm-link">Read the Funding Predicts review →</a>
-                                        <a href="https://fundingpredicts.com/purchase?ref=ONCHAINPROPS" class="ca-firm-link ca-firm-link--out" target="_blank" rel="sponsored noopener noreferrer" data-firm="Funding Predicts" data-placement="compare_card">Visit Funding Predicts ↗</a>
-                                        <span class="ca-firm-offer">20% off with code <strong>ONCHAINPROPS</strong></span>
+                                        <a href="https://fundingpredicts.com/purchase?ref=ONCHAINPROPS" class="ca-firm-link ca-firm-link--out" target="_blank" rel="sponsored noopener noreferrer" data-firm="Funding Predicts" data-placement="compare_card" data-copy-code="ONCHAINPROPS">Visit Funding Predicts ↗</a>
+                                        <span class="ca-firm-offer">20% off with code <button type="button" class="copy-code-inline" data-copy-code="ONCHAINPROPS" data-firm="Funding Predicts" data-placement="compare_card" aria-label="Copy discount code ONCHAINPROPS"><strong>ONCHAINPROPS</strong><span class="copy-code-label">Copy</span></button></span>
                                     </div>
                                     <!-- GEN:END compare-cta-funding-predicts -->
                                 </div>
@@ -1157,8 +1184,8 @@
                                     <!-- GEN:BEGIN compare-cta-sizeprop -->
                                     <div class="ca-firm-actions">
                                         <a href="firms/sizeprop" class="ca-firm-link">Read the SizeProp review →</a>
-                                        <a href="https://sizeprop.com/referral?ref=ONCHAINPROPS" class="ca-firm-link ca-firm-link--out" target="_blank" rel="sponsored noopener noreferrer" data-firm="SizeProp" data-placement="compare_card">Visit SizeProp ↗</a>
-                                        <span class="ca-firm-offer">10% off with code <strong>ONCHAINPROPS</strong></span>
+                                        <a href="https://sizeprop.com/referral?ref=ONCHAINPROPS" class="ca-firm-link ca-firm-link--out" target="_blank" rel="sponsored noopener noreferrer" data-firm="SizeProp" data-placement="compare_card" data-copy-code="ONCHAINPROPS">Visit SizeProp ↗</a>
+                                        <span class="ca-firm-offer">10% off with code <button type="button" class="copy-code-inline" data-copy-code="ONCHAINPROPS" data-firm="SizeProp" data-placement="compare_card" aria-label="Copy discount code ONCHAINPROPS"><strong>ONCHAINPROPS</strong><span class="copy-code-label">Copy</span></button></span>
                                     </div>
                                     <!-- GEN:END compare-cta-sizeprop -->
                                 </div>
@@ -1179,8 +1206,8 @@
                                     <!-- GEN:BEGIN compare-cta-hyrotrader -->
                                     <div class="ca-firm-actions">
                                         <a href="firms/hyrotrader" class="ca-firm-link">Read the HyroTrader review →</a>
-                                        <a href="https://www.hyrotrader.com/" class="ca-firm-link ca-firm-link--out" target="_blank" rel="noopener noreferrer" data-firm="HyroTrader" data-placement="compare_card">Visit HyroTrader ↗</a>
-                                        <span class="ca-firm-offer">5% off with code <strong>DED5IJB</strong></span>
+                                        <a href="https://www.hyrotrader.com/" class="ca-firm-link ca-firm-link--out" target="_blank" rel="noopener noreferrer" data-firm="HyroTrader" data-placement="compare_card" data-copy-code="DED5IJB">Visit HyroTrader ↗</a>
+                                        <span class="ca-firm-offer">5% off with code <button type="button" class="copy-code-inline" data-copy-code="DED5IJB" data-firm="HyroTrader" data-placement="compare_card" aria-label="Copy discount code DED5IJB"><strong>DED5IJB</strong><span class="copy-code-label">Copy</span></button></span>
                                     </div>
                                     <!-- GEN:END compare-cta-hyrotrader -->
                                 </div>
