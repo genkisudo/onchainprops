@@ -55,7 +55,14 @@ const { lastUpdated, propFirms: allPropFirms, predictionMarketFirms, cryptoPropF
 // `hidden: true` keeps a firm's data and detail page but drops it from the table, schema, FAQ and llms.txt
 const propFirms = allPropFirms.filter((f) => !f.hidden);
 // Onchain payout stats fetched by payouts.js (optional: the build works without it)
-const payouts = fs.existsSync(path.join(ROOT, 'payouts.json')) ? JSON.parse(read('payouts.json')) : null;
+// (old array-per-firm files from before the incremental indexer are ignored until the next run)
+const payouts = (() => {
+    if (!fs.existsSync(path.join(ROOT, 'payouts.json'))) return null;
+    const data = JSON.parse(read('payouts.json'));
+    return Object.values(data.firms ?? {}).some(Array.isArray) ? null : data;
+})();
+// Chain registry for payout wallets: explorer names and URL patterns (also read by payouts.js)
+const chains = JSON.parse(read('chains.json'));
 // Vanta buyback stats fetched by buyback.js (optional: the section is hidden without it)
 const { isValidBuyback } = require('./buyback');
 const loadBuyback = () => {
@@ -1226,8 +1233,8 @@ const firmStats = (f) => [
 const firmStatsBlock = (f, { button = false } = {}) => {
     const items = firmStats(f).map(([k, v]) =>
         `    <span class="firm-meta-item">${k}: <strong>${escHtml(v)}</strong></span>`).join('\n');
-    const chainId = payouts?.firms?.[f.name]?.[0]?.chainId;
-    const source = chainId ? `\n<p class="firm-verified">Data from ${EXPLORER_NAMES[chainId] ?? 'Etherscan'}</p>` : '';
+    const chain = firmPayoutWallets(f)[0]?.chain;
+    const source = chain ? `\n<p class="firm-verified">Data from ${chains[chain]?.explorerName ?? 'Etherscan'}</p>` : '';
     return `<div class="firm-meta">\n${items}\n</div>${source}${firmPayoutsBlock(f)}${firmCtaBlock(f, { button })}`;
 };
 
@@ -1304,25 +1311,29 @@ ${rows}
 </div>`;
 };
 
-const EXPLORERS = { 1: 'https://etherscan.io', 42161: 'https://arbiscan.io', 8453: 'https://basescan.org' };
-const EXPLORER_NAMES = { 1: 'Etherscan', 42161: 'Arbiscan', 8453: 'Basescan' };
 const fmtUsd = (n) => n >= 1e6 ? `$${(n / 1e6).toFixed(2)}M` : n >= 1e4 ? `$${Math.round(n / 1e3)}K` : `$${Math.round(n).toLocaleString('en-US')}`;
 const shortAddr = (a) => `${a.slice(0, 6)}…${a.slice(-4)}`;
+const chainUrl = (chain, kind, value) => (chains[chain]?.[kind] ?? '').replace(/\{(address|hash)\}/, value);
+
+/** Payout-role wallets with figures in payouts.json for a firm. */
+const firmPayoutWallets = (f) => (payouts?.firms?.[f.name]?.wallets ?? []).filter((w) => w.role === 'payout' && w.paidOut);
 
 /** "Onchain payouts, last 30 days" lines from payouts.json, one per payout wallet. */
 const firmPayoutsBlock = (f) => {
-    const stats = payouts?.firms?.[f.name];
-    if (!stats?.length) return '';
+    const wallets = firmPayoutWallets(f);
+    if (!wallets.length) return '';
     const updated = payouts.generatedAt.slice(0, 10);
     if (Date.now() - Date.parse(payouts.generatedAt) > 3 * 86400e3) {
         firmPageWarnings.push(`${f.name}: payouts.json is older than 3 days (${updated}) — run payouts.js`);
     }
-    const lines = stats.map((s) => {
-        const url = `${EXPLORERS[s.chainId] ?? 'https://etherscan.io'}/address/${s.address}#tokentxns`;
-        const largest = s.largestPayout
-            ? `, largest <a href="${EXPLORERS[s.chainId] ?? 'https://etherscan.io'}/tx/${s.largestPayout.hash}" target="_blank" rel="noopener noreferrer">${fmtUsd(s.largestPayout.amount)}</a>`
+    const lines = wallets.map((w) => {
+        const url = chainUrl(w.chain, 'addressUrl', w.address);
+        const largest = w.largestPayout30d
+            ? `, largest <a href="${chainUrl(w.chain, 'txUrl', w.largestPayout30d.hash)}" target="_blank" rel="noopener noreferrer">${fmtUsd(w.largestPayout30d.amount)}</a>`
             : '';
-        return `<p class="firm-payouts">Onchain payouts, last ${s.windowDays} days: <strong>${fmtUsd(s.paidOut)} ${escHtml(s.token)}</strong> to <strong>${s.uniqueRecipients.toLocaleString('en-US')} wallets</strong> in ${s.payoutCount.toLocaleString('en-US')} transfers (median ${fmtUsd(s.medianPayout)}${largest}) from <a href="${url}" target="_blank" rel="noopener noreferrer">${shortAddr(s.address)}</a> on ${escHtml(s.chain)}. Updated <time datetime="${updated}">${fmtDate(updated)}</time>.</p>`;
+        const tokens = (w.tokensPaid30d?.length ? w.tokensPaid30d : w.tokens).join('/');
+        const inferred = w.source === 'inferred' ? ' (sender inferred from payout transactions; the firm does not publish this address)' : '';
+        return `<p class="firm-payouts">Onchain payouts, last 30 days: <strong>${fmtUsd(w.paidOut['30d'])} ${escHtml(tokens)}</strong> to <strong>${w.uniqueRecipients['30d'].toLocaleString('en-US')} wallets</strong> in ${w.payoutCount['30d'].toLocaleString('en-US')} transfers (median ${fmtUsd(w.medianPayout30d)}${largest}) from <a href="${url}" target="_blank" rel="noopener noreferrer">${shortAddr(w.address)}</a> on ${escHtml(chains[w.chain]?.name ?? w.chain)}${inferred}. Updated <time datetime="${updated}">${fmtDate(updated)}</time>.</p>`;
     });
     return '\n' + lines.join('\n');
 };

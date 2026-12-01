@@ -1,0 +1,220 @@
+/**
+ * @file payouts.test.js
+ * Unit tests for the incremental payout indexer (payouts.js): provider
+ * normalisation from recorded-shape fixtures, spam/internal classification,
+ * windows, lifetime totals, incremental equivalence and failure isolation.
+ * No network. Run with `node --test`.
+ */
+'use strict';
+
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const {
+    classify, applyRows, walletSummary, firmTotals, ownedSets, emptyState, run, units, shortKey,
+    etherscanProvider, rpcProvider, heliusProvider
+} = require('./payouts');
+
+const DAY = 86400;
+const NOW = Date.parse('2026-12-01T12:00:00Z');
+const NOW_TS = NOW / 1000;
+const W = '0x0353f53bd55b8011bad3de1d939ff4d8335cbb1d';
+const HEDGE = '0x3b9e9c9f82eb1c321535fd2bc48d8db9e8e8c503';
+const TRADER_A = '0x1111111111111111111111111111111111111111';
+const TRADER_B = '0x2222222222222222222222222222222222222222';
+const FUNDER = '0x9999999999999999999999999999999999999999';
+
+const firm = {
+    name: 'Testfirm',
+    payoutWallets: [
+        { chain: 'ethereum', address: W, role: 'payout', tokens: ['USDC'] },
+        { chain: 'hyperliquid', address: HEDGE, role: 'internal', tokens: ['USDC'] }
+    ]
+};
+const sets = ownedSets(firm);
+let n = 0;
+const tx = (from, to, amount, ageDays, id = `0xh${++n}:0`) => ({ id, hash: id.split(':')[0], ts: NOW_TS - ageDays * DAY, from, to, amount, token: 'USDC' });
+
+test('units converts integer token amounts without float drift', () => {
+    assert.equal(units('13776680000', 6), 13776.68);
+    assert.equal(units('0x0', 6), 0);
+    assert.equal(units('0x', 6), 0);
+    assert.equal(units('0x' + (1234567n).toString(16), 6), 1.234567);
+});
+
+test('classify: payouts, internal moves, funding and spam', () => {
+    const lookalike = '0x3b9e' + 'f'.repeat(32) + 'c503';
+    assert.equal(shortKey(lookalike), shortKey(HEDGE));
+    assert.equal(classify(tx(W, TRADER_A, 100, 0), W, sets.owned, sets.ownedShort), 'payout');
+    assert.equal(classify(tx(W, HEDGE, 100, 0), W, sets.owned, sets.ownedShort), 'internalOut');
+    assert.equal(classify(tx(HEDGE, W, 100, 0), W, sets.owned, sets.ownedShort), 'internalIn');
+    assert.equal(classify(tx(FUNDER, W, 5000, 0), W, sets.owned, sets.ownedShort), 'fundIn');
+    assert.equal(classify(tx(W, TRADER_A, 0, 0), W, sets.owned, sets.ownedShort), 'spam', 'zero value');
+    assert.equal(classify(tx(W, lookalike, 5, 0), W, sets.owned, sets.ownedShort), 'spam', 'lookalike of a firm address');
+    assert.equal(classify(tx(FUNDER, W, 0.001, 0), W, sets.owned, sets.ownedShort), 'spam', 'inbound dust');
+    assert.equal(classify(tx(TRADER_A, TRADER_B, 5, 0), W, sets.owned, sets.ownedShort), null, 'unrelated');
+});
+
+test('windows, lifetime and recipients', () => {
+    const ws = emptyState('h');
+    applyRows(ws, [
+        tx(W, TRADER_A, 100, 0.5),       // 24h
+        tx(W, TRADER_B, 200, 3),         // 7d
+        tx(W, TRADER_A, 300, 20),        // 30d
+        tx(W, TRADER_B, 1000, 100),      // lifetime only (dropped from recent)
+        tx(W, HEDGE, 50000, 2),          // internal
+        tx(W, TRADER_A, 0, 1),           // spam
+        tx(FUNDER, W, 7000, 4)           // funding
+    ], W, sets, NOW_TS);
+    const s = walletSummary({ chain: 'ethereum', address: W, role: 'payout', tokens: ['USDC'] }, ws, NOW_TS);
+    assert.deepEqual(s.paidOut, { '24h': 100, '7d': 300, '30d': 600, lifetime: 1600 });
+    assert.deepEqual(s.payoutCount, { '30d': 3, lifetime: 4 });
+    assert.deepEqual(s.uniqueRecipients, { '30d': 2, lifetime: 2 });
+    assert.equal(s.medianPayout30d, 200);
+    assert.equal(s.largestPayout30d.amount, 300);
+    assert.equal(s.internalOut30d, 50000);
+    assert.equal(s.fundedIn30d, 7000);
+    assert.equal(s.spamDropped, 1);
+    assert.ok(ws.recent.every((r) => r.ts >= NOW_TS - 31 * DAY), 'recent is pruned');
+});
+
+test('two overlapping runs equal one run over the union', () => {
+    const rows = [tx(W, TRADER_A, 10, 5), tx(W, TRADER_B, 20, 4), tx(W, TRADER_A, 0, 3), tx(W, TRADER_B, 40, 2), tx(FUNDER, W, 99, 1)];
+    const once = applyRows(emptyState('h'), rows, W, sets, NOW_TS);
+    const twice = applyRows(applyRows(emptyState('h'), rows.slice(0, 4), W, sets, NOW_TS), rows.slice(1), W, sets, NOW_TS);
+    assert.deepEqual(twice, once);
+});
+
+test('reserve wallets report in/out, not payouts; firm totals cover payout wallets only', () => {
+    const reserve = { chain: 'ethereum', address: FUNDER, role: 'reserve', tokens: ['USDC'] };
+    const rs = applyRows(emptyState('r'), [tx(FUNDER, W, 500, 1), tx(TRADER_A, FUNDER, 900, 2)], FUNDER, sets, NOW_TS);
+    rs.balances = { USDC: 1000 };
+    const rsum = walletSummary(reserve, rs, NOW_TS);
+    assert.equal(rsum.paidOut, undefined);
+    assert.equal(rsum.out30d, 500);
+    assert.equal(rsum.in30d, 900);
+    const ps = applyRows(emptyState('p'), [tx(W, TRADER_A, 100, 1)], W, sets, NOW_TS);
+    ps.balances = { USDC: 50 };
+    const psum = walletSummary({ chain: 'ethereum', address: W, role: 'payout', tokens: ['USDC'] }, ps, NOW_TS);
+    const t = firmTotals([psum, rsum], [ps, rs], NOW_TS);
+    assert.equal(t.paidOut['30d'], 100);
+    assert.equal(t.uniqueRecipients['30d'], 1);
+    assert.equal(t.reserves, 1050);
+});
+
+// -----------------------------------------
+// Providers against fixture responses
+// -----------------------------------------
+
+const json = (body, status = 200) => ({ ok: status < 400, status, json: async () => body });
+
+test('etherscan provider: normalises tokentx, ignores fake-symbol tokens, reads head and balance', async () => {
+    const chain = { chainId: 1, marginBlocks: 300, tokens: { USDC: { address: '0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48', decimals: 6 } } };
+    const calls = [];
+    const fetchImpl = async (url) => {
+        const q = new URL(url).searchParams;
+        calls.push(Object.fromEntries(q));
+        if (q.get('action') === 'getblocknobytime') return json({ status: '1', message: 'OK', result: '21000000' });
+        if (q.get('action') === 'tokenbalance') return json({ status: '1', message: 'OK', result: '93822280000' });
+        return json({ status: '1', message: 'OK', result: [
+            { blockNumber: '20999990', timeStamp: String(NOW_TS - 60), hash: '0xaa', from: W, to: TRADER_A, value: '286890000', contractAddress: '0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48', logIndex: '5' },
+            { blockNumber: '20999991', timeStamp: String(NOW_TS - 30), hash: '0xbb', from: W, to: TRADER_B, value: '1000000', contractAddress: '0xdeadbeef00000000000000000000000000000000', logIndex: '1' }
+        ] });
+    };
+    const p = etherscanProvider(chain, { key: 'k', fetchImpl, delay: 0 });
+    const { rows, cursor } = await p.fetchNew({ address: W, tokens: ['USDC'] }, 20999000);
+    assert.equal(cursor, 21000000);
+    assert.equal(calls.find((c) => c.action === 'tokentx').startblock, String(20999000 - 300));
+    assert.deepEqual(rows, [{ id: `0xaa:5:${W}:${TRADER_A}:286890000`, hash: '0xaa', ts: NOW_TS - 60, from: W, to: TRADER_A, amount: 286.89, token: 'USDC' }]);
+    assert.deepEqual(await p.balances({ address: W, tokens: ['USDC'] }), { USDC: 93822.28 });
+});
+
+test('rpc provider: two log queries per window, block timestamps, exact ids', async () => {
+    const chain = { rpcUrls: ['https://rpc.test'], maxRange: 1000, marginBlocks: 100, tokens: { USDC: { address: '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913', decimals: 6 } } };
+    const pad = (a) => '0x' + a.slice(2).padStart(64, '0');
+    const logQueries = [];
+    const fetchImpl = async (_url, init) => {
+        const { method, params } = JSON.parse(init.body);
+        if (method === 'eth_blockNumber') return json({ result: '0x7d0' }); // 2000
+        if (method === 'eth_getBlockByNumber') return json({ result: { timestamp: '0x' + (NOW_TS - 100).toString(16) } });
+        if (method === 'eth_call') return json({ result: '0x' + (172140000n).toString(16) });
+        logQueries.push(params[0]);
+        const out = params[0].topics[1] !== null;
+        return json({ result: out && params[0].fromBlock === '0x5dc' ? [{
+            blockNumber: '0x600', transactionHash: '0xcc', logIndex: '0x3',
+            topics: ['0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef', pad(W), pad(TRADER_A)],
+            data: '0x' + (172140000n).toString(16)
+        }] : [] });
+    };
+    const p = rpcProvider(chain, { fetchImpl, delay: 0 });
+    await assert.rejects(p.fetchNew({ address: W, tokens: ['USDC'] }, null), /startBlock is required/);
+    const { rows, cursor } = await p.fetchNew({ address: W, tokens: ['USDC'], startBlock: 1500 }, null);
+    assert.equal(cursor, 2000);
+    assert.equal(logQueries.length, 2, 'one window (1500-2000) × from/to queries');
+    assert.deepEqual(rows, [{ id: '0xcc:3', hash: '0xcc', ts: NOW_TS - 100, from: W, to: TRADER_A, amount: 172.14, token: 'USDC' }]);
+    assert.deepEqual(await p.balances({ address: W, tokens: ['USDC'] }), { USDC: 172.14 });
+});
+
+test('helius provider: owner-level transfers of tracked mints, stops at the cursor margin', async () => {
+    const OWNER = 'Gry8B7fxWo6qce15A1ULPM7bC8YSkWghNDWQgYMNPCsS';
+    const USDT = 'Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB';
+    const chain = { marginSeconds: 3600, tokens: { USDT: { mint: USDT, decimals: 6 } } };
+    const pages = [
+        [
+            { signature: 's3', timestamp: NOW_TS - 60, tokenTransfers: [{ mint: USDT, fromUserAccount: OWNER, toUserAccount: 'TraderA', tokenAmount: 390 }, { mint: 'OtherMint', fromUserAccount: OWNER, toUserAccount: 'X', tokenAmount: 1 }] },
+            { signature: 's2', timestamp: NOW_TS - 120, transactionError: { x: 1 }, tokenTransfers: [{ mint: USDT, fromUserAccount: OWNER, toUserAccount: 'TraderB', tokenAmount: 5 }] }
+        ],
+        [{ signature: 's1', timestamp: NOW_TS - 10 * 3600, tokenTransfers: [{ mint: USDT, fromUserAccount: OWNER, toUserAccount: 'TraderC', tokenAmount: 7 }] }]
+    ];
+    let page = 0;
+    const fetchImpl = async (url) => {
+        if (url.includes('helius-rpc')) return json({ result: { value: [{ account: { data: { parsed: { info: { tokenAmount: { uiAmount: 883.971915 } } } } } }] } });
+        return json(pages[page++] ?? []);
+    };
+    const p = heliusProvider(chain, { key: 'k', fetchImpl, delay: 0 });
+    const { rows, cursor } = await p.fetchNew({ address: OWNER, tokens: ['USDT'] }, NOW_TS - 2 * 3600);
+    assert.equal(cursor, NOW_TS - 60);
+    assert.deepEqual(rows, [{ id: 's3:0', hash: 's3', ts: NOW_TS - 60, from: OWNER, to: 'TraderA', amount: 390, token: 'USDT' }]);
+    assert.equal(page, 2, 'second page read, stopped at the transfer older than cursor minus margin');
+    assert.deepEqual(await p.balances({ address: OWNER, tokens: ['USDT'] }), { USDT: 883.97 });
+});
+
+// -----------------------------------------
+// run(): failure isolation and config resets
+// -----------------------------------------
+
+test('run keeps a failed wallet\'s last good state, resets on config change', async () => {
+    const chains = { ethereum: { provider: 'etherscan' }, hyperliquid: { provider: 'none' } };
+    const firmsData = { propFirms: [firm] };
+    let fail = false;
+    const providers = {
+        etherscan: () => ({
+            fetchNew: async (w, cursor) => {
+                if (fail) throw new Error('boom');
+                return { rows: cursor == null ? [tx(W, TRADER_A, 100, 1, '0xr1:0')] : [tx(W, TRADER_B, 50, 0.1, '0xr2:0')], cursor: (cursor ?? 0) + 10 };
+            },
+            balances: async () => ({ USDC: 5 })
+        })
+    };
+    const first = await run({ firmsData, chains, state: { wallets: {} }, providers, now: NOW });
+    assert.equal(first.failures, 0);
+    assert.equal(first.output.firms.Testfirm.totals.paidOut['30d'], 100);
+    assert.equal(Object.keys(first.state.wallets).length, 1, 'internal wallets are never fetched');
+
+    fail = true;
+    const failed = await run({ firmsData, chains, state: first.state, providers, now: NOW + 3600e3 });
+    assert.equal(failed.failures, 1);
+    const key = Object.keys(failed.state.wallets)[0];
+    assert.equal(failed.state.wallets[key].error, 'boom');
+    assert.equal(failed.state.wallets[key].cursor, 10);
+    assert.equal(failed.output.firms.Testfirm.wallets[0].paidOut.lifetime, 100);
+
+    fail = false;
+    const second = await run({ firmsData, chains, state: failed.state, providers, now: NOW + 7200e3 });
+    assert.equal(second.output.firms.Testfirm.wallets[0].paidOut.lifetime, 150);
+    assert.equal(second.output.firms.Testfirm.wallets[0].error, null);
+
+    const changed = { propFirms: [{ ...firm, payoutWallets: [...firm.payoutWallets, { chain: 'ethereum', address: TRADER_B, role: 'internal', tokens: ['USDC'] }] }] };
+    const reset = await run({ firmsData: changed, chains, state: second.state, providers, now: NOW + 7200e3 });
+    const w = reset.output.firms.Testfirm.wallets[0];
+    assert.equal(w.paidOut.lifetime, 100, 'state reset and re-backfilled');
+});
