@@ -67,6 +67,8 @@ const EXPLORERS = { 1: 'https://etherscan.io', 42161: 'https://arbiscan.io', 845
 const EXPLORER_NAMES = { 1: 'Etherscan', 42161: 'Arbiscan', 8453: 'Basescan' };
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const PAYOUT_FREQUENCY = { instant: 'Instant', 'on-demand': 'On demand', daily: 'Daily', weekly: 'Weekly', biweekly: 'Every 2 weeks', monthly: 'Monthly', milestone: 'At each level', 'one-time': 'One-time on pass', unknown: 'TBC' };
+const PAYOUT_FREQUENCY_RANK = { instant: 1, 'on-demand': 2, daily: 3, weekly: 4, biweekly: 5, monthly: 6, milestone: 7, 'one-time': 8, unknown: 99 };
+const TOKEN_RANK = { yes: 1, planned: 2, no: 3 };
 
 // Helpers
 const [year, monthIdx] = lastUpdated.split('-').map(Number);
@@ -77,11 +79,28 @@ const parseSplit = (s) => {
     return nums.length ? { max: Math.max(...nums), upTo: /up to/i.test(s) || nums.length > 1 } : null;
 };
 const parseMoney = (s) => {
-    const m = /\$([\d,.]+)\s*([kKmM]?)/.exec(s);
+    const m = /\$([\d,.]+)\s*([kKmM]?)/.exec(s ?? '');
     if (!m) return null;
     const n = Number(m[1].replace(/,/g, ''));
     return Number.isNaN(n) ? null : n * ({ k: 1e3, m: 1e6 }[m[2].toLowerCase()] ?? 1);
 };
+const parsePctRange = (s) => {
+    const raw = String(s ?? '');
+    const nums = [...raw.matchAll(/([\d.]+)\s*(?=%|(?:\s*(?:[-–]|or)\s*[\d.]+\s*%))/gi)].map((m) => Number(m[1]));
+    return nums.filter((n) => Number.isFinite(n));
+};
+const parseProfitTargetSort = (s) => {
+    if (/\bnone\b/i.test(s ?? '')) return 0;
+    const nums = parsePctRange(s);
+    return nums.length ? Math.min(...nums) : null;
+};
+const parseDrawdownSort = (s) => {
+    if (/^(n\/a|none)$/i.test(String(s ?? '').trim())) return 100;
+    const nums = parsePctRange(s);
+    return nums.length ? Math.max(...nums) : null;
+};
+const parsePrice100k = (s) => (/^(no\b|coming soon|tbc|n\/a)/i.test(String(s ?? '').trim()) ? null : parseMoney(s));
+const parseTokenSort = (s) => TOKEN_RANK[String(s ?? '').trim().toLowerCase()] ?? null;
 const fmtMoney = (n) => '$' + n.toLocaleString('en-US');
 const fmtUsd = (n) => n >= 1e6 ? `$${(n / 1e6).toFixed(2)}M` : n >= 1e4 ? `$${Math.round(n / 1e3)}K` : `$${Math.round(n).toLocaleString('en-US')}`;
 const fmtUsdExact = (n) => Number(n).toLocaleString('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: Number(n) >= 100 ? 0 : 2, maximumFractionDigits: Number(n) >= 100 ? 0 : 2 });
@@ -314,6 +333,92 @@ const firmChips = (f) => {
     ).join('');
 };
 
+const TABLE_FILTERS = [
+    { key: 'verified', label: 'Verified payouts', match: (f) => f.payoutsVerified === 'Yes' },
+    { key: 'instant', label: 'Instant payout', match: (f) => f.payoutFrequency === 'instant' },
+    { key: 'rules-onchain', label: 'Rules onchain', match: (f) => f.rulesOnchain === 'Yes' },
+    { key: 'hyperliquid', label: 'Hyperliquid', match: (f) => /hyperliquid/i.test(f.chain ?? '') },
+    { key: 'has-100k', label: 'Has $100k', match: (f) => parsePrice100k(f.price100k) !== null },
+    { key: 'discount', label: 'Discounts', match: (f) => Boolean(f.discount) }
+];
+
+const firmSortDataAttrs = (f, { showProfitTarget = false } = {}) => {
+    const split = parseSplit(f.split);
+    const maxAcc = parseMoney(f.maxAccount);
+    const attrs = [
+        ['data-sort-name', f.name.toLowerCase()],
+        ['data-sort-split', split ? String(split.max) : ''],
+        ['data-sort-account', maxAcc !== null ? String(maxAcc) : '']
+    ];
+    if (showProfitTarget) {
+        const price = parsePrice100k(f.price100k);
+        const payout = PAYOUT_FREQUENCY_RANK[f.payoutFrequency];
+        const target = parseProfitTargetSort(f.profitTarget);
+        const dailyDd = parseDrawdownSort(f.dailyDrawdown);
+        const maxDd = parseDrawdownSort(f.maxDrawdown);
+        attrs.push(
+            ['data-sort-price', price !== null ? String(price) : ''],
+            ['data-sort-payout', payout != null ? String(payout) : ''],
+            ['data-sort-target', target !== null ? String(target) : ''],
+            ['data-sort-daily-dd', dailyDd !== null ? String(dailyDd) : ''],
+            ['data-sort-max-dd', maxDd !== null ? String(maxDd) : '']
+        );
+    } else {
+        const token = parseTokenSort(f.token);
+        attrs.push(['data-sort-token', token !== null ? String(token) : '']);
+    }
+    const filters = TABLE_FILTERS.filter((flt) => flt.match(f)).map((flt) => flt.key);
+    if (filters.length) attrs.push(['data-filters', filters.join(' ')]);
+    return attrs.map(([k, v]) => `${k}="${escAttr(v)}"`).join(' ');
+};
+
+const tableControls = (tableId, firms, { showProfitTarget = false } = {}) => {
+    const allowed = showProfitTarget
+        ? TABLE_FILTERS
+        : TABLE_FILTERS.filter((flt) => flt.key === 'discount' || flt.key === 'verified');
+    const pills = allowed
+        .map((flt) => ({ ...flt, count: firms.filter(flt.match).length }))
+        .filter((flt) => flt.count > 0 && flt.count < firms.length);
+    const filterHtml = pills.length
+        ? `<div class="table-filters" role="group" aria-label="Filter firms">\n`
+            + `    <button type="button" class="table-filter is-active" data-filter="all" aria-pressed="true">All <span class="table-filter-count">${firms.length}</span></button>\n`
+            + pills.map((p) => `    <button type="button" class="table-filter" data-filter="${p.key}" aria-pressed="false">${escHtml(p.label)} <span class="table-filter-count">${p.count}</span></button>`).join('\n')
+            + `\n</div>`
+        : '';
+    const sortOptions = showProfitTarget
+        ? [
+            ['default', 'Default order'],
+            ['price:asc', '$100k Price: Low to high'],
+            ['split:desc', 'Profit Split: High to low'],
+            ['account:desc', 'Max Account: High to low'],
+            ['payout:asc', 'Payout Frequency: Fastest'],
+            ['target:asc', 'Profit Target: Lowest'],
+            ['daily-dd:desc', 'Daily Drawdown: Widest'],
+            ['max-dd:desc', 'Max Drawdown: Widest'],
+            ['name:asc', 'Firm Name: A to Z']
+        ]
+        : [
+            ['default', 'Default order'],
+            ['split:desc', 'Profit Split: High to low'],
+            ['account:desc', 'Max Account: High to low'],
+            ['token:asc', 'Token: Yes first'],
+            ['name:asc', 'Firm Name: A to Z']
+        ];
+    const selectId = `sort-${tableId}`;
+    return `<div class="table-toolbar" data-controls-for="${tableId}">
+${filterHtml ? filterHtml.replace(/^/gm, '    ') + '\n' : ''}    <div class="table-toolbar-meta">
+        <span class="table-count" aria-live="polite">${firms.length} ${firms.length === 1 ? 'firm' : 'firms'}</span>
+        <button type="button" class="table-reset-btn" hidden>Reset</button>
+        <label class="table-sort-select-wrap" for="${selectId}">
+            <span class="table-sort-label">Sort</span>
+            <select id="${selectId}" class="table-sort-select" aria-label="Sort firms">
+${sortOptions.map(([val, label]) => `                <option value="${val}">${escHtml(label)}</option>`).join('\n')}
+            </select>
+        </label>
+    </div>
+</div>`;
+};
+
 const firmTableRows = (firms, { showProfitTarget = false } = {}) => firms.map((f, i) => {
     const url = `firms/${firmSlug(f)}`;
     const freqLabel = PAYOUT_FREQUENCY[f.payoutFrequency] ?? 'TBC';
@@ -325,12 +430,13 @@ const firmTableRows = (firms, { showProfitTarget = false } = {}) => firms.map((f
     <td data-label="Daily Drawdown">${escHtml(f.dailyDrawdown ?? 'TBC')}</td>
     <td data-label="Max Drawdown">${escHtml(f.maxDrawdown ?? 'TBC')}</td>`
         : `    <td class="val-highlight" data-label="Token">${escHtml(f.token)}</td>`;
-    return `<tr data-firm-name="${escAttr(f.name)}" data-firm-rank="${i + 1}" data-firm-url="${url}">
+    const visitBtn = ctaLink(f, 'table_cta', 'btn firm-visit-btn', 'Visit ↗');
+    return `<tr data-firm-name="${escAttr(f.name)}" data-firm-rank="${i + 1}" data-firm-url="${url}" ${firmSortDataAttrs(f, { showProfitTarget })}>
     <td><a href="${url}" class="firm-name firm-name-link">${escHtml(f.name)}</a>${firmChips(f)}<div class="firm-sub">${escHtml(f.chain)}</div></td>
     <td class="val-highlight" data-label="Profit Split">${escHtml(f.split)}</td>
     <td class="val-highlight" data-label="Max Account">${escHtml(f.maxAccount)}</td>
 ${middle}
-    <td data-label="Firm"><div style="display: flex; gap: 0.75rem; align-items: center;"><a href="${url}" class="btn btn-secondary firm-view-btn" aria-label="View ${escAttr(f.name)} details">View →</a></div></td>
+    <td data-label="Firm"><div class="firm-row-actions"><a href="${url}" class="btn btn-secondary firm-view-btn" aria-label="View ${escAttr(f.name)} review">Review</a>${visitBtn}</div></td>
 </tr>`;
 }).join('\n');
 
@@ -412,10 +518,18 @@ const indexSchemas = () => ({
 });
 
 // Outbound CTAs, discounts, newsletter
-const offerHtml = (f) => f.discountCode ? `${escHtml(f.discount)} with code <strong>${escHtml(f.discountCode)}</strong>` : `${escHtml(f.discount)} through our link`;
-const offerText = (f) => stripTags(offerHtml(f));
-const ctaLink = (f, placement, cls = 'btn btn-primary') =>
-    `<a href="${escAttr(f.website)}" class="${cls}" target="_blank" rel="${relFor(f, f.website)}" data-firm="${escAttr(f.name)}" data-placement="${placement}">Visit ${escHtml(f.name)} ↗</a>`;
+const copyCodeBtn = (f, placement, { inline = false } = {}) => inline
+    ? `<button type="button" class="copy-code-inline" data-copy-code="${escAttr(f.discountCode)}" data-firm="${escAttr(f.name)}" data-placement="${escAttr(placement)}" aria-label="Copy discount code ${escAttr(f.discountCode)}"><strong>${escHtml(f.discountCode)}</strong><span class="copy-code-label">Copy</span></button>`
+    : `<button type="button" class="copy-code-btn" data-copy-code="${escAttr(f.discountCode)}" data-firm="${escAttr(f.name)}" data-placement="${escAttr(placement)}" aria-label="Copy discount code ${escAttr(f.discountCode)}"><code class="discount-code">${escHtml(f.discountCode)}</code><span class="copy-code-label">Copy</span></button>`;
+const offerHtml = (f, placement = 'firm_offer') => f.discountCode
+    ? `${escHtml(f.discount)} with code ${copyCodeBtn(f, placement, { inline: true })}`
+    : `${escHtml(f.discount)} through our link`;
+const offerText = (f) => (f.discountCode ? `${f.discount} with code ${f.discountCode}` : `${f.discount} through our link`);
+const ctaLink = (f, placement, cls = 'btn btn-primary', label = `Visit ${f.name} ↗`) => {
+    const copyAttr = f.discountCode ? ` data-copy-code="${escAttr(f.discountCode)}"` : '';
+    const aria = label === 'Visit ↗' ? ` aria-label="Visit ${escAttr(f.name)}"` : '';
+    return `<a href="${escAttr(f.website)}" class="${cls}" target="_blank" rel="${relFor(f, f.website)}" data-firm="${escAttr(f.name)}" data-placement="${placement}"${copyAttr}${aria}>${escHtml(label)}</a>`;
+};
 const discountFirms = () => visibleFirms.filter((f) => f.discount);
 
 const newsletterForm = (placement) => `<newsletter-signup class="newsletter" data-placement="${placement}">
@@ -632,13 +746,13 @@ ${ld}
     <header class="navbar">
         <div class="container nav-content">
             <div class="logo"><a href="../" style="color: inherit; text-decoration: none;"><span class="accent-text">Onchain</span>Props</a></div>
-            <nav><ul class="nav-links"><li><a href="../#firms">Prop Firms</a></li><li><a href="../blog.html" aria-current="page">Blog</a></li><li><a href="../resources.html">Resources</a></li><li><a href="../#faq">FAQ</a></li></ul></nav>
+            <nav><ul class="nav-links"><li><a href="../#firms">Prop Firms</a></li><li><a href="../discount-codes">Discounts</a></li><li><a href="../blog.html" aria-current="page">Blog</a></li><li><a href="../resources.html">Resources</a></li><li><a href="../#faq">FAQ</a></li></ul></nav>
             <a href="../compare.html" class="btn btn-primary btn-nav" aria-label="Compare Firms">Compare Firms</a>
             <button class="hamburger" id="hamburger-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
         </div>
     </header>
     <nav class="mobile-nav" id="mobile-nav" aria-hidden="true">
-        <ul><li><a href="../#firms">Prop Firms</a></li><li><a href="../blog.html">Blog</a></li><li><a href="../resources.html">Resources</a></li><li><a href="../#faq">FAQ</a></li></ul>
+        <ul><li><a href="../#firms">Prop Firms</a></li><li><a href="../discount-codes">Discounts</a></li><li><a href="../blog.html">Blog</a></li><li><a href="../resources.html">Resources</a></li><li><a href="../#faq">FAQ</a></li></ul>
         <a href="../compare.html" class="mobile-nav-cta">Compare Firms →</a>
     </nav>
     <main>
@@ -833,7 +947,7 @@ const compareCtaBlock = (f) => {
     const links = [
         review && `<a href="${review}" class="ca-firm-link">Read the ${escHtml(f.name)} review →</a>`,
         ctaLink(f, 'compare_card', 'ca-firm-link ca-firm-link--out'),
-        f.discount && `<span class="ca-firm-offer">${offerHtml(f)}</span>`
+        f.discount && `<span class="ca-firm-offer">${offerHtml(f, 'compare_card')}</span>`
     ].filter(Boolean);
     return `<div class="ca-firm-actions">\n    ${links.join('\n    ')}\n</div>`;
 };
@@ -844,13 +958,14 @@ const discountCodesBlock = () => {
     const rows = firms.map((f) => {
         const review = detailPath(f);
         const name = review ? `<a href="${review}">${escHtml(f.name)}</a>` : escHtml(f.name);
-        const code = f.discountCode ? `<code class="discount-code">${escHtml(f.discountCode)}</code>` : 'Applied through our link';
+        const code = f.discountCode ? copyCodeBtn(f, 'discount_page') : 'Applied through our link';
+        const visitLabel = f.discountCode ? 'Copy & Visit ↗' : `Visit ${f.name} ↗`;
         return `        <tr>
             <td class="firm-name">${name}</td>
             <td class="val-highlight" data-label="Discount">${escHtml(f.discount)}</td>
             <td data-label="Code">${code}</td>
             <td data-label="Last checked">${f.lastVerified ? `<time datetime="${f.lastVerified}">${fmtDate(f.lastVerified)}</time>` : '—'}</td>
-            <td data-label="Firm">${ctaLink(f, 'discount_page', 'btn btn-secondary')}</td>
+            <td data-label="Firm">${ctaLink(f, 'discount_page', 'btn btn-primary firm-visit-btn', visitLabel)}</td>
         </tr>`;
     }).join('\n');
     return `<div class="table-container">\n<table class="prop-table" aria-label="Prop firm discount codes">\n    <thead><tr><th scope="col">Firm</th><th scope="col">Discount</th><th scope="col">Code</th><th scope="col">Last checked</th><th scope="col"><span class="visually-hidden">Link</span></th></tr></thead>\n    <tbody>\n${rows}\n    </tbody>\n</table>\n</div>`;
@@ -1134,8 +1249,11 @@ html = inject(html, 'og-description', `<meta property="og:description"\n    cont
 html = inject(html, 'twitter-description', `<meta name="twitter:description"\n    content="${escAttr(DIRECTORY_DESCRIPTION)}">`);
 for (const [k, obj] of Object.entries(indexSchemas())) html = inject(html, k, ldScript(obj));
 html = inject(html, 'update-badge', `<div class="update-badge">updated in ${monthYear}</div>`);
+html = inject(html, 'table-controls-firms', tableControls('firm-table', propFirms, { showProfitTarget: true }));
 html = inject(html, 'table-firms', firmTableRows(propFirms, { showProfitTarget: true }));
+html = inject(html, 'table-controls-prediction', tableControls('prediction-markets-table', predictionMarketFirms));
 html = inject(html, 'table-prediction', firmTableRows(predictionMarketFirms));
+html = inject(html, 'table-controls-crypto', tableControls('crypto-prop-firms-table', cryptoPropFirms));
 html = inject(html, 'table-crypto', firmTableRows(cryptoPropFirms));
 html = inject(html, 'faq-list', faqAccordions());
 html = inject(html, 'newsletter', newsletterForm('home'));

@@ -484,3 +484,33 @@ test('llms.txt has the payout frequency column and one source per visible firm',
     }
     assert.deepEqual(problems, []);
 });
+
+test('all three firm tables have sorting controls, valid sort attributes, and Visit CTAs', () => {
+    const index = readTmp('index.html');
+    for (const tableId of ['firm-table', 'prediction-markets-table', 'crypto-prop-firms-table']) {
+        assert.ok(index.includes(`id="${tableId}"`), `missing table ${tableId}`);
+        assert.ok(index.includes(`data-controls-for="${tableId}"`), `missing toolbar for ${tableId}`);
+        assert.ok(index.includes(`id="sort-${tableId}"`), `missing mobile sort select for ${tableId}`);
+    }
+    // "No $100k" / "Coming soon" must emit empty data-sort-price so they always sort last.
+    const o2Row = /<tr[^>]*data-firm-name="o2 Turbo"[^>]*>/.exec(index)?.[0];
+    assert.ok(o2Row, 'missing o2 Turbo row');
+    assert.ok(o2Row.includes('data-sort-price=""'), `o2 Turbo should have empty data-sort-price, got: ${o2Row}`);
+    assert.equal(o2Row.includes('has-100k'), false, 'o2 Turbo must not match has-100k filter');
+
+    // Every visible firm row has a direct Visit CTA with data-placement="table_cta".
+    for (const f of visibleFirms()) {
+        const expected = `data-firm="${f.name}" data-placement="table_cta"`;
+        assert.ok(index.includes(expected), `${f.name}: missing direct table_cta button`);
+    }
+});
+
+test('discount codes render click-to-copy buttons without leaking Copy into llms.txt', () => {
+    const discounts = readTmp('discount-codes.html');
+    const llms = readTmp('llms.txt');
+    for (const f of visibleFirms().filter((x) => x.discountCode)) {
+        assert.ok(discounts.includes(`data-copy-code="${f.discountCode}"`), `${f.name}: missing copy button on discount-codes.html`);
+        assert.ok(llms.includes(`${f.discount} with code ${f.discountCode}`), `${f.name}: llms.txt missing clean discount text`);
+        assert.equal(llms.includes(`${f.discountCode}Copy`), false, `${f.name}: Copy label leaked into llms.txt`);
+    }
+});
