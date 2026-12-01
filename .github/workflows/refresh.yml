@@ -1,0 +1,68 @@
+# Daily refresh: fetch external stats (balance, buyback, hypernova, payouts, propr, vault),
+# rebuild derived HTML, and commit once if anything changed.
+# Triggers are schedule + manual only (never pull_request) so fork PRs cannot access secrets.
+name: Daily data refresh
+
+on:
+  schedule:
+    - cron: '30 6 * * *'  # Daily at 06:30 UTC (after the UTC day has closed)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45  # a payout wallet's first backfill can take ~20 min
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Fetch Taostats reserve balance
+        continue-on-error: true
+        env:
+          TAOSTATS_API_KEY: ${{ secrets.TAOSTATS_API_KEY }}
+        run: node balance.js
+
+      - name: Fetch public firm stats
+        run: |
+          for s in buyback.js hypernova.js propr.js vault.js; do
+            node "$s" || echo "::warning::$s failed; keeping existing snapshot"
+          done
+
+      # After hypernova.js / propr.js: payouts.js cross-checks against their files.
+      - name: Index payout wallets (Etherscan, Base RPC, Helius)
+        continue-on-error: true
+        env:
+          ETHERSCAN_API_KEY: ${{ secrets.ETHERSCAN_API_KEY }}
+          HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
+        run: node payouts.js
+
+      - name: Rebuild and commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          FEEDS="balance.json payouts.json payouts-state.json buyback.json hypernova.json propr.json vault.json"
+          CHANGED=$(git diff --name-only -- $FEEDS)
+          if [ -z "$CHANGED" ]; then echo "No feeds changed."; exit 0; fi
+          for f in $CHANGED; do cp "$f" "$RUNNER_TEMP/$f"; done
+          for i in 1 2 3; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            for f in $CHANGED; do cp "$RUNNER_TEMP/$f" "$f"; done
+            node build.js
+            key=$(tr -d '[:space:]' < _indexnow/key.txt)
+            git add $CHANGED index.html compare.html discount-codes.html script.js llms.txt llms-full.txt sitemap.xml feed.xml firms blog.html blog "${key}.txt"
+            if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
+            git commit -q -m "chore: daily stats refresh [skip ci]"
+            git push -q origin HEAD:main && exit 0
+            sleep $((i * 10))
+          done
+          exit 1

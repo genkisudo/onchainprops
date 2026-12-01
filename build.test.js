@@ -18,7 +18,7 @@ const { execFileSync } = require('child_process');
 
 const ROOT = __dirname;
 const SITE = 'https://onchainprops.xyz';
-const SKIP_DIRS = new Set(['.git', 'node_modules']);
+const SKIP_DIRS = new Set(['.git', 'node_modules', 'onchainprops', 'onchainprops-1']);
 // Files build.js reads or writes, compared before and after a build.
 const OUTPUT_EXT = /\.(html|js|txt|xml|json)$/;
 
@@ -71,7 +71,7 @@ const firmSlug = (f) => f.name.toLowerCase().replace(/[\s/]+/g, '-').replace(/[^
 
 before(() => {
     tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'onchainprops-build-'));
-    fs.cpSync(ROOT, tmp, { recursive: true, filter: (src) => !SKIP_DIRS.has(path.basename(src)) });
+    fs.cpSync(ROOT, tmp, { recursive: true, filter: (src) => src === ROOT || !SKIP_DIRS.has(path.basename(src)) });
 });
 
 after(() => {
@@ -282,7 +282,7 @@ test('every firm in firms.json reaches the generated files', () => {
         }
         if (!readTmp(page).includes('<!-- GEN:BEGIN firm-stats -->')) problems.push(`${f.name}: ${page} has no firm-stats block`);
         if (f.hidden) continue;
-        if (!script.includes(`name: ${nameJson}`)) problems.push(`${f.name}: missing from script.js AppState`);
+        if (!script.includes(`${JSON.stringify(firmSlug(f))}:${nameJson}`)) problems.push(`${f.name}: missing from script.js FIRM_SLUGS`);
         if (!llms.includes(f.name)) problems.push(`${f.name}: missing from llms.txt`);
         if (!index.includes(f.name)) problems.push(`${f.name}: missing from index.html`);
         if (!sitemap.includes(`${SITE}/firms/${firmSlug(f)}`)) problems.push(`${f.name}: firm page missing from sitemap.xml`);
@@ -296,7 +296,7 @@ test('every firm in firms.json reaches the generated files', () => {
 test('build drops a firm-webpage block once the firm is no longer eligible', () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'onchainprops-webpage-'));
     try {
-        fs.cpSync(ROOT, dir, { recursive: true, filter: (src) => !SKIP_DIRS.has(path.basename(src)) });
+        fs.cpSync(ROOT, dir, { recursive: true, filter: (src) => src === ROOT || !SKIP_DIRS.has(path.basename(src)) });
         // DojiFunded stays hidden, so it is not eligible for a WebPage block.
         // Northbook now has `updated` and keeps one.
         const dojifunded = path.join(dir, 'firms/dojifunded.html');
@@ -385,7 +385,7 @@ test('payout sources are https on the firm base domain', () => {
     // Negative case built in memory: an https URL on a domain the firm does not own.
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'onchainprops-payout-'));
     try {
-        fs.cpSync(ROOT, dir, { recursive: true, filter: (src) => !SKIP_DIRS.has(path.basename(src)) });
+        fs.cpSync(ROOT, dir, { recursive: true, filter: (src) => src === ROOT || !SKIP_DIRS.has(path.basename(src)) });
         const firmsPath = path.join(dir, 'firms.json');
         const firms = JSON.parse(fs.readFileSync(firmsPath, 'utf8'));
         const hyper = firms.propFirms.find((f) => f.name === 'Hypernova');
@@ -429,38 +429,49 @@ test('hidden firms carry no payout fields and no generated rows', () => {
     }
 });
 
-test('noscript main table has ten columns including payout frequency', () => {
+test('main table renders nine columns including payout frequency; secondary tables render five', () => {
     const index = readTmp('index.html');
-    const block = /<!-- GEN:BEGIN noscript-firms -->([\s\S]*?)<!-- GEN:END noscript-firms -->/.exec(index);
-    assert.ok(block, 'noscript-firms markers missing');
-    const headers = [...block[1].matchAll(/<th>([^<]*)<\/th>/g)].map((m) => m[1]);
-    assert.deepEqual(headers, [
-        'Firm', 'Chain', 'Profit Split', 'Max Account', '$100k Price', 'Payout Frequency',
-        'Profit Target', 'Daily Drawdown', 'Max Drawdown', 'Website'
-    ]);
-    const rows = [...block[1].matchAll(/<tr>([\s\S]*?)<\/tr>/g)].filter((m) => m[1].includes('<td'));
-    assert.equal(rows.length, firmsData().propFirms.filter((f) => !f.hidden).length);
-    for (const row of rows) assert.equal((row[1].match(/<td\b/g) ?? []).length, 10);
-    for (const key of ['noscript-prediction', 'noscript-crypto']) {
+    const main = /<!-- GEN:BEGIN table-firms -->([\s\S]*?)<!-- GEN:END table-firms -->/.exec(index);
+    assert.ok(main, 'table-firms markers missing');
+    const rows = [...main[1].matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/g)];
+    const visibleMain = firmsData().propFirms.filter((f) => !f.hidden);
+    assert.equal(rows.length, visibleMain.length);
+    const freqMap = payoutFrequencyMap();
+    for (let i = 0; i < rows.length; i++) {
+        assert.equal((rows[i][1].match(/<td\b/g) ?? []).length, 9);
+        assert.ok(rows[i][1].includes(`data-label="Payout Frequency"`), visibleMain[i].name);
+        assert.ok(rows[i][1].includes(freqMap[visibleMain[i].payoutFrequency]), visibleMain[i].name);
+        assert.equal(rows[i][1].includes(visibleMain[i].payoutSource), false, `${visibleMain[i].name} leaked payoutSource`);
+    }
+    for (const key of ['table-prediction', 'table-crypto']) {
         const other = new RegExp(`<!-- GEN:BEGIN ${key} -->([\\s\\S]*?)<!-- GEN:END ${key} -->`).exec(index);
         assert.ok(other, key);
+        const subRows = [...other[1].matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/g)];
+        assert.ok(subRows.length > 0, key);
+        for (const r of subRows) assert.equal((r[1].match(/<td\b/g) ?? []).length, 5, key);
         assert.equal(other[1].includes('Payout Frequency'), false, key);
     }
 });
 
-test('script.js firm-data has payoutFrequencyLabel for each main-table firm', () => {
+test('script.js firm-hosts maps visible firms without leaking payoutSource', () => {
     const script = readTmp('script.js');
-    const block = /\/\/ GEN:BEGIN firm-data([\s\S]*?)\/\/ GEN:END firm-data/.exec(script);
-    assert.ok(block, 'firm-data markers missing');
-    const prop = /propFirms:\s*\[([\s\S]*?)\n\s*\],/.exec(block[1]);
-    assert.ok(prop, 'propFirms array missing');
-    const problems = [];
-    for (const f of firmsData().propFirms.filter((firm) => !firm.hidden)) {
-        const row = prop[1].split('\n').find((line) => line.includes(`name: ${JSON.stringify(f.name)}`));
-        if (!row || !/payoutFrequencyLabel: "[^"]+"/.test(row)) problems.push(f.name);
-        if (row && row.includes('payoutSource:')) problems.push(`${f.name} emitted payoutSource`);
+    const block = /\/\/ GEN:BEGIN firm-hosts([\s\S]*?)\/\/ GEN:END firm-hosts/.exec(script);
+    assert.ok(block, 'firm-hosts markers missing');
+    const hostsMatch = /const FIRM_HOSTS = (\{.*?\});/.exec(block[1]);
+    const slugsMatch = /const FIRM_SLUGS = (\{.*?\});/.exec(block[1]);
+    assert.ok(hostsMatch && slugsMatch, 'FIRM_HOSTS and FIRM_SLUGS must both be present');
+    const hosts = JSON.parse(hostsMatch[1]);
+    const slugs = JSON.parse(slugsMatch[1]);
+    for (const f of visibleFirms()) {
+        assert.equal(slugs[firmSlug(f)], f.name, `FIRM_SLUGS missing ${f.name}`);
+        for (const u of [f.website, f.publicUrl].filter(Boolean)) {
+            const h = new URL(u).hostname.toLowerCase().replace(/^www\./, '');
+            assert.equal(hosts[h] ?? hosts[baseDomain(h)], f.name, `FIRM_HOSTS missing ${h} -> ${f.name}`);
+        }
+        if (f.payoutSource) assert.equal(block[1].includes(f.payoutSource), false, `${f.name} leaked payoutSource`);
     }
-    assert.deepEqual(problems, []);
+    assert.equal(hosts['hn.xyz'], 'Hypernova');
+    assert.equal(hosts['hypernova.xyz'], 'Hypernova');
 });
 
 test('llms.txt has the payout frequency column and one source per visible firm', () => {
