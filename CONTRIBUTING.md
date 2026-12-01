@@ -22,13 +22,14 @@ Change the source, then run the build. The next build overwrites a hand-edit ins
 
 `.github/workflows/build.yml` runs only on a push to `main`. It runs `node build.js` and commits a fixed list: `index.html`, `compare.html`, `discount-codes.html`, `script.js`, `llms.txt`, `llms-full.txt`, `sitemap.xml`, `feed.xml`, `firms/`, `blog.html`, `blog/`, and the IndexNow key file. It does not run on pull requests, so the PR should already contain the build output.
 
-These snapshot files belong to scheduled Actions. Leave them alone. Do not edit one to "fix" it, do not commit a diff of one, and do not run the fetch script:
+These snapshot files belong to `.github/workflows/refresh.yml`. Leave them alone. Do not edit one to "fix" it, do not commit a diff of one, and do not run the fetch script:
 
-- `payouts.json` — `.github/workflows/payouts.yml` (`payouts.js`)
-- `hypernova.json` — `.github/workflows/hypernova.yml` (`hypernova.js`)
-- `propr.json` — `.github/workflows/propr.yml` (`propr.js`)
-- `buyback.json` — `.github/workflows/buyback.yml` (`buyback.js`)
-- `balance.json` — `.github/workflows/balance.yml` (`balance.js`)
+- `payouts.json` (`payouts.js`)
+- `hypernova.json` (`hypernova.js`)
+- `propr.json` (`propr.js`)
+- `buyback.json` (`buyback.js`)
+- `balance.json` (`balance.js`)
+- `vault.json` (`vault.js`)
 
 `node build.js` warns when `payouts.json`, `hypernova.json`, `propr.json`, or `buyback.json` is stale and names the fetch script. Ignore that warning. The scheduled job refreshes the file.
 
@@ -87,11 +88,7 @@ node build.js
 node --test
 ```
 
-`node --test` runs `indexnow.test.js` and does not use the network. Read what `build.js` prints. It warns about a missing compare-card marker, a missing `lastVerified`, and a title that has drifted from the data. A warning that `payouts.json`, `hypernova.json`, `propr.json`, or `buyback.json` is old is for the scheduled job. Ignore it.
-
-The PubSub tests live in `tests.js`. With the local server running, open http://localhost:8000/tests.html.
-
-[#66](https://github.com/genkisudo/onchainprops/pull/66) proposes a larger build-output suite. It is not on `main` yet, so `node --test` is the automated check until that lands.
+`node --test` runs `build.test.js` and `indexnow.test.js` without using the network. Read what `build.js` prints. It warns about a missing compare-card marker, a missing `lastVerified`, and a title that has drifted from the data. A warning that `payouts.json`, `hypernova.json`, `propr.json`, `buyback.json`, or `vault.json` is old is for the scheduled job. Ignore it.
 
 ## Pull requests
 
