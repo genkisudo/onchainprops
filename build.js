@@ -374,10 +374,30 @@ const firmChips = (f) => {
     if (f.bestSplit === 'Yes') chips.push(['🏆', f.split?.includes('100%') ? '100% reward split' : 'Best profit split', 'Highest profit split among onchain prop firms in this directory']);
     if (f.bestLeverage === 'Yes') chips.push(['⚡', 'Max leverage', `Highest max leverage among onchain prop firms in this directory (${f.maxLeverage})`]);
     if (f.discount) chips.push(['🎟', f.discount, f.discountCode ? `${f.discount} with code ${f.discountCode}` : `${f.discount} through our link`]);
-    return chips.map(([icon, text, title]) =>
-        `<span class="trust-chip"${icon ? ` data-icon="${icon}"` : ''} title="${escAttr(title)}">${escHtml(text)}</span>`
+    return chips.map(([icon, text, title, href]) => href
+        ? `<a class="trust-chip" href="${escAttr(href)}" target="_blank" rel="noopener noreferrer"${icon ? ` data-icon="${icon}"` : ''} title="${escAttr(title)}">${escHtml(text)} ↗</a>`
+        : `<span class="trust-chip"${icon ? ` data-icon="${icon}"` : ''} title="${escAttr(title)}">${escHtml(text)}</span>`
     ).join('');
 };
+
+// "Best for" labels: hand-set `bestFor: { label, check }` in firms.json. `check` names a
+// data claim the build verifies, warning (never changing the label) when another firm now beats it.
+const BEST_FOR_CHECKS = {
+    fastest: { value: (f) => (payoutTier(f) === 'instant' ? payoutSpeedInfo(f).secs : null), lower: true },
+    cheapest: { value: (f) => parsePrice100k(f.price100k), lower: true },
+    split: { value: (f) => parseSplit(f.split ?? '')?.max ?? null, lower: false },
+    account: { value: (f) => parseMoney(f.maxAccount), lower: false }
+};
+for (const f of propFirms) {
+    const key = f.bestFor?.check;
+    if (!key) continue;
+    const c = BEST_FOR_CHECKS[key];
+    if (!c) { console.warn(`⚠ ${f.name}: unknown bestFor.check "${key}"`); continue; }
+    const own = c.value(f);
+    const beaten = propFirms.find((o) => o !== f && c.value(o) !== null && (own === null || (c.lower ? c.value(o) < own : c.value(o) > own)));
+    if (beaten) console.warn(`⚠ ${f.name}: "${f.bestFor.label}" is out of date, ${beaten.name} now beats it on ${key}`);
+}
+const bestForLine = (f) => (f.bestFor ? `<div class="best-for">${escHtml(f.bestFor.label)}</div>` : '');
 
 const TABLE_FILTERS = [
     { key: 'verified', label: 'Verified payouts', match: (f) => f.payoutsVerified === 'Yes' },
@@ -466,7 +486,8 @@ ${sortOptions.map(([val, label]) => `                <option value="${val}">${es
 </div>`;
 };
 
-const firmTableRows = (firms, { showProfitTarget = false } = {}) => firms.map((f, i) => {
+const firmTableRows = (firms, { showProfitTarget = false } = {}) => {
+    return firms.map((f, i) => {
     const url = `firms/${firmSlug(f)}`;
     const middle = showProfitTarget
         ? `    <td data-label="$100k Price">${escHtml(f.price100k ?? 'TBC')}</td>
@@ -477,13 +498,14 @@ const firmTableRows = (firms, { showProfitTarget = false } = {}) => firms.map((f
         : `    <td class="val-highlight" data-label="Token">${escHtml(f.token)}</td>`;
     const visitBtn = ctaLink(f, 'table_cta', 'btn firm-visit-btn', 'Visit ↗');
     return `<tr data-firm-name="${escAttr(f.name)}" data-firm-rank="${i + 1}" data-firm-url="${url}" ${firmSortDataAttrs(f, { showProfitTarget })}>
-    <td><a href="${url}" class="firm-name firm-name-link">${escHtml(f.name)}</a>${firmChips(f)}<div class="firm-sub">${escHtml(f.chain)}</div></td>
+    <td><a href="${url}" class="firm-name firm-name-link">${escHtml(f.name)}</a>${firmChips(f)}${showProfitTarget ? bestForLine(f) : ''}<div class="firm-sub">${escHtml(f.chain)}</div></td>
     <td class="val-highlight" data-label="Profit Split">${escHtml(f.split)}</td>
     <td class="val-highlight" data-label="Max Account">${escHtml(f.maxAccount)}</td>
 ${middle}
     <td data-label="Firm"><div class="firm-row-actions"><a href="${url}" class="btn btn-secondary firm-view-btn" aria-label="View ${escAttr(f.name)} review">Review</a>${visitBtn}</div></td>
 </tr>`;
-}).join('\n');
+    }).join('\n');
+};
 
 const firmHostsBlock = () => {
     const hosts = {}, slugs = {}, baseOwners = new Map();
