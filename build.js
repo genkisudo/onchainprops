@@ -410,7 +410,7 @@ const noscriptTable = (firms, label, { showProfitTarget = false } = {}) => {
             <td>${detailPath(f) ? `<a href="${detailPath(f)}">${f.name}</a>` : f.name}</td>
             <td>${f.chain}</td>
             <td>${f.split}</td>
-            <td>${f.maxAccount}</td>${showProfitTarget ? `\n            <td>${f.profitTarget ?? 'TBC'}</td>\n            <td>${f.dailyDrawdown ?? 'TBC'}</td>\n            <td>${f.maxDrawdown ?? 'TBC'}</td>` : `\n            <td>${f.token}</td>`}
+            <td>${f.maxAccount}</td>${showProfitTarget ? `\n            <td>${f.price100k ?? 'TBC'}</td>\n            <td>${f.profitTarget ?? 'TBC'}</td>\n            <td>${f.dailyDrawdown ?? 'TBC'}</td>\n            <td>${f.maxDrawdown ?? 'TBC'}</td>` : `\n            <td>${f.token}</td>`}
             <td><a href="${publicUrl(f)}" rel="${relFor(f, publicUrl(f))}">${displayDomain(f)}</a></td>
         </tr>`).join('\n');
     return `<noscript>
@@ -420,7 +420,7 @@ const noscriptTable = (firms, label, { showProfitTarget = false } = {}) => {
                 <th>Firm</th>
                 <th>Chain</th>
                 <th>Profit Split</th>
-                <th>Max Account</th>${showProfitTarget ? '\n                <th>Profit Target</th>\n                <th>Daily Drawdown</th>\n                <th>Max Drawdown</th>' : '\n                <th>Token</th>'}
+                <th>Max Account</th>${showProfitTarget ? '\n                <th>$100k Price</th>\n                <th>Profit Target</th>\n                <th>Daily Drawdown</th>\n                <th>Max Drawdown</th>' : '\n                <th>Token</th>'}
                 <th>Website</th>
             </tr>
         </thead>
@@ -435,7 +435,7 @@ ${rows}
 // script.js block
 // -----------------------------------------
 const firmLiteral = (f) => {
-    const keys = ['name', 'country', 'split', 'maxAccount', 'profitTarget', 'dailyDrawdown', 'maxDrawdown', 'website', 'chain', 'isAffiliate', 'token', 'payoutSpeed', 'rulesOnchain', 'aiAgents', 'scaledCapital', 'evalDataOnchain', 'bestSplit', 'bestTargetToRisk', 'maxLeverage', 'bestLeverage', 'lowestFinalTarget', 'payoutsVerified', 'discount', 'discountCode'];
+    const keys = ['name', 'country', 'split', 'maxAccount', 'price100k', 'profitTarget', 'dailyDrawdown', 'maxDrawdown', 'website', 'chain', 'isAffiliate', 'token', 'payoutSpeed', 'rulesOnchain', 'aiAgents', 'scaledCapital', 'evalDataOnchain', 'bestSplit', 'bestTargetToRisk', 'maxLeverage', 'bestLeverage', 'lowestFinalTarget', 'payoutsVerified', 'discount', 'discountCode'];
     return '    { ' + keys.map((k) => `${k}: ${JSON.stringify(f[k])}`).join(', ') + ' }';
 };
 
