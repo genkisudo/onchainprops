@@ -105,6 +105,11 @@ Confirmed by an onchain `symbol()` call, all returning USDC: Ethereum `0xA0b8699
   - Iceberg pool: `execute()` (`0x43bfc241`) pays the trader's 80% (team and depositor shares go to firm addresses, already excluded). `deliver()` (`0xc9d80a52`) pays referral commissions: 63 of 123 "payouts" in 30 days, $2.1K. Iceberg's docs confirm referrers are paid from its 20% cut.
   - Accounts that bought challenges (funding the pool) and later got paid are customers, not internal round-trips.
   - Open: Vanta's Base sender made one round $20,000 transfer (10% of its 30-day total). The Bungee Safe is executed by 3 owners, and only `0x9486…` is tied to a payout Bungee showed ($99.6K of $478K in 30 days).
+- **Matching DefiLlama and self-reports (added 2026-12-01).** The headline is trader payouts only; affiliate commissions are shown separately. DefiLlama's adapters define the reference method:
+  - Propr: index the distributor's `PayoutEvent` (topic `0x1adedce8…e93d`), reason 1 = trader, 2 = affiliate, other = other payouts. This counts payouts funded by any wallet. The hot wallet alone missed some (Oct 31–Nov 29: $943K vs Propr's $984K and DefiLlama's $988K; lifetime $4.33M vs $4.91M). The hot wallet is now a `reserve`.
+  - Hypernova: vault transfers via `requestPayout` already equal Hypernova's stats to the dollar (Nov 1–29: $1,742,992 both). DefiLlama adds referral payouts from `0x7614…f201` ($1.82M total), now indexed with `outflowKind: "affiliate"`, and lists two more internal wallets (`0x88ee…a44c`, `0x924e…8240`).
+  - `payoutChecks` compares the same complete UTC days every run (3% tolerance) and the result is shown on the firm page.
+  - Vanta is not tracked for now. Bungee is indexed with `show: false` until Bungee confirms its payout Safe and signers.
 - **Hidden balances.** `showBalance: false` on a wallet means its balance is never fetched, stored or shown, and it is left out of firm reserves. Set for HyroTrader.
 - **Failure isolation.** If one wallet fails, it keeps its last good state and records `error` and `lastSuccessAt`. The run exits 0 unless every wallet failed.
 - **Rate limits.** Etherscan free allows 3 calls/sec and 100k/day, and the expected load is well under 1k calls/hour. The public RPC and Helius get backoff, and the RPC adapter rotates through `rpcUrls` on 429 responses.

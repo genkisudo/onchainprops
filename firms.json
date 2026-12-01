@@ -66,8 +66,45 @@
           "tokens": [
             "USDC"
           ]
+        },
+        {
+          "chain": "arbitrum",
+          "address": "0x761483b729517b88c0f368935910a519dd00f201",
+          "role": "payout",
+          "outflowKind": "affiliate",
+          "label": "Referral wallet (affiliate commissions)",
+          "source": "inferred",
+          "evidence": "Named as Hypernova’s referral wallet in DefiLlama’s Hypernova adapter; topped up from the payout reserve.",
+          "tokens": [
+            "USDC"
+          ],
+          "showBalance": false
+        },
+        {
+          "chain": "arbitrum",
+          "address": "0x88ee7cb41813639cac63f2f3209502d75388a44c",
+          "role": "internal",
+          "label": "Payout reserve (per DefiLlama adapter)",
+          "source": "inferred",
+          "tokens": [
+            "USDC"
+          ]
+        },
+        {
+          "chain": "arbitrum",
+          "address": "0x924e3ed4fc2130b103470270b403b2a4ac808240",
+          "role": "internal",
+          "label": "Assessment treasury (per DefiLlama adapter)",
+          "source": "inferred",
+          "tokens": [
+            "USDC"
+          ]
         }
-      ]
+      ],
+      "payoutChecks": {
+        "selfReport": "hypernova.json",
+        "defillama": "hypernova"
+      }
     },
     {
       "name": "Vanta Trading",
@@ -93,29 +130,7 @@
       "payoutsVerified": "Work in progress",
       "lastVerified": "2026-11-21",
       "updated": "2026-12-01",
-      "pageHook": "prop firm from Taoshi, the team behind Bittensor Subnet 8, with a trader-selectable reward split and automatic promotion to larger Pro accounts.",
-      "payoutWallets": [
-        {
-          "chain": "base",
-          "address": "0xDfBE85153CEfE647Fd3dfcC1273d2C6C062C1Ab3",
-          "role": "payout",
-          "label": "Reward payout sender",
-          "source": "inferred",
-          "evidence": "Sent the USDC rewards listed on Vanta's public ledger (Nov 2026); Vanta does not publish this address.",
-          "tokens": [
-            "USDC"
-          ]
-        },
-        {
-          "chain": "bittensor",
-          "address": "5EBzTWPQxHR1f4fYMTvz1ohtworfFJvYgd5YXZofiQrEmuYn",
-          "role": "reserve",
-          "label": "Rewards reserve (alpha tokens)",
-          "source": "published",
-          "sourceUrl": "https://vantatrading.io/transparency",
-          "tokens": []
-        }
-      ]
+      "pageHook": "prop firm from Taoshi, the team behind Bittensor Subnet 8, with a trader-selectable reward split and automatic promotion to larger Pro accounts."
     },
     {
       "name": "Propr",
@@ -145,28 +160,24 @@
       "payoutWallets": [
         {
           "chain": "ethereum",
-          "address": "0x0353f53BD55b8011BAD3dE1D939FF4D8335cbB1d",
+          "address": "0x6E810d5c33a4355cE1b4107F5722787bFD7AcF24",
           "role": "payout",
-          "label": "Hot reserve and payout wallet",
+          "label": "Payout contract (PayoutEvent: reason 1 trader, 2 affiliate)",
           "source": "published",
           "sourceUrl": "https://www.propr.xyz/transparency",
           "tokens": [
             "USDC"
           ],
-          "rules": [
-            {
-              "selector": "0x47afff3b",
-              "kind": "payout",
-              "note": "distributor payout(); plain transfers from the hot wallet are not trader payouts"
-            }
-          ]
+          "event": "proprPayout",
+          "showBalance": false
         },
         {
           "chain": "ethereum",
-          "address": "0x6E810d5c33a4355cE1b4107F5722787bFD7AcF24",
-          "role": "internal",
-          "label": "Payout distributor contract (pulls from the hot wallet)",
+          "address": "0x0353f53BD55b8011BAD3dE1D939FF4D8335cbB1d",
+          "role": "reserve",
+          "label": "Hot reserve (funds the payout contract)",
           "source": "published",
+          "sourceUrl": "https://www.propr.xyz/transparency",
           "tokens": [
             "USDC"
           ]
@@ -181,7 +192,11 @@
             "USDC"
           ]
         }
-      ]
+      ],
+      "payoutChecks": {
+        "selfReport": "propr.json",
+        "defillama": "propr"
+      }
     },
     {
       "name": "Bungee Funded Perps",
@@ -216,10 +231,11 @@
           "role": "payout",
           "label": "Payout contract",
           "source": "inferred",
-          "evidence": "Sent the payout shown on Bungee's funded-perps page; Bungee does not publish this address.",
+          "evidence": "Sent the payout shown on Bungee’s funded-perps page. Hidden: the Safe is signed by 3 owners and only one is tied to a payout Bungee showed; awaiting confirmation from Bungee.",
           "tokens": [
             "USDC"
-          ]
+          ],
+          "show": false
         }
       ]
     },

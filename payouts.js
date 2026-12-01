@@ -32,6 +32,10 @@
  *       { "selector": "0x47afff3b", "kind": "payout" },     // an outflow counts only if its tx
  *       { "selector": "0xc9d80a52", "kind": "affiliate" }   // matches a rule (selector / txFrom /
  *     ],                            // txTo); anything else is "otherOut" (not a payout)
+ *     "outflowKind": "affiliate",   // optional, no rules: every outside outflow is this kind
+ *     "event": "proprPayout",       // optional: index the contract's payout event (see EVENTS)
+ *                                   // instead of the wallet's token transfers
+ *     "show": false,                // optional: index, but keep off the site (unconfirmed wallets)
  *     "exclude": ["0x..."]          // extra firm-owned addresses
  *   }]
  */
@@ -70,6 +74,30 @@ const units = (raw, decimals) => {
 // Providers: each returns { fetchNew(wallet, cursor), balances(wallet) }
 // fetchNew → { rows: [{ id, hash, ts, from, to, amount, token }], cursor }
 // -----------------------------------------
+
+/**
+ * Payout events a firm's own contract emits. Indexing these (as DefiLlama's adapters do) counts
+ * every payout the contract makes, whichever wallet funds it, and labels each one.
+ * decode(log) → { kind, token, raw, from, to } with `raw` the integer amount.
+ */
+const word = (hex, i) => hex.slice(2 + 64 * i, 2 + 64 * (i + 1));
+const wordAddr = (hex, i) => '0x' + word(hex, i).slice(24);
+const EVENTS = {
+    // Propr distributor: PayoutEvent(uint8 indexed reason, bytes12 indexed payoutId, bytes12 indexed userId,
+    //   bytes12 accountId, address token, uint256 amount, address from, address to, address signer)
+    // reason 1 = trader profit payout, 2 = referral/affiliate commission, other = other payouts to users
+    proprPayout: {
+        topic0: '0x1adedce83ef089c73bed3c3c8f8d0645e65fecd86c642dfb1564bf5a4465e93d',
+        decode: (log) => {
+            const reason = parseInt(log.topics[1], 16);
+            return {
+                kind: reason === 1 ? 'payout' : reason === 2 ? 'affiliate' : 'otherOut',
+                token: wordAddr(log.data, 1), raw: '0x' + word(log.data, 2),
+                from: wordAddr(log.data, 3), to: wordAddr(log.data, 4)
+            };
+        }
+    }
+};
 
 /** Etherscan V2 (free plan: 3 calls/sec, 10k rows per query window). */
 const etherscanProvider = (chain, { key = process.env.ETHERSCAN_API_KEY, fetchImpl = fetch, delay = 400 } = {}) => {
@@ -111,11 +139,42 @@ const etherscanProvider = (chain, { key = process.env.ETHERSCAN_API_KEY, fetchIm
         }
     };
 
+    /** All logs of one event from `start` to `end`, oldest first, across 10k windows. */
+    const eventLogs = async (address, topic0, start, end) => {
+        const all = [];
+        for (;;) {
+            let batch = [];
+            for (let page = 1; page <= 10; page++) {
+                const rows = await call({ module: 'logs', action: 'getLogs', address, topic0, fromBlock: String(start), toBlock: String(end), page: String(page), offset: '1000' });
+                batch = batch.concat(rows);
+                if (rows.length < 1000) break;
+            }
+            all.push(...batch);
+            if (batch.length < 10000) return all;
+            const last = parseInt(batch[batch.length - 1].blockNumber, 16);
+            if (last <= start) throw new Error(`${address}: more than 10000 events in block ${last}`);
+            start = last;
+        }
+    };
+
     return {
         async fetchNew(w, cursor) {
             const head = Number(await call({ module: 'block', action: 'getblocknobytime', timestamp: String(Math.floor(Date.now() / 1000)), closest: 'before' }));
             const start = cursor == null ? 0 : Math.max(0, cursor - chain.marginBlocks);
             const rows = new Map();
+            if (w.event) {
+                const ev = EVENTS[w.event];
+                if (!ev) throw new Error(`unknown event "${w.event}"`);
+                const bySym = new Map(w.tokens.map((sym) => [norm(chain.tokens[sym].address), sym]));
+                for (const log of await eventLogs(w.address, ev.topic0, start, head)) {
+                    const e = ev.decode(log);
+                    const sym = bySym.get(norm(e.token));
+                    if (!sym) continue; // only the configured stablecoins
+                    const id = `${log.transactionHash}:${parseInt(log.logIndex, 16)}`;
+                    rows.set(id, { id, hash: log.transactionHash, ts: parseInt(log.timeStamp, 16), from: norm(e.from), to: norm(e.to), amount: units(e.raw, chain.tokens[sym].decimals), token: sym, kind: e.kind });
+                }
+                return { rows: [...rows.values()], cursor: head };
+            }
             for (const sym of w.tokens) {
                 const token = chain.tokens[sym];
                 for (const t of await tokenTransfers(w.address, token, start, head)) {
@@ -313,7 +372,15 @@ const matchesRule = (row, rule) => (!rule.selector || row.selector === rule.sele
  *   that matches no rule. fundIn: in from outside.
  *   spam: zero value, a lookalike of a firm address, or inbound dust under 1 unit.
  */
-const classify = (row, address, owned, ownedShort, rules) => {
+const classify = (row, address, owned, ownedShort, opts = {}) => {
+    const { rules, outflowKind } = Array.isArray(opts) ? { rules: opts } : opts;
+    if (row.kind) {
+        // Decoded payout event: the kind comes from the event; the payer is a firm wallet.
+        if (!(row.amount > 0)) return 'spam';
+        if (owned.has(row.to)) return 'internalOut';
+        if (ownedShort.has(shortKey(row.to))) return 'spam';
+        return row.kind;
+    }
     const out = row.from === address;
     if (!out && row.to !== address) return null;
     const cp = out ? row.to : row.from;
@@ -322,7 +389,7 @@ const classify = (row, address, owned, ownedShort, rules) => {
     if (ownedShort.has(shortKey(cp))) return 'spam';
     if (!out && row.amount < 1) return 'spam';
     if (!out) return 'fundIn';
-    if (!rules?.length) return 'payout';
+    if (!rules?.length) return outflowKind ?? 'payout';
     return rules.find((r) => matchesRule(row, r))?.kind ?? 'otherOut';
 };
 
@@ -334,7 +401,7 @@ const ownedSets = (firm) => {
 
 /** Wallet state is reset (full re-backfill) whenever this changes. */
 const configHash = (w, owned) => crypto.createHash('sha256')
-    .update(JSON.stringify([w.chain, norm(w.address), w.role, [...w.tokens].sort(), w.startBlock ?? null, [...owned].sort(), w.rules ?? null]))
+    .update(JSON.stringify([w.chain, norm(w.address), w.role, [...w.tokens].sort(), w.startBlock ?? null, [...owned].sort(), w.rules ?? null, w.event ?? null, w.outflowKind ?? null]))
     .digest('hex').slice(0, 16);
 
 const emptyState = (hash) => ({ configHash: hash, cursor: null, recent: [], daily: {}, recipients: [], spamDropped: 0, lastPayoutTs: null, balances: {}, lastSuccessAt: null, error: null });
@@ -343,15 +410,15 @@ const emptyState = (hash) => ({ configHash: hash, cursor: null, recent: [], dail
  * Add fetched rows to a wallet's state (dedupes by id against the recent window),
  * then prune `recent` to RECENT_DAYS. Mutates and returns `ws`.
  */
-const applyRows = (ws, rows, address, sets, nowTs, rules) => {
+const applyRows = (ws, rows, address, sets, nowTs, opts) => {
     const seen = new Set(ws.recent.map((r) => r.id));
     const recipients = new Set(ws.recipients);
     for (const row of [...rows].sort((a, b) => a.ts - b.ts || a.id.localeCompare(b.id))) {
         if (seen.has(row.id)) continue;
         seen.add(row.id);
-        const kind = classify(row, address, sets.owned, sets.ownedShort, rules);
+        const kind = classify(row, address, sets.owned, sets.ownedShort, opts);
         if (!kind) continue;
-        const cp = row.from === address ? row.to : row.from;
+        const cp = row.kind || row.from === address ? row.to : row.from;
         const recent = row.ts >= nowTs - RECENT_DAYS * DAY;
         if (kind === 'spam') {
             // Kept in `recent` only so a re-fetched overlap is not counted twice.
@@ -384,7 +451,8 @@ const walletSummary = (w, ws, nowTs) => {
     const base = {
         chain: w.chain, address: w.address, role: w.role, label: w.label ?? null, source: w.source ?? 'published',
         ...(w.sourceUrl && { sourceUrl: w.sourceUrl }), ...(w.evidence && { evidence: w.evidence }),
-        tokens: w.tokens, balances: w.showBalance === false ? null : ws.balances ?? {}
+        tokens: w.tokens, balances: w.showBalance === false ? null : ws.balances ?? {},
+        ...(w.show === false && { show: false })
     };
     const status = { spamDropped: ws.spamDropped, lastSuccessAt: ws.lastSuccessAt, error: ws.error };
     if (w.role === 'reserve') {
@@ -428,9 +496,58 @@ const firmTotals = (summaries, states, nowTs) => {
         paidOut: Object.fromEntries(['24h', '7d', '30d', 'lifetime'].map((k) => [k, add((s) => s.paidOut[k])])),
         payoutCount: { '30d': add((s) => s.payoutCount['30d']), lifetime: add((s) => s.payoutCount.lifetime) },
         uniqueRecipients: { '30d': recent30.size, lifetime: lifetime.size },
+        affiliatePaid: { '30d': add((s) => s.affiliatePaid['30d']), lifetime: add((s) => s.affiliatePaid.lifetime) },
+        otherOut: { '30d': add((s) => s.otherOut['30d']), lifetime: add((s) => s.otherOut.lifetime) },
         reserves: round2(summaries.reduce((t, s) => t + Object.values(s.balances ?? {}).reduce((a, b) => a + b, 0), 0)),
         lastPayout: last
     };
+};
+
+// -----------------------------------------
+// Cross-checks against the firm's own stats and DefiLlama
+// -----------------------------------------
+
+const CHECK_TOLERANCE = 0.03;
+
+/** Sum of daily bucket fields over payout-role wallets for the given UTC days. */
+const sumDays = (states, days, fields) => round2(states.reduce((t, ws) => t + days.reduce((s, d) => s + fields.reduce((a, f) => a + (ws.daily[d]?.[f] ?? 0), 0), 0), 0));
+
+/**
+ * Compare our figures with the firm's self-reported daily payouts and DefiLlama's daily
+ * supply-side revenue, over the same complete UTC days (the self-report's window, ending
+ * before today). Self-reports are trader payouts; DefiLlama counts traders + affiliates + other.
+ * @param {object[]} states - payout-role wallet states
+ * @param {{ date: string, payoutUsd: number }[]|null} selfDays
+ * @param {[number, number][]|null} llamaChart - DefiLlama totalDataChart ([unix, usd])
+ */
+const reconcile = (states, selfDays, llamaChart, nowTs, tolerance = CHECK_TOLERANCE) => {
+    const today = isoDay(nowTs);
+    const out = {};
+    const check = (ours, reported, days) => {
+        const diffPct = reported ? round2((ours / reported - 1) * 100) : null;
+        return { from: days[0], to: days[days.length - 1], days: days.length, ours, reported: round2(reported), diffPct, ok: diffPct != null && Math.abs(diffPct) <= tolerance * 100 };
+    };
+    const selfWindow = (selfDays ?? []).filter((d) => d.date < today).slice(-30);
+    if (selfWindow.length) {
+        const days = selfWindow.map((d) => d.date);
+        out.selfReport = check(sumDays(states, days, ['payout']), selfWindow.reduce((s, d) => s + d.payoutUsd, 0), days);
+    }
+    if (llamaChart?.length) {
+        const byDay = new Map(llamaChart.map(([t, v]) => [isoDay(t), v]));
+        const window = selfWindow.length ? selfWindow.map((d) => d.date) : [...byDay.keys()].filter((d) => d < today).slice(-30);
+        const days = window.filter((d) => byDay.has(d));
+        if (days.length) out.defillama = check(sumDays(states, days, ['payout', 'affiliate', 'otherOut']), days.reduce((s, d) => s + byDay.get(d), 0), days);
+    }
+    return out;
+};
+
+/** DefiLlama daily supply-side revenue (what a firm paid to users) for a protocol slug. */
+const fetchLlama = async (slug, fetchImpl = fetch) => {
+    const res = await fetchImpl(`https://api.llama.fi/summary/fees/${encodeURIComponent(slug)}?dataType=dailySupplySideRevenue`);
+    if (!res.ok) throw new Error(`DefiLlama HTTP ${res.status}`);
+    const body = await res.json();
+    if (!Array.isArray(body.totalDataChart)) throw new Error('DefiLlama: no totalDataChart');
+    return body.totalDataChart;
 };
 
 // -----------------------------------------
@@ -444,7 +561,7 @@ const walletKey = (w) => `${w.chain}:${norm(w.address)}`;
  * One indexing pass. Returns { state, output, failures, attempted }.
  * @param {{ firmsData: object, chains: object, state: object, providers?: object, now?: number, log?: Function }} opts
  */
-const run = async ({ firmsData, chains, state, providers = PROVIDERS, now = Date.now(), log = () => {} }) => {
+const run = async ({ firmsData, chains, state, providers = PROVIDERS, now = Date.now(), log = () => {}, selfReports = {}, llama = null }) => {
     const nowTs = Math.floor(now / 1000);
     const next = { wallets: {} };
     const output = { generatedAt: new Date(now).toISOString(), firms: {} };
@@ -470,7 +587,7 @@ const run = async ({ firmsData, chains, state, providers = PROVIDERS, now = Date
             try {
                 const provider = (made[w.chain] ??= providers[chain.provider](chain));
                 const { rows, cursor } = await provider.fetchNew(w, ws.cursor);
-                if (w.rules?.length) {
+                if (w.rules?.length && !w.event) {
                     // Rules match on the tx that moved the funds: look up new outflows only.
                     const known = new Set(ws.recent.map((r) => r.id));
                     const addr = norm(w.address);
@@ -479,7 +596,7 @@ const run = async ({ firmsData, chains, state, providers = PROVIDERS, now = Date
                     const meta = await provider.txMeta(need.map((r) => r.hash));
                     for (const r of need) Object.assign(r, meta.get(r.hash));
                 }
-                applyRows(ws, rows, norm(w.address), sets, nowTs, w.rules);
+                applyRows(ws, rows, norm(w.address), sets, nowTs, { rules: w.rules, outflowKind: w.outflowKind });
                 ws.balances = w.showBalance === false ? {} : await provider.balances(w);
                 ws.cursor = cursor ?? ws.cursor;
                 ws.lastSuccessAt = new Date(now).toISOString();
@@ -500,7 +617,25 @@ const run = async ({ firmsData, chains, state, providers = PROVIDERS, now = Date
             if (s.paidOut) log(`${firm.name} ${w.chain} ${w.address}: ${s.paidOut['30d']} paid to ${s.uniqueRecipients['30d']} wallets in ${s.payoutCount['30d']} payouts (30d), lifetime ${s.paidOut.lifetime}, spam dropped ${s.spamDropped}`);
             else log(`${firm.name} ${w.chain} ${w.address}: reserve, in ${s.in30d} / out ${s.out30d} (30d)`);
         }
-        if (summaries.length) output.firms[firm.name] = { totals: firmTotals(summaries, states, nowTs), wallets: summaries };
+        if (!summaries.length) continue;
+        const entry = { totals: firmTotals(summaries, states, nowTs), wallets: summaries };
+        const pc = firm.payoutChecks;
+        if (pc) {
+            const payoutStates = states.filter((_, i) => summaries[i].role === 'payout');
+            let chart = null;
+            let llamaError = null;
+            if (pc.defillama && llama) {
+                try { chart = await llama(pc.defillama); } catch (e) { llamaError = e.message; }
+            }
+            entry.checks = reconcile(payoutStates, pc.selfReport ? selfReports[pc.selfReport]?.days ?? null : null, chart, nowTs);
+            if (pc.selfReport) entry.checks.selfReportSource = pc.selfReport;
+            if (pc.defillama) entry.checks.defillamaSlug = pc.defillama;
+            if (llamaError) entry.checks.defillamaError = llamaError;
+            for (const [k, c] of Object.entries(entry.checks)) {
+                if (c?.diffPct !== undefined) log(`${firm.name} check ${k}: ours ${c.ours} vs ${c.reported} (${c.diffPct}%) ${c.ok ? 'OK' : 'MISMATCH'} [${c.from}..${c.to}]`);
+            }
+        }
+        output.firms[firm.name] = entry;
     }
     return { state: next, output, failures, attempted };
 };
@@ -512,7 +647,10 @@ if (require.main === module) {
             firmsData: read('firms.json'),
             chains: read('chains.json'),
             state: read('payouts-state.json', { wallets: {} }),
-            log: console.log
+            log: console.log,
+            // Firms' own daily payout stats (fetched by hypernova.js / propr.js) for the cross-check
+            selfReports: Object.fromEntries(['hypernova.json', 'propr.json'].map((f) => [f, read(f, null)])),
+            llama: (slug) => fetchLlama(slug)
         });
         fs.writeFileSync(path.join(ROOT, 'payouts-state.json'), JSON.stringify(result.state) + '\n');
         fs.writeFileSync(path.join(ROOT, 'payouts.json'), JSON.stringify(result.output, null, 2) + '\n');
@@ -524,4 +662,4 @@ if (require.main === module) {
     });
 }
 
-module.exports = { classify, matchesRule, rpcTxMeta, applyRows, walletSummary, firmTotals, ownedSets, configHash, emptyState, run, units, shortKey, norm, etherscanProvider, rpcProvider, heliusProvider };
+module.exports = { EVENTS, reconcile, classify, matchesRule, rpcTxMeta, applyRows, walletSummary, firmTotals, ownedSets, configHash, emptyState, run, units, shortKey, norm, etherscanProvider, rpcProvider, heliusProvider };

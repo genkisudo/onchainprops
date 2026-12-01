@@ -10,7 +10,7 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const {
-    classify, applyRows, walletSummary, firmTotals, ownedSets, emptyState, run, units, shortKey, rpcTxMeta,
+    classify, applyRows, walletSummary, firmTotals, ownedSets, emptyState, run, units, shortKey, rpcTxMeta, EVENTS, reconcile,
     etherscanProvider, rpcProvider, heliusProvider
 } = require('./payouts');
 
@@ -218,6 +218,65 @@ test('rpcTxMeta reads selector/from/to and falls back to the next URL when one h
     const meta = await rpcTxMeta(['https://pruned.test', 'https://archive.test'], ['0xaa', '0xaa'], { fetchImpl });
     assert.deepEqual(meta.get('0xaa'), { selector: '0x47afff3b', txFrom: '0xabc0000000000000000000000000000000000001', txTo: '0x6e810d5c33a4355ce1b4107f5722787bfd7acf24' });
     assert.deepEqual(calls, ['https://pruned.test', 'https://archive.test'], 'deduped hashes, rotated after a null result');
+});
+
+test('proprPayout event: decodes the real PayoutEvent layout and labels reasons', () => {
+    // Log from tx 0xed3b1219…aaa1 (reason 1, 488.17523 USDC from the hot wallet to 0x36c4…4aa3)
+    const log = {
+        topics: ['0x1adedce83ef089c73bed3c3c8f8d0645e65fecd86c642dfb1564bf5a4465e93d', '0x' + '1'.padStart(64, '0'),
+            '0x75774d4663437033697247410000000000000000000000000000000000000000', '0x35594e3655764a52717274700000000000000000000000000000000000000000'],
+        data: '0x' + ['53354e61336e6b776d4e4d680000000000000000000000000000000000000000',
+            '000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48', '000000000000000000000000000000000000000000000000000000001d18f67e',
+            '0000000000000000000000000353f53bd55b8011bad3de1d939ff4d8335cbb1d', '00000000000000000000000036c4955124544f8670707c9594260b3044414aa3',
+            '0000000000000000000000000353f53bd55b8011bad3de1d939ff4d8335cbb1d'].join('')
+    };
+    const e = EVENTS.proprPayout.decode(log);
+    assert.equal(e.kind, 'payout');
+    assert.equal(e.token, '0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48');
+    assert.equal(units(e.raw, 6), 488.17523);
+    assert.equal(e.from, W);
+    assert.equal(e.to, '0x36c4955124544f8670707c9594260b3044414aa3');
+    const reason = (r) => EVENTS.proprPayout.decode({ ...log, topics: [log.topics[0], '0x' + r.toString(16).padStart(64, '0'), ...log.topics.slice(2)] }).kind;
+    assert.equal(reason(2), 'affiliate');
+    assert.equal(reason(3), 'otherOut');
+});
+
+test('event rows: kind from the event, recipient is the counterparty, firm-owned recipients are internal', () => {
+    const DIST = '0x6e810d5c33a4355ce1b4107f5722787bfd7acf24';
+    const ws = applyRows(emptyState('e'), [
+        { ...tx(W, TRADER_A, 300, 1, '0xe1:0'), kind: 'payout' },
+        { ...tx(W, TRADER_B, 25, 1, '0xe2:0'), kind: 'affiliate' },
+        { ...tx(W, HEDGE, 900, 1, '0xe3:0'), kind: 'payout' }
+    ], DIST, sets, NOW_TS);
+    const s = walletSummary({ chain: 'ethereum', address: DIST, role: 'payout', tokens: ['USDC'] }, ws, NOW_TS);
+    assert.equal(s.paidOut['30d'], 300);
+    assert.deepEqual(ws.recipients, [TRADER_A]);
+    assert.equal(s.affiliatePaid['30d'], 25);
+    assert.equal(s.internalOut30d, 900);
+});
+
+test('outflowKind: a referral wallet reports affiliates, not trader payouts', () => {
+    const ws = applyRows(emptyState('a'), [tx(W, TRADER_A, 80, 1), tx(W, HEDGE, 5000, 1)], W, sets, NOW_TS, { outflowKind: 'affiliate' });
+    const s = walletSummary({ chain: 'arbitrum', address: W, role: 'payout', tokens: ['USDC'] }, ws, NOW_TS);
+    assert.equal(s.paidOut['30d'], 0);
+    assert.equal(s.affiliatePaid['30d'], 80);
+});
+
+test('reconcile: compares complete days with the self-report (traders) and DefiLlama (traders + affiliates)', () => {
+    const ws = emptyState('c');
+    ws.daily = {
+        '2026-11-28': { payout: 100, payoutCount: 1, affiliate: 10 },
+        '2026-11-29': { payout: 200, payoutCount: 2 },
+        '2026-11-30': { payout: 50, payoutCount: 1 },
+        '2026-12-01': { payout: 999, payoutCount: 9 } // today: never compared
+    };
+    const selfDays = [{ date: '2026-11-28', payoutUsd: 100 }, { date: '2026-11-29', payoutUsd: 200 }, { date: '2026-11-30', payoutUsd: 60 }, { date: '2026-12-01', payoutUsd: 5 }];
+    const chart = [['2026-11-28', 110], ['2026-11-29', 200], ['2026-11-30', 50]].map(([d, v]) => [Date.parse(d) / 1000, v]);
+    const c = reconcile([ws], selfDays, chart, NOW_TS);
+    assert.deepEqual(c.selfReport, { from: '2026-11-28', to: '2026-11-30', days: 3, ours: 350, reported: 360, diffPct: -2.78, ok: true });
+    assert.deepEqual(c.defillama, { from: '2026-11-28', to: '2026-11-30', days: 3, ours: 360, reported: 360, diffPct: 0, ok: true });
+    const off = reconcile([ws], [{ date: '2026-11-29', payoutUsd: 150 }], null, NOW_TS);
+    assert.equal(off.selfReport.ok, false, '200 vs 150 is outside 3%');
 });
 
 test('showBalance: false never fetches, stores or outputs a balance', async () => {

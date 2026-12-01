@@ -1380,9 +1380,30 @@ const shortAddr = (a) => `${a.slice(0, 6)}…${a.slice(-4)}`;
 const chainUrl = (chain, kind, value) => (chains[chain]?.[kind] ?? '').replace(/\{(address|hash)\}/, value);
 
 /** Payout-role wallets with figures in payouts.json for a firm. */
-const firmPayoutWallets = (f) => (payouts?.firms?.[f.name]?.wallets ?? []).filter((w) => w.role === 'payout' && w.paidOut && w.lastSuccessAt);
+/** Payout-role wallets shown on the site: indexed successfully, not hidden, and with trader payouts. */
+const firmPayoutWallets = (f) => (payouts?.firms?.[f.name]?.wallets ?? [])
+    .filter((w) => w.role === 'payout' && w.paidOut && w.lastSuccessAt && w.show !== false && w.payoutCount.lifetime > 0);
 
-/** "Onchain payouts, last 30 days" lines from payouts.json, one per payout wallet. */
+const CHECK_NAMES = { selfReport: (f) => `${f.name}'s own payout stats`, defillama: () => 'DefiLlama' };
+
+/**
+ * One sentence on how our figure compares with the firm's own stats and DefiLlama
+ * (payouts.json `checks`); mismatches above the tolerance are also build warnings.
+ */
+const firmChecksLine = (f) => {
+    const checks = payouts?.firms?.[f.name]?.checks;
+    const done = Object.entries(checks ?? {}).filter(([k, c]) => CHECK_NAMES[k] && c?.diffPct != null);
+    for (const [k, c] of done) {
+        if (!c.ok) firmPageWarnings.push(`${f.name}: onchain payouts differ from ${CHECK_NAMES[k](f)} by ${c.diffPct}% (${c.from}..${c.to}) — check payoutWallets`);
+    }
+    const ok = done.filter(([, c]) => c.ok);
+    if (!ok.length) return `<p class="firm-payouts-check">Not independently checked: ${escHtml(f.name)} publishes no daily payout figures we can compare against.</p>`;
+    const parts = ok.map(([k, c]) => `${CHECK_NAMES[k](f)}${k === 'defillama' ? ' (traders plus affiliates)' : ''} within ${Math.abs(c.diffPct).toFixed(1)}%`);
+    const [, first] = ok[0];
+    return `<p class="firm-payouts-check">Cross-checked over ${first.days} complete days (${fmtDate(first.from)} to ${fmtDate(first.to)}): matches ${parts.join(' and ')}.</p>`;
+};
+
+/** "Paid to traders, last 30 days" lines from payouts.json, one per payout wallet, plus affiliates and the cross-check. */
 const firmPayoutsBlock = (f) => {
     const wallets = firmPayoutWallets(f);
     if (!wallets.length) return '';
@@ -1397,8 +1418,11 @@ const firmPayoutsBlock = (f) => {
             : '';
         const tokens = (w.tokensPaid30d?.length ? w.tokensPaid30d : w.tokens).join('/');
         const inferred = w.source === 'inferred' ? ' (sender inferred from payout transactions; the firm does not publish this address)' : '';
-        return `<p class="firm-payouts">Onchain payouts, last 30 days: <strong>${fmtUsd(w.paidOut['30d'])} ${escHtml(tokens)}</strong> to <strong>${w.uniqueRecipients['30d'].toLocaleString('en-US')} wallets</strong> in ${w.payoutCount['30d'].toLocaleString('en-US')} transfers (median ${fmtUsd(w.medianPayout30d)}${largest}) from <a href="${url}" target="_blank" rel="noopener noreferrer">${shortAddr(w.address)}</a> on ${escHtml(chains[w.chain]?.name ?? w.chain)}${inferred}. Updated <time datetime="${updated}">${fmtDate(updated)}</time>.</p>`;
+        return `<p class="firm-payouts">Paid to traders onchain, last 30 days: <strong>${fmtUsd(w.paidOut['30d'])} ${escHtml(tokens)}</strong> to <strong>${w.uniqueRecipients['30d'].toLocaleString('en-US')} wallets</strong> in ${w.payoutCount['30d'].toLocaleString('en-US')} payouts (median ${fmtUsd(w.medianPayout30d)}${largest}) from <a href="${url}" target="_blank" rel="noopener noreferrer">${shortAddr(w.address)}</a> on ${escHtml(chains[w.chain]?.name ?? w.chain)}${inferred}. Updated <time datetime="${updated}">${fmtDate(updated)}</time>.</p>`;
     });
+    const aff = payouts.firms[f.name].totals?.affiliatePaid?.['30d'] ?? 0;
+    if (aff > 0) lines.push(`<p class="firm-payouts">Referral and affiliate commissions, last 30 days: <strong>${fmtUsd(aff)}</strong> (not counted as trader payouts).</p>`);
+    lines.push(firmChecksLine(f));
     return '\n' + lines.join('\n');
 };
 

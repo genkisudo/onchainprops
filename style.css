@@ -703,6 +703,13 @@ h1, h2, h3, h4 {
     color: var(--accent);
 }
 
+/* Cross-check of onchain payouts against the firm's own stats / DefiLlama */
+.firm-detail .firm-payouts-check {
+    margin: -1.25rem 0 1.75rem;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
 /* Above-the-fold CTA row (generated in the firm-stats block) */
 .firm-detail .firm-cta {
     display: flex;
