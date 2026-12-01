@@ -387,16 +387,18 @@ const BEST_FOR_CHECKS = {
     split: { value: (f) => parseSplit(f.split ?? '')?.max ?? null, lower: false },
     account: { value: (f) => parseMoney(f.maxAccount), lower: false }
 };
-for (const f of propFirms) {
-    const key = f.bestFor?.check;
+// bestFor is one { label, check } or an array of them (a firm can hold several labels).
+const bestForList = (f) => [f.bestFor ?? []].flat();
+for (const f of propFirms) for (const bf of bestForList(f)) {
+    const key = bf.check;
     if (!key) continue;
     const c = BEST_FOR_CHECKS[key];
     if (!c) { console.warn(`⚠ ${f.name}: unknown bestFor.check "${key}"`); continue; }
     const own = c.value(f);
     const beaten = propFirms.find((o) => o !== f && c.value(o) !== null && (own === null || (c.lower ? c.value(o) < own : c.value(o) > own)));
-    if (beaten) console.warn(`⚠ ${f.name}: "${f.bestFor.label}" is out of date, ${beaten.name} now beats it on ${key}`);
+    if (beaten) console.warn(`⚠ ${f.name}: "${bf.label}" is out of date, ${beaten.name} now beats it on ${key}`);
 }
-const bestForLine = (f) => (f.bestFor ? `<div class="best-for">${escHtml(f.bestFor.label)}</div>` : '');
+const bestForLine = (f) => bestForList(f).map((bf) => `<div class="best-for">${escHtml(bf.label)}</div>`).join('');
 
 const TABLE_FILTERS = [
     { key: 'verified', label: 'Verified payouts', match: (f) => f.payoutsVerified === 'Yes' },
