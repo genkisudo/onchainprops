@@ -318,7 +318,7 @@ h1, h2, h3, h4 {
 
 .nav-links {
     display: flex;
-    gap: 1.85rem;
+    gap: 1.5rem;
     list-style: none;
 }
 
@@ -588,8 +588,28 @@ h1, h2, h3, h4 {
 @media (min-width: 641px) {
     .prop-table-main th,
     .prop-table-main td {
-        padding-left: 1.3rem;
-        padding-right: 1.3rem;
+        padding-left: 0.7rem;
+        padding-right: 0.7rem;
+    }
+    .prop-table-main th:first-child,
+    .prop-table-main td:first-child {
+        padding-left: 1.1rem;
+    }
+    .prop-table-main th:last-child,
+    .prop-table-main td:last-child {
+        padding-right: 1.1rem;
+    }
+    .article .prop-table th,
+    .article .prop-table td {
+        padding: 0.95rem 0.75rem;
+    }
+    .article .prop-table th:first-child,
+    .article .prop-table td:first-child {
+        padding-left: 1.1rem;
+    }
+    .article .prop-table th:last-child,
+    .article .prop-table td:last-child {
+        padding-right: 1.1rem;
     }
 }
 
@@ -630,11 +650,220 @@ h1, h2, h3, h4 {
     margin-top: 4px;
 }
 
-/* Directory row CTA — compact, thumb-friendly button */
-.firm-view-btn {
-    padding: 0.5rem 1rem;
-    font-size: 0.88rem;
+/* Table toolbar — filter pills, count, reset & responsive sort */
+.table-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    margin-bottom: 0.9rem;
+}
+
+.table-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.table-filter {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.4rem 0.8rem;
+    background: var(--bg-elev);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-pill);
+    color: var(--text-secondary);
+    font-family: 'Inter', 'Inter Fallback', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.table-filter:hover {
+    color: var(--text-primary);
+    border-color: var(--border-strong);
+}
+
+.table-filter.is-active {
+    background: var(--accent-soft);
+    border-color: var(--accent-line);
+    color: var(--accent);
+}
+
+.table-filter-count {
+    font-size: 0.72rem;
+    opacity: 0.7;
+    font-variant-numeric: tabular-nums;
+}
+
+.table-toolbar-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem 0.65rem;
+    margin-left: auto;
+}
+
+.table-count {
+    font-size: 0.8rem;
+    color: var(--text-faint);
+    font-variant-numeric: tabular-nums;
     white-space: nowrap;
+}
+
+.table-reset-btn {
+    padding: 0.25rem 0.65rem;
+    background: transparent;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-pill);
+    color: var(--text-secondary);
+    font-family: inherit;
+    font-size: 0.76rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.table-reset-btn:hover {
+    color: var(--text-primary);
+    border-color: var(--accent-line);
+}
+
+.table-sort-select-wrap {
+    display: none;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.table-sort-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-faint);
+    font-weight: 600;
+}
+
+.table-sort-select {
+    padding: 0.38rem 0.65rem;
+    background: var(--bg-elev);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.82rem;
+    cursor: pointer;
+}
+
+@media (max-width: 960px) {
+    .table-sort-select-wrap {
+        display: inline-flex;
+    }
+}
+
+/* Sortable column headers */
+.sort-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    text-transform: inherit;
+    letter-spacing: inherit;
+    text-align: left;
+    line-height: 1.25;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.18s ease;
+}
+
+.prop-table-main .sort-btn {
+    white-space: normal;
+}
+
+.prop-table-main .firm-view-btn,
+.prop-table-main .firm-visit-btn {
+    padding: 0.42rem 0.68rem;
+    font-size: 0.8rem;
+}
+
+.sort-btn:hover {
+    color: var(--text-primary);
+}
+
+.sort-indicator::before {
+    content: '↕';
+    font-size: 0.78em;
+    opacity: 0.42;
+    transition: opacity 0.18s ease, color 0.18s ease;
+}
+
+.sort-btn:hover .sort-indicator::before {
+    opacity: 0.85;
+}
+
+.prop-table th[aria-sort="ascending"] .sort-btn,
+.prop-table th[aria-sort="descending"] .sort-btn {
+    color: var(--accent);
+}
+
+.prop-table th[aria-sort="ascending"] .sort-indicator::before {
+    content: '↑';
+    opacity: 1;
+    color: var(--accent);
+}
+
+.prop-table th[aria-sort="descending"] .sort-indicator::before {
+    content: '↓';
+    opacity: 1;
+    color: var(--accent);
+}
+
+/* Directory row CTAs — compact, thumb-friendly actions */
+.firm-row-actions {
+    display: inline-flex;
+    gap: 0.45rem;
+    align-items: center;
+}
+
+.firm-view-btn {
+    padding: 0.45rem 0.82rem;
+    font-size: 0.84rem;
+    white-space: nowrap;
+}
+
+.firm-visit-btn {
+    padding: 0.45rem 0.82rem;
+    font-size: 0.84rem;
+    white-space: nowrap;
+    background: var(--accent-soft);
+    border-color: var(--accent-line);
+    color: var(--accent);
+}
+
+.firm-visit-btn:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+    transform: translateY(-1px);
+}
+
+.btn-primary.firm-visit-btn {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+}
+
+.btn-primary.firm-visit-btn:hover {
+    background-color: #7adcc1;
+    border-color: #7adcc1;
 }
 
 /* Firm detail page */
@@ -1655,6 +1884,23 @@ footer {
         border-radius: var(--radius-md);
         padding: 1.15rem 1.2rem 0.6rem;
     }
+    .prop-table tbody tr[hidden] {
+        display: none;
+    }
+    .table-toolbar-meta {
+        width: 100%;
+        justify-content: space-between;
+        margin-left: 0;
+    }
+    .table-sort-select-wrap {
+        width: 100%;
+        min-width: 0;
+    }
+    .table-sort-select {
+        flex: 1;
+        min-width: 0;
+        max-width: 100%;
+    }
     .prop-table td {
         display: flex;
         justify-content: space-between;
@@ -1740,7 +1986,7 @@ footer {
     font-size: 0.8rem;
 }
 
-/* discount-codes.html */
+/* discount-codes.html & click-to-copy discount buttons */
 .discount-code {
     padding: 0.2em 0.5em;
     background: var(--accent-soft);
@@ -1750,6 +1996,66 @@ footer {
     font-weight: 600;
     letter-spacing: 0.04em;
     user-select: all;
+}
+
+.copy-code-btn,
+.copy-code-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: transparent;
+    border: none;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.copy-code-inline {
+    padding: 0.12rem 0.45rem;
+    background: var(--accent-soft);
+    border: 1px dashed var(--accent-line);
+    border-radius: 6px;
+    color: var(--accent);
+    gap: 0.35rem;
+}
+
+.copy-code-btn:hover .discount-code,
+.copy-code-inline:hover {
+    border-style: solid;
+}
+
+.copy-code-label {
+    font-family: 'Inter', 'Inter Fallback', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--text-secondary);
+}
+
+.copy-code-btn:hover .copy-code-label,
+.copy-code-inline:hover .copy-code-label {
+    color: var(--accent);
+}
+
+.copy-code-btn.is-copied .discount-code,
+.copy-code-inline.is-copied {
+    background: var(--accent);
+    border-style: solid;
+    border-color: var(--accent);
+    color: var(--accent-ink);
+}
+
+.copy-code-inline.is-copied strong,
+.copy-code-inline.is-copied .copy-code-label {
+    color: var(--accent-ink);
+}
+
+.copy-code-btn.is-copied .copy-code-label {
+    color: var(--accent);
 }
 
 @media (max-width: 640px) {
