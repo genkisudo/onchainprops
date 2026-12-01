@@ -241,6 +241,31 @@ test('proprPayout event: decodes the real PayoutEvent layout and labels reasons'
     assert.equal(reason(3), 'otherOut');
 });
 
+test('etherscan event fetch: does not stop at a short (block-trimmed) page', async () => {
+    // 2,500 PayoutEvents, 5 per block; the fake API returns at most 1000 rows trimmed to whole
+    // blocks (so 999-row pages happen), like Etherscan getLogs.
+    const enc = (n) => n.toString(16).padStart(64, '0');
+    const logs = Array.from({ length: 2500 }, (_, i) => ({
+        blockNumber: '0x' + (1000 + Math.floor(i / 5)).toString(16), logIndex: '0x' + (i % 5).toString(16),
+        transactionHash: `0xt${i}`, timeStamp: '0x' + (NOW_TS - 3600).toString(16),
+        topics: [EVENTS.proprPayout.topic0, '0x' + enc(1), '0x' + enc(0), '0x' + enc(0)],
+        data: '0x' + [enc(0), enc(0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48n), enc(1000000), enc(BigInt(W)), enc(BigInt(TRADER_A)), enc(0)].join('')
+    }));
+    const fetchImpl = async (url) => {
+        const q = new URL(url).searchParams;
+        if (q.get('action') === 'getblocknobytime') return json({ status: '1', message: 'OK', result: '5000' });
+        const from = Number(q.get('fromBlock'));
+        let page = logs.filter((l) => parseInt(l.blockNumber, 16) >= from).slice(0, 1000);
+        if (page.length === 1000) { const lastBlock = page[999].blockNumber; page = page.filter((l) => l.blockNumber !== lastBlock); page.push(...logs.filter((l) => l.blockNumber === lastBlock).slice(0, 4)); }
+        return json(page.length ? { status: '1', message: 'OK', result: page } : { status: '0', message: 'No records found', result: [] });
+    };
+    const chain = { chainId: 1, marginBlocks: 300, tokens: { USDC: { address: '0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48', decimals: 6 } } };
+    const p = etherscanProvider(chain, { key: 'k', fetchImpl, delay: 0 });
+    const { rows } = await p.fetchNew({ address: '0x6e810d5c33a4355ce1b4107f5722787bfd7acf24', tokens: ['USDC'], event: 'proprPayout' }, null);
+    assert.equal(rows.length, 2500);
+    assert.ok(rows.every((r) => r.kind === 'payout' && r.amount === 1 && r.to === TRADER_A));
+});
+
 test('event rows: kind from the event, recipient is the counterparty, firm-owned recipients are internal', () => {
     const DIST = '0x6e810d5c33a4355ce1b4107f5722787bfd7acf24';
     const ws = applyRows(emptyState('e'), [

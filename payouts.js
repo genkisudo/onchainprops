@@ -139,21 +139,26 @@ const etherscanProvider = (chain, { key = process.env.ETHERSCAN_API_KEY, fetchIm
         }
     };
 
-    /** All logs of one event from `start` to `end`, oldest first, across 10k windows. */
+    /**
+     * All logs of one event from `start` to `end`, oldest first. Etherscan caps a getLogs
+     * query at ~1000 rows and may return fewer than that (it trims to whole blocks), so a
+     * short page does not mean the end: keep querying from the last block returned until a
+     * query adds nothing new. Duplicates of that boundary block are removed by key.
+     */
     const eventLogs = async (address, topic0, start, end) => {
-        const all = [];
+        const all = new Map();
         for (;;) {
-            let batch = [];
-            for (let page = 1; page <= 10; page++) {
-                const rows = await call({ module: 'logs', action: 'getLogs', address, topic0, fromBlock: String(start), toBlock: String(end), page: String(page), offset: '1000' });
-                batch = batch.concat(rows);
-                if (rows.length < 1000) break;
+            const rows = await call({ module: 'logs', action: 'getLogs', address, topic0, fromBlock: String(start), toBlock: String(end), page: '1', offset: '1000' });
+            let added = 0;
+            for (const r of rows) {
+                const key = `${r.transactionHash}:${parseInt(r.logIndex, 16)}`;
+                if (!all.has(key)) { all.set(key, r); added++; }
             }
-            all.push(...batch);
-            if (batch.length < 10000) return all;
-            const last = parseInt(batch[batch.length - 1].blockNumber, 16);
-            if (last <= start) throw new Error(`${address}: more than 10000 events in block ${last}`);
-            start = last;
+            if (!rows.length || !added) {
+                if (rows.length >= 1000) throw new Error(`${address}: more than 1000 events in block ${start}`);
+                return [...all.values()];
+            }
+            start = Math.max(...rows.map((r) => parseInt(r.blockNumber, 16)));
         }
     };
 
@@ -400,8 +405,10 @@ const ownedSets = (firm) => {
 };
 
 /** Wallet state is reset (full re-backfill) whenever this changes. */
+// Bump to force a re-backfill of event wallets after an indexing fix.
+const EVENT_INDEX_VERSION = 2;
 const configHash = (w, owned) => crypto.createHash('sha256')
-    .update(JSON.stringify([w.chain, norm(w.address), w.role, [...w.tokens].sort(), w.startBlock ?? null, [...owned].sort(), w.rules ?? null, w.event ?? null, w.outflowKind ?? null]))
+    .update(JSON.stringify([w.event ? EVENT_INDEX_VERSION : null, w.chain, norm(w.address), w.role, [...w.tokens].sort(), w.startBlock ?? null, [...owned].sort(), w.rules ?? null, w.event ?? null, w.outflowKind ?? null]))
     .digest('hex').slice(0, 16);
 
 const emptyState = (hash) => ({ configHash: hash, cursor: null, recent: [], daily: {}, recipients: [], spamDropped: 0, lastPayoutTs: null, balances: {}, lastSuccessAt: null, error: null });
