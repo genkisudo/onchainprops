@@ -370,6 +370,7 @@
       "dailyDrawdown": "4-5%",
       "maxDrawdown": "8-10%",
       "website": "https://app.carrotfunding.io/join/2VSSOTXBQZ",
+      "publicUrl": "https://carrotfunding.io/",
       "chain": "gTrade, Hyperliquid (soon)",
       "chainPhrase": "gTrade with Hyperliquid coming soon",
       "isAffiliate": true,

@@ -312,7 +312,7 @@ const posts = (() => {
             else if (inFaq) faq.push({ q: h[2].trim(), a: stripTags(mdBlocks(h[3].split(/\n-{3,}\s*(?:\n|$)/)[0])).replace(/\s+/g, ' ').trim() });
         }
         return {
-            ...meta, slug: f.replace(/\.md$/, ''), faq, html: mdBlocks(body), steps: howToSteps(body),
+            ...meta, slug: f.replace(/\.md$/, ''), body, faq, html: mdBlocks(body), steps: howToSteps(body),
             updated: meta.updated ?? meta.date, minutes: Math.max(1, Math.round(body.split(/\s+/).length / 200))
         };
     }).sort((a, b) => b.date.localeCompare(a.date));
@@ -514,7 +514,11 @@ const indexSchemas = () => ({
         name: `Top Onchain Prop Trading Firms ${year}`,
         description: 'Ranked comparison of onchain proprietary trading platforms by profit split and maximum account size',
         url: `${SITE}/#firms`, numberOfItems: propFirms.length,
-        itemListElement: propFirms.map((f, i) => ({ '@type': 'ListItem', position: i + 1, name: f.name, url: publicUrl(f), description: itemDescription(f) }))
+        itemListElement: propFirms.map((f, i) => ({
+            '@type': 'ListItem', position: i + 1, name: f.name,
+            url: detailPath(f) ? `${SITE}/${detailPath(f)}` : publicUrl(f),
+            description: itemDescription(f)
+        }))
     },
     'faq-schema': {
         '@context': 'https://schema.org', '@type': 'FAQPage',
@@ -672,6 +676,74 @@ Canonical: https://onchainprops.xyz
 GitHub: https://github.com/genkisudo/onchainprops
 Community: https://t.me/wtfonchain
 Last updated: ${lastUpdated}
+`;
+};
+
+const llmsFullTxt = () => {
+    const firmProfile = (f) => {
+        const lines = [`#### ${f.name}`];
+        if (f.pageHook) lines.push(`- Summary: ${f.pageHook}`);
+        const review = detailPath(f);
+        if (review) lines.push(`- Review page: ${SITE}/${review}`);
+        lines.push(`- Official website: ${publicUrl(f)}`);
+        if (f.country) lines.push(`- Country: ${f.country}`);
+        if (f.chainPhrase) lines.push(`- Chain / markets: ${f.chainPhrase}`);
+        if (f.split) lines.push(`- Profit split: ${f.split}`);
+        if (f.maxAccount) lines.push(`- Max account: ${f.maxAccount}`);
+        if (f.price100k) lines.push(`- $100k evaluation price: ${f.price100k}${f.priceCheckedAt ? ` (checked ${f.priceCheckedAt})` : ''}`);
+        if (f.profitTarget) lines.push(`- Profit target: ${f.profitTarget}`);
+        if (f.dailyDrawdown) lines.push(`- Daily drawdown: ${f.dailyDrawdown}`);
+        if (f.maxDrawdown) lines.push(`- Max drawdown: ${f.maxDrawdown}`);
+        if (f.maxLeverage) lines.push(`- Max leverage: ${f.maxLeverage}`);
+        const freq = payoutFrequencyText(f);
+        if (freq) lines.push(`- Payout frequency: ${freq}${f.payoutSource ? ` (${f.payoutSource})` : ''}`);
+        if (f.payoutSpeed) lines.push(`- Payout speed: ${f.payoutSpeed}`);
+        if (f.rulesOnchain) lines.push(`- Rules enforced onchain: ${f.rulesOnchain}`);
+        if (f.payoutsVerified) lines.push(`- Payouts verified onchain: ${VERIFIED_LABEL[f.payoutsVerified] ?? f.payoutsVerified}`);
+        if (f.token) lines.push(`- Token: ${f.token}`);
+        if (f.discount) lines.push(`- Discount: ${offerText(f)}`);
+        if (f.payoutWallets?.length) {
+            lines.push(`- Published payout wallets: ${f.payoutWallets.map((w) => `${w.chain} ${w.token} ${w.address}`).join('; ')}`);
+        }
+        if (f.lastVerified) lines.push(`- Last verified: ${f.lastVerified}`);
+        return lines.join('\n');
+    };
+
+    const firmGroups = [
+        ['Onchain Prop Firms', propFirms],
+        ['Prediction Markets Prop Firms', predictionMarketFirms],
+        ['Crypto Prop Firms', cryptoPropFirms]
+    ].map(([title, list]) => `### ${title}\n\n${list.map(firmProfile).join('\n\n')}`).join('\n\n');
+
+    const faqSec = resolvedFaqs.map((item) =>
+        `### ${item.question}\n\n${item.paragraphs.map((p) => decodeEntities(stripTags(p))).join('\n\n')}`
+    ).join('\n\n');
+
+    const blogSec = posts.length
+        ? `\n\n## Blog Posts (Full Text)\n\n${posts.map((p) => [
+            `### ${p.title}`,
+            `- URL: ${SITE}/blog/${p.slug}`,
+            `- Category: ${CATEGORIES[p.category]}`,
+            `- Published: ${p.date}${p.updated !== p.date ? ` (Updated: ${p.updated})` : ''}`,
+            `- TL;DR: ${p.tldr}`,
+            '',
+            p.body
+        ].join('\n')).join('\n\n---\n\n')}`
+        : '';
+
+    return `${llmsTxt().trimEnd()}
+
+---
+
+## Detailed Firm Profiles
+
+${firmGroups}
+
+---
+
+## Frequently Asked Questions (Full Answers)
+
+${faqSec}${blogSec}
 `;
 };
 
@@ -871,7 +943,7 @@ const sitemapXml = () => {
     <changefreq>${changefreq}</changefreq>
     <priority>${priority}</priority>
   </url>`;
-    const firmUrls = allFirms.filter(detailPath).map((f) => url(`${SITE}/${detailPath(f)}`, 'monthly', '0.7', `${f.name} — firm review & evaluation details`, firmSitemapLastmod(f))).join('');
+    const firmUrls = visibleFirms.filter(detailPath).map((f) => url(`${SITE}/${detailPath(f)}`, 'monthly', '0.7', `${f.name} — firm review & evaluation details`, firmSitemapLastmod(f))).join('');
     const postUrls = posts.map((p) => url(`${SITE}/blog/${p.slug}`, 'monthly', '0.6', p.title, p.updated)).join('');
     return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -1323,9 +1395,8 @@ for (const f of fs.readdirSync(path.join(ROOT, 'blog'))) fs.rmSync(path.join(ROO
 for (const p of posts) write(`blog/${p.slug}.html`, postPage(p));
 if (!posts.length) fs.rmdirSync(path.join(ROOT, 'blog'));
 
-const llms = llmsTxt();
-write('llms.txt', llms);
-write('llms-full.txt', llms);
+write('llms.txt', llmsTxt());
+write('llms-full.txt', llmsFullTxt());
 write('sitemap.xml', sitemapXml());
 write('feed.xml', feedXml());
 const firmPageCount = buildFirmPages();
