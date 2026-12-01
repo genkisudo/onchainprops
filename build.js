@@ -32,7 +32,14 @@ const { lastUpdated, propFirms: allPropFirms, predictionMarketFirms, cryptoPropF
 const propFirms = allPropFirms.filter((f) => !f.hidden);
 const allFirms = [...allPropFirms, ...predictionMarketFirms, ...cryptoPropFirms];
 const visibleFirms = [...propFirms, ...predictionMarketFirms, ...cryptoPropFirms];
-const payouts = fs.existsSync(path.join(ROOT, 'payouts.json')) ? JSON.parse(read('payouts.json')) : null;
+// Onchain payouts from payouts.js (old array-per-firm files are ignored until the next run)
+const payouts = (() => {
+    if (!fs.existsSync(path.join(ROOT, 'payouts.json'))) return null;
+    const data = JSON.parse(read('payouts.json'));
+    return Object.values(data.firms ?? {}).some(Array.isArray) ? null : data;
+})();
+// Chain registry for payout wallets: explorer names and URL patterns (also read by payouts.js)
+const chains = JSON.parse(read('chains.json'));
 const buyback = loadValidated('buyback.json', isValidBuyback);
 const vault = loadValidated('vault.json', isValidVault);
 const hypernova = loadValidated('hypernova.json', isValidHypernova);
@@ -63,8 +70,6 @@ const FIRM_DESC_MAX = 160;
 const DAILY_PANEL_FIRMS = new Set(['Hypernova', 'Propr', 'Vanta Trading']);
 const CATEGORIES = { general: 'General', 'payout-safety': 'Payout Safety', guides: 'Guides', reviews: 'Firm Reviews' };
 const VERIFIED_LABEL = { Yes: 'Yes', No: 'Not yet', 'Work in progress': 'In progress' };
-const EXPLORERS = { 1: 'https://etherscan.io', 42161: 'https://arbiscan.io', 8453: 'https://basescan.org' };
-const EXPLORER_NAMES = { 1: 'Etherscan', 42161: 'Arbiscan', 8453: 'Basescan' };
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const PAYOUT_FREQUENCY = { instant: 'Instant', 'on-demand': 'On demand', daily: 'Daily', weekly: 'Weekly', biweekly: 'Every 2 weeks', monthly: 'Monthly', milestone: 'At each level', 'one-time': 'One-time on pass', unknown: 'TBC' };
 const PAYOUT_FREQUENCY_RANK = { instant: 1, 'on-demand': 2, daily: 3, weekly: 4, biweekly: 5, monthly: 6, milestone: 7, 'one-time': 8, unknown: 99 };
@@ -909,16 +914,52 @@ const checkFeed = (data, label, file, dateKey, maxDays, cmd) => {
     return updated;
 };
 
+const chainUrl = (chain, kind, value) => (chains[chain]?.[kind] ?? '').replace(/\{(address|hash)\}/, value);
+
+/** Payout-role wallets shown on the site: indexed successfully, not hidden, and with trader payouts. */
+const firmPayoutWallets = (f) => (payouts?.firms?.[f.name]?.wallets ?? [])
+    .filter((w) => w.role === 'payout' && w.paidOut && w.lastSuccessAt && w.show !== false && w.payoutCount.lifetime > 0);
+
+const CHECK_NAMES = {
+    selfReport: (f) => `${f.name}'s own payout stats${payouts?.firms?.[f.name]?.checks?.selfReportCounts ? ' (traders plus affiliates)' : ''}`,
+    defillama: () => 'DefiLlama (traders plus affiliates)'
+};
+
+/**
+ * One sentence on how our figure compares with the firm's own stats and DefiLlama
+ * (payouts.json `checks`); mismatches above the tolerance are also build warnings.
+ */
+const firmChecksLine = (f) => {
+    const checks = payouts?.firms?.[f.name]?.checks;
+    const done = Object.entries(checks ?? {}).filter(([k, c]) => CHECK_NAMES[k] && c?.diffPct != null);
+    for (const [k, c] of done) {
+        if (!c.ok) firmPageWarnings.push(`${f.name}: onchain payouts differ from ${CHECK_NAMES[k](f)} by ${c.diffPct}% (${c.from}..${c.to}) — check payoutWallets`);
+    }
+    const ok = done.filter(([, c]) => c.ok);
+    if (!ok.length) return `<p class="firm-payouts-check">Not independently checked: ${escHtml(f.name)} publishes no daily payout figures we can compare against.</p>`;
+    const [, first] = ok[0];
+    const parts = ok.map(([k, c]) => `${CHECK_NAMES[k](f)} within ${Math.abs(c.diffPct).toFixed(1)}%`);
+    return `<p class="firm-payouts-check">Cross-checked over ${first.days} complete days (${fmtDate(first.from)} to ${fmtDate(first.to)}): matches ${parts.join(' and ')}.</p>`;
+};
+
+/** "Paid to traders onchain" lines from payouts.json, one per payout wallet, plus affiliates and the cross-check. */
 const firmPayoutsBlock = (f) => {
-    const stats = payouts?.firms?.[f.name];
-    if (!stats?.length) return '';
+    const wallets = firmPayoutWallets(f);
+    if (!wallets.length) return '';
     const updated = payouts.generatedAt.slice(0, 10);
     if (Date.now() - Date.parse(payouts.generatedAt) > 3 * 86400e3) firmPageWarnings.push(`${f.name}: payouts.json is older than 3 days (${updated}) — run payouts.js`);
-    return '\n' + stats.map((s) => {
-        const base = EXPLORERS[s.chainId] ?? 'https://etherscan.io';
-        const largest = s.largestPayout ? `, largest <a href="${base}/tx/${s.largestPayout.hash}" target="_blank" rel="noopener noreferrer">${fmtUsd(s.largestPayout.amount)}</a>` : '';
-        return `<p class="firm-payouts">Onchain payouts, last ${s.windowDays} days: <strong>${fmtUsd(s.paidOut)} ${escHtml(s.token)}</strong> to <strong>${s.uniqueRecipients.toLocaleString('en-US')} wallets</strong> in ${s.payoutCount.toLocaleString('en-US')} transfers (median ${fmtUsd(s.medianPayout)}${largest}) from <a href="${base}/address/${s.address}#tokentxns" target="_blank" rel="noopener noreferrer">${shortAddr(s.address)}</a> on ${escHtml(s.chain)}. Updated <time datetime="${updated}">${fmtDate(updated)}</time>.</p>`;
-    }).join('\n');
+    const lines = wallets.map((w) => {
+        const largest = w.largestPayout30d
+            ? `, largest <a href="${chainUrl(w.chain, 'txUrl', w.largestPayout30d.hash)}" target="_blank" rel="noopener noreferrer">${fmtUsd(w.largestPayout30d.amount)}</a>`
+            : '';
+        const tokens = (w.tokensPaid30d?.length ? w.tokensPaid30d : w.tokens).join('/');
+        const inferred = w.source === 'inferred' ? ' (sender inferred from payout transactions; the firm does not publish this address)' : '';
+        return `<p class="firm-payouts">Paid to traders onchain, last 30 days: <strong>${fmtUsd(w.paidOut['30d'])} ${escHtml(tokens)}</strong> to <strong>${w.uniqueRecipients['30d'].toLocaleString('en-US')} wallets</strong> in ${w.payoutCount['30d'].toLocaleString('en-US')} payouts (median ${fmtUsd(w.medianPayout30d)}${largest}) from <a href="${chainUrl(w.chain, 'addressUrl', w.address)}" target="_blank" rel="noopener noreferrer">${shortAddr(w.address)}</a> on ${escHtml(chains[w.chain]?.name ?? w.chain)}${inferred}. Updated <time datetime="${updated}">${fmtDate(updated)}</time>.</p>`;
+    });
+    const aff = payouts.firms[f.name].totals?.affiliatePaid?.['30d'] ?? 0;
+    if (aff > 0) lines.push(`<p class="firm-payouts">Referral and affiliate commissions, last 30 days: <strong>${fmtUsd(aff)}</strong> (not counted as trader payouts).</p>`);
+    lines.push(firmChecksLine(f));
+    return '\n' + lines.join('\n');
 };
 
 const firmStatsBlock = (f, { button = false } = {}) => {
@@ -932,8 +973,8 @@ const firmStatsBlock = (f, { button = false } = {}) => {
         ['Country', /^tbc$/i.test(f.country ?? '') ? '' : f.country]
     ].filter(([, v]) => v);
     const items = pairs.map(([k, v]) => `    <span class="firm-meta-item">${k}: <strong>${escHtml(v)}</strong></span>`).join('\n');
-    const chainId = payouts?.firms?.[f.name]?.[0]?.chainId;
-    const source = chainId ? `\n<p class="firm-verified">Data from ${EXPLORER_NAMES[chainId] ?? 'Etherscan'}</p>` : '';
+    const chain = firmPayoutWallets(f)[0]?.chain;
+    const source = chain ? `\n<p class="firm-verified">Data from ${chains[chain]?.explorerName ?? 'Etherscan'}</p>` : '';
     const ctaParts = [];
     if (button) ctaParts.push(ctaLink(f, 'top_cta'));
     if (f.discount) ctaParts.push(`<span class="firm-offer">Discount: ${offerHtml(f)} · <a href="../discount-codes">All codes</a></span>`);

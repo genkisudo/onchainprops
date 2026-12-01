@@ -1,0 +1,94 @@
+{
+  "ethereum": {
+    "name": "Ethereum",
+    "provider": "etherscan",
+    "chainId": 1,
+    "rpcUrls": [
+      "https://ethereum-rpc.publicnode.com",
+      "https://rpc.flashbots.net"
+    ],
+    "marginBlocks": 300,
+    "explorerName": "Etherscan",
+    "addressUrl": "https://etherscan.io/address/{address}#tokentxns",
+    "txUrl": "https://etherscan.io/tx/{hash}",
+    "tokens": {
+      "USDC": {
+        "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+        "decimals": 6
+      },
+      "USDT": {
+        "address": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+        "decimals": 6
+      }
+    }
+  },
+  "arbitrum": {
+    "name": "Arbitrum",
+    "provider": "etherscan",
+    "chainId": 42161,
+    "rpcUrls": [
+      "https://arb1.arbitrum.io/rpc",
+      "https://arbitrum-one-rpc.publicnode.com"
+    ],
+    "marginBlocks": 14400,
+    "explorerName": "Arbiscan",
+    "addressUrl": "https://arbiscan.io/address/{address}#tokentxns",
+    "txUrl": "https://arbiscan.io/tx/{hash}",
+    "tokens": {
+      "USDC": {
+        "address": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+        "decimals": 6
+      }
+    }
+  },
+  "base": {
+    "name": "Base",
+    "provider": "rpc",
+    "rpcUrls": [
+      "https://base-rpc.publicnode.com"
+    ],
+    "maxRange": 50000,
+    "marginBlocks": 20000,
+    "explorerName": "Basescan",
+    "addressUrl": "https://basescan.org/address/{address}#tokentxns",
+    "txUrl": "https://basescan.org/tx/{hash}",
+    "tokens": {
+      "USDC": {
+        "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "decimals": 6
+      }
+    },
+    "maxBackfillBlocks": 12000000,
+    "note": "Public RPC keeps ~85 days (~13.7M blocks); first backfill starts at most maxBackfillBlocks back, so lifetime figures are since first tracked activity"
+  },
+  "solana": {
+    "name": "Solana",
+    "provider": "helius",
+    "marginSeconds": 3600,
+    "explorerName": "Solscan",
+    "addressUrl": "https://solscan.io/account/{address}#transfers",
+    "txUrl": "https://solscan.io/tx/{hash}",
+    "tokens": {
+      "USDC": {
+        "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "decimals": 6
+      },
+      "USDT": {
+        "mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+        "decimals": 6
+      }
+    }
+  },
+  "bittensor": {
+    "name": "Bittensor",
+    "provider": "external",
+    "note": "Balance comes from balance.json (balance.js), not payouts.js",
+    "explorerName": "Taostats",
+    "addressUrl": "https://taostats.io/account/{address}"
+  },
+  "hyperliquid": {
+    "name": "Hyperliquid",
+    "provider": "none",
+    "note": "Exclusion-only addresses; nothing is fetched"
+  }
+}

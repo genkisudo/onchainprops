@@ -25,7 +25,86 @@
       "payoutsVerified": "Yes",
       "lastVerified": "2026-11-17",
       "updated": "2026-12-01",
-      "pageHook": "Rules and payouts in smart contracts on Arbitrum."
+      "pageHook": "Rules and payouts in smart contracts on Arbitrum.",
+      "payoutWallets": [
+        {
+          "chain": "arbitrum",
+          "address": "0x920973eebffd3bf7da14dd9fb52bd3bea1664c67",
+          "role": "payout",
+          "label": "Payout vault",
+          "source": "published",
+          "sourceUrl": "https://hypernova.xyz/docs/smart-contract",
+          "tokens": [
+            "USDC"
+          ],
+          "rules": [
+            {
+              "selector": "0x7306fb6f",
+              "kind": "payout",
+              "note": "TradingAccounts.requestPayout"
+            }
+          ]
+        },
+        {
+          "chain": "arbitrum",
+          "address": "0x43c5f0a81d538a527dbf35d27faa583ac7fada07",
+          "role": "reserve",
+          "label": "Payout reserve",
+          "source": "published",
+          "sourceUrl": "https://hypernova.xyz/docs/smart-contract",
+          "tokens": [
+            "USDC"
+          ]
+        },
+        {
+          "chain": "arbitrum",
+          "address": "0x429d8f223acb622e5e748f6a7bdf1235b2334fcb",
+          "role": "internal",
+          "label": "TradingAccounts contract",
+          "source": "published",
+          "sourceUrl": "https://hypernova.xyz/docs/smart-contract",
+          "tokens": [
+            "USDC"
+          ]
+        },
+        {
+          "chain": "arbitrum",
+          "address": "0x761483b729517b88c0f368935910a519dd00f201",
+          "role": "payout",
+          "outflowKind": "affiliate",
+          "label": "Referral wallet (affiliate commissions)",
+          "source": "inferred",
+          "evidence": "Named as Hypernova’s referral wallet in DefiLlama’s Hypernova adapter; topped up from the payout reserve.",
+          "tokens": [
+            "USDC"
+          ],
+          "showBalance": false
+        },
+        {
+          "chain": "arbitrum",
+          "address": "0x88ee7cb41813639cac63f2f3209502d75388a44c",
+          "role": "internal",
+          "label": "Payout reserve (per DefiLlama adapter)",
+          "source": "inferred",
+          "tokens": [
+            "USDC"
+          ]
+        },
+        {
+          "chain": "arbitrum",
+          "address": "0x924e3ed4fc2130b103470270b403b2a4ac808240",
+          "role": "internal",
+          "label": "Assessment treasury (per DefiLlama adapter)",
+          "source": "inferred",
+          "tokens": [
+            "USDC"
+          ]
+        }
+      ],
+      "payoutChecks": {
+        "selfReport": "hypernova.json",
+        "defillama": "hypernova"
+      }
     },
     {
       "name": "Vanta Trading",
@@ -80,17 +159,49 @@
       "pageHook": "Hyperliquid perps firm that publishes payouts and reserve wallets.",
       "payoutWallets": [
         {
-          "chainId": 1,
-          "chain": "Ethereum",
+          "chain": "ethereum",
+          "address": "0x6E810d5c33a4355cE1b4107F5722787bFD7AcF24",
+          "role": "payout",
+          "label": "Payout contract (PayoutEvent: reason 1 trader, 2 affiliate)",
+          "source": "published",
+          "sourceUrl": "https://www.propr.xyz/transparency",
+          "tokens": [
+            "USDC"
+          ],
+          "event": "proprPayout",
+          "showBalance": false
+        },
+        {
+          "chain": "ethereum",
           "address": "0x0353f53BD55b8011BAD3dE1D939FF4D8335cbB1d",
-          "token": "USDC",
-          "tokenAddress": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
-          "decimals": 6,
-          "exclude": [
-            "0x3b9e9c9f82eb1C321535FD2Bc48d8DB9E8E8c503"
+          "role": "reserve",
+          "label": "Hot reserve (funds the payout contract)",
+          "source": "published",
+          "sourceUrl": "https://www.propr.xyz/transparency",
+          "tokens": [
+            "USDC"
+          ]
+        },
+        {
+          "chain": "hyperliquid",
+          "address": "0x3b9e9c9f82eb1C321535FD2Bc48d8DB9E8E8c503",
+          "role": "internal",
+          "label": "Hedging wallet",
+          "source": "published",
+          "tokens": [
+            "USDC"
           ]
         }
-      ]
+      ],
+      "payoutChecks": {
+        "selfReport": "propr.json",
+        "defillama": "propr",
+        "selfReportCounts": [
+          "payout",
+          "affiliate",
+          "otherOut"
+        ]
+      }
     },
     {
       "name": "Bungee Funded Perps",
@@ -117,7 +228,21 @@
       "payoutsVerified": "No",
       "lastVerified": "2026-11-27",
       "updated": "2026-12-01",
-      "pageHook": "One-step perps program from the team behind Socket."
+      "pageHook": "One-step perps program from the team behind Socket.",
+      "payoutWallets": [
+        {
+          "chain": "base",
+          "address": "0xf0d112cAE1147Ec8AFcD09D83195625D30F172c0",
+          "role": "payout",
+          "label": "Payout contract",
+          "source": "inferred",
+          "evidence": "Sent the payout shown on Bungee’s funded-perps page. Hidden: the Safe is signed by 3 owners and only one is tied to a payout Bungee showed; awaiting confirmation from Bungee.",
+          "tokens": [
+            "USDC"
+          ],
+          "show": false
+        }
+      ]
     },
     {
       "name": "Iceberg",
@@ -144,7 +269,73 @@
       "payoutsVerified": "No",
       "lastVerified": "2026-10-16",
       "updated": "2026-12-01",
-      "pageHook": "Instant Funding or 1-Step Unlimited accounts, with USDC payouts from a public Arbitrum pool."
+      "pageHook": "Instant Funding or 1-Step Unlimited accounts, with USDC payouts from a public Arbitrum pool.",
+      "payoutWallets": [
+        {
+          "chain": "arbitrum",
+          "address": "0x8c7b159c64afe387bc9dce19aa75c01ba75520e5",
+          "role": "payout",
+          "label": "Payout pool",
+          "source": "published",
+          "sourceUrl": "https://docs.iceberg.cash/transparency",
+          "tokens": [
+            "USDC"
+          ],
+          "rules": [
+            {
+              "selector": "0x43bfc241",
+              "kind": "payout",
+              "note": "pool execute(): trader payout"
+            },
+            {
+              "selector": "0xc9d80a52",
+              "kind": "affiliate",
+              "note": "pool deliver(): referral commissions"
+            }
+          ]
+        },
+        {
+          "chain": "arbitrum",
+          "address": "0xcc3278659a5b221af51752d50b441d02f9da0d9b",
+          "role": "internal",
+          "label": "Pool treasury (3-of-4 Safe)",
+          "source": "published",
+          "sourceUrl": "https://docs.iceberg.cash/transparency",
+          "tokens": [
+            "USDC"
+          ]
+        },
+        {
+          "chain": "arbitrum",
+          "address": "0x1851f8946E57Ad1Db9D87378ABAE939856c47354",
+          "role": "internal",
+          "label": "Pool depositor",
+          "source": "published",
+          "tokens": [
+            "USDC"
+          ]
+        },
+        {
+          "chain": "arbitrum",
+          "address": "0x0249E679C50E2149Bb05F970E082fBe050Ab273C",
+          "role": "internal",
+          "label": "Team share",
+          "source": "published",
+          "tokens": [
+            "USDC"
+          ]
+        },
+        {
+          "chain": "arbitrum",
+          "address": "0x3C0f9570DfEd500a5938b61813ba39858Ef95140",
+          "role": "internal",
+          "label": "Infra budget",
+          "source": "published",
+          "tokens": [
+            "USDC"
+          ]
+        }
+      ]
     },
     {
       "name": "Vest Capital",
@@ -438,7 +629,22 @@
       "updated": "2026-12-01",
       "pageHook": "Crypto futures firm with Zero, One and Two-Step plans.",
       "discountCode": "DED5IJB",
-      "discount": "5% off"
+      "discount": "5% off",
+      "payoutWallets": [
+        {
+          "chain": "solana",
+          "address": "Gry8B7fxWo6qce15A1ULPM7bC8YSkWghNDWQgYMNPCsS",
+          "role": "payout",
+          "label": "Payout wallet",
+          "source": "published",
+          "sourceUrl": "https://hyrotrader.com/transparency",
+          "tokens": [
+            "USDT",
+            "USDC"
+          ],
+          "showBalance": false
+        }
+      ]
     }
   ]
 }

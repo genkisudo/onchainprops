@@ -1,27 +1,562 @@
 {
-  "generatedAt": "2026-11-30T19:37:38.502Z",
+  "generatedAt": "2026-12-01T15:38:15.240Z",
   "firms": {
-    "Propr": [
-      {
-        "chainId": 1,
-        "chain": "Ethereum",
-        "address": "0x0353f53BD55b8011BAD3dE1D939FF4D8335cbB1d",
-        "token": "USDC",
-        "windowDays": 30,
-        "paidOut": 990986.82,
-        "payoutCount": 1504,
-        "uniqueRecipients": 362,
-        "medianPayout": 286.89,
-        "largestPayout": {
-          "amount": 13776.68,
-          "hash": "0xd5bea710a591c1fa5a2904f978ced7bcba5c6711e74b99ed4cf7927bc23cc058",
-          "date": "2026-11-09"
+    "Hypernova": {
+      "totals": {
+        "paidOut": {
+          "24h": 65519.68,
+          "7d": 372509.59,
+          "30d": 1818618.32,
+          "lifetime": 4054603.57
         },
-        "lastPayout": "2026-11-30",
-        "fundedIn": 1113707.48,
-        "excludedTransfers": 3,
-        "balance": 93822.28
+        "payoutCount": {
+          "30d": 1664,
+          "lifetime": 3653
+        },
+        "uniqueRecipients": {
+          "30d": 285,
+          "lifetime": 542
+        },
+        "affiliatePaid": {
+          "30d": 95077.39,
+          "lifetime": 208055.9
+        },
+        "otherOut": {
+          "30d": 0,
+          "lifetime": 0
+        },
+        "reserves": 272010.4,
+        "lastPayout": "2026-12-01T15:14:58.000Z"
+      },
+      "wallets": [
+        {
+          "chain": "arbitrum",
+          "address": "0x920973eebffd3bf7da14dd9fb52bd3bea1664c67",
+          "role": "payout",
+          "label": "Payout vault",
+          "source": "published",
+          "sourceUrl": "https://hypernova.xyz/docs/smart-contract",
+          "tokens": [
+            "USDC"
+          ],
+          "balances": {
+            "USDC": 56830.19
+          },
+          "paidOut": {
+            "24h": 65519.68,
+            "7d": 372509.59,
+            "30d": 1818618.32,
+            "lifetime": 4054603.57
+          },
+          "payoutCount": {
+            "30d": 1664,
+            "lifetime": 3653
+          },
+          "uniqueRecipients": {
+            "30d": 285,
+            "lifetime": 542
+          },
+          "tokensPaid30d": [
+            "USDC"
+          ],
+          "medianPayout30d": 436.78,
+          "largestPayout30d": {
+            "amount": 9000,
+            "hash": "0x5a4603eabe8b1c02f04b4b6f56023e5ad78017b60bed0d0f855d6fe08f340e43",
+            "date": "2026-11-05"
+          },
+          "affiliatePaid": {
+            "30d": 0,
+            "count30d": 0,
+            "lifetime": 0
+          },
+          "otherOut": {
+            "30d": 0,
+            "count30d": 0,
+            "lifetime": 0
+          },
+          "fundedIn30d": 0,
+          "internalOut30d": 0,
+          "firstActivity": "2026-05-01",
+          "lastPayout": "2026-12-01T15:14:58.000Z",
+          "spamDropped": 0,
+          "lastSuccessAt": "2026-12-01T15:38:15.240Z",
+          "error": null,
+          "historyLimited": false
+        },
+        {
+          "chain": "arbitrum",
+          "address": "0x43c5f0a81d538a527dbf35d27faa583ac7fada07",
+          "role": "reserve",
+          "label": "Payout reserve",
+          "source": "published",
+          "sourceUrl": "https://hypernova.xyz/docs/smart-contract",
+          "tokens": [
+            "USDC"
+          ],
+          "balances": {
+            "USDC": 215180.21
+          },
+          "in30d": 1420800,
+          "out30d": 1960620,
+          "spamDropped": 1618,
+          "lastSuccessAt": "2026-12-01T15:38:15.240Z",
+          "error": null
+        },
+        {
+          "chain": "arbitrum",
+          "address": "0x761483b729517b88c0f368935910a519dd00f201",
+          "role": "payout",
+          "label": "Referral wallet (affiliate commissions)",
+          "source": "inferred",
+          "evidence": "Named as Hypernova’s referral wallet in DefiLlama’s Hypernova adapter; topped up from the payout reserve.",
+          "tokens": [
+            "USDC"
+          ],
+          "balances": null,
+          "paidOut": {
+            "24h": 0,
+            "7d": 0,
+            "30d": 0,
+            "lifetime": 0
+          },
+          "payoutCount": {
+            "30d": 0,
+            "lifetime": 0
+          },
+          "uniqueRecipients": {
+            "30d": 0,
+            "lifetime": 0
+          },
+          "tokensPaid30d": [],
+          "medianPayout30d": 0,
+          "largestPayout30d": null,
+          "affiliatePaid": {
+            "30d": 95077.39,
+            "count30d": 850,
+            "lifetime": 208055.9
+          },
+          "otherOut": {
+            "30d": 0,
+            "count30d": 0,
+            "lifetime": 0
+          },
+          "fundedIn30d": 0,
+          "internalOut30d": 0,
+          "firstActivity": "2026-08-11",
+          "lastPayout": null,
+          "spamDropped": 601,
+          "lastSuccessAt": "2026-12-01T15:38:15.240Z",
+          "error": null,
+          "historyLimited": false
+        }
+      ],
+      "checks": {
+        "selfReport": {
+          "from": "2026-10-31",
+          "to": "2026-11-29",
+          "days": 30,
+          "ours": 1771956.91,
+          "reported": 1771956.94,
+          "diffPct": 0,
+          "ok": true
+        },
+        "defillama": {
+          "from": "2026-10-31",
+          "to": "2026-11-29",
+          "days": 30,
+          "ours": 1867220.22,
+          "reported": 1850067,
+          "diffPct": 0.93,
+          "ok": true
+        },
+        "selfReportSource": "hypernova.json",
+        "defillamaSlug": "hypernova"
       }
-    ]
+    },
+    "Propr": {
+      "totals": {
+        "paidOut": {
+          "24h": 44688.43,
+          "7d": 203535.45,
+          "30d": 990572.38,
+          "lifetime": 4507978.85
+        },
+        "payoutCount": {
+          "30d": 1524,
+          "lifetime": 7763
+        },
+        "uniqueRecipients": {
+          "30d": 367,
+          "lifetime": 1208
+        },
+        "affiliatePaid": {
+          "30d": 27530.28,
+          "lifetime": 478807.74
+        },
+        "otherOut": {
+          "30d": 0,
+          "lifetime": 31513.39
+        },
+        "reserves": 79735.58,
+        "lastPayout": "2026-12-01T13:51:11.000Z"
+      },
+      "wallets": [
+        {
+          "chain": "ethereum",
+          "address": "0x6E810d5c33a4355cE1b4107F5722787bFD7AcF24",
+          "role": "payout",
+          "label": "Payout contract (PayoutEvent: reason 1 trader, 2 affiliate)",
+          "source": "published",
+          "sourceUrl": "https://www.propr.xyz/transparency",
+          "tokens": [
+            "USDC"
+          ],
+          "balances": null,
+          "paidOut": {
+            "24h": 44688.43,
+            "7d": 203535.45,
+            "30d": 990572.38,
+            "lifetime": 4507978.85
+          },
+          "payoutCount": {
+            "30d": 1524,
+            "lifetime": 7763
+          },
+          "uniqueRecipients": {
+            "30d": 367,
+            "lifetime": 1208
+          },
+          "tokensPaid30d": [
+            "USDC"
+          ],
+          "medianPayout30d": 288.35,
+          "largestPayout30d": {
+            "amount": 13776.68,
+            "hash": "0xd5bea710a591c1fa5a2904f978ced7bcba5c6711e74b99ed4cf7927bc23cc058",
+            "date": "2026-11-09"
+          },
+          "affiliatePaid": {
+            "30d": 27530.28,
+            "count30d": 157,
+            "lifetime": 478807.74
+          },
+          "otherOut": {
+            "30d": 0,
+            "count30d": 0,
+            "lifetime": 31513.39
+          },
+          "fundedIn30d": 0,
+          "internalOut30d": 0,
+          "firstActivity": "2026-05-09",
+          "lastPayout": "2026-12-01T13:51:11.000Z",
+          "spamDropped": 0,
+          "lastSuccessAt": "2026-12-01T15:38:15.240Z",
+          "error": null,
+          "historyLimited": false
+        },
+        {
+          "chain": "ethereum",
+          "address": "0x0353f53BD55b8011BAD3dE1D939FF4D8335cbB1d",
+          "role": "reserve",
+          "label": "Hot reserve (funds the payout contract)",
+          "source": "published",
+          "sourceUrl": "https://www.propr.xyz/transparency",
+          "tokens": [
+            "USDC"
+          ],
+          "balances": {
+            "USDC": 79735.58
+          },
+          "in30d": 1124207.48,
+          "out30d": 1143572.38,
+          "spamDropped": 147,
+          "lastSuccessAt": "2026-12-01T15:38:15.240Z",
+          "error": null
+        }
+      ],
+      "checks": {
+        "selfReport": {
+          "from": "2026-10-31",
+          "to": "2026-11-29",
+          "days": 30,
+          "ours": 984111.36,
+          "reported": 984002.59,
+          "diffPct": 0.01,
+          "ok": true
+        },
+        "defillama": {
+          "from": "2026-10-31",
+          "to": "2026-11-29",
+          "days": 30,
+          "ours": 984111.36,
+          "reported": 987523,
+          "diffPct": -0.35,
+          "ok": true
+        },
+        "selfReportSource": "propr.json",
+        "selfReportCounts": [
+          "payout",
+          "affiliate",
+          "otherOut"
+        ],
+        "defillamaSlug": "propr"
+      }
+    },
+    "Bungee Funded Perps": {
+      "totals": {
+        "paidOut": {
+          "24h": 27287.77,
+          "7d": 105353.75,
+          "30d": 497150.17,
+          "lifetime": 655706.74
+        },
+        "payoutCount": {
+          "30d": 708,
+          "lifetime": 976
+        },
+        "uniqueRecipients": {
+          "30d": 170,
+          "lifetime": 217
+        },
+        "affiliatePaid": {
+          "30d": 0,
+          "lifetime": 0
+        },
+        "otherOut": {
+          "30d": 0,
+          "lifetime": 0
+        },
+        "reserves": 1926.65,
+        "lastPayout": "2026-12-01T15:32:39.000Z"
+      },
+      "wallets": [
+        {
+          "chain": "base",
+          "address": "0xf0d112cAE1147Ec8AFcD09D83195625D30F172c0",
+          "role": "payout",
+          "label": "Payout contract",
+          "source": "inferred",
+          "evidence": "Sent the payout shown on Bungee’s funded-perps page. Hidden: the Safe is signed by 3 owners and only one is tied to a payout Bungee showed; awaiting confirmation from Bungee.",
+          "tokens": [
+            "USDC"
+          ],
+          "balances": {
+            "USDC": 1926.65
+          },
+          "show": false,
+          "paidOut": {
+            "24h": 27287.77,
+            "7d": 105353.75,
+            "30d": 497150.17,
+            "lifetime": 655706.74
+          },
+          "payoutCount": {
+            "30d": 708,
+            "lifetime": 976
+          },
+          "uniqueRecipients": {
+            "30d": 170,
+            "lifetime": 217
+          },
+          "tokensPaid30d": [
+            "USDC"
+          ],
+          "medianPayout30d": 185.12,
+          "largestPayout30d": {
+            "amount": 12698.73,
+            "hash": "0x92d8443db58d3f6eb5955058e2c87a9a40c9e7ac66d19e6582ff8a42adbd36b6",
+            "date": "2026-11-25"
+          },
+          "affiliatePaid": {
+            "30d": 0,
+            "count30d": 0,
+            "lifetime": 0
+          },
+          "otherOut": {
+            "30d": 0,
+            "count30d": 0,
+            "lifetime": 0
+          },
+          "fundedIn30d": 464974.37,
+          "internalOut30d": 0,
+          "firstActivity": "2026-10-18",
+          "lastPayout": "2026-12-01T15:32:39.000Z",
+          "spamDropped": 990,
+          "lastSuccessAt": "2026-12-01T15:38:15.240Z",
+          "error": null,
+          "historyLimited": true
+        }
+      ]
+    },
+    "Iceberg": {
+      "totals": {
+        "paidOut": {
+          "24h": 6726.57,
+          "7d": 10591.39,
+          "30d": 29171.28,
+          "lifetime": 79320.17
+        },
+        "payoutCount": {
+          "30d": 58,
+          "lifetime": 189
+        },
+        "uniqueRecipients": {
+          "30d": 28,
+          "lifetime": 57
+        },
+        "affiliatePaid": {
+          "30d": 2115,
+          "lifetime": 5816.87
+        },
+        "otherOut": {
+          "30d": 0,
+          "lifetime": 0
+        },
+        "reserves": 57680.6,
+        "lastPayout": "2026-12-01T15:20:22.000Z"
+      },
+      "wallets": [
+        {
+          "chain": "arbitrum",
+          "address": "0x8c7b159c64afe387bc9dce19aa75c01ba75520e5",
+          "role": "payout",
+          "label": "Payout pool",
+          "source": "published",
+          "sourceUrl": "https://docs.iceberg.cash/transparency",
+          "tokens": [
+            "USDC"
+          ],
+          "balances": {
+            "USDC": 57680.6
+          },
+          "paidOut": {
+            "24h": 6726.57,
+            "7d": 10591.39,
+            "30d": 29171.28,
+            "lifetime": 79320.17
+          },
+          "payoutCount": {
+            "30d": 58,
+            "lifetime": 189
+          },
+          "uniqueRecipients": {
+            "30d": 28,
+            "lifetime": 57
+          },
+          "tokensPaid30d": [
+            "USDC"
+          ],
+          "medianPayout30d": 142.32,
+          "largestPayout30d": {
+            "amount": 2766.53,
+            "hash": "0x754248b6fc82bb136d9307aadef2441e39ce7b61fc0ccfe6b8dabc41e807969a",
+            "date": "2026-11-30"
+          },
+          "affiliatePaid": {
+            "30d": 2115,
+            "count30d": 59,
+            "lifetime": 5816.87
+          },
+          "otherOut": {
+            "30d": 0,
+            "count30d": 0,
+            "lifetime": 0
+          },
+          "fundedIn30d": 47369.41,
+          "internalOut30d": 5177.82,
+          "firstActivity": "2026-10-05",
+          "lastPayout": "2026-12-01T15:20:22.000Z",
+          "spamDropped": 0,
+          "lastSuccessAt": "2026-12-01T15:38:15.240Z",
+          "error": null,
+          "historyLimited": false
+        }
+      ]
+    },
+    "HyroTrader": {
+      "totals": {
+        "paidOut": {
+          "24h": 10878.98,
+          "7d": 76040.81,
+          "30d": 302456.39,
+          "lifetime": 922849.36
+        },
+        "payoutCount": {
+          "30d": 413,
+          "lifetime": 1121
+        },
+        "uniqueRecipients": {
+          "30d": 279,
+          "lifetime": 513
+        },
+        "affiliatePaid": {
+          "30d": 0,
+          "lifetime": 0
+        },
+        "otherOut": {
+          "30d": 0,
+          "lifetime": 0
+        },
+        "reserves": 0,
+        "lastPayout": "2026-11-30T18:02:00.000Z"
+      },
+      "wallets": [
+        {
+          "chain": "solana",
+          "address": "Gry8B7fxWo6qce15A1ULPM7bC8YSkWghNDWQgYMNPCsS",
+          "role": "payout",
+          "label": "Payout wallet",
+          "source": "published",
+          "sourceUrl": "https://hyrotrader.com/transparency",
+          "tokens": [
+            "USDT",
+            "USDC"
+          ],
+          "balances": null,
+          "paidOut": {
+            "24h": 10878.98,
+            "7d": 76040.81,
+            "30d": 302456.39,
+            "lifetime": 922849.36
+          },
+          "payoutCount": {
+            "30d": 413,
+            "lifetime": 1121
+          },
+          "uniqueRecipients": {
+            "30d": 279,
+            "lifetime": 513
+          },
+          "tokensPaid30d": [
+            "USDT"
+          ],
+          "medianPayout30d": 390,
+          "largestPayout30d": {
+            "amount": 7501.4,
+            "hash": "41UDBzxuPHLLtHHFsdVHGsywsrxD9JYcRXkyvcsy5NJjHnUHrYSqbcHexGghadzfwiWPgjqeJdFUtacfviCv3hmx",
+            "date": "2026-11-05"
+          },
+          "affiliatePaid": {
+            "30d": 0,
+            "count30d": 0,
+            "lifetime": 0
+          },
+          "otherOut": {
+            "30d": 0,
+            "count30d": 0,
+            "lifetime": 0
+          },
+          "fundedIn30d": 0,
+          "internalOut30d": 0,
+          "firstActivity": "2026-09-08",
+          "lastPayout": "2026-11-30T18:02:00.000Z",
+          "spamDropped": 813,
+          "lastSuccessAt": "2026-12-01T15:38:15.240Z",
+          "error": null,
+          "historyLimited": false
+        }
+      ]
+    }
   }
 }
