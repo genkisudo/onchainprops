@@ -138,6 +138,7 @@
     },
     {
       "name": "Propr",
+      "bestFor": { "label": "Best for API trading" },
       "country": "BVI",
       "split": "80%",
       "maxAccount": "$300,000",
