@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-30",
+  "lastUpdated": "2026-12-01",
   "propFirms": [
     {
       "name": "Hypernova",
@@ -19,9 +19,12 @@
       "token": "No",
       "payoutSpeed": "~6s",
       "rulesOnchain": "Yes",
+      "payoutFrequency": "instant",
+      "payoutNote": "$10K/day cap; account must be flat",
+      "payoutSource": "https://hypernova.xyz/docs/payouts",
       "payoutsVerified": "Yes",
       "lastVerified": "2026-11-17",
-      "updated": "2026-11-30",
+      "updated": "2026-12-01",
       "pageHook": "Rules and payouts in smart contracts on Arbitrum."
     },
     {
@@ -42,10 +45,12 @@
       "token": "No",
       "payoutSpeed": "Weekly",
       "rulesOnchain": "No",
+      "payoutFrequency": "weekly",
+      "payoutSource": "https://www.vantatrading.io/rules",
       "bestSplit": "Yes",
       "payoutsVerified": "Work in progress",
       "lastVerified": "2026-11-21",
-      "updated": "2026-11-29",
+      "updated": "2026-12-01",
       "pageHook": "prop firm from Taoshi, the team behind Bittensor Subnet 8, with a trader-selectable reward split and automatic promotion to larger Pro accounts."
     },
     {
@@ -65,10 +70,13 @@
       "isAffiliate": true,
       "token": "Planned",
       "rulesOnchain": "No",
+      "payoutFrequency": "on-demand",
+      "payoutNote": "$20 min; processed within 24h",
+      "payoutSource": "https://www.propr.xyz/rules",
       "aiAgents": "Yes",
       "payoutsVerified": "Yes",
       "lastVerified": "2026-11-17",
-      "updated": "2026-11-30",
+      "updated": "2026-12-01",
       "pageHook": "Hyperliquid perps firm that publishes payouts and reserve wallets.",
       "payoutWallets": [
         {
@@ -102,9 +110,13 @@
       "token": "No",
       "payoutSpeed": "~1 business day",
       "rulesOnchain": "No",
+      "payoutFrequency": "on-demand",
+      "payoutNote": "$50 min; daily payout allowance",
+      "payoutSource": "https://www.bungee.exchange/funded-perps/rules",
       "maxLeverage": "20x",
       "payoutsVerified": "No",
       "lastVerified": "2026-11-27",
+      "updated": "2026-12-01",
       "pageHook": "One-step perps program from the team behind Socket."
     },
     {
@@ -125,10 +137,13 @@
       "token": "Yes",
       "payoutSpeed": "~seconds",
       "rulesOnchain": "No",
+      "payoutFrequency": "on-demand",
+      "payoutNote": "Varies by plan; pool liquidity",
+      "payoutSource": "https://docs.iceberg.cash/payout-requests",
       "maxLeverage": "25x",
       "payoutsVerified": "No",
       "lastVerified": "2026-10-16",
-      "updated": "2026-11-30",
+      "updated": "2026-12-01",
       "pageHook": "Instant Funding or 1-Step Unlimited accounts, with USDC payouts from a public Arbitrum pool."
     },
     {
@@ -170,11 +185,14 @@
       "token": "Yes",
       "payoutSpeed": "Within 24h",
       "rulesOnchain": "No",
+      "payoutFrequency": "on-demand",
+      "payoutNote": "Terms §8.3: max weekly",
+      "payoutSource": "https://carrotfunding.io/rulebook/",
       "maxLeverage": "200x",
       "bestLeverage": "Yes",
       "payoutsVerified": "Yes",
       "lastVerified": "2026-07-08",
-      "updated": "2026-11-30",
+      "updated": "2026-12-01",
       "pageHook": "onchain prop firm on gTrade with Proof of Reserves, NFT-based Proof of Skill, and payouts verifiable on Dune."
     },
     {
@@ -215,9 +233,12 @@
       "token": "Yes",
       "payoutSpeed": "Soon",
       "rulesOnchain": "No",
+      "payoutFrequency": "milestone",
+      "payoutNote": "Paid when points + profit target hit",
+      "payoutSource": "https://docs.foxify.trade/",
       "payoutsVerified": "No",
       "lastVerified": "2026-06-26",
-      "updated": "2026-11-30",
+      "updated": "2026-12-01",
       "pageHook": "Challenge Funding and Flash Funding paths, with Hyperliquid support coming soon."
     },
     {
@@ -237,8 +258,12 @@
       "token": "No",
       "payoutSpeed": "On demand",
       "rulesOnchain": "No",
+      "payoutFrequency": "on-demand",
+      "payoutNote": "$10 min; no waiting period",
+      "payoutSource": "https://northbook.xyz/rulebook/rules",
       "payoutsVerified": "No",
       "lastVerified": "2026-11-27",
+      "updated": "2026-12-01",
       "pageHook": "Invite-only beta; no payout wallet published yet."
     },
     {
@@ -258,10 +283,13 @@
       "token": "TBC",
       "payoutSpeed": "Instant",
       "rulesOnchain": "Yes",
+      "payoutFrequency": "instant",
+      "payoutNote": "Orders and positions must be closed",
+      "payoutSource": "https://docs.o2.app/turbo",
       "payoutsVerified": "No",
       "maxLeverage": "3x",
       "lastVerified": "2026-11-28",
-      "updated": "2026-11-29",
+      "updated": "2026-12-01",
       "pageHook": "Fuel spot exchange that funds traders from its own pool."
     },
     {
@@ -282,10 +310,14 @@
       "token": "No",
       "payoutSpeed": "24h",
       "rulesOnchain": "No",
+      "payoutFrequency": "daily",
+      "payoutNote": "1 per account per 24h; paid Mon–Fri",
+      "payoutSource": "https://www.cashed.fun/rulebook",
       "scaledCapital": "Yes",
       "maxLeverage": "10x",
       "payoutsVerified": "No",
       "lastVerified": "2026-10-29",
+      "updated": "2026-12-01",
       "pageHook": "deposit-multiplier funding across perps and prediction markets, with USDC payouts on BNB Smart Chain."
     }
   ],
@@ -303,8 +335,11 @@
       "token": "No",
       "payoutSpeed": "Weekly",
       "rulesOnchain": "TBC",
+      "payoutFrequency": "weekly",
+      "payoutNote": "Varies by plan; Elite on demand",
+      "payoutSource": "https://fundingpredicts.com/",
       "lastVerified": "2026-08-27",
-      "updated": "2026-11-30",
+      "updated": "2026-12-01",
       "pageHook": "prediction markets prop firm on Polymarket, backed by MyFundedFutures.",
       "discountCode": "ONCHAINPROPS",
       "discount": "20% off"
@@ -324,8 +359,11 @@
       "token": "No",
       "payoutSpeed": "Instant on pass",
       "rulesOnchain": "No",
+      "payoutFrequency": "one-time",
+      "payoutSource": "https://help.tradecatalyst.com/en/articles/14895329-how-do-payouts-and-my-wallet-work",
       "payoutsVerified": "No",
       "lastVerified": "2026-11-03",
+      "updated": "2026-12-01",
       "pageHook": "Polymarket prop firm with low one-time fees, simulated accounts, and a fixed payout instead of a profit split."
     }
   ],
@@ -345,10 +383,13 @@
       "token": "No",
       "payoutSpeed": "12-24h",
       "rulesOnchain": "No",
+      "payoutFrequency": "on-demand",
+      "payoutNote": "24/7 requests",
+      "payoutSource": "https://www.breakoutprop.com/",
       "maxLeverage": "40x",
       "payoutsVerified": "No",
       "lastVerified": "2026-11-17",
-      "updated": "2026-11-30",
+      "updated": "2026-12-01",
       "pageHook": "Kraken-owned crypto firm with static drawdowns."
     },
     {
@@ -364,9 +405,12 @@
       "token": "No",
       "payoutSpeed": "~24h",
       "rulesOnchain": "No",
+      "payoutFrequency": "on-demand",
+      "payoutNote": "24/7; KYC, positions closed",
+      "payoutSource": "https://help.sizeprop.com/en/articles/13414614-can-i-request-a-payout-at-any-time",
       "payoutsVerified": "No",
       "lastVerified": "2026-08-21",
-      "updated": "2026-11-30",
+      "updated": "2026-12-01",
       "pageHook": "multi-asset crypto prop firm backed by Igloo Inc (Pudgy Penguins).",
       "discountCode": "ONCHAINPROPS",
       "discount": "10% off"
@@ -386,9 +430,12 @@
       "token": "No",
       "payoutSpeed": "~24h",
       "rulesOnchain": "No",
+      "payoutFrequency": "on-demand",
+      "payoutNote": "$25 min after split",
+      "payoutSource": "https://www.hyrotrader.com/",
       "payoutsVerified": "No",
       "lastVerified": "2026-11-04",
-      "updated": "2026-11-30",
+      "updated": "2026-12-01",
       "pageHook": "Crypto futures firm with Zero, One and Two-Step plans.",
       "discountCode": "DED5IJB",
       "discount": "5% off"

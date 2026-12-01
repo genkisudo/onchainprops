@@ -13,6 +13,7 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
+const vm = require('node:vm');
 const { execFileSync } = require('child_process');
 
 const ROOT = __dirname;
@@ -296,16 +297,18 @@ test('build drops a firm-webpage block once the firm is no longer eligible', () 
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'onchainprops-webpage-'));
     try {
         fs.cpSync(ROOT, dir, { recursive: true, filter: (src) => !SKIP_DIRS.has(path.basename(src)) });
-        const northbook = path.join(dir, 'firms/northbook.html');
-        const original = fs.readFileSync(northbook, 'utf8');
+        // DojiFunded stays hidden, so it is not eligible for a WebPage block.
+        // Northbook now has `updated` and keeps one.
+        const dojifunded = path.join(dir, 'firms/dojifunded.html');
+        const original = fs.readFileSync(dojifunded, 'utf8');
         const anchor = '<!-- GEN:END firm-breadcrumb -->';
         assert.equal(original.includes('firm-webpage'), false);
-        fs.writeFileSync(northbook, original.replace(
+        fs.writeFileSync(dojifunded, original.replace(
             anchor,
             `${anchor}\n    <!-- GEN:BEGIN firm-webpage -->\n    <script type="application/ld+json">{"@type":"WebPage"}</script>\n    <!-- GEN:END firm-webpage -->`
         ));
         runBuild(dir);
-        assert.equal(fs.readFileSync(northbook, 'utf8'), original);
+        assert.equal(fs.readFileSync(dojifunded, 'utf8'), original);
 
         const vantaPath = path.join(dir, 'firms/vanta-trading.html');
         const vantaOriginal = fs.readFileSync(vantaPath, 'utf8');
@@ -313,6 +316,9 @@ test('build drops a firm-webpage block once the firm is no longer eligible', () 
         const firms = JSON.parse(fs.readFileSync(firmsPath, 'utf8'));
         const vanta = firms.propFirms.find((f) => f.name === 'Vanta Trading');
         delete vanta.updated;
+        delete vanta.payoutFrequency;
+        delete vanta.payoutNote;
+        delete vanta.payoutSource;
         vanta.hidden = true;
         fs.writeFileSync(firmsPath, JSON.stringify(firms, null, 2) + '\n');
         runBuild(dir);
@@ -328,4 +334,142 @@ test('build drops a firm-webpage block once the firm is no longer eligible', () 
     } finally {
         fs.rmSync(dir, { recursive: true, force: true });
     }
+});
+
+/** The label map in build.js. No ranks. */
+const payoutFrequencyMap = () => {
+    const src = fs.readFileSync(path.join(ROOT, 'build.js'), 'utf8');
+    const m = src.match(/const PAYOUT_FREQUENCY = (\{[\s\S]*?\});/);
+    assert.ok(m, 'PAYOUT_FREQUENCY map not found in build.js');
+    return vm.runInNewContext(`(${m[1]})`);
+};
+
+const visibleFirms = () => allFirms().filter((f) => !f.hidden);
+const firmPublicUrl = (f) => f.publicUrl ?? f.website;
+const baseDomain = (hostname) => String(hostname).toLowerCase().replace(/\.$/, '').split('.').filter(Boolean).slice(-2).join('.');
+
+test('every visible firm has a valid payoutFrequency and every label is non-empty', () => {
+    const map = payoutFrequencyMap();
+    const labels = Object.entries(map);
+    assert.ok(labels.length > 0);
+    for (const [key, label] of labels) {
+        assert.equal(typeof label, 'string', key);
+        assert.ok(label.length > 0, `label for ${key} is empty`);
+    }
+    const problems = [];
+    for (const listName of ['propFirms', 'predictionMarketFirms', 'cryptoPropFirms']) {
+        for (const f of firmsData()[listName]) {
+            if (f.hidden) continue;
+            if (!Object.prototype.hasOwnProperty.call(map, f.payoutFrequency)) {
+                problems.push(`${f.name}: ${JSON.stringify(f.payoutFrequency)}`);
+            }
+        }
+    }
+    assert.deepEqual(problems, []);
+});
+
+test('payout sources are https on the firm base domain', () => {
+    const problems = [];
+    for (const f of visibleFirms()) {
+        let source;
+        try { source = new URL(f.payoutSource); }
+        catch { problems.push(`${f.name}: payoutSource is not a URL`); continue; }
+        if (source.protocol !== 'https:') problems.push(`${f.name}: payoutSource is not https`);
+        const firmHost = new URL(firmPublicUrl(f)).hostname;
+        if (baseDomain(source.hostname) !== baseDomain(firmHost)) {
+            problems.push(`${f.name}: ${source.hostname} is not on ${baseDomain(firmHost)}`);
+        }
+    }
+    assert.deepEqual(problems, []);
+
+    // Negative case built in memory: an https URL on a domain the firm does not own.
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'onchainprops-payout-'));
+    try {
+        fs.cpSync(ROOT, dir, { recursive: true, filter: (src) => !SKIP_DIRS.has(path.basename(src)) });
+        const firmsPath = path.join(dir, 'firms.json');
+        const firms = JSON.parse(fs.readFileSync(firmsPath, 'utf8'));
+        const hyper = firms.propFirms.find((f) => f.name === 'Hypernova');
+        hyper.payoutSource = 'https://x.com/hypernova/status/1';
+        fs.writeFileSync(firmsPath, JSON.stringify(firms, null, 2) + '\n');
+        assert.throws(() => runBuild(dir), (err) => {
+            assert.match(`${err.stderr ?? ''}\n${err.message}`, /Hypernova: payoutSource must be https on hypernova\.xyz/);
+            return true;
+        });
+    } finally {
+        fs.rmSync(dir, { recursive: true, force: true });
+    }
+});
+
+test('payout notes are at most 40 characters and instant only on instant', () => {
+    const problems = [];
+    for (const f of visibleFirms()) {
+        if (f.payoutNote == null) continue;
+        if (typeof f.payoutNote !== 'string') problems.push(`${f.name}: payoutNote is not a string`);
+        else if (f.payoutNote.length > 40) problems.push(`${f.name}: payoutNote is ${f.payoutNote.length} characters`);
+        else if (f.payoutNote.includes('<')) problems.push(`${f.name}: payoutNote contains <`);
+        else if (f.payoutFrequency !== 'instant' && /instant/i.test(f.payoutNote)) problems.push(`${f.name}: note says instant`);
+    }
+    for (const [key, label] of Object.entries(payoutFrequencyMap())) {
+        if (key !== 'instant' && /instant/i.test(label)) problems.push(`label ${key} contains instant`);
+    }
+    assert.deepEqual(problems, []);
+});
+
+test('hidden firms carry no payout fields and no generated rows', () => {
+    for (const f of allFirms()) {
+        if (!f.hidden) continue;
+        assert.equal(f.payoutFrequency, undefined, f.name);
+        assert.equal(f.payoutNote, undefined, f.name);
+        assert.equal(f.payoutSource, undefined, f.name);
+    }
+    for (const file of ['index.html', 'script.js', 'llms.txt']) {
+        const text = readTmp(file);
+        assert.equal(text.includes('Vest Capital'), false, file);
+        assert.equal(text.includes('DojiFunded'), false, file);
+    }
+});
+
+test('noscript main table has ten columns including payout frequency', () => {
+    const index = readTmp('index.html');
+    const block = /<!-- GEN:BEGIN noscript-firms -->([\s\S]*?)<!-- GEN:END noscript-firms -->/.exec(index);
+    assert.ok(block, 'noscript-firms markers missing');
+    const headers = [...block[1].matchAll(/<th>([^<]*)<\/th>/g)].map((m) => m[1]);
+    assert.deepEqual(headers, [
+        'Firm', 'Chain', 'Profit Split', 'Max Account', '$100k Price', 'Payout Frequency',
+        'Profit Target', 'Daily Drawdown', 'Max Drawdown', 'Website'
+    ]);
+    const rows = [...block[1].matchAll(/<tr>([\s\S]*?)<\/tr>/g)].filter((m) => m[1].includes('<td'));
+    assert.equal(rows.length, firmsData().propFirms.filter((f) => !f.hidden).length);
+    for (const row of rows) assert.equal((row[1].match(/<td\b/g) ?? []).length, 10);
+    for (const key of ['noscript-prediction', 'noscript-crypto']) {
+        const other = new RegExp(`<!-- GEN:BEGIN ${key} -->([\\s\\S]*?)<!-- GEN:END ${key} -->`).exec(index);
+        assert.ok(other, key);
+        assert.equal(other[1].includes('Payout Frequency'), false, key);
+    }
+});
+
+test('script.js firm-data has payoutFrequencyLabel for each main-table firm', () => {
+    const script = readTmp('script.js');
+    const block = /\/\/ GEN:BEGIN firm-data([\s\S]*?)\/\/ GEN:END firm-data/.exec(script);
+    assert.ok(block, 'firm-data markers missing');
+    const prop = /propFirms:\s*\[([\s\S]*?)\n\s*\],/.exec(block[1]);
+    assert.ok(prop, 'propFirms array missing');
+    const problems = [];
+    for (const f of firmsData().propFirms.filter((firm) => !firm.hidden)) {
+        const row = prop[1].split('\n').find((line) => line.includes(`name: ${JSON.stringify(f.name)}`));
+        if (!row || !/payoutFrequencyLabel: "[^"]+"/.test(row)) problems.push(f.name);
+        if (row && row.includes('payoutSource:')) problems.push(`${f.name} emitted payoutSource`);
+    }
+    assert.deepEqual(problems, []);
+});
+
+test('llms.txt has the payout frequency column and one source per visible firm', () => {
+    const llms = readTmp('llms.txt');
+    const headers = llms.match(/\| Max Account \| Payout Frequency \|/g) ?? [];
+    assert.equal(headers.length, 3);
+    const problems = [];
+    for (const f of visibleFirms()) {
+        if (!llms.includes(`- ${f.name}: ${f.payoutSource}`)) problems.push(f.name);
+    }
+    assert.deepEqual(problems, []);
 });

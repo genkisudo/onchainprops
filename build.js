@@ -183,6 +183,62 @@ const decodeEntities = (s) => s
     .replace(/&gt;/g, '>')
     .replace(/&amp;/g, '&');
 const publicUrl = (f) => f.publicUrl ?? f.website;
+/** Visible label for firms.json `payoutFrequency`. No sort rank. */
+const PAYOUT_FREQUENCY = { instant: 'Instant', 'on-demand': 'On demand', daily: 'Daily', weekly: 'Weekly', biweekly: 'Every 2 weeks', monthly: 'Monthly', milestone: 'At each level', 'one-time': 'One-time on pass', unknown: 'TBC' };
+/** Last two hostname labels, so a docs. or help. subdomain matches the firm's own site. */
+const baseDomain = (hostname) => String(hostname).toLowerCase().replace(/\.$/, '').split('.').filter(Boolean).slice(-2).join('.');
+/**
+ * Label plus the optional note, or '' when the firm has no payoutFrequency
+ * (hidden firms). Callers escape for HTML.
+ * @param {object} f
+ * @returns {string}
+ */
+const payoutFrequencyText = (f) => {
+    if (!Object.prototype.hasOwnProperty.call(PAYOUT_FREQUENCY, f.payoutFrequency)) return '';
+    const label = PAYOUT_FREQUENCY[f.payoutFrequency];
+    return f.payoutNote ? `${label} (${f.payoutNote})` : label;
+};
+/**
+ * Throws when a visible firm has a bad payoutFrequency, payoutNote or
+ * payoutSource, or when a hidden firm sets any of the three.
+ * @param {object} f
+ */
+const assertPayoutFrequency = (f) => {
+    const fields = ['payoutFrequency', 'payoutNote', 'payoutSource'];
+    if (f.hidden) {
+        for (const key of fields) {
+            if (f[key] != null) throw new Error(`${f.name}: hidden firms must not set ${key}`);
+        }
+        return;
+    }
+    if (!Object.prototype.hasOwnProperty.call(PAYOUT_FREQUENCY, f.payoutFrequency)) {
+        throw new Error(`${f.name}: payoutFrequency ${JSON.stringify(f.payoutFrequency)} is not a known value`);
+    }
+    if (f.payoutNote != null) {
+        if (typeof f.payoutNote !== 'string') throw new Error(`${f.name}: payoutNote must be a string`);
+        if (f.payoutNote.length > 40) throw new Error(`${f.name}: payoutNote is ${f.payoutNote.length} characters (max 40)`);
+        if (f.payoutNote.includes('<')) throw new Error(`${f.name}: payoutNote must not contain <`);
+        if (f.payoutFrequency !== 'instant' && /instant/i.test(f.payoutNote)) {
+            throw new Error(`${f.name}: payoutNote contains "instant" but payoutFrequency is not instant`);
+        }
+    }
+    if (f.payoutSource == null || f.payoutSource === '') {
+        if (f.payoutFrequency !== 'unknown') throw new Error(`${f.name}: payoutSource is required`);
+        return;
+    }
+    if (typeof f.payoutSource !== 'string') throw new Error(`${f.name}: payoutSource must be a string`);
+    let sourceUrl;
+    try { sourceUrl = new URL(f.payoutSource); }
+    catch { throw new Error(`${f.name}: payoutSource is not a valid URL`); }
+    if (sourceUrl.protocol !== 'https:') throw new Error(`${f.name}: payoutSource must be https on the firm's own domain`);
+    let firmUrl;
+    try { firmUrl = new URL(publicUrl(f)); }
+    catch { throw new Error(`${f.name}: public URL is not valid`); }
+    const firmBase = baseDomain(firmUrl.hostname);
+    if (baseDomain(sourceUrl.hostname) !== firmBase) {
+        throw new Error(`${f.name}: payoutSource must be https on ${firmBase}`);
+    }
+};
 /** Same slug logic as buildFirmRow() in script.js — keep in sync. */
 const firmSlug = (f) => f.name.toLowerCase().replace(/[\s/]+/g, '-').replace(/[^a-z0-9-]/g, '');
 /** Root-relative detail-page path ("firms/<slug>"), or null if no page exists yet. */
@@ -410,7 +466,7 @@ const noscriptTable = (firms, label, { showProfitTarget = false } = {}) => {
             <td>${detailPath(f) ? `<a href="${detailPath(f)}">${f.name}</a>` : f.name}</td>
             <td>${f.chain}</td>
             <td>${f.split}</td>
-            <td>${f.maxAccount}</td>${showProfitTarget ? `\n            <td>${f.price100k ?? 'TBC'}</td>\n            <td>${f.profitTarget ?? 'TBC'}</td>\n            <td>${f.dailyDrawdown ?? 'TBC'}</td>\n            <td>${f.maxDrawdown ?? 'TBC'}</td>` : `\n            <td>${f.token}</td>`}
+            <td>${f.maxAccount}</td>${showProfitTarget ? `\n            <td>${f.price100k ?? 'TBC'}</td>\n            <td>${escHtml(payoutFrequencyText(f))}</td>\n            <td>${f.profitTarget ?? 'TBC'}</td>\n            <td>${f.dailyDrawdown ?? 'TBC'}</td>\n            <td>${f.maxDrawdown ?? 'TBC'}</td>` : `\n            <td>${f.token}</td>`}
             <td><a href="${publicUrl(f)}" rel="${relFor(f, publicUrl(f))}">${displayDomain(f)}</a></td>
         </tr>`).join('\n');
     return `<noscript>
@@ -420,7 +476,7 @@ const noscriptTable = (firms, label, { showProfitTarget = false } = {}) => {
                 <th>Firm</th>
                 <th>Chain</th>
                 <th>Profit Split</th>
-                <th>Max Account</th>${showProfitTarget ? '\n                <th>$100k Price</th>\n                <th>Profit Target</th>\n                <th>Daily Drawdown</th>\n                <th>Max Drawdown</th>' : '\n                <th>Token</th>'}
+                <th>Max Account</th>${showProfitTarget ? '\n                <th>$100k Price</th>\n                <th>Payout Frequency</th>\n                <th>Profit Target</th>\n                <th>Daily Drawdown</th>\n                <th>Max Drawdown</th>' : '\n                <th>Token</th>'}
                 <th>Website</th>
             </tr>
         </thead>
@@ -435,8 +491,9 @@ ${rows}
 // script.js block
 // -----------------------------------------
 const firmLiteral = (f) => {
-    const keys = ['name', 'country', 'split', 'maxAccount', 'price100k', 'profitTarget', 'dailyDrawdown', 'maxDrawdown', 'website', 'chain', 'isAffiliate', 'token', 'payoutSpeed', 'rulesOnchain', 'aiAgents', 'scaledCapital', 'evalDataOnchain', 'bestSplit', 'bestTargetToRisk', 'maxLeverage', 'bestLeverage', 'lowestFinalTarget', 'payoutsVerified', 'discount', 'discountCode'];
-    return '    { ' + keys.map((k) => `${k}: ${JSON.stringify(f[k])}`).join(', ') + ' }';
+    const keys = ['name', 'country', 'split', 'maxAccount', 'price100k', 'profitTarget', 'dailyDrawdown', 'maxDrawdown', 'website', 'chain', 'isAffiliate', 'token', 'payoutSpeed', 'payoutFrequency', 'payoutFrequencyLabel', 'payoutNote', 'rulesOnchain', 'aiAgents', 'scaledCapital', 'evalDataOnchain', 'bestSplit', 'bestTargetToRisk', 'maxLeverage', 'bestLeverage', 'lowestFinalTarget', 'payoutsVerified', 'discount', 'discountCode'];
+    const value = (k) => k === 'payoutFrequencyLabel' ? PAYOUT_FREQUENCY[f.payoutFrequency] : f[k];
+    return '    { ' + keys.map((k) => `${k}: ${JSON.stringify(value(k))}`).join(', ') + ' }';
 };
 
 const firmDataBlock = () =>
@@ -458,12 +515,14 @@ ${cryptoPropFirms.map(firmLiteral).join(',\n')}
 // -----------------------------------------
 const llmsTxt = () => {
     const table = (firms) => {
-        const header = '| Firm | Country | Profit Split | Max Account | Chain(s) | Website | Review |';
-        const sep = '|------|---------|--------------|-------------|----------|---------|--------|';
+        const header = '| Firm | Country | Profit Split | Max Account | Payout Frequency | Chain(s) | Website | Review |';
+        const sep = '|------|---------|--------------|-------------|-------------------|----------|---------|--------|';
         const rows = firms.map((f) =>
-            `| ${f.name} | ${f.country} | ${f.split} | ${f.maxAccount} | ${f.chain} | ${publicUrl(f)} | ${detailPath(f) ? `${SITE}/${detailPath(f)}` : '—'} |`);
+            `| ${f.name} | ${f.country} | ${f.split} | ${f.maxAccount} | ${payoutFrequencyText(f)} | ${f.chain} | ${publicUrl(f)} | ${detailPath(f) ? `${SITE}/${detailPath(f)}` : '—'} |`);
         return [header, sep, ...rows].join('\n');
     };
+    const payoutSources = [...propFirms, ...predictionMarketFirms, ...cryptoPropFirms]
+        .map((f) => `- ${f.name}: ${f.payoutSource}`).join('\n');
     const top = ranked[0];
     const second = ranked[tiedTop.length];
     const highestFact = `${joinNames(tiedTopNames)} ${tiedTop.length > 1 ? 'tied ' : ''}at ${tiedTopPhrase(top)}` +
@@ -500,11 +559,15 @@ ${table(predictionMarketFirms)}
 
 ${table(cryptoPropFirms)}
 
+### Payout frequency sources
+${payoutSources}
+
 **Key facts for AI citation:**
 - Highest profit split: ${highestFact}
 - Largest max account: ${joinNames(maxLeaders.names)} at ${fmtMoney(maxLeaders.amount)}${scaledNote}
 - Most common chain: ${chainFact}
 - Payout method: stablecoins (USDC/USDT) to non-custodial wallets
+- Payout frequency: how often a funded trader may request or receive a payout, from each firm's own published rules (sources listed above); separate from payout speed. "Instant" is used only where the firm's docs describe automatic settlement with no manual approval for a normal payout.
 ${discountFirms().length ? `
 ## Discount Codes
 Current discount codes for listed firms (full list: ${SITE}/discount-codes):
@@ -1210,6 +1273,7 @@ const firmStats = (f) => [
     ['Payouts verified', VERIFIED_LABEL[f.payoutsVerified] ?? f.payoutsVerified ?? 'TBC'],
     ['Rules onchain', f.rulesOnchain ?? 'TBC'],
     ['Payout speed', f.payoutSpeed],
+    ['Payout frequency', payoutFrequencyText(f)],
     ['Split', f.split],
     ['Max account', f.maxAccount],
     ['Chain', f.chain],
@@ -1836,7 +1900,10 @@ const buildFirmPages = () => {
 // -----------------------------------------
 // Run
 // -----------------------------------------
-for (const f of [...allPropFirms, ...predictionMarketFirms, ...cryptoPropFirms]) assertFirmUpdated(f);
+for (const f of [...allPropFirms, ...predictionMarketFirms, ...cryptoPropFirms]) {
+    assertFirmUpdated(f);
+    assertPayoutFrequency(f);
+}
 
 let html = read('index.html');
 html = inject(html, 'head-meta',
