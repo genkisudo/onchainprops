@@ -345,7 +345,7 @@
           "name": "Which onchain prop firm has the highest profit split?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "As of November 2026, Vanta Trading and o2 Turbo tie for the highest profit split at 100%. Hypernova, FUNDED by FOXIFY, Northbook, and Cashed offer up to 90%, while Propr, Bungee Funded Perps, Iceberg, and Carrot Funding all offer a flat 80%. For maximum account size, Cashed leads at $322,500. See the full comparison table above for current figures."
+            "text": "As of December 2026, Vanta Trading and o2 Turbo tie for the highest profit split at 100%. Hypernova, FUNDED by FOXIFY, Northbook, and Cashed offer up to 90%, while Propr, Bungee Funded Perps, Iceberg, and Carrot Funding all offer a flat 80%. For maximum account size, Cashed leads at $322,500. See the full comparison table above for current figures."
           }
         },
         {
@@ -428,7 +428,7 @@
         <section id="firms" class="pillar-section container">
             <div class="section-header">
                 <!-- GEN:BEGIN update-badge -->
-                <div class="update-badge">updated in November 2026</div>
+                <div class="update-badge">updated in December 2026</div>
                 <!-- GEN:END update-badge -->
                 <h2>Onchain Prop Firms</h2>
 
@@ -439,7 +439,7 @@
 
             <!-- Comparison Table container -->
             <div class="table-container">
-                <table class="prop-table"
+                <table class="prop-table prop-table-main"
                     aria-label="Onchain Prop Firm Comparison — Profit Splits and Account Sizes 2026">
                     <thead>
                         <tr>
@@ -447,6 +447,7 @@
                             <th scope="col">Profit Split</th>
                             <th scope="col">Max Account Size</th>
                             <th scope="col" title="Cheapest $100k evaluation, list price">$100k Price</th>
+                            <th scope="col" title="How often a funded trader can request or receive a payout, from each firm's published rules">Payout Frequency</th>
                             <th scope="col">Profit Target</th>
                             <th scope="col">Daily Drawdown</th>
                             <th scope="col">Max Drawdown</th>
@@ -469,6 +470,7 @@
                             <th>Profit Split</th>
                             <th>Max Account</th>
                             <th>$100k Price</th>
+                            <th>Payout Frequency</th>
                             <th>Profit Target</th>
                             <th>Daily Drawdown</th>
                             <th>Max Drawdown</th>
@@ -482,6 +484,7 @@
                         <td>80% (90% add-on)</td>
                         <td>$300,000</td>
                         <td>From $400</td>
+                        <td>Instant ($10K/day cap; account must be flat)</td>
                         <td>9-10%</td>
                         <td>3-5%</td>
                         <td>3-8%</td>
@@ -493,6 +496,7 @@
                         <td>Up to 100%</td>
                         <td>$100,000</td>
                         <td>From $549</td>
+                        <td>Weekly</td>
                         <td>10%</td>
                         <td>3% or 5%</td>
                         <td>5%</td>
@@ -504,6 +508,7 @@
                         <td>80%</td>
                         <td>$300,000</td>
                         <td>From $450</td>
+                        <td>On demand ($20 min; processed within 24h)</td>
                         <td>9-12%</td>
                         <td>3-5%</td>
                         <td>3-8%</td>
@@ -515,6 +520,7 @@
                         <td>80%</td>
                         <td>$100,000</td>
                         <td>From $360</td>
+                        <td>On demand ($50 min; daily payout allowance)</td>
                         <td>9-12%</td>
                         <td>3%</td>
                         <td>3-6%</td>
@@ -526,6 +532,7 @@
                         <td>80%</td>
                         <td>$100,000</td>
                         <td>Coming soon</td>
+                        <td>On demand (Varies by plan; pool liquidity)</td>
                         <td>None / 10%</td>
                         <td>3%</td>
                         <td>6%</td>
@@ -537,6 +544,7 @@
                         <td>80%</td>
                         <td>$100,000</td>
                         <td>From $309</td>
+                        <td>On demand (Terms §8.3: max weekly)</td>
                         <td>5%/8%</td>
                         <td>4-5%</td>
                         <td>8-10%</td>
@@ -548,6 +556,7 @@
                         <td>Up to 90%</td>
                         <td>$10,000</td>
                         <td>Coming soon</td>
+                        <td>At each level (Paid when points + profit target hit)</td>
                         <td>15%</td>
                         <td>N/A</td>
                         <td>10-20%</td>
@@ -559,6 +568,7 @@
                         <td>80% (90% add-on)</td>
                         <td>$100,000</td>
                         <td>From $425</td>
+                        <td>On demand ($10 min; no waiting period)</td>
                         <td>9-10%</td>
                         <td>3%</td>
                         <td>3-8%</td>
@@ -570,6 +580,7 @@
                         <td>100%</td>
                         <td>$20,000</td>
                         <td>No $100k</td>
+                        <td>Instant (Orders and positions must be closed)</td>
                         <td>9%</td>
                         <td>3% (challenge only)</td>
                         <td>4-6%</td>
@@ -581,6 +592,7 @@
                         <td>Up to 90%</td>
                         <td>$322,500</td>
                         <td>From $466</td>
+                        <td>Daily (1 per account per 24h; paid Mon–Fri)</td>
                         <td>None / 8-12%</td>
                         <td>2-5%</td>
                         <td>3-8%</td>
@@ -878,7 +890,7 @@
                         </div>
                     </form>
                     <p class="newsletter-status" role="status" aria-live="polite"></p>
-                    <p class="newsletter-fine">Free. You'll confirm by email first, and you can unsubscribe in one click.</p>
+                    <p class="newsletter-fine">Free. Unsubscribe in one click.</p>
                 </div>
                 <ul class="newsletter-feed" aria-label="What Payout Watch emails cover">
                     <li class="feed-item" data-tone="warn">
@@ -935,7 +947,7 @@
                 </faq-accordion>
 
                 <faq-accordion question="Which onchain prop firm has the highest profit split?">
-                    <p>As of November 2026, <strong>Vanta Trading</strong> and <strong>o2 Turbo</strong> tie for the highest profit split at <strong>100%</strong>. Hypernova, FUNDED by FOXIFY, Northbook, and Cashed offer up to 90%, while Propr, Bungee Funded Perps, Iceberg, and Carrot Funding all offer a flat 80%. For maximum account size, Cashed leads at <strong>$322,500</strong>. See the full comparison table above for current figures.</p>
+                    <p>As of December 2026, <strong>Vanta Trading</strong> and <strong>o2 Turbo</strong> tie for the highest profit split at <strong>100%</strong>. Hypernova, FUNDED by FOXIFY, Northbook, and Cashed offer up to 90%, while Propr, Bungee Funded Perps, Iceberg, and Carrot Funding all offer a flat 80%. For maximum account size, Cashed leads at <strong>$322,500</strong>. See the full comparison table above for current figures.</p>
                 </faq-accordion>
 
                 <faq-accordion question="What chains do onchain prop firms use?">
