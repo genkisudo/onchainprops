@@ -2585,3 +2585,54 @@ footer {
     font-size: 0.7rem;
     opacity: 0.7;
 }
+
+/* ── Payout speed category (main table): signal-style meter + label ── */
+.payout-tier {
+    --tier: var(--text-secondary);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.2rem 0.6rem 0.2rem 0.5rem;
+    border: 1px solid color-mix(in srgb, var(--tier) 32%, transparent);
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--tier) 10%, transparent);
+    color: var(--tier);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+}
+.payout-tier--instant { --tier: var(--accent); }
+.payout-tier--day { --tier: #8fb8f0; }
+.payout-tier--scheduled { --tier: #c9b28a; }
+.payout-tier--tbc { --tier: var(--text-faint); padding-left: 0.6rem; }
+
+.payout-meter {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 11px;
+}
+.payout-meter i {
+    display: block;
+    width: 3px;
+    border-radius: 1px;
+    background: currentColor;
+    opacity: 0.22;
+}
+.payout-meter i:nth-child(1) { height: 5px; }
+.payout-meter i:nth-child(2) { height: 8px; }
+.payout-meter i:nth-child(3) { height: 11px; }
+.payout-meter i.on { opacity: 1; }
+
+.payout-tier--instant {
+    box-shadow: 0 0 0 0 var(--accent-line);
+    animation: payout-instant-pulse 2.8s ease-out infinite;
+}
+@keyframes payout-instant-pulse {
+    0% { box-shadow: 0 0 0 0 var(--accent-line); }
+    70%, 100% { box-shadow: 0 0 0 6px transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .payout-tier--instant { animation: none; }
+}

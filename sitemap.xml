@@ -51,6 +51,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <!-- Vest Capital — firm review & evaluation details -->
+  <url>
+    <loc>https://onchainprops.xyz/firms/vest-capital</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
   <!-- Carrot Funding — firm review & evaluation details -->
   <url>
     <loc>https://onchainprops.xyz/firms/carrot-funding</loc>
