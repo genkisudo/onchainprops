@@ -2636,3 +2636,17 @@ footer {
 @media (prefers-reduced-motion: reduce) {
     .payout-tier--instant { animation: none; }
 }
+
+/* ── "Best for" line under the firm name (main table, bestFor in firms.json) ── */
+.best-for {
+    display: block;
+    width: fit-content;
+    margin-top: 0.3rem;
+    color: var(--text-secondary);
+    font-size: 0.74rem;
+    font-weight: 600;
+}
+.best-for::before {
+    content: '★ ';
+    color: var(--accent);
+}

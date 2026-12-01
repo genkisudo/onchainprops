@@ -379,6 +379,27 @@ const firmChips = (f) => {
     ).join('');
 };
 
+// "Best for" labels: hand-set `bestFor: { label, check }` in firms.json. `check` names a
+// data claim the build verifies, warning (never changing the label) when another firm now beats it.
+const BEST_FOR_CHECKS = {
+    fastest: { value: (f) => (payoutTier(f) === 'instant' ? payoutSpeedInfo(f).secs : null), lower: true },
+    cheapest: { value: (f) => parsePrice100k(f.price100k), lower: true },
+    split: { value: (f) => parseSplit(f.split ?? '')?.max ?? null, lower: false },
+    account: { value: (f) => parseMoney(f.maxAccount), lower: false }
+};
+// bestFor is one { label, check } or an array of them (a firm can hold several labels).
+const bestForList = (f) => [f.bestFor ?? []].flat();
+for (const f of propFirms) for (const bf of bestForList(f)) {
+    const key = bf.check;
+    if (!key) continue;
+    const c = BEST_FOR_CHECKS[key];
+    if (!c) { console.warn(`⚠ ${f.name}: unknown bestFor.check "${key}"`); continue; }
+    const own = c.value(f);
+    const beaten = propFirms.find((o) => o !== f && c.value(o) !== null && (own === null || (c.lower ? c.value(o) < own : c.value(o) > own)));
+    if (beaten) console.warn(`⚠ ${f.name}: "${bf.label}" is out of date, ${beaten.name} now beats it on ${key}`);
+}
+const bestForLine = (f) => bestForList(f).map((bf) => `<div class="best-for">${escHtml(bf.label)}</div>`).join('');
+
 const TABLE_FILTERS = [
     { key: 'verified', label: 'Verified payouts', match: (f) => f.payoutsVerified === 'Yes' },
     { key: 'instant', label: 'Instant payout', match: (f) => payoutTier(f) === 'instant' },
@@ -477,7 +498,7 @@ const firmTableRows = (firms, { showProfitTarget = false } = {}) => firms.map((f
         : `    <td class="val-highlight" data-label="Token">${escHtml(f.token)}</td>`;
     const visitBtn = ctaLink(f, 'table_cta', 'btn firm-visit-btn', 'Visit ↗');
     return `<tr data-firm-name="${escAttr(f.name)}" data-firm-rank="${i + 1}" data-firm-url="${url}" ${firmSortDataAttrs(f, { showProfitTarget })}>
-    <td><a href="${url}" class="firm-name firm-name-link">${escHtml(f.name)}</a>${firmChips(f)}<div class="firm-sub">${escHtml(f.chain)}</div></td>
+    <td><a href="${url}" class="firm-name firm-name-link">${escHtml(f.name)}</a>${firmChips(f)}${showProfitTarget ? bestForLine(f) : ''}<div class="firm-sub">${escHtml(f.chain)}</div></td>
     <td class="val-highlight" data-label="Profit Split">${escHtml(f.split)}</td>
     <td class="val-highlight" data-label="Max Account">${escHtml(f.maxAccount)}</td>
 ${middle}
