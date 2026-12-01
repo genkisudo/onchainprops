@@ -61,7 +61,7 @@ Phase 0 is done (section 12). The status column reflects it.
 | Iceberg | arbitrum | internal | published | `0xcc3278659a5b221af51752d50b441d02f9da0d9b` (treasury Safe: one pass-through of 53,846.90 USDC to the payout pool on 2026-10-05, balance 0) |
 | Iceberg | arbitrum | internal | published | `0x1851…7354`, `0x0249…273C`, `0x3C0f…5140` (depositor, team, infra) |
 | ~~Carrot Funding~~ | — | out of MVP | published | `0x77f252b5a4c1192efe09fcd7f9934a39c62ec85e` (executor) and all Carrot wallets below |
-| HyroTrader | solana | payout | published, active | `Gry8B7fxWo6qce15A1ULPM7bC8YSkWghNDWQgYMNPCsS` |
+| HyroTrader | solana | payout (USDT) | published, flows confirmed | `Gry8B7fxWo6qce15A1ULPM7bC8YSkWghNDWQgYMNPCsS` |
 | Vanta Trading | base | payout | inferred, flows confirmed | `0xDfBE85153CEfE647Fd3dfcC1273d2C6C062C1Ab3` |
 | Vanta Trading | bittensor | reserve | published | `5EBz…EmuYn` (shown from `balance.json`, not fetched by `payouts.js`) |
 | Bungee Funded Perps | base | payout | inferred, flows confirmed | `0xf0d112cAE1147Ec8AFcD09D83195625D30F172c0` |
@@ -159,7 +159,7 @@ Reserve wallets carry the same shape, but the paid-out fields are replaced by `i
 - **Aggregation:** internal moves are excluded (including the Propr hot wallet to distributor case), dedupe by `id` works, the window boundaries for 24h/7d/30d are correct, and lifetime figures come from `daily`.
 - **Incremental runs:** two runs over overlapping data give the same output as one run over the union.
 - **Partial failure:** a failed wallet keeps its previous figures and gets `error` set.
-- **Spam:** zero-value and lookalike transfers are dropped and never counted as payouts or recipients.
+- **Spam:** inbound dust (Solana) is ignored for `fundedIn`; zero-value and lookalike transfers are dropped and never counted as payouts or recipients.
 - **Build:** every firm with shown wallets has the `firm-payout-wallets` markers, every explorer link has `noopener`, and the sitemap lastmod does not change between two builds that differ only in `generatedAt`.
 
 ## 10. Phases
@@ -194,6 +194,6 @@ Done with public RPCs, plus two read-only GitHub Actions runs with the repo's `E
 | Carrot (all wallets) | Arbitrum: the executor paid $64.7K USDC (76 transfers, 20 of them zero-value) from 2025-03-19 to 2026-09-25, then went dormant. It acts through Zodiac Roles on Safes `0xa628…368f` ($263K through it, 3 recipients) and `0xaed7…e0d8`, both at 0 USDC. HyperEVM: all four published wallets are empty. Out of MVP. |
 | Vanta Base sender | 35 USDC payouts to 30 wallets in about 14 days, plus 1 zero-value poisoning transfer. |
 | Bungee Base contract | 17 USDC payouts to 10 wallets in about 14 days. |
-| HyroTrader (Solana) | 1,000 signatures between 2026-10-19 and 2026-11-30. Balances: 93 USDC and 884 USDT. Payouts are paid in both tokens, so track both mints. |
+| HyroTrader (Solana, 30 days, via Helius) | `HELIUS_API_KEY` works from Actions (run 46654520464). Pays in **USDT only**: 413 payouts, 279 recipients, $302,456.39, median $390, largest $7,501.40. 0 USDC outflows. 288 inbound USDT "transfers" from 196 senders total $0.23, which is dust poisoning. Real funding does not appear as a token transfer to the owner, so derive `fundedIn` from token-account balance changes (`accountData[].tokenBalanceChanges`) or leave it out for Solana. Balances: 884 USDT, 93 USDC. About 720 txs per 30 days, 8 Helius pages. |
 | Propr (Ethereum, 30 days) | Hot wallet: 1,537 outflows, 19 zero-value, 3 internal ($130K to hedging). Clean figures: 1,515 payouts, 368 recipients, $1,006,599.80, median $289.47, largest $13,776.68. Distributor: no USDC transfers of its own. |
 | Sitemap coupling | Confirmed: `build.js:710` feeds `payouts?.generatedAt` into the sitemap lastmod, so the section 7 change is required. |
