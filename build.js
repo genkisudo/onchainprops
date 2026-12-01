@@ -1316,7 +1316,7 @@ const shortAddr = (a) => `${a.slice(0, 6)}…${a.slice(-4)}`;
 const chainUrl = (chain, kind, value) => (chains[chain]?.[kind] ?? '').replace(/\{(address|hash)\}/, value);
 
 /** Payout-role wallets with figures in payouts.json for a firm. */
-const firmPayoutWallets = (f) => (payouts?.firms?.[f.name]?.wallets ?? []).filter((w) => w.role === 'payout' && w.paidOut);
+const firmPayoutWallets = (f) => (payouts?.firms?.[f.name]?.wallets ?? []).filter((w) => w.role === 'payout' && w.paidOut && w.lastSuccessAt);
 
 /** "Onchain payouts, last 30 days" lines from payouts.json, one per payout wallet. */
 const firmPayoutsBlock = (f) => {

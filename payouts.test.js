@@ -129,7 +129,7 @@ test('etherscan provider: normalises tokentx, ignores fake-symbol tokens, reads 
 });
 
 test('rpc provider: two log queries per window, block timestamps, exact ids', async () => {
-    const chain = { rpcUrls: ['https://rpc.test'], maxRange: 1000, marginBlocks: 100, tokens: { USDC: { address: '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913', decimals: 6 } } };
+    const chain = { rpcUrls: ['https://rpc.test'], maxRange: 1000, marginBlocks: 100, maxBackfillBlocks: 500, tokens: { USDC: { address: '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913', decimals: 6 } } };
     const pad = (a) => '0x' + a.slice(2).padStart(64, '0');
     const logQueries = [];
     const fetchImpl = async (_url, init) => {
@@ -146,10 +146,9 @@ test('rpc provider: two log queries per window, block timestamps, exact ids', as
         }] : [] });
     };
     const p = rpcProvider(chain, { fetchImpl, delay: 0 });
-    await assert.rejects(p.fetchNew({ address: W, tokens: ['USDC'] }, null), /startBlock is required/);
-    const { rows, cursor } = await p.fetchNew({ address: W, tokens: ['USDC'], startBlock: 1500 }, null);
+    const { rows, cursor } = await p.fetchNew({ address: W, tokens: ['USDC'] }, null);
     assert.equal(cursor, 2000);
-    assert.equal(logQueries.length, 2, 'one window (1500-2000) × from/to queries');
+    assert.equal(logQueries.length, 2, 'backfill capped to maxBackfillBlocks: one window (1500-2000) × from/to queries');
     assert.deepEqual(rows, [{ id: '0xcc:3', hash: '0xcc', ts: NOW_TS - 100, from: W, to: TRADER_A, amount: 172.14, token: 'USDC' }]);
     assert.deepEqual(await p.balances({ address: W, tokens: ['USDC'] }), { USDC: 172.14 });
 });
@@ -176,6 +175,23 @@ test('helius provider: owner-level transfers of tracked mints, stops at the curs
     assert.deepEqual(rows, [{ id: 's3:0', hash: 's3', ts: NOW_TS - 60, from: OWNER, to: 'TraderA', amount: 390, token: 'USDT' }]);
     assert.equal(page, 2, 'second page read, stopped at the transfer older than cursor minus margin');
     assert.deepEqual(await p.balances({ address: OWNER, tokens: ['USDT'] }), { USDT: 883.97 });
+});
+
+test('showBalance: false never fetches, stores or outputs a balance', async () => {
+    let balanceCalls = 0;
+    const providers = {
+        helius: () => ({
+            fetchNew: async () => ({ rows: [tx(W, TRADER_A, 390, 1, 'sig1:0')], cursor: NOW_TS }),
+            balances: async () => { balanceCalls++; return { USDT: 884 }; }
+        })
+    };
+    const hidden = { name: 'Hidden', payoutWallets: [{ chain: 'solana', address: W, role: 'payout', tokens: ['USDT'], showBalance: false }] };
+    const { output, state } = await run({ firmsData: { cryptoPropFirms: [hidden] }, chains: { solana: { provider: 'helius' } }, state: { wallets: {} }, providers, now: NOW });
+    assert.equal(balanceCalls, 0);
+    assert.equal(output.firms.Hidden.wallets[0].balances, null);
+    assert.equal(output.firms.Hidden.totals.reserves, 0);
+    assert.deepEqual(Object.values(state.wallets)[0].balances, {});
+    assert.equal(output.firms.Hidden.wallets[0].paidOut['30d'], 390);
 });
 
 // -----------------------------------------

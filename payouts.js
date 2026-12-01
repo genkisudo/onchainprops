@@ -25,7 +25,9 @@
  *     "sourceUrl": "https://...",   // published: where the firm lists it
  *     "evidence": "...",            // inferred: why we think it pays traders
  *     "tokens": ["USDC"],
- *     "startBlock": 123,            // rpc provider only: where the first backfill starts
+ *     "startBlock": 123,            // rpc provider only, optional: first backfill starts no earlier
+ *                                   // than this (it never goes back more than chain.maxBackfillBlocks)
+ *     "showBalance": false,         // optional: never fetch, store or show this wallet's balance
  *     "exclude": ["0x..."]          // extra firm-owned addresses
  *   }]
  */
@@ -157,8 +159,10 @@ const rpcProvider = (chain, { fetchImpl = fetch, delay = 150 } = {}) => {
     return {
         async fetchNew(w, cursor) {
             const head = parseInt(await call('eth_blockNumber', []), 16);
-            if (cursor == null && w.startBlock == null) throw new Error(`${w.address}: startBlock is required for the rpc provider`);
-            const start = cursor == null ? w.startBlock : Math.max(0, cursor - chain.marginBlocks);
+            // Public RPCs prune old blocks, so the first backfill only reaches back maxBackfillBlocks.
+            const start = cursor == null
+                ? Math.max(w.startBlock ?? 0, head - (chain.maxBackfillBlocks ?? head))
+                : Math.max(0, cursor - chain.marginBlocks);
             const logs = [];
             for (const sym of w.tokens) {
                 const token = chain.tokens[sym];
@@ -333,7 +337,7 @@ const walletSummary = (w, ws, nowTs) => {
     const base = {
         chain: w.chain, address: w.address, role: w.role, label: w.label ?? null, source: w.source ?? 'published',
         ...(w.sourceUrl && { sourceUrl: w.sourceUrl }), ...(w.evidence && { evidence: w.evidence }),
-        tokens: w.tokens, balances: ws.balances ?? {}
+        tokens: w.tokens, balances: w.showBalance === false ? null : ws.balances ?? {}
     };
     const status = { spamDropped: ws.spamDropped, lastSuccessAt: ws.lastSuccessAt, error: ws.error };
     if (w.role === 'reserve') {
@@ -417,7 +421,7 @@ const run = async ({ firmsData, chains, state, providers = PROVIDERS, now = Date
                 const provider = (made[w.chain] ??= providers[chain.provider](chain));
                 const { rows, cursor } = await provider.fetchNew(w, ws.cursor);
                 applyRows(ws, rows, norm(w.address), sets, nowTs);
-                ws.balances = await provider.balances(w);
+                ws.balances = w.showBalance === false ? {} : await provider.balances(w);
                 ws.cursor = cursor ?? ws.cursor;
                 ws.lastSuccessAt = new Date(now).toISOString();
                 ws.error = null;
@@ -430,6 +434,8 @@ const run = async ({ firmsData, chains, state, providers = PROVIDERS, now = Date
             }
             next.wallets[key] = ws;
             const s = walletSummary(w, ws, nowTs);
+            // Lifetime figures only reach back as far as the provider keeps history (Base public RPC).
+            if (s.paidOut) s.historyLimited = Boolean(chain.maxBackfillBlocks);
             summaries.push(s);
             states.push(ws);
             if (s.paidOut) log(`${firm.name} ${w.chain} ${w.address}: ${s.paidOut['30d']} paid to ${s.uniqueRecipients['30d']} wallets in ${s.payoutCount['30d']} payouts (30d), lifetime ${s.paidOut.lifetime}, spam dropped ${s.spamDropped}`);

@@ -17,7 +17,7 @@ Out of scope for the MVP: the dashboard page, a homepage or compare column, full
 | Metrics | Aggregates and balances/reserves. No per-transfer ledger in the published output. |
 | Counting rule | Only `role: "payout"` wallets count toward "paid out". Stablecoin outflows to addresses the firm does not own count as payouts. Reserve wallets report balances and flows only. Moves between a firm's own wallets never count. Zero-value and address-poisoning transfers never count (section 5). |
 | Schedule | GitHub Actions, hourly. Replaces the daily `payouts.yml`. |
-| EVM data | Etherscan V2 (free key, existing `ETHERSCAN_API_KEY`) for Ethereum and Arbitrum. HyperEVM is not needed in the MVP: Etherscan's chain list says free tier, but the API answered "Free API access is not supported for this chain", and the only HyperEVM firm (Carrot) is out of scope. Base uses keyless public RPC `eth_getLogs` (`base-rpc.publicnode.com`, which accepts 50k-block ranges). Base on Etherscan is "Paid Plan required", and Blockscout served a Cloudflare challenge page (HTTP 403) to scripted requests. |
+| EVM data | Etherscan V2 (free key, existing `ETHERSCAN_API_KEY`) for Ethereum and Arbitrum. HyperEVM is not needed in the MVP: Etherscan's chain list says free tier, but the API answered "Free API access is not supported for this chain", and the only HyperEVM firm (Carrot) is out of scope. Base uses keyless public RPC `eth_getLogs` (`base-rpc.publicnode.com`, which accepts 50k-block ranges, about 3 hours at Base's current ~5 blocks/s). That node keeps only about 85 days of history, so Base lifetime figures are "since first tracked activity" (`historyLimited: true`). Base on Etherscan is "Paid Plan required", and Blockscout served a Cloudflare challenge page (HTTP 403) to scripted requests. |
 | Solana data | Helius, free tier. Needs a new `HELIUS_API_KEY` repo secret. |
 | Bittensor | Not refetched. The Vanta reserve figure keeps coming from `balance.json` (`balance.js`, daily). |
 
@@ -61,7 +61,7 @@ Phase 0 is done (section 12). The status column reflects it.
 | Iceberg | arbitrum | internal | published | `0xcc3278659a5b221af51752d50b441d02f9da0d9b` (treasury Safe: one pass-through of 53,846.90 USDC to the payout pool on 2026-10-05, balance 0) |
 | Iceberg | arbitrum | internal | published | `0x1851…7354`, `0x0249…273C`, `0x3C0f…5140` (depositor, team, infra) |
 | ~~Carrot Funding~~ | — | out of MVP | published | `0x77f252b5a4c1192efe09fcd7f9934a39c62ec85e` (executor) and all Carrot wallets below |
-| HyroTrader | solana | payout (USDT) | published, flows confirmed | `Gry8B7fxWo6qce15A1ULPM7bC8YSkWghNDWQgYMNPCsS` |
+| HyroTrader | solana | payout (USDT), balance hidden (`showBalance: false`) | published, flows confirmed | `Gry8B7fxWo6qce15A1ULPM7bC8YSkWghNDWQgYMNPCsS` |
 | Vanta Trading | base | payout | inferred, flows confirmed | `0xDfBE85153CEfE647Fd3dfcC1273d2C6C062C1Ab3` |
 | Vanta Trading | bittensor | reserve | published | `5EBz…EmuYn` (shown from `balance.json`, not fetched by `payouts.js`) |
 | Bungee Funded Perps | base | payout | inferred, flows confirmed | `0xf0d112cAE1147Ec8AFcD09D83195625D30F172c0` |
@@ -89,7 +89,7 @@ Confirmed by an onchain `symbol()` call, all returning USDC: Ethereum `0xA0b8699
 ## 5. Indexer (`payouts.js` rewrite)
 
 - **Adapters.** One adapter per provider (`etherscan`, `rpc`, `helius`), each exposing `transfers(wallet, token, sinceCursor)` and `balance(wallet, token)`. Adapters return normalised transfers: `{ id, hash, ts, from, to, amount, token }`. `id` is the hash plus log index where the provider gives one, otherwise the hash plus from, to and value.
-- **`rpc` adapter (Base).** Run two `eth_getLogs` Transfer queries per window: one with the wallet as `from` (topic 1) and one with it as `to` (topic 2), in chunks no larger than `maxRange`. Timestamps come from the block number (Base blocks are exactly 2 s apart from genesis 1686789347), so no block lookups are needed. Balance comes from `balanceOf` through `eth_call`. Log index gives an exact dedupe `id`. A wallet's first run backfills from a `startBlock` set in firms.json.
+- **`rpc` adapter (Base).** Run two `eth_getLogs` Transfer queries per window: one with the wallet as `from` (topic 1) and one with it as `to` (topic 2), in chunks no larger than `maxRange`. Timestamps come from `eth_getBlockByNumber`, one call per block that has a transfer. Base block times changed during 2026, so a fixed-interval formula is wrong. Balance comes from `balanceOf` through `eth_call`. Log index gives an exact dedupe `id`. The first backfill starts `maxBackfillBlocks` (12M) before head, inside the node's ~13.7M-block retention, or at an optional later `startBlock`. The overlap margin is 20,000 blocks, about 1 hour.
 - **Helius adapter (Solana).** SPL payouts move from the wallet's token accounts, not from the owner address. Resolve the token accounts with `getTokenAccountsByOwner` and use Helius parsed transactions to read transfers.
 - **Spam filter.** Address poisoning is live on these wallets. The Hypernova reserve showed 9 zero-value USDC "transfers" in 6 days to lookalikes of the vault address (`0x9209ddeb…4c67` mimicking `0x920973ee…4c67`), and Vanta's Base sender showed 1. Anyone can emit a zero-value `transferFrom` from any address. Drop every transfer with value 0. Also flag (do not count) transfers to an address whose first 4 and last 4 hex characters match a firm-owned address but which is not one. Log the dropped count per wallet as `spamDropped`.
 - **Incremental state** goes in `payouts-state.json` (committed), one entry per wallet and token:
@@ -99,6 +99,7 @@ Confirmed by an onchain `symbol()` call, all returning USDC: Ethereum `0xA0b8699
   - `recipients`: the set of addresses ever paid, for lifetime unique recipients.
 - **Each run** fetches from `cursor − safety margin` (about 1 hour of blocks, to cover reorgs and late indexing), dedupes by `id`, updates the state, then derives `payouts.json`.
 - **First run per wallet** backfills the full history, paginating within the provider's caps (reuse the existing 10k-window logic).
+- **Hidden balances.** `showBalance: false` on a wallet means its balance is never fetched, stored or shown, and it is left out of firm reserves. Set for HyroTrader.
 - **Failure isolation.** If one wallet fails, it keeps its last good state and records `error` and `lastSuccessAt`. The run exits 0 unless every wallet failed.
 - **Rate limits.** Etherscan free allows 3 calls/sec and 100k/day, and the expected load is well under 1k calls/hour. The public RPC and Helius get backoff, and the RPC adapter rotates through `rpcUrls` on 429 responses.
 
@@ -175,25 +176,25 @@ Reserve wallets carry the same shape, but the paid-out fields are replaced by `i
 - **Carrot.** No live payout flow (see section 3). Out of the MVP. Re-check when its HyperEVM vault holds funds.
 - **Propr cold reserve and Hyperliquid margin wallet.** Listed on Propr's transparency dashboard but not captured yet. Default: add them as `reserve` if Phase 0 can read them.
 - **Showing internal wallets.** Default: hidden. They could be listed under a collapsed "Other firm wallets" for transparency.
-- **Bungee.** Resolved: 17 USDC payouts to 10 wallets in about 14 days, which clears the 3-payout bar. Show it with the "Inferred" badge.
+- **Bungee.** Resolved: 17 USDC payouts to 10 wallets in about 1.4 days, which clears the 3-payout bar. Show it with the "Inferred" badge.
 
 ## 12. Verification log (2026-12-01)
 
-Done with public RPCs, plus two read-only GitHub Actions runs with the repo's `ETHERSCAN_API_KEY` (runs 46651500738 and 46651724561). Windows are approximate: about 2M Arbitrum blocks is 5.8 days, and 600k Base blocks is 14 days.
+Done with public RPCs, plus two read-only GitHub Actions runs with the repo's `ETHERSCAN_API_KEY` (runs 46651500738 and 46651724561). Windows are approximate: about 2M Arbitrum blocks is 5.8 days, and 600k Base blocks is about 1.4 days at Base's current block rate. An earlier draft said 14 days; that was wrong.
 
 | Check | Result |
 |---|---|
 | Etherscan V2 free tier | Ethereum (1) and Arbitrum One (42161) work. HyperEVM (999) is listed as "Free-tier available" but the API refuses it: "Free API access is not supported for this chain". Base (8453) is "Paid Plan required". |
 | Blockscout Base/Arbitrum | Blocked: a Cloudflare challenge on `/api`, HTTP 403 on `/api/v2`. Replaced with public RPC. |
-| Base public RPC | `base-rpc.publicnode.com` served 50k-block `eth_getLogs` without a key. `mainnet.base.org` hit its rate limit. |
+| Base public RPC | `base-rpc.publicnode.com` served 50k-block `eth_getLogs` without a key. It keeps history back to block ~51.0M (2026-09-07, about 85 days). Older blocks return `null`, and queries are capped at 20k results. Base averaged 1.87 blocks/s over those 85 days and runs about 5 blocks/s since mid-November. `mainnet.base.org` keeps full history but hit its rate limit on `eth_getLogs`. |
 | USDC addresses | All four confirmed by `symbol()`. |
 | Hypernova vault (`0x9209…4c67`) | 350 USDC payouts, 96 recipients, about $356K in 5.8 days. 0 zero-value transfers. Balance about $33.8K. Role confirmed. |
 | Hypernova reserve (`0x43c5…da07`) | 9 real transfers (to the vault and one other) and 9 zero-value poisoning transfers. 81 inflows. Balance about $260K. Reserve role confirmed. |
 | Iceberg pool (`0x8c7b…20e5`) | 33 USDC payouts, 9 recipients, about $11.8K in 5.8 days. Balance about $57.4K. Role confirmed. |
 | Iceberg treasury (`0xcc32…0d9b`) | Only one USDC movement ever: 53,846.90 in from `0x822c…6754` and the same amount out to the payout pool on 2026-10-05. Balance 0 USDC, 0.0036 ETH. Re-roled to `internal`. |
 | Carrot (all wallets) | Arbitrum: the executor paid $64.7K USDC (76 transfers, 20 of them zero-value) from 2025-03-19 to 2026-09-25, then went dormant. It acts through Zodiac Roles on Safes `0xa628…368f` ($263K through it, 3 recipients) and `0xaed7…e0d8`, both at 0 USDC. HyperEVM: all four published wallets are empty. Out of MVP. |
-| Vanta Base sender | 35 USDC payouts to 30 wallets in about 14 days, plus 1 zero-value poisoning transfer. |
-| Bungee Base contract | 17 USDC payouts to 10 wallets in about 14 days. |
+| Vanta Base sender | 35 USDC payouts to 30 wallets in about 1.4 days, plus 1 zero-value poisoning transfer. |
+| Bungee Base contract | 17 USDC payouts to 10 wallets in about 1.4 days. |
 | HyroTrader (Solana, 30 days, via Helius) | `HELIUS_API_KEY` works from Actions (run 46654520464). Pays in **USDT only**: 413 payouts, 279 recipients, $302,456.39, median $390, largest $7,501.40. 0 USDC outflows. 288 inbound USDT "transfers" from 196 senders total $0.23, which is dust poisoning. Real funding does not appear as a token transfer to the owner, so derive `fundedIn` from token-account balance changes (`accountData[].tokenBalanceChanges`) or leave it out for Solana. Balances: 884 USDT, 93 USDC. About 720 txs per 30 days, 8 Helius pages. |
 | Propr (Ethereum, 30 days) | Hot wallet: 1,537 outflows, 19 zero-value, 3 internal ($130K to hedging). Clean figures: 1,515 payouts, 368 recipients, $1,006,599.80, median $289.47, largest $13,776.68. Distributor: no USDC transfers of its own. |
 | Sitemap coupling | Confirmed: `build.js:710` feeds `payouts?.generatedAt` into the sitemap lastmod, so the section 7 change is required. |

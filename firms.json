@@ -22,7 +22,42 @@
       "payoutsVerified": "Yes",
       "lastVerified": "2026-11-17",
       "updated": "2026-11-30",
-      "pageHook": "Rules and payouts in smart contracts on Arbitrum."
+      "pageHook": "Rules and payouts in smart contracts on Arbitrum.",
+      "payoutWallets": [
+        {
+          "chain": "arbitrum",
+          "address": "0x920973eebffd3bf7da14dd9fb52bd3bea1664c67",
+          "role": "payout",
+          "label": "Payout vault",
+          "source": "published",
+          "sourceUrl": "https://hypernova.xyz/docs/smart-contract",
+          "tokens": [
+            "USDC"
+          ]
+        },
+        {
+          "chain": "arbitrum",
+          "address": "0x43c5f0a81d538a527dbf35d27faa583ac7fada07",
+          "role": "reserve",
+          "label": "Payout reserve",
+          "source": "published",
+          "sourceUrl": "https://hypernova.xyz/docs/smart-contract",
+          "tokens": [
+            "USDC"
+          ]
+        },
+        {
+          "chain": "arbitrum",
+          "address": "0x429d8f223acb622e5e748f6a7bdf1235b2334fcb",
+          "role": "internal",
+          "label": "TradingAccounts contract",
+          "source": "published",
+          "sourceUrl": "https://hypernova.xyz/docs/smart-contract",
+          "tokens": [
+            "USDC"
+          ]
+        }
+      ]
     },
     {
       "name": "Vanta Trading",
@@ -46,7 +81,29 @@
       "payoutsVerified": "Work in progress",
       "lastVerified": "2026-11-21",
       "updated": "2026-11-29",
-      "pageHook": "prop firm from Taoshi, the team behind Bittensor Subnet 8, with a trader-selectable reward split and automatic promotion to larger Pro accounts."
+      "pageHook": "prop firm from Taoshi, the team behind Bittensor Subnet 8, with a trader-selectable reward split and automatic promotion to larger Pro accounts.",
+      "payoutWallets": [
+        {
+          "chain": "base",
+          "address": "0xDfBE85153CEfE647Fd3dfcC1273d2C6C062C1Ab3",
+          "role": "payout",
+          "label": "Reward payout sender",
+          "source": "inferred",
+          "evidence": "Sent the USDC rewards listed on Vanta's public ledger (Nov 2026); Vanta does not publish this address.",
+          "tokens": [
+            "USDC"
+          ]
+        },
+        {
+          "chain": "bittensor",
+          "address": "5EBzTWPQxHR1f4fYMTvz1ohtworfFJvYgd5YXZofiQrEmuYn",
+          "role": "reserve",
+          "label": "Rewards reserve (alpha tokens)",
+          "source": "published",
+          "sourceUrl": "https://vantatrading.io/transparency",
+          "tokens": []
+        }
+      ]
     },
     {
       "name": "Propr",
@@ -72,14 +129,34 @@
       "pageHook": "Hyperliquid perps firm that publishes payouts and reserve wallets.",
       "payoutWallets": [
         {
-          "chainId": 1,
-          "chain": "Ethereum",
+          "chain": "ethereum",
           "address": "0x0353f53BD55b8011BAD3dE1D939FF4D8335cbB1d",
-          "token": "USDC",
-          "tokenAddress": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
-          "decimals": 6,
-          "exclude": [
-            "0x3b9e9c9f82eb1C321535FD2Bc48d8DB9E8E8c503"
+          "role": "payout",
+          "label": "Hot reserve and payout wallet",
+          "source": "published",
+          "sourceUrl": "https://www.propr.xyz/transparency",
+          "tokens": [
+            "USDC"
+          ]
+        },
+        {
+          "chain": "ethereum",
+          "address": "0x6E810d5c33a4355cE1b4107F5722787bFD7AcF24",
+          "role": "internal",
+          "label": "Payout distributor contract (pulls from the hot wallet)",
+          "source": "published",
+          "tokens": [
+            "USDC"
+          ]
+        },
+        {
+          "chain": "hyperliquid",
+          "address": "0x3b9e9c9f82eb1C321535FD2Bc48d8DB9E8E8c503",
+          "role": "internal",
+          "label": "Hedging wallet",
+          "source": "published",
+          "tokens": [
+            "USDC"
           ]
         }
       ]
@@ -105,7 +182,20 @@
       "maxLeverage": "20x",
       "payoutsVerified": "No",
       "lastVerified": "2026-11-27",
-      "pageHook": "One-step perps program from the team behind Socket."
+      "pageHook": "One-step perps program from the team behind Socket.",
+      "payoutWallets": [
+        {
+          "chain": "base",
+          "address": "0xf0d112cAE1147Ec8AFcD09D83195625D30F172c0",
+          "role": "payout",
+          "label": "Payout contract",
+          "source": "inferred",
+          "evidence": "Sent the payout shown on Bungee's funded-perps page; Bungee does not publish this address.",
+          "tokens": [
+            "USDC"
+          ]
+        }
+      ]
     },
     {
       "name": "Iceberg",
@@ -129,7 +219,61 @@
       "payoutsVerified": "No",
       "lastVerified": "2026-10-16",
       "updated": "2026-11-30",
-      "pageHook": "Instant Funding or 1-Step Unlimited accounts, with USDC payouts from a public Arbitrum pool."
+      "pageHook": "Instant Funding or 1-Step Unlimited accounts, with USDC payouts from a public Arbitrum pool.",
+      "payoutWallets": [
+        {
+          "chain": "arbitrum",
+          "address": "0x8c7b159c64afe387bc9dce19aa75c01ba75520e5",
+          "role": "payout",
+          "label": "Payout pool",
+          "source": "published",
+          "sourceUrl": "https://docs.iceberg.cash/transparency",
+          "tokens": [
+            "USDC"
+          ]
+        },
+        {
+          "chain": "arbitrum",
+          "address": "0xcc3278659a5b221af51752d50b441d02f9da0d9b",
+          "role": "internal",
+          "label": "Pool treasury (3-of-4 Safe)",
+          "source": "published",
+          "sourceUrl": "https://docs.iceberg.cash/transparency",
+          "tokens": [
+            "USDC"
+          ]
+        },
+        {
+          "chain": "arbitrum",
+          "address": "0x1851f8946E57Ad1Db9D87378ABAE939856c47354",
+          "role": "internal",
+          "label": "Pool depositor",
+          "source": "published",
+          "tokens": [
+            "USDC"
+          ]
+        },
+        {
+          "chain": "arbitrum",
+          "address": "0x0249E679C50E2149Bb05F970E082fBe050Ab273C",
+          "role": "internal",
+          "label": "Team share",
+          "source": "published",
+          "tokens": [
+            "USDC"
+          ]
+        },
+        {
+          "chain": "arbitrum",
+          "address": "0x3C0f9570DfEd500a5938b61813ba39858Ef95140",
+          "role": "internal",
+          "label": "Infra budget",
+          "source": "published",
+          "tokens": [
+            "USDC"
+          ]
+        }
+      ]
     },
     {
       "name": "Vest Capital",
@@ -391,7 +535,22 @@
       "updated": "2026-11-30",
       "pageHook": "Crypto futures firm with Zero, One and Two-Step plans.",
       "discountCode": "DED5IJB",
-      "discount": "5% off"
+      "discount": "5% off",
+      "payoutWallets": [
+        {
+          "chain": "solana",
+          "address": "Gry8B7fxWo6qce15A1ULPM7bC8YSkWghNDWQgYMNPCsS",
+          "role": "payout",
+          "label": "Payout wallet",
+          "source": "published",
+          "sourceUrl": "https://hyrotrader.com/transparency",
+          "tokens": [
+            "USDT",
+            "USDC"
+          ],
+          "showBalance": false
+        }
+      ]
     }
   ]
 }
