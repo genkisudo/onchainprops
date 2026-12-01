@@ -8,7 +8,7 @@
 # default-branch tip.
 #
 # This file does not run in the jobs that commit generated files to main
-# (build.yml, payouts.yml, balance.yml). Those pushes are what cause Pages
+# (build.yml, refresh.yml). Those pushes are what cause Pages
 # to deploy; the ping happens on the deployment_status that follows.
 #
 # The key is the public file at /{key}.txt. It is not a GitHub secret.

@@ -228,25 +228,6 @@ h1, h2, h3, h4 {
     background: var(--accent);
 }
 
-/* Quick answer — quiet inset block, not a loud green bar */
-.quick-answer {
-    background: var(--bg-elev);
-    border: 1px solid var(--border-color);
-    border-left: 2px solid var(--accent-line);
-    padding: 1.15rem 1.35rem;
-    border-radius: var(--radius-md);
-    margin: 1.5rem 0;
-    max-width: 680px;
-    font-size: 0.96rem;
-    line-height: 1.62;
-    color: var(--text-secondary);
-}
-
-.quick-answer strong {
-    color: var(--text-primary);
-    font-weight: 600;
-}
-
 /* Layout */
 .pillar-section {
     padding: clamp(2.2rem, 4vw, 3.5rem) 0;
@@ -640,6 +621,13 @@ h1, h2, h3, h4 {
 
 .firm-name-link:hover {
     color: var(--accent);
+}
+
+.firm-sub {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-top: 4px;
 }
 
 /* Directory row CTA — compact, thumb-friendly button */
@@ -1480,6 +1468,72 @@ h1, h2, h3, h4 {
     gap: 0.85rem;
 }
 
+.faq-item {
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background: var(--bg-card);
+    overflow: hidden;
+    transition: border-color 0.25s ease;
+}
+
+.faq-item:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.faq-question {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem 1.75rem;
+    color: var(--text-primary);
+    font-size: 1.15rem;
+    font-weight: 500;
+    cursor: pointer;
+    list-style: none;
+    min-height: 44px;
+    transition: color 0.25s ease;
+}
+
+.faq-question::-webkit-details-marker {
+    display: none;
+}
+
+.faq-question:hover {
+    color: var(--accent);
+}
+
+.faq-icon {
+    flex-shrink: 0;
+    color: var(--text-secondary);
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), color 0.25s ease;
+}
+
+.faq-item[open] .faq-icon {
+    transform: rotate(180deg);
+    color: var(--accent);
+}
+
+.faq-answer {
+    padding: 0 1.75rem 1.75rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+.faq-answer p + p {
+    margin-top: 0.85rem;
+}
+
+@media (max-width: 640px) {
+    .faq-question {
+        padding: 1.25rem;
+        font-size: 1rem;
+    }
+    .faq-answer {
+        padding: 0 1.25rem 1.25rem;
+    }
+}
+
 /* Footer */
 footer {
     background: var(--bg-primary);
@@ -1681,51 +1735,8 @@ footer {
     line-height: 1;
 }
 
-/* Capability chip (e.g. AI agents) — robot glyph instead of the verify check */
-.trust-chip--ai::before {
-    content: '🤖';
-    font-size: 0.8rem;
-}
-
-/* Capability chip (scaled capital) — money-bag glyph instead of the verify check */
-.trust-chip--capital::before {
-    content: '💰';
-    font-size: 0.8rem;
-}
-
-/* Data chip (eval trading data onchain) — chain-link glyph */
-.trust-chip--data::before {
-    content: '⛓';
-    font-size: 0.8rem;
-}
-
-/* Standout chip (best profit split) — trophy glyph */
-.trust-chip--split::before {
-    content: '🏆';
-    font-size: 0.8rem;
-}
-
-/* Standout chip (best target-to-risk ratio) — balance-scale glyph */
-.trust-chip--target-risk::before {
-    content: '⚖️';
-    font-size: 0.8rem;
-}
-
-/* Standout chip (highest max leverage) — lightning-bolt glyph */
-.trust-chip--leverage::before {
-    content: '⚡';
-    font-size: 0.8rem;
-}
-
-/* Standout chip (lowest final-phase target) — bullseye glyph */
-.trust-chip--final-target::before {
-    content: '🎯';
-    font-size: 0.8rem;
-}
-
-/* Offer chip (reader discount) — ticket glyph */
-.trust-chip--offer::before {
-    content: '🎟';
+.trust-chip[data-icon]::before {
+    content: attr(data-icon);
     font-size: 0.8rem;
 }
 
