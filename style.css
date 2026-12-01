@@ -604,6 +604,14 @@ h1, h2, h3, h4 {
     font-variant-numeric: tabular-nums;
 }
 
+@media (min-width: 641px) {
+    .prop-table-main th,
+    .prop-table-main td {
+        padding-left: 1.3rem;
+        padding-right: 1.3rem;
+    }
+}
+
 .prop-table tr:last-child td {
     border-bottom: none;
 }
