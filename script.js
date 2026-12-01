@@ -323,8 +323,8 @@ customElements.define('faq-accordion', FaqAccordion);
  * natively to Kit with JS off) into an inline fetch with live status.
  * Uses light DOM rather than Shadow DOM on purpose: the <form> must exist in
  * the HTML for the no-JS fallback to work.
- * Safety: honeypot field silently drops bots; Kit's double opt-in confirms
- * every real address; no API key is involved (form endpoints are public).
+ * Safety: honeypot field silently drops bots (single opt-in, no confirmation email);
+ * no API key is involved (form endpoints are public).
  */
 class NewsletterSignup extends HTMLElement {
     connectedCallback() {
@@ -354,7 +354,7 @@ class NewsletterSignup extends HTMLElement {
 
         // Honeypot: humans never see this field. Pretend success so bots move on.
         if (data.get('nl_website')) {
-            this.setStatus('Thanks! Check your inbox to confirm.', 'ok');
+            this.setStatus("Thanks! You're subscribed.", 'ok');
             return;
         }
         data.delete('nl_website');
@@ -378,7 +378,7 @@ class NewsletterSignup extends HTMLElement {
 
             this.form.reset();
             this.form.hidden = true;
-            this.setStatus('Almost done — check your inbox and click the confirmation link.', 'ok');
+            this.setStatus("You're subscribed! Watch your inbox for the next issue.", 'ok');
             analytics.track('Newsletter Subscribed', { placement });
         } catch (err) {
             this.setStatus('Something went wrong. Please try again in a moment.', 'error');
