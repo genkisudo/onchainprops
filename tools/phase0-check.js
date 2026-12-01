@@ -73,7 +73,47 @@ const txProfile = async (chainId, address) => {
 const section = (t) => console.log(`\n===== ${t} =====`);
 const show = (label, v) => console.log(`${label}:\n${JSON.stringify(v, null, 2)}`);
 
+const round2 = async () => {
+    const AU = '0xaf88d065e77c8cc2239327c5edb3a432268e5831';
+    section('Carrot Arbitrum Safes behind the executor (Zodiac Roles avatars)');
+    for (const safe of ['0xa6287941fd8f70194ec253722dff1519946f368f', '0xaed7e2302a101b7e5b5f0183c623eac7772ce0d8']) {
+        try {
+            const rows = await tokentx(42161, safe, AU);
+            const s = safe.toLowerCase();
+            const out = rows.filter((t) => t.from.toLowerCase() === s && t.value !== '0');
+            const byMonth = {};
+            for (const t of out) { const m = day(t.timeStamp).slice(0, 7); byMonth[m] = r2((byMonth[m] ?? 0) + amt(t)); }
+            const topTo = {};
+            for (const t of out) topTo[t.to.toLowerCase()] = (topTo[t.to.toLowerCase()] ?? 0) + 1;
+            show(`safe ${safe}`, {
+                ...summarize(rows, safe), realOut: out.length, byMonth,
+                topRecipientsByCount: Object.entries(topTo).sort((x, y) => y[1] - x[1]).slice(0, 8),
+                balanceUSDC: Number(await call(42161, { module: 'account', action: 'tokenbalance', contractaddress: AU, address: safe, tag: 'latest' })) / 1e6
+            });
+        } catch (e) { console.log(`safe ${safe}: ERROR ${e.message}`); }
+    }
+    section('Carrot HyperEVM via public RPC');
+    const RPC = 'https://rpc.hyperliquid.xyz/evm';
+    const rpc = async (method, params) => {
+        for (let a = 1; a <= 5; a++) {
+            await sleep(1500 * a);
+            const j = await (await fetch(RPC, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }) })).json();
+            if (!j.error) return j.result;
+            if (a === 5) throw new Error(JSON.stringify(j.error));
+        }
+    };
+    const tokens = { USDC: '0xb88339CB7199b77E23DB6E890353E22632Ba630f', USDT0: '0xB8CE59FC3717ada4C02eaDF9682A9e934F625ebb' };
+    for (const [role, addr] of Object.entries({ executor: '0x77f252b5a4c1192efe09fcd7f9934a39c62ec85e', multisig: '0xada3df31614438ec8c96470148d52ce30a037071', vault: '0xb3dca456864678b906854b3d118369c021b0df66', integrations: '0xe081b03dbaca5f0dacdd4c61e5bb665db1c2396d' })) {
+        try {
+            const res = { nonce: parseInt(await rpc('eth_getTransactionCount', [addr, 'latest'])), hype: parseInt(await rpc('eth_getBalance', [addr, 'latest'])) / 1e18 };
+            for (const [sym, tok] of Object.entries(tokens)) res[sym] = parseInt(await rpc('eth_call', [{ to: tok, data: '0x70a08231' + addr.slice(2).padStart(64, '0') }, 'latest']), 16) / 1e6;
+            show(`HyperEVM ${role} ${addr}`, res);
+        } catch (e) { console.log(`HyperEVM ${role}: ERROR ${e.message}`); }
+    }
+};
+
 (async () => {
+    if (process.env.PHASE === '2') return round2();
     // 1. Carrot: what and where does the payout executor pay?
     section('Carrot Funding');
     const carrot = {

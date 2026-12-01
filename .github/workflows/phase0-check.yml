@@ -22,4 +22,4 @@ jobs:
       - name: Run checks
         env:
           ETHERSCAN_API_KEY: ${{ secrets.ETHERSCAN_API_KEY }}
-        run: node tools/phase0-check.js
+        run: PHASE=2 node tools/phase0-check.js
