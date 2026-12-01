@@ -1,0 +1,25 @@
+# One-off: read-only check of the HELIUS_API_KEY secret (tools/helius-check.js) on
+# pushes to this working branch only. Remove before merging.
+name: Helius key check
+
+on:
+  push:
+    branches: [ccr-f66e510b-a1u5w3]
+    paths: [tools/helius-check.js, .github/workflows/helius-check.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run check
+        env:
+          HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
+        run: node tools/helius-check.js
