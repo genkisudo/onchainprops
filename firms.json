@@ -111,7 +111,7 @@
       "name": "Vanta Trading",
       "country": "Cayman Islands",
       "split": "Up to 100%",
-      "maxAccount": "$100,000",
+      "maxAccount": "$1,000,000",
       "price100k": "From $549",
       "priceCheckedAt": "2026-12-01",
       "profitTarget": "10%",
@@ -130,7 +130,8 @@
       "payoutsVerified": "Work in progress",
       "bestFor": [
         { "label": "Largest public treasury" },
-        { "label": "Best for keeping 100%", "check": "split" }
+        { "label": "Best for keeping 100%", "check": "split" },
+        { "label": "Best for large accounts", "check": "account" }
       ],
       "lastVerified": "2026-12-01",
       "updated": "2026-12-01",
