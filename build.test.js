@@ -512,3 +512,27 @@ test('discount codes render click-to-copy buttons without leaking Copy into llms
         assert.equal(llms.includes(`${f.discountCode}Copy`), false, `${f.name}: Copy label leaked into llms.txt`);
     }
 });
+
+test('firm review pages render 3 alternative cards and a contextual newsletter signup', () => {
+    const hiddenSlugs = new Set(allFirms().filter((f) => f.hidden).map(firmSlug));
+    const problems = [];
+    for (const f of visibleFirms()) {
+        const slug = firmSlug(f);
+        const page = readTmp(`firms/${slug}.html`);
+        const alts = [...page.matchAll(/<a href="([^"]+)" class="alt-card">/g)].map((m) => m[1]);
+        if (alts.length !== 3) problems.push(`${slug}: expected 3 alt-cards, got ${alts.length}`);
+        if (alts.includes(slug)) problems.push(`${slug}: alt-card links to itself`);
+        for (const a of alts) {
+            if (hiddenSlugs.has(a)) problems.push(`${slug}: alt-card links to hidden firm ${a}`);
+        }
+        if (!page.includes(`data-placement="firm-${slug}"`)) problems.push(`${slug}: missing contextual newsletter placement`);
+    }
+    assert.deepEqual(problems, []);
+});
+
+test('compare.html includes Payout Watch newsletter signup and allows Kit in CSP', () => {
+    const compare = readTmp('compare.html');
+    assert.ok(compare.includes('<newsletter-signup class="newsletter" data-placement="compare">'), 'compare.html missing newsletter-signup');
+    assert.ok(compare.includes('https://app.kit.com'), 'compare.html CSP missing https://app.kit.com');
+    assert.ok(compare.includes('form-action https://app.kit.com;'), 'compare.html CSP missing form-action for Kit');
+});

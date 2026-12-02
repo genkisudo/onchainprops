@@ -591,11 +591,11 @@ const ctaLink = (f, placement, cls = 'btn btn-primary', label = `Visit ${f.name}
 };
 const discountFirms = () => visibleFirms.filter((f) => f.discount);
 
-const newsletterForm = (placement) => `<newsletter-signup class="newsletter" data-placement="${placement}">
+const newsletterForm = (placement, { title, lede } = {}) => `<newsletter-signup class="newsletter" data-placement="${placement}">
     <div class="newsletter-main">
         <p class="newsletter-eyebrow"><span class="newsletter-pulse" aria-hidden="true"></span>Payout Watch</p>
-        <h2 class="newsletter-title">Know when a firm <em>stops paying</em>, before you buy the eval.</h2>
-        <p class="newsletter-lede">A short weekly email tracking payout delays, rule changes and new onchain firms. No shilling, one email a week at most.</p>
+        <h2 class="newsletter-title">${title ?? 'Know when a firm <em>stops paying</em>, before you buy the eval.'}</h2>
+        <p class="newsletter-lede">${lede ?? 'A short weekly email tracking payout delays, rule changes and new onchain firms. No shilling, one email a week at most.'}</p>
         <form class="newsletter-form" action="${KIT_ACTION}" method="post">
             <label for="nl-email-${placement}" class="visually-hidden">Email address</label>
             <div class="newsletter-field">
@@ -1305,6 +1305,74 @@ const ensureGenMarker = (src, key, anchor) => {
     return src.slice(0, at) + `\n    ${begin}\n    <!-- GEN:END ${key} -->` + src.slice(at);
 };
 
+const ensureGenMarkerBefore = (src, key, anchor) => {
+    const begin = `<!-- GEN:BEGIN ${key} -->`;
+    if (src.includes(begin)) return src;
+    const i = src.indexOf(anchor);
+    if (i === -1) throw new Error(`Cannot add ${key} markers: anchor not found`);
+    const lineStart = src.lastIndexOf('\n', i) + 1;
+    const indent = src.slice(lineStart, i);
+    return src.slice(0, lineStart) + `${indent}${begin}\n${indent}<!-- GEN:END ${key} -->\n` + src.slice(lineStart);
+};
+
+const firmAlternatives = (f) => {
+    const pool = predictionMarketFirms.includes(f)
+        ? predictionMarketFirms
+        : cryptoPropFirms.includes(f)
+            ? cryptoPropFirms
+            : propFirms;
+    const rank = (list) => [...list].sort((a, b) => (b.payoutsVerified === 'Yes' ? 1 : 0) - (a.payoutsVerified === 'Yes' ? 1 : 0));
+    const picks = [];
+    const seen = new Set([f.name]);
+    const addFrom = (list) => {
+        for (const cand of rank(list)) {
+            if (picks.length >= 3) break;
+            if (seen.has(cand.name) || cand.hidden || !detailPath(cand)) continue;
+            seen.add(cand.name);
+            picks.push(cand);
+        }
+    };
+    addFrom(pool);
+    if (picks.length < 3) addFrom(propFirms);
+    if (!picks.length) return '';
+    const cards = picks.map((alt) => {
+        const verified = VERIFIED_LABEL[alt.payoutsVerified] ?? alt.payoutsVerified ?? 'TBC';
+        return `            <a href="${firmSlug(alt)}" class="alt-card">
+                <div class="alt-card-head">
+                    <h3>${escHtml(alt.name)}</h3>
+                    <span class="alt-chain">${escHtml(alt.chain)}</span>
+                </div>
+                <dl class="alt-stats">
+                    <div><dt>Split</dt><dd>${escHtml(alt.split)}</dd></div>
+                    <div><dt>Max account</dt><dd>${escHtml(alt.maxAccount)}</dd></div>
+                    <div><dt>Payouts verified</dt><dd>${escHtml(verified)}</dd></div>
+                </dl>
+                <span class="alt-cta">Read review <span aria-hidden="true">→</span></span>
+            </a>`;
+    }).join('\n');
+    return `<section class="firm-alternatives container" aria-labelledby="alternatives-heading">
+    <div class="alt-header">
+        <h2 id="alternatives-heading">Compare Alternatives to ${escHtml(f.name)}</h2>
+        <a href="../compare.html" class="alt-all-link">Full comparison guide →</a>
+    </div>
+    <div class="alt-grid">
+${cards}
+    </div>
+</section>`;
+};
+
+const firmFooterExtrasBlock = (f) => {
+    const slug = firmSlug(f);
+    const alts = firmAlternatives(f);
+    const nl = `<section class="firm-newsletter container" aria-label="Payout Watch newsletter">
+${newsletterForm(`firm-${slug}`, {
+        title: `Track <em>${escHtml(f.name)}</em> payouts &amp; rule changes.`,
+        lede: `Get a short weekly alert when ${escHtml(f.name)} or another tracked firm changes splits, drawdown rules, or misses a payout window. No shilling.`
+    }).replace(/^/gm, '    ')}
+</section>`;
+    return [alts, nl].filter(Boolean).join('\n');
+};
+
 const FIRM_WEBPAGE_BEGIN = '<!-- GEN:BEGIN firm-webpage -->';
 const FIRM_WEBPAGE_END = '<!-- GEN:END firm-webpage -->';
 
@@ -1382,6 +1450,8 @@ const buildFirmPages = () => {
                 page = inject(page, 'firm-hypernova-stats', firmHypernovaBlock());
                 page = inject(page, 'firm-hypernova-lifetime', firmHypernovaLifetimeBlock());
             }
+            page = ensureGenMarkerBefore(page, 'firm-footer-extras', '</main>');
+            page = inject(page, 'firm-footer-extras', firmFooterExtrasBlock(f));
         } catch (e) {
             throw new Error(`${file}: ${e.message} — ensure required GEN markers exist (see firms/hypernova.html)`);
         }
@@ -1458,6 +1528,7 @@ for (const f of allFirms) {
     if (compareHtml.includes(`<!-- GEN:BEGIN ${key} -->`)) compareHtml = inject(compareHtml, key, compareCtaBlock(f));
     else if (!f.hidden) firmPageWarnings.push(`compare.html: no firm card with ${key} markers for ${f.name}`);
 }
+if (compareHtml.includes('<!-- GEN:BEGIN newsletter -->')) compareHtml = inject(compareHtml, 'newsletter', newsletterForm('compare'));
 write('compare.html', compareHtml);
 write('discount-codes.html', inject(read('discount-codes.html'), 'discount-codes', discountCodesBlock()));
 publishIndexNowKey();
