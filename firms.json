@@ -498,8 +498,8 @@
       "pageHook": "Fuel spot exchange that funds traders from its own pool."
     },
     {
+      "name": "Cashed",
       "bestFor": { "label": "Best for prediction markets" },
-      "bestFor": { "label": "Best for large accounts", "check": "account" },
       "country": "TBC",
       "split": "Up to 90%",
       "maxAccount": "$322,500",
