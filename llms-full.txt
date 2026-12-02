@@ -86,7 +86,7 @@ An onchain prop trading firm provides capital to traders in cryptocurrency. Trad
 - [How to Check If an Onchain Prop Firm Is Still Paying Out (Red-Flag Checklist)](https://onchainprops.xyz/blog/how-to-check-onchain-prop-firm-payouts) — Onchain prop firms pay on public blockchains, so you can check real transfers instead of trusting screenshots. Find the payout wallet, have an AI agent summarize its outgoing transfers, scan X for recent complaints, check Dune dashboards, Onchain Props and Discord, and test with a small account first.
 - [Hyperliquid Trading Tips: 11 Rules From Founder Jeff Yan](https://onchainprops.xyz/blog/hyperliquid-trading-tips-jeff-yan) — In 2023, Hyperliquid founder Jeff Yan (@chameleon_jeff) posted long threads on how professional crypto traders make money. His core advice: know who pays you, trade only where the order book is enforced onchain, cross the spread when you have a signal, collect funding but hedge it, and keep positions small while you prove your edge with markouts.
 - [Are Onchain Prop Firms Legit? How to Verify a Payout Before You Buy a Challenge](https://onchainprops.xyz/blog/are-onchain-prop-firms-legit) — Some onchain prop firms are legit and some aren't, and you can check before you pay. Look for payouts with public transaction hashes, a visible treasury or reserve, rules enforced by smart contracts, public hedging, and a named team. The fewer of these a firm can show, the more you are taking its word for it.
-- [What Is Vanta Trading?](https://onchainprops.xyz/blog/what-is-vanta-trading) — Vanta Trading is a prop trading evaluation platform built on Bittensor Subnet 8 (Vanta Network). You pay a one-time fee, pass a one-step challenge with a 10% profit target on a simulated account, and earn weekly rewards in USDC or Vanta Network alpha, with a 100% profit split by default.
+- [What Is Vanta Trading?](https://onchainprops.xyz/blog/what-is-vanta-trading) — Vanta Trading is a prop trading evaluation platform built on Bittensor Subnet 8 (Vanta Network). You pay a one-time fee, pass a one-step challenge with a 10% profit target on a simulated account, and earn weekly rewards in USD or stablecoins, with a 100% profit split by default.
 - [How Do Crypto Prop Firms Make Money? A-Book vs B-Book Explained](https://onchainprops.xyz/blog/how-do-prop-firms-make-money) — Prop firms make money from evaluation fees, their share of the profit split on funded accounts, and extras like resets. On a B-book, traders sit on simulated accounts and the firm takes the other side, so trader losses are firm revenue. On an A-book, trader flow is hedged in the market and the firm earns when traders do.
 - [Onchain Prop Trading: Why the Books Are Finally Opening](https://onchainprops.xyz/blog/onchain-prop-trading) — Onchain prop trading means anyone can audit the code and check the data themselves. Onchain prop firms move hedging, account rules, payouts and revenue onto the blockchain, so traders verify the firm instead of taking its word for it.
 - [Polymarket Prop Firms: Funded Prediction Market Trading Compared](https://onchainprops.xyz/blog/polymarket-prop-firms) — Polymarket prop firms sell a one-time evaluation on simulated event-contract accounts priced off live Polymarket order books, then pay 70–90% of profits on funded accounts. Live today are Funding Predicts, PolyFundr, PropMarket, FundMyPrediction and Cashed. None publishes a treasury or payout wallet, so onchain verification is limited to your own payout transfer.
@@ -486,7 +486,7 @@ Complement the onchain evidence with the usual checks: smart contract audit stat
 
 Most onchain prop firms pay directly to your non-custodial wallet via stablecoins (like USDC or USDT) on networks such as Arbitrum, Optimism, or Solana — offering fast, transparent settlement without traditional bank delays, and a public onchain record you can verify yourself.
 
-A minority of firms pay differently: Vanta Trading, for example, now pays rewards as USDC on Base with public transaction hashes or in Vanta Network alpha, but some earlier rewards went out as bank transfers via Stripe, which cannot be verified onchain. Always check a firm's payout method before signing up if self-custody settlement matters to you.
+A minority of firms pay differently: Vanta Trading, for example, pays rewards in USD or stablecoins: stablecoin payouts (USDC on Base) have public transaction hashes, but USD bank transfers via Stripe cannot be verified onchain. Always check a firm's payout method before signing up if self-custody settlement matters to you.
 
 ### Why trade onchain compared to traditional prop firms?
 
@@ -1131,7 +1131,7 @@ Want to compare onchain prop firms by chain, profit split and payout proof? Brow
 - URL: https://onchainprops.xyz/blog/what-is-vanta-trading
 - Category: Guides
 - Published: 2026-10-31
-- TL;DR: Vanta Trading is a prop trading evaluation platform built on Bittensor Subnet 8 (Vanta Network). You pay a one-time fee, pass a one-step challenge with a 10% profit target on a simulated account, and earn weekly rewards in USDC or Vanta Network alpha, with a 100% profit split by default.
+- TL;DR: Vanta Trading is a prop trading evaluation platform built on Bittensor Subnet 8 (Vanta Network). You pay a one-time fee, pass a one-step challenge with a 10% profit target on a simulated account, and earn weekly rewards in USD or stablecoins, with a 100% profit split by default.
 
 ## What Is Vanta?
 
@@ -1139,7 +1139,7 @@ To understand Vanta Trading, start with Bittensor. Bittensor is a blockchain mad
 
 Each subnet has four kinds of participant. Subnet creators define the rules and rewards, miners produce the commodity, validators score the miners, and stakers back validators with TAO. Vanta runs on Subnet 8, where the commodity is trading performance: miners compete as traders, and the best results earn rewards.
 
-**Vanta Trading** is a prop trading evaluation platform. You pay a one-time fee, pass a one-step challenge on a simulated account, and then earn weekly rewards on your simulated profit, with a 100% profit split by default. Rewards are paid in USDC or Vanta Network alpha and listed on a public Payout Ledger. See the full [Vanta Trading firm page](https://onchainprops.xyz/firms/vanta-trading) for current pricing.
+**Vanta Trading** is a prop trading evaluation platform. You pay a one-time fee, pass a one-step challenge on a simulated account, and then earn weekly rewards on your simulated profit, with a 100% profit split by default. Rewards are paid in USD or stablecoins and listed on a public Payout Ledger. See the full [Vanta Trading firm page](https://onchainprops.xyz/firms/vanta-trading) for current pricing.
 
 ## Why Vanta Says It Is Different: Open Source, Onchain, Decentralized
 
@@ -1151,11 +1151,11 @@ His answer has three parts:
 - **Onchain:** activity and payouts can be checked independently.
 - **Decentralized:** independent validators receive every order, apply the rules and reach consensus on payouts, so no single company has the final say.
 
-That is the pitch. In practice, only part of it is verifiable today: USDC rewards settle on Base with public transaction hashes, but some earlier rewards were bank transfers via Stripe that cannot be checked onchain, and the evaluation rules themselves are enforced by Vanta rather than a smart contract. Read the Payout Ledger yourself before relying on the claim.
+That is the pitch. In practice, only part of it is verifiable today: stablecoin rewards (USDC on Base) have public transaction hashes, but USD rewards paid by bank transfer via Stripe cannot be checked onchain, and the evaluation rules themselves are enforced by Vanta rather than a smart contract. Read the Payout Ledger yourself before relying on the claim.
 
 He also separates the two brands. Vanta Network (SN8) is the open infrastructure. Vanta Trading is one prop firm built on it. Other firms can build on SN8 too, and traders can join the network directly as miners.
 
-At the network level, payouts are made in SN8's alpha token (theta) based on profit, and prop firms pay the network in theta to fund their traders. Vanta Trading then pays its own customers in USDC or Vanta Network alpha. Validators, in turn, get access to the trading data, which gives them a reason to help find the best traders.
+At the network level, payouts are made in SN8's alpha token (theta) based on profit, and prop firms pay the network in theta to fund their traders. Vanta Trading then pays its own customers in USD or stablecoins; payouts in the Vanta token are a Vanta Network feature (for miners), not a Vanta Trading one. Validators, in turn, get access to the trading data, which gives them a reason to help find the best traders.
 
 ## Vanta Tokenomics: Buybacks, Burns and Locked Emissions
 
@@ -1239,7 +1239,7 @@ Theta has four main uses on the network:
 
 Theta is also how the network pays: emissions go to miners, validators, the owner and stakers. The supply model caps alpha at 21 million, with a first halving at 10.5 million minted. In a late-August 2026 snapshot, theta traded near $8.45, with about 5.45 million in circulation (Yellow).
 
-Vanta Trading users do not need theta. Classic evaluations are paid by card or crypto, and rewards come in USDC, with Vanta Network alpha as an option. Theta matters to miners, validators and investors in the subnet, not to retail traders. It is a volatile token, and this is not investment advice.
+Vanta Trading users do not need theta. Classic evaluations are paid by card or crypto, and rewards come in USD or stablecoins. Theta matters to miners, validators and investors in the subnet, not to retail traders. It is a volatile token, and this is not investment advice.
 
 ## How the Vanta Trading Evaluation Works
 
