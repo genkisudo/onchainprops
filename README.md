@@ -39,7 +39,7 @@ These are the core onchain funding firms in the directory. Most that are live to
 | Hypernova | [Review](https://onchainprops.xyz/firms/hypernova) | Hyperliquid | 80% (90% add-on) | $300,000 | Yes | Yes | 2026-11-17 |
 | Propr | [Review](https://onchainprops.xyz/firms/propr) | Hyperliquid | 80% | $300,000 | Yes | No | 2026-11-17 |
 | Bungee Funded Perps | [Review](https://onchainprops.xyz/firms/bungee-funded-perps) | Base / Hyperliquid | 80% | $100,000 | No | No | 2026-11-27 |
-| Vanta Trading | [Review](https://onchainprops.xyz/firms/vanta-trading) | Bittensor / Hyperliquid | Up to 100% | $100,000 | Work in progress | No | 2026-11-21 |
+| Vanta Trading | [Review](https://onchainprops.xyz/firms/vanta-trading) | Bittensor / Hyperliquid | Up to 100% | $1,000,000 | Work in progress | No | 2026-11-21 |
 | Iceberg | [Review](https://onchainprops.xyz/firms/iceberg) | Hyperliquid | 80% | $100,000 | No | No | 2026-10-16 |
 | Cashed | [Review](https://onchainprops.xyz/firms/cashed) | Hyperliquid / Polymarket | Up to 90% | $322,500 | No | No | 2026-10-29 |
 | Carrot Funding | [Review](https://onchainprops.xyz/firms/carrot-funding) | gTrade, Hyperliquid (soon) | 80% | $100,000 | Yes | No | 2026-07-08 |
@@ -48,7 +48,7 @@ These are the core onchain funding firms in the directory. Most that are live to
 | Northbook | [Review](https://onchainprops.xyz/firms/northbook) | Hyperliquid (prices only) | 80% (90% add-on) | $100,000 | No | No | 2026-11-27 |
 | o2 Turbo | [Review](https://onchainprops.xyz/firms/o2-turbo) | Fuel | 100% | $20,000 | No | Yes | 2026-11-28 |
 
-As of November 2026, the directory’s own FAQ states that Vanta Trading offers the highest listed profit split (up to 100%) and Cashed has the largest listed max account ($322,500). Those are snapshot figures from the comparison table, not a recommendation.
+As of December 2026, the directory’s own FAQ states that Vanta Trading offers the highest listed profit split (up to 100%) and the largest listed max account ($1,000,000, reached through automatic promotion to Pro). Those are snapshot figures from the comparison table, not a recommendation.
 
 ### Prediction market prop firms
 
