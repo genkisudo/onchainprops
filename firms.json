@@ -456,10 +456,10 @@
       "profitTarget": "9%",
       "dailyDrawdown": "3% (challenge only)",
       "maxDrawdown": "4-6%",
-      "website": "https://o2.app/",
+      "website": "https://trade.o2.app/?ref=6MCG82BC",
       "chain": "Fuel",
       "chainPhrase": "the Fuel blockchain, trading spot markets on o2 Exchange",
-      "isAffiliate": false,
+      "isAffiliate": true,
       "token": "TBC",
       "payoutSpeed": "Instant",
       "rulesOnchain": "Yes",
@@ -470,7 +470,9 @@
       "maxLeverage": "3x",
       "lastVerified": "2026-11-28",
       "updated": "2026-12-01",
-      "pageHook": "Fuel spot exchange that funds traders from its own pool."
+      "pageHook": "Fuel spot exchange that funds traders from its own pool.",
+      "discountCode": "6MCG82BC",
+      "discount": "10% off first account"
     },
     {
       "name": "Cashed",
