@@ -109,7 +109,7 @@
           "name": "How are Vanta Trading payouts processed?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Rewards are paid weekly on simulated realized profit, at your split, with no minimum or payout cap. Vanta now pays in USDC (on Base, with public transaction hashes) or in Vanta Network alpha. Some earlier rewards were paid by bank transfer via Stripe and cannot be verified onchain. Every reward is listed on the public Payout Ledger at vantatrading.io/rewards."
+            "text": "Rewards are paid weekly on simulated realized profit, at your split, with no minimum or payout cap. Rewards are paid in USD or in stablecoins. Stablecoin (USDC on Base) payouts have public transaction hashes; USD bank transfers via Stripe cannot be verified onchain. Every reward is listed on the public Payout Ledger at vantatrading.io/rewards."
           }
         }
       ]
@@ -267,7 +267,7 @@
                         <p>Vanta is backed by a large public treasury: the Taoshi validator account, held in TAO, which anyone can check on the <a href="https://taostats.io/account/5F6tnxzAAxbhaWRmeUmB63JEM3VXBNSmqb3AwYJVDStQjw8y" target="_blank" rel="noopener noreferrer">Bittensor explorer (Taostats) ↗</a>. Its value moves with the TAO price, and it is not a payout guarantee, so check the payout terms below too.</p>
                     </div>
 
-                    <p>Vanta Trading is a prop firm built by <strong>Taoshi</strong>, the team behind <a href="https://subnetradar.com/subnet/8" rel="noopener noreferrer" target="_blank">Bittensor Subnet 8</a> (Vanta Network), operated by Taoshi VT Services in the Cayman Islands. Trading happens on <strong>simulated accounts</strong> on the in-house Vanta Trading Desk, priced from Hyperliquid (crypto, commodities, indices and equity futures), Databento and Massive (spot equities and forex). Vanta's business is copy trading its best traders with live capital rather than earning on failed evaluations. The reward split is <strong>selectable by the trader, from 60/40 to 100/0</strong>. Rewards are paid weekly in <strong>USDC on Base</strong> with public transaction hashes, or in Vanta Network alpha. As of Nov 17, 2026, Vanta has paid $1.17M in rewards all-time.</p>
+                    <p>Vanta Trading is a prop firm built by <strong>Taoshi</strong>, the team behind <a href="https://subnetradar.com/subnet/8" rel="noopener noreferrer" target="_blank">Bittensor Subnet 8</a> (Vanta Network), operated by Taoshi VT Services in the Cayman Islands. Trading happens on <strong>simulated accounts</strong> on the in-house Vanta Trading Desk, priced from Hyperliquid (crypto, commodities, indices and equity futures), Databento and Massive (spot equities and forex). Vanta's business is copy trading its best traders with live capital rather than earning on failed evaluations. The reward split is <strong>selectable by the trader, from 60/40 to 100/0</strong>. Rewards are paid weekly in <strong>USD or stablecoins</strong>; stablecoin payouts (USDC on Base) carry public transaction hashes. As of Nov 17, 2026, Vanta has paid $1.17M in rewards all-time.</p>
 
                     <p>Vanta is a strong, <strong>trader-aligned</strong> alternative to prop firms that earn mainly from evaluation fees: it A-books its best traders (copies them with live capital), keeps its code open source (the Subnet 8 scoring, payout and elimination logic is public on <a href="https://github.com/taoshidev/vanta-network" rel="noopener noreferrer" target="_blank">GitHub</a>), and runs parts of the business onchain. It is tied to Bittensor Subnet 8 tokenomics: as revenue grows, Vanta uses it to buy back and burn the subnet's alpha token.</p>
 
@@ -284,7 +284,7 @@
 
                     <h3>How Vanta Trading Payouts Work</h3>
                     <p>Rewards are paid weekly on your scaled account's simulated realized profit, at your split. A payout never reduces your equity or moves your loss limits. Eligible profit is netted against prior losses and payouts, so the same profit is never paid twice.</p>
-                    <p>Rewards now arrive in USDC or Vanta Network alpha; there is no minimum, allowance or extraction limit. Every payout is listed on the public <a href="https://www.vantatrading.io/rewards" rel="noopener noreferrer" target="_blank">Payout Ledger</a>, and USDC payouts can be checked onchain on Base. Some older ledger entries were bank transfers via Stripe, which cannot be verified onchain. KYC (through Stripe) happens once, when your scaled account activates. There is also a route with no KYC: running a miner directly on Bittensor Subnet 8 (<a href="https://github.com/taoshidev/vanta-network/blob/main/docs/miner.md" rel="noopener noreferrer" target="_blank">miner docs</a>). It needs a Bittensor wallet, a registration fee (under 1 TAO) and collateral deposited in Theta, which sets the account size and can be slashed on a loss-limit breach. Miners are paid in subnet emissions rather than weekly USDC rewards.</p>
+                    <p>Rewards are paid in USD or stablecoins; there is no minimum, allowance or extraction limit. Every payout is listed on the public <a href="https://www.vantatrading.io/rewards" rel="noopener noreferrer" target="_blank">Payout Ledger</a>. Stablecoin payouts (USDC on Base) can be checked onchain; USD bank transfers via Stripe cannot. KYC (through Stripe) happens once, when your scaled account activates. There is also a route with no KYC: running a miner directly on Bittensor Subnet 8 (<a href="https://github.com/taoshidev/vanta-network/blob/main/docs/miner.md" rel="noopener noreferrer" target="_blank">miner docs</a>). It needs a Bittensor wallet, a registration fee (under 1 TAO) and collateral deposited in Theta, which sets the account size and can be slashed on a loss-limit breach. Miners are paid by Vanta Network itself, in the Vanta token (Subnet 8 alpha), rather than the weekly USD or stablecoin rewards Vanta Trading pays.</p>
 
                     <h3>From Classic to a $1M Pro Account</h3>
                     <p>Vanta has four stages:</p>
@@ -308,7 +308,7 @@
                         <li><strong>Profit target:</strong> 10% on every Classic account; Instant Funded has no evaluation.</li>
                         <li><strong>Reward split:</strong> selectable by the trader, from 60/40 to 100/0.</li>
                         <li><strong>Daily loss limit:</strong> selectable, 3% or 5%. The max loss limit remains 5% static. Trade at least once every 60 days or the account closes.</li>
-                        <li><strong>Payouts:</strong> rewards are paid weekly in USDC on Base (public transaction hashes) or Vanta Network alpha. The public ledger is live.</li>
+                        <li><strong>Payouts:</strong> rewards are paid weekly in USD or stablecoins (stablecoin payouts have public transaction hashes on Base). The public ledger is live.</li>
                     </ul>
 
                 <a href="https://vantatrading.io/?ref=kamil" class="btn btn-primary" target="_blank"
