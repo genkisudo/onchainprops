@@ -65,13 +65,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
-  <!-- FUNDED by FOXIFY — firm review & evaluation details -->
-  <url>
-    <loc>https://onchainprops.xyz/firms/funded-by-foxify</loc>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
   <!-- Northbook — firm review & evaluation details -->
   <url>
     <loc>https://onchainprops.xyz/firms/northbook</loc>
@@ -89,6 +82,13 @@
   <!-- Cashed — firm review & evaluation details -->
   <url>
     <loc>https://onchainprops.xyz/firms/cashed</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <!-- FUNDED by FOXIFY — firm review & evaluation details -->
+  <url>
+    <loc>https://onchainprops.xyz/firms/funded-by-foxify</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

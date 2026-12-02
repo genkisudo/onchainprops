@@ -24,10 +24,10 @@ The following table lists all tracked onchain prop firms:
 | Iceberg | TBC | 80% | $100,000 | On demand (Varies by plan; pool liquidity) | Hyperliquid | https://www.iceberg.cash/ | https://onchainprops.xyz/firms/iceberg |
 | Vest Capital | TBC | Up to 95% | $50,000 | On demand (Then withdraw USDC to any wallet) | Arbitrum / Base | https://next.vestmarkets.com/vest-capital | https://onchainprops.xyz/firms/vest-capital |
 | Carrot Funding | UAE | 80% | $100,000 | On demand (Terms §8.3: max weekly) | gTrade, Hyperliquid (soon) | https://carrotfunding.io/ | https://onchainprops.xyz/firms/carrot-funding |
-| FUNDED by FOXIFY | BVI | Up to 90% | $10,000 | At each level (Paid when points + profit target hit) | Hyperliquid (soon) | https://www.foxify.trade/ | https://onchainprops.xyz/firms/funded-by-foxify |
 | Northbook | TBC | 80% (90% add-on) | $100,000 | On demand ($10 min; no waiting period) | Hyperliquid (prices only) | https://northbook.xyz/ | https://onchainprops.xyz/firms/northbook |
 | o2 Turbo | TBC | 100% | $20,000 | Instant (Orders and positions must be closed) | Fuel | https://o2.app/ | https://onchainprops.xyz/firms/o2-turbo |
 | Cashed | TBC | Up to 90% | $322,500 | Daily (1 per account per 24h; paid Mon–Fri) | Hyperliquid / Polymarket | https://www.cashed.fun/ | https://onchainprops.xyz/firms/cashed |
+| FUNDED by FOXIFY | BVI | Up to 90% | $10,000 | At each level (Paid when points + profit target hit) | Hyperliquid (soon) | https://www.foxify.trade/ | https://onchainprops.xyz/firms/funded-by-foxify |
 
 ### Prediction Markets Prop Firms
 
@@ -52,10 +52,10 @@ The following table lists all tracked onchain prop firms:
 - Iceberg: https://docs.iceberg.cash/payout-requests
 - Vest Capital: https://docs.vestmarkets.com/vest-capital/overview
 - Carrot Funding: https://carrotfunding.io/rulebook/
-- FUNDED by FOXIFY: https://docs.foxify.trade/
 - Northbook: https://northbook.xyz/rulebook/rules
 - o2 Turbo: https://docs.o2.app/turbo
 - Cashed: https://www.cashed.fun/rulebook
+- FUNDED by FOXIFY: https://docs.foxify.trade/
 - Funding Predicts: https://fundingpredicts.com/
 - Catalyst: https://help.tradecatalyst.com/en/articles/14895329-how-do-payouts-and-my-wallet-work
 - Breakout: https://www.breakoutprop.com/
@@ -288,25 +288,6 @@ Last updated: 2026-12-01
 - Token: Yes
 - Last verified: 2026-07-08
 
-#### FUNDED by FOXIFY
-- Summary: Challenge Funding and Flash Funding paths, with Hyperliquid support coming soon.
-- Review page: https://onchainprops.xyz/firms/funded-by-foxify
-- Official website: https://www.foxify.trade/
-- Country: BVI
-- Chain / markets: Hyperliquid (coming soon)
-- Profit split: Up to 90%
-- Max account: $10,000
-- $100k evaluation price: Coming soon (checked 2026-12-01)
-- Profit target: 15%
-- Daily drawdown: N/A
-- Max drawdown: 10-20%
-- Payout frequency: At each level (Paid when points + profit target hit) (https://docs.foxify.trade/)
-- Payout speed: Instant
-- Rules enforced onchain: No
-- Payouts verified onchain: Not yet
-- Token: Yes
-- Last verified: 2026-12-01
-
 #### Northbook
 - Summary: Invite-only beta; no payout wallet published yet.
 - Review page: https://onchainprops.xyz/firms/northbook
@@ -365,6 +346,25 @@ Last updated: 2026-12-01
 - Payouts verified onchain: Not yet
 - Token: No
 - Last verified: 2026-10-29
+
+#### FUNDED by FOXIFY
+- Summary: Challenge Funding and Flash Funding paths, with Hyperliquid support coming soon.
+- Review page: https://onchainprops.xyz/firms/funded-by-foxify
+- Official website: https://www.foxify.trade/
+- Country: BVI
+- Chain / markets: Hyperliquid (coming soon)
+- Profit split: Up to 90%
+- Max account: $10,000
+- $100k evaluation price: Coming soon (checked 2026-12-01)
+- Profit target: 15%
+- Daily drawdown: N/A
+- Max drawdown: 10-20%
+- Payout frequency: At each level (Paid when points + profit target hit) (https://docs.foxify.trade/)
+- Payout speed: Instant
+- Rules enforced onchain: No
+- Payouts verified onchain: Not yet
+- Token: Yes
+- Last verified: 2026-12-01
 
 ### Prediction Markets Prop Firms
 
@@ -494,7 +494,7 @@ Trading onchain eliminates opaque broker risk (like B-booking or platform manipu
 
 ### Which onchain prop firm has the highest profit split?
 
-As of December 2026, Vanta Trading and o2 Turbo tie for the highest profit split at 100%. Vest Capital offers up to 95%, while Hypernova, FUNDED by FOXIFY, Northbook, and Cashed offer up to 90%, while Propr, Bungee Funded Perps, Iceberg, and Carrot Funding all offer a flat 80%. For maximum account size, Vanta Trading leads at $1,000,000. See the full comparison table above for current figures.
+As of December 2026, Vanta Trading and o2 Turbo tie for the highest profit split at 100%. Vest Capital offers up to 95%, while Hypernova, Northbook, Cashed, and FUNDED by FOXIFY offer up to 90%, while Propr, Bungee Funded Perps, Iceberg, and Carrot Funding all offer a flat 80%. For maximum account size, Vanta Trading leads at $1,000,000. See the full comparison table above for current figures.
 
 ### What chains do onchain prop firms use?
 
