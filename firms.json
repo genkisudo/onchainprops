@@ -128,8 +128,8 @@
       "payoutFrequency": "weekly",
       "payoutSource": "https://www.vantatrading.io/rules",
       "payoutsVerified": "Work in progress",
+      "scaledCapitalLabel": "Scaled capital up to $1M",
       "bestFor": [
-        { "label": "Largest public treasury" },
         { "label": "Best for keeping 100%", "check": "split" },
         { "label": "Best for large accounts", "check": "account" }
       ],

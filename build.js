@@ -95,24 +95,12 @@ const payoutTier = (f) => {
     if (secs === null) return null;
     return secs === 0 ? 'instant' : secs <= 86400 ? 'day' : 'scheduled';
 };
-// The extra line under the badge: what the speed says beyond the category, else the payout note.
-const payoutDetail = (f) => {
-    const tier = payoutTier(f);
-    const raw = String(f.payoutSpeed ?? '').trim();
-    let extra = '';
-    if (tier === 'day') extra = raw.replace(/^(within\s+)?~?\d+\s*h\b[,;]?\s*/i, '');
-    else if (tier === 'scheduled') extra = raw;
-    if (extra) return extra.charAt(0).toUpperCase() + extra.slice(1);
-    return f.payoutNote ?? '';
-};
 const payoutSpeedCell = (f) => {
     const key = payoutTier(f);
-    const detail = payoutDetail(f);
-    const sub = detail ? `<span class="firm-sub">${escHtml(detail)}</span>` : '';
-    if (!key) return `<span class="payout-tier payout-tier--tbc">TBC</span>${sub}`;
+    if (!key) return `<span class="payout-tier payout-tier--tbc">TBC</span>`;
     const t = PAYOUT_TIERS[key];
     const bars = [1, 2, 3].map((n) => `<i${n <= t.bars ? ' class="on"' : ''}></i>`).join('');
-    return `<span class="payout-tier payout-tier--${key}"><span class="payout-meter" aria-hidden="true">${bars}</span>${t.label}</span>${sub}`;
+    return `<span class="payout-tier payout-tier--${key}"><span class="payout-meter" aria-hidden="true">${bars}</span>${t.label}</span>`;
 };
 const TOKEN_RANK = { yes: 1, planned: 2, no: 3 };
 
@@ -369,6 +357,7 @@ const siteContentDate = [
 const firmChips = (f) => {
     const chips = [];
     if (f.rulesOnchain === 'Yes' && f.name !== 'o2 Turbo') chips.push(['', 'Rules onchain', 'Evaluation rules are enforced by smart contracts — verifiable on the blockchain']);
+    if (f.scaledCapitalLabel) chips.push(['', f.scaledCapitalLabel, 'Account size scales up as you hit profit targets']);
     if (f.aiAgents === 'Yes') chips.push(['🤖', 'AI agents trading', 'Supports automated trading by AI agents']);
     if (f.scaledCapital === 'Yes') chips.push(['💰', 'Scaled capital', 'Account size scales up as you hit profit targets']);
     if (f.bestSplit === 'Yes') chips.push(['🏆', f.split?.includes('100%') ? '100% reward split' : 'Best profit split', 'Highest profit split among onchain prop firms in this directory']);
