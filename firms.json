@@ -134,7 +134,7 @@
         { "label": "Best for large accounts", "check": "account" }
       ],
       "lastVerified": "2026-12-01",
-      "updated": "2026-12-01",
+      "updated": "2026-12-02",
       "pageHook": "prop firm from Taoshi, the team behind Bittensor Subnet 8, with a trader-selectable reward split and automatic promotion to larger Pro accounts."
     },
     {
@@ -270,6 +270,7 @@
       "maxLeverage": "100x",
       "payoutsVerified": "No",
       "lastVerified": "2026-12-01",
+      "updated": "2026-12-01",
       "pageHook": "funded accounts on the Vest Markets perp exchange across crypto, stocks, indices, FX and commodities, with 1-Step evaluations, instant funding and a static drawdown.",
       "price100k": "No $100k",
       "priceCheckedAt": "2026-12-01",

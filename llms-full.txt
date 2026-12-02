@@ -1133,7 +1133,7 @@ Want to compare onchain prop firms by chain, profit split and payout proof? Brow
 ### What Is Vanta Trading?
 - URL: https://onchainprops.xyz/blog/what-is-vanta-trading
 - Category: Guides
-- Published: 2026-10-31
+- Published: 2026-10-31 (Updated: 2026-12-02)
 - TL;DR: Vanta Trading is a prop trading evaluation platform built on Bittensor Subnet 8 (Vanta Network). You pay a one-time fee, pass a one-step challenge with a 10% profit target on a simulated account, and earn weekly rewards in USD or stablecoins, with a 100% profit split by default.
 
 ## What Is Vanta?
