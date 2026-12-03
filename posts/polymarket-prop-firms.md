@@ -4,6 +4,7 @@ description: Polymarket prop firms compared: evaluation rules, payout methods an
 seoTitle: Polymarket Prop Firms Compared: Funded Accounts 2026
 category: guides
 date: 2026-10-29
+updated: 2026-12-03
 tldr: Polymarket prop firms sell a one-time evaluation on simulated event-contract accounts priced off live Polymarket order books, then pay 70–90% of profits on funded accounts. Live today are Funding Predicts, PolyFundr, PropMarket, FundMyPrediction and Cashed. None publishes a treasury or payout wallet, so onchain verification is limited to your own payout transfer.
 ---
 
@@ -26,7 +27,7 @@ One more thing. Every firm below runs **simulated** accounts. Your trades never 
 ### Funding Predicts
 
 - **Evaluation:** single phase. $10K–$150K Standard accounts for $85–$535. 6% target, trailing end-of-day drawdown, daily loss limit, 35% consistency rule, 5 minimum trading days, 10–90¢ entry band. 30 days, extendable to 45 ([pricing](https://fundingpredicts.com/), [FAQ](https://fundingpredicts.com/faq)).
-- **Payouts:** up to 90% split, weekly, through Rise. KYC and a 7-day wait before the first payout. $100,000 lifetime cap per trader. Its FAQ says crypto payouts are "temporarily under maintenance" ([FAQ](https://fundingpredicts.com/faq)).
+- **Payouts:** KYC is required before your first payout. Standard accounts: up to 90% split, paid weekly through Rise, with a 7-day wait before the first payout and a $100,000 lifetime cap per trader. Elite Challenge accounts ($5K–$100K): 80% split, paid on demand after 3 qualifying profit days, with a per-request cap and no lifetime cap. Its FAQ says crypto payouts are "temporarily under maintenance" ([FAQ](https://fundingpredicts.com/faq)).
 - **Onchain:** payout wallet not disclosed. Backed by MyFundedFutures. The site states accounts are simulated and not connected to Polymarket.
 
 Our review: [Funding Predicts](https://onchainprops.xyz/firms/funding-predicts) · [Get a challenge](https://fundingpredicts.com/purchase?ref=ONCHAINPROPS)
