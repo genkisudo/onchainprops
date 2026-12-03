@@ -458,6 +458,7 @@
       "dailyDrawdown": "3% (challenge only)",
       "maxDrawdown": "4-6%",
       "website": "https://trade.o2.app/?ref=6MCG82BC",
+      "publicUrl": "https://o2.app/",
       "chain": "Fuel",
       "chainPhrase": "the Fuel blockchain, trading spot markets on o2 Exchange",
       "isAffiliate": true,

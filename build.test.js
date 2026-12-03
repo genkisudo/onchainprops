@@ -521,6 +521,11 @@ test('script.js firm-hosts maps visible firms without leaking payoutSource', () 
     assert.equal(hosts['hypernova.xyz'], 'Hypernova');
 });
 
+test('every visible affiliate firm has a publicUrl, so llms files list its plain homepage', () => {
+    const missing = visibleFirms().filter((f) => f.isAffiliate === true && !f.publicUrl).map((f) => f.name);
+    assert.deepEqual(missing, [], 'add publicUrl (the firm homepage without the ref link) in firms.json');
+});
+
 test('llms.txt has the payout frequency column and one source per visible firm', () => {
     const llms = readTmp('llms.txt');
     const headers = llms.match(/\| Max Account \| Payout Frequency \|/g) ?? [];
