@@ -275,7 +275,7 @@
       "price100k": "No $100k",
       "priceCheckedAt": "2026-12-01",
       "payoutFrequency": "on-demand",
-      "payoutNote": "Then withdraw USDC to any wallet",
+      "payoutNote": "Credited in 24h, then withdraw USDC",
       "payoutSource": "https://docs.vestmarkets.com/vest-capital/overview"
     },
     {
