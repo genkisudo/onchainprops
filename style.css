@@ -1324,7 +1324,7 @@ h1, h2, h3, h4 {
 }
 
 .firm-facts-note {
-    color: var(--text-faint);
+    color: var(--text-secondary);
     font-size: 0.76rem;
     line-height: 1.5;
     margin-top: 0.85rem;
