@@ -1540,4 +1540,13 @@ for (const f of propFirms) {
     const age = f.priceCheckedAt ? (Date.now() - Date.parse(f.priceCheckedAt)) / 864e5 : Infinity;
     if (age > 31) console.warn(`⚠ ${f.name}: $100k price last checked ${f.priceCheckedAt ?? 'never'}, re-check it and update priceCheckedAt in firms.json.`);
 }
+for (const f of visibleFirms) {
+    if (f.lastVerified) {
+        const age = (Date.now() - Date.parse(f.lastVerified)) / 864e5;
+        if (age > 90) console.warn(`⚠ ${f.name}: lastVerified is ${Math.floor(age)} days old (${f.lastVerified}), re-check terms and update lastVerified in firms.json.`);
+    }
+    if (firmPayoutWallets(f).length > 0 && f.payoutsVerified !== 'Yes') {
+        console.warn(`⚠ ${f.name}: has active indexed payout wallets in payouts.json but payoutsVerified is "${f.payoutsVerified ?? 'unset'}" in firms.json.`);
+    }
+}
 console.log(`Regenerated index.html, script.js, llms.txt, llms-full.txt, sitemap.xml, feed.xml, ${firmPageCount} firm pages from firms.json (${propFirms.length} firms, ${posts.length} posts, updated ${lastUpdated}).`);
