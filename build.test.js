@@ -352,7 +352,15 @@ test('build drops a firm-webpage block once the firm is no longer eligible', () 
         assert.equal(fs.readFileSync(dojifunded, 'utf8'), original);
 
         const vantaPath = path.join(dir, 'firms/vanta-trading.html');
+        // The daily cron moves the real panel-date, so pin it to a fixed past date in this copy. The
+        // build must then keep that date (not recompute it from buyback.json) while the page is hidden
+        // and after it comes back.
+        const PINNED_PANEL_DATE = '2026-01-15';
+        fs.writeFileSync(vantaPath, fs.readFileSync(vantaPath, 'utf8')
+            .replace(/<!-- panel-date:\d{4}-\d{2}-\d{2} -->/, `<!-- panel-date:${PINNED_PANEL_DATE} -->`));
+        runBuild(dir);
         const vantaOriginal = fs.readFileSync(vantaPath, 'utf8');
+        assert.ok(vantaOriginal.includes(`<!-- panel-date:${PINNED_PANEL_DATE} -->`), 'build changed the pinned panel-date');
         const firmsPath = path.join(dir, 'firms.json');
         const firms = JSON.parse(fs.readFileSync(firmsPath, 'utf8'));
         const vanta = firms.propFirms.find((f) => f.name === 'Vanta Trading');
@@ -367,9 +375,7 @@ test('build drops a firm-webpage block once the firm is no longer eligible', () 
         assert.equal(hidden.includes('firm-webpage'), false);
         assert.equal(hidden.includes('"@type": "WebPage"'), false);
         assert.match(hidden, /<!-- panel-hash:[a-f0-9]{64} -->/);
-        const panelDate = /<!-- panel-date:(\d{4}-\d{2}-\d{2}) -->/.exec(vantaOriginal)?.[1];
-        assert.ok(panelDate, 'vanta-trading.html has a panel-date');
-        assert.ok(hidden.includes(`<!-- panel-date:${panelDate} -->`));
+        assert.ok(hidden.includes(`<!-- panel-date:${PINNED_PANEL_DATE} -->`));
 
         fs.copyFileSync(path.join(ROOT, 'firms.json'), firmsPath);
         runBuild(dir);
@@ -513,6 +519,11 @@ test('script.js firm-hosts maps visible firms without leaking payoutSource', () 
     }
     assert.equal(hosts['hn.xyz'], 'Hypernova');
     assert.equal(hosts['hypernova.xyz'], 'Hypernova');
+});
+
+test('every visible affiliate firm has a publicUrl, so llms files list its plain homepage', () => {
+    const missing = visibleFirms().filter((f) => f.isAffiliate === true && !f.publicUrl).map((f) => f.name);
+    assert.deepEqual(missing, [], 'add publicUrl (the firm homepage without the ref link) in firms.json');
 });
 
 test('llms.txt has the payout frequency column and one source per visible firm', () => {
