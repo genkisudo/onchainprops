@@ -224,6 +224,14 @@
     <priority>0.6</priority>
   </url>
 
+  <!-- About OnchainProps -->
+  <url>
+    <loc>https://onchainprops.xyz/about.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
   <!-- Disclaimer — independent aggregator and risk notice -->
   <url>
     <loc>https://onchainprops.xyz/disclaimer.html</loc>

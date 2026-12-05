@@ -937,7 +937,7 @@ ${more.map((o) => `                    <a href="${o.slug}" class="article-card b
     <footer>
         <div class="container footer-content">
             <div class="footer-brand"><span class="accent-text">Onchain</span>Props<p>The premier directory for decentralized capital and trading tools.</p></div>
-            <div class="footer-links"><a href="../#firms">Prop Firms</a><a href="../blog.html">Blog</a><a href="../resources.html">Resources</a><a href="../#faq">FAQ</a><a href="../discount-codes">Discount Codes</a><a href="../disclaimer.html">Disclaimer</a><a href="../privacy.html">Privacy Policy</a></div>
+            <div class="footer-links"><a href="../#firms">Prop Firms</a><a href="../blog.html">Blog</a><a href="../resources.html">Resources</a><a href="../#faq">FAQ</a><a href="../discount-codes">Discount Codes</a><a href="../about.html">About Us</a><a href="../disclaimer.html">Disclaimer</a><a href="../privacy.html">Privacy Policy</a></div>
             <div class="footer-socials"><a href="https://github.com/genkisudo/onchainprops" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GitHub</a><a href="https://x.com/onchain_props" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">X</a><a href="https://t.me/wtfonchain" target="_blank" rel="noopener noreferrer" aria-label="Telegram">Telegram</a></div>
         </div>
         <div class="footer-bottom"><div class="container"><p>&copy; ${year} ${BRAND}. From trenches with ❤️</p>${footerDisclaimerBlock('../')}</div></div>
@@ -1026,6 +1026,7 @@ ${url(`${SITE}/tools/glitch`, 'monthly', '0.7', 'Glitch — trading tool review'
 ${url(`${SITE}/discount-codes`, 'weekly', '0.7', 'Discount codes — current prop firm discount codes')}
 ${url(`${SITE}/blog.html`, 'weekly', '0.7', 'Blog — payout safety and onchain prop trading guides')}${postUrls}
 ${url(`${SITE}/resources`, 'monthly', '0.6', 'Resources — tools & guides for onchain traders')}
+${url(`${SITE}/about.html`, 'monthly', '0.5', 'About OnchainProps', siteContentDate)}
 ${url(`${SITE}/disclaimer.html`, 'yearly', '0.3', 'Disclaimer — independent aggregator and risk notice', siteContentDate)}
 ${url(`${SITE}/privacy.html`, 'yearly', '0.3', 'Privacy policy', siteContentDate)}
 ${url(`${SITE}/llms.txt`, 'monthly', '0.5', 'llms.txt — for AI crawler discovery')}
@@ -1560,7 +1561,7 @@ if (compareHtml.includes('<!-- GEN:BEGIN newsletter -->')) compareHtml = inject(
 compareHtml = syncFooterDisclaimer(compareHtml, '');
 write('compare.html', compareHtml);
 write('discount-codes.html', syncFooterDisclaimer(inject(read('discount-codes.html'), 'discount-codes', discountCodesBlock()), ''));
-for (const [f, prefix] of [['resources.html', ''], ['privacy.html', ''], ['disclaimer.html', ''], ['404.html', '/'], ['tools/glitch.html', '../']]) {
+for (const [f, prefix] of [['resources.html', ''], ['about.html', ''], ['privacy.html', ''], ['disclaimer.html', ''], ['404.html', '/'], ['tools/glitch.html', '../']]) {
     write(f, syncFooterDisclaimer(read(f), prefix));
 }
 publishIndexNowKey();

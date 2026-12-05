@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | OnchainProps</title>
+    <meta name="description"
+        content="OnchainProps is an independent directory of onchain prop firms. Meet the team, see how we verify payouts and treasuries onchain, and how we make money.">
+    <link rel="canonical" href="https://onchainprops.xyz/about.html">
+
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://onchainprops.xyz/about.html">
+    <meta property="og:title" content="About Us | OnchainProps">
+    <meta property="og:description"
+        content="OnchainProps is an independent directory of onchain prop firms. Most prop firms ask you to trust them. We'd rather you check.">
+    <meta property="og:image" content="https://onchainprops.xyz/og-image.png">
+
+    <meta http-equiv="Content-Security-Policy" content="
+        default-src 'none';
+        script-src 'self' https://agents.dante-ai.com;
+        style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://agents.dante-ai.com;
+        font-src https://fonts.gstatic.com;
+        img-src 'self' data: https://agents.dante-ai.com;
+        manifest-src 'self';
+        connect-src https://api.amplitude.com https://api2.amplitude.com https://analytics.eu.amplitude.com https://agents.dante-ai.com https://app.kit.com;
+        frame-src https://agents.dante-ai.com;
+        object-src 'none';
+        base-uri 'self';
+        form-action https://app.kit.com;
+        upgrade-insecure-requests;
+    ">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="theme-color" content="#14161b">
+
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="container nav-content">
+            <div class="logo">
+                <a href="./" style="color: inherit; text-decoration: none;">
+                    <span class="accent-text">Onchain</span>Props
+                </a>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="./#firms">Prop Firms</a></li>
+                    <li><a href="discount-codes">Discounts</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="resources.html">Resources</a></li>
+                    <li><a href="./#faq">FAQ</a></li>
+                </ul>
+            </nav>
+            <a href="compare.html" class="btn btn-primary btn-nav" aria-label="Compare Firms">Compare Firms</a>
+            <button class="hamburger" id="hamburger-btn" aria-label="Open navigation menu" aria-expanded="false"
+                aria-controls="mobile-nav">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+    <nav class="mobile-nav" id="mobile-nav" aria-hidden="true">
+        <ul>
+            <li><a href="./#firms">Prop Firms</a></li>
+            <li><a href="discount-codes">Discounts</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="resources.html">Resources</a></li>
+            <li><a href="./#faq">FAQ</a></li>
+        </ul>
+        <a href="compare.html" class="mobile-nav-cta">Compare Firms →</a>
+    </nav>
+
+    <main>
+        <article class="container article">
+            <header class="article-header">
+                <a href="./" class="back-link">← Back to Directory</a>
+                <h1>About OnchainProps</h1>
+            </header>
+            <div class="article-body">
+                <p><strong>Most prop firms ask you to trust them. We'd rather you check.</strong></p>
+                <p>OnchainProps is an independent directory of onchain prop firms. We track their rules, costs, splits and, most importantly, whether they actually pay. Wherever the data lives onchain, we verify it ourselves.</p>
+                <p>Our mission is to give every skilled trader a fair shot at capital, wherever they're based. We verify onchain which prop firms actually pay, so traders know where to go. And for traders who've already proven themselves onchain, we open a direct path to funding, no challenge required.</p>
+
+                <h2>Why we built this</h2>
+                <p>Prop trading has a trust problem. Most firms make money when traders fail, and those who pass have to trust the firm to pay. Too many have frozen payouts, changed rules after the fact or disappeared.</p>
+                <p>We're traders and data nerds who got tired of screenshots and sponsored rankings. Onchain firms make a better standard possible, so we built the directory we wanted to use.</p>
+
+                <h2>About the team</h2>
+                <p>OnchainProps is run by <a href="https://www.linkedin.com/in/kamil-usmanov/" target="_blank" rel="noopener noreferrer">Kamil</a> and <a href="https://www.linkedin.com/in/alextopchishvili/" target="_blank" rel="noopener noreferrer">Alex</a>, <a href="https://cryptorank.io/fundraising-platforms/coinlist" target="_blank" rel="noopener noreferrer">CoinList</a> OGs. We spent years helping bring some of crypto's biggest token launches to market, including Solana, Filecoin, Algorand, Ondo, Near, WalletConnect, and DoubleZero. Now we're bringing the same focus on transparency and retail access to prop trading.</p>
+
+                <h2>How we verify firms</h2>
+                <ul>
+                    <li><strong>Payouts:</strong> we trace each firm's payout wallets and track how often they pay, how much and to how many traders</li>
+                    <li><strong>Treasuries:</strong> where firms publish reserve wallets, we track the balances backing payouts</li>
+                    <li><strong>Rules:</strong> we flag firms that enforce evaluation rules onchain</li>
+                    <li><strong>Gaps:</strong> when data isn't onchain, like bank payouts or self-reported sales, we label it</li>
+                    <li><strong>Dates:</strong> every listing shows when it was last checked</li>
+                </ul>
+
+                <h2>How we make money</h2>
+                <p>Some links are affiliate links, and we may earn a commission at no cost to you. We also take on private data and research engagements.</p>
+                <p>Firms can't pay for ratings. Affiliate deals, sponsorships and data work never affect a firm's grade. Grades are based on the data alone.</p>
+
+                <h2>Spotted something?</h2>
+                <p>Payout delayed or rules changed? Tell us. Trader reports help us catch problems early.</p>
+                <p>
+                    <a href="https://github.com/genkisudo/onchainprops/issues/new" target="_blank" rel="noopener noreferrer">Report an issue</a> ·
+                    <a href="./#payout-watch">Subscribe to Payout Watch</a> ·
+                    <a href="https://x.com/onchain_props" target="_blank" rel="noopener noreferrer">X</a> ·
+                    <a href="https://t.me/wtfonchain" target="_blank" rel="noopener noreferrer">Telegram</a>
+                </p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <span class="accent-text">Onchain</span>Props
+                <p>The premier directory for decentralized capital and trading tools.</p>
+            </div>
+            <div class="footer-links">
+                <a href="./#firms">Prop Firms</a>
+                <a href="blog.html">Blog</a>
+                <a href="resources.html">Resources</a>
+                <a href="./#faq">FAQ</a>
+                <a href="discount-codes">Discount Codes</a>
+                <a href="about.html">About Us</a>
+                <a href="privacy.html">Privacy Policy</a>
+            </div>
+            <div class="footer-socials">
+                <a href="https://github.com/genkisudo/onchainprops" target="_blank" rel="noopener noreferrer"
+                    aria-label="GitHub">GitHub</a>
+                <a href="https://x.com/onchain_props" target="_blank" rel="noopener noreferrer"
+                    aria-label="X (Twitter)">X</a>
+                <a href="https://t.me/wtfonchain" target="_blank" rel="noopener noreferrer"
+                    aria-label="Telegram">Telegram</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 OnchainProps. From trenches with ❤️</p>
+                <!-- GEN:BEGIN footer-disclaimer -->
+                <p class="footer-disclaimer"><strong>Disclaimer:</strong> OnchainProps is an independent information aggregator. We do not operate any listed firm, do not hold or manage user funds, and are not a financial advisor. Nothing on this site is financial or investment advice, and listings are not endorsements. Trading involves risk of loss — always verify terms directly with each firm. <a href="disclaimer.html">Full disclaimer</a>.</p>
+                <p class="footer-disclaimer">Some links on this site are affiliate links. We may earn a commission if you sign up through them, at no extra cost to you. This never affects our rankings.</p>
+                <!-- GEN:END footer-disclaimer -->
+</div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script
+        src="https://agents.dante-ai.com/embed.js"
+        data-agent-id="9faaaeb8-0c93-4420-b124-c3b492f51d07"
+        data-widget-key="wk_GOp-URDnnABK7UgHX5qRMCF-DZjKTnTO"
+        crossorigin="anonymous"
+        async>
+    </script>
+</body>
+
+</html>
