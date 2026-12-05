@@ -176,14 +176,30 @@ test('footer nav links About and Disclaimer, and the disclaimer block keeps its 
 });
 
 test('about and disclaimer sitemap dates stay on the page edit, not the data refresh', () => {
-    const lastmod = new Map();
-    for (const block of readTmp('sitemap.xml').matchAll(/<url>([\s\S]*?)<\/url>/g)) {
-        const loc = /<loc>([^<]+)<\/loc>/.exec(block[1])?.[1];
-        const day = /<lastmod>([^<]+)<\/lastmod>/.exec(block[1])?.[1];
-        if (loc) lastmod.set(loc, day ?? null);
+    const lastmodOf = (xml) => {
+        const lastmod = new Map();
+        for (const block of xml.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+            const loc = /<loc>([^<]+)<\/loc>/.exec(block[1])?.[1];
+            const day = /<lastmod>([^<]+)<\/lastmod>/.exec(block[1])?.[1];
+            if (loc) lastmod.set(loc, day ?? null);
+        }
+        return lastmod;
+    };
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'onchainprops-lastmod-'));
+    try {
+        fs.cpSync(ROOT, dir, { recursive: true, filter: (src) => src === ROOT || !SKIP_DIRS.has(path.basename(src)) });
+        const firmsPath = path.join(dir, 'firms.json');
+        const firms = JSON.parse(fs.readFileSync(firmsPath, 'utf8'));
+        firms.lastUpdated = '2099-01-01';
+        fs.writeFileSync(firmsPath, JSON.stringify(firms, null, 2) + '\n');
+        runBuild(dir);
+        const lastmod = lastmodOf(fs.readFileSync(path.join(dir, 'sitemap.xml'), 'utf8'));
+        assert.equal(lastmod.get(`${SITE}/`), '2099-01-01');
+        assert.equal(lastmod.get(`${SITE}/about.html`), '2026-12-05');
+        assert.equal(lastmod.get(`${SITE}/disclaimer.html`), '2026-12-05');
+    } finally {
+        fs.rmSync(dir, { recursive: true, force: true });
     }
-    assert.equal(lastmod.get(`${SITE}/about.html`), '2026-12-05');
-    assert.equal(lastmod.get(`${SITE}/disclaimer.html`), '2026-12-05');
 });
 
 test('sitemap URLs point to files that exist', () => {
