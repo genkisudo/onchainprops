@@ -819,7 +819,7 @@ const syncFooterDisclaimer = (html, prefix = '') => {
     }
     out = inject(out, 'footer-disclaimer', footerDisclaimerBlock(prefix));
     const discHref = `${prefix}disclaimer.html`;
-    if (!out.includes(`href="${discHref}"`) && out.includes(`href="${prefix}privacy.html"`)) {
+    if (!out.includes(`href="${discHref}">Disclaimer</a>`) && out.includes(`href="${prefix}privacy.html"`)) {
         out = out.replace(
             `<a href="${prefix}privacy.html">Privacy Policy</a>`,
             `<a href="${discHref}">Disclaimer</a>\n                <a href="${prefix}privacy.html">Privacy Policy</a>`
