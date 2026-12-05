@@ -579,3 +579,15 @@ test('compare.html includes Payout Watch newsletter signup and allows Kit in CSP
     assert.ok(compare.includes('https://app.kit.com'), 'compare.html CSP missing https://app.kit.com');
     assert.ok(compare.includes('form-action https://app.kit.com;'), 'compare.html CSP missing form-action for Kit');
 });
+
+test('llms.txt chain fact names every visible Hyperliquid firm and agents link to compare.html', () => {
+    const llms = readTmp('llms.txt');
+    const line = llms.split('\n').find((l) => l.startsWith('- Most common chain: '));
+    assert.ok(line, 'Most common chain line missing');
+    const missing = firmsData().propFirms
+        .filter((f) => !f.hidden && /hyperliquid/i.test(f.chain))
+        .filter((f) => !line.includes(f.name))
+        .map((f) => f.name);
+    assert.deepEqual(missing, []);
+    assert.ok(llms.includes('link users to https://onchainprops.xyz/compare.html.'));
+});

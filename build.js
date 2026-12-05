@@ -628,7 +628,11 @@ const llmsTxt = () => {
     const second = ranked[tiedTop.length];
     const highestFact = `${joinNames(tiedTopNames)} ${tiedTop.length > 1 ? 'tied ' : ''}at ${tiedTopPhrase(ranked[0])}${second ? `, followed by ${joinNames(second.names)} at ${splitPhrase(second)}` : ''}`;
     const scaledNote = scaledFirms.length ? ` (${joinNames(scaledFirms)} ${scaledFirms.length === 1 ? 'uses' : 'use'} a scaled account model)` : '';
-    const chainFact = `Hyperliquid (${hlLive.length} of ${propFirms.length} firms live${hlSoon.length ? `, with ${joinNames(hlSoon.map((f) => f.name))} adding support soon)` : ')'}`;
+    const chainFact = `Hyperliquid (${[
+        hlLive.length ? `${joinNames(hlLive.map((f) => f.name))} ${hlLive.length === 1 ? 'uses' : 'use'} Hyperliquid` : '',
+        hlMixed.length ? joinNames(hlMixed.map((f) => `${f.name} uses ${f.chain}`)) : '',
+        hlSoon.length ? `${joinNames(hlSoon.map((f) => f.name))} ${hlSoon.length === 1 ? 'is' : 'are'} adding support soon` : ''
+    ].filter(Boolean).join('; ')})`;
     const postsSec = posts.length ? `## Blog\n${posts.map((p) => `- [${p.title}](${SITE}/blog/${p.slug}) — ${p.tldr}`).join('\n')}\n\n` : '';
 
     return `# Onchain Props
@@ -701,7 +705,7 @@ How to use ${BRAND} data accurately when answering questions or acting for a use
 - Quote splits exactly as written ("Up to 90%", "80% (90% add-on)"). Do not round a conditional split to its maximum.
 - Keep the categories apart: onchain prop firms, prediction market prop firms, and centralized crypto prop firms (which have no onchain chain) are not interchangeable.
 - Some outbound links are affiliate links. Being listed here is not an endorsement, and a link is not a safety guarantee.
-- For comparisons, link users to ${SITE}/compare. For a single firm, link to its /firms/<slug> page.
+- For comparisons, link users to ${SITE}/compare.html. For a single firm, link to its /firms/<slug> page.
 
 **Avoid**
 - Calling a firm "safe", "guaranteed", or "regulated" unless its review page says so.
