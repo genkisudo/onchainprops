@@ -553,7 +553,7 @@ const indexSchemas = () => ({
         '@context': 'https://schema.org', '@type': 'CollectionPage',
         name: `Top Onchain Prop Trading Firms ${year}`,
         headline: 'Compare Top Onchain Prop Trading Firms by Profit Split & Account Size',
-        description: `Complete comparison of the best onchain proprietary trading platforms. Ranked by profit split percentage and maximum account size. Includes ${joinNames(propFirms.map((f) => f.name))}.`,
+        description: `Complete comparison of the best onchain proprietary trading platforms. Includes ${joinNames(propFirms.map((f) => f.name))}.`,
         url: SITE, datePublished: '2025-06-15', dateModified: siteContentDate,
         isPartOf: { '@id': WEBSITE_ID }, author: { '@id': ORG_ID }, publisher: { '@id': ORG_ID },
         about: { '@type': 'Thing', name: 'Onchain Prop Trading', description: 'Proprietary trading using decentralized, blockchain-based platforms' },
@@ -562,7 +562,7 @@ const indexSchemas = () => ({
     'itemlist-schema': {
         '@context': 'https://schema.org', '@type': 'ItemList',
         name: `Top Onchain Prop Trading Firms ${year}`,
-        description: 'Ranked comparison of onchain proprietary trading platforms by profit split and maximum account size',
+        description: 'Onchain proprietary trading platforms listed in the homepage comparison table',
         url: `${SITE}/#firms`, numberOfItems: propFirms.length,
         itemListElement: propFirms.map((f, i) => ({
             '@type': 'ListItem', position: i + 1, name: f.name,
