@@ -264,7 +264,7 @@ Last updated: 2026-12-01
 - Payout frequency: On demand (Terms §8.3: max weekly) (https://carrotfunding.io/rulebook/)
 - Payout speed: Within 24h
 - Rules enforced onchain: No
-- Payouts verified onchain: Yes
+- Payouts verified onchain: Not yet
 - Token: Yes
 - Last verified: 2026-07-08
 
@@ -284,7 +284,7 @@ Last updated: 2026-12-01
 - Payout frequency: On demand (Varies by plan; pool liquidity) (https://docs.iceberg.cash/payout-requests)
 - Payout speed: Every 5 days (Instant Funding)
 - Rules enforced onchain: No
-- Payouts verified onchain: Not yet
+- Payouts verified onchain: Yes
 - Token: Yes
 - Published payout wallets: arbitrum undefined 0x8c7b159c64afe387bc9dce19aa75c01ba75520e5; arbitrum undefined 0xcc3278659a5b221af51752d50b441d02f9da0d9b; arbitrum undefined 0x1851f8946E57Ad1Db9D87378ABAE939856c47354; arbitrum undefined 0x0249E679C50E2149Bb05F970E082fBe050Ab273C; arbitrum undefined 0x3C0f9570DfEd500a5938b61813ba39858Ef95140
 - Last verified: 2026-12-01
@@ -381,6 +381,7 @@ Last updated: 2026-12-01
 - Payout frequency: Weekly (Varies by plan; Elite on demand) (https://fundingpredicts.com/)
 - Payout speed: Weekly
 - Rules enforced onchain: TBC
+- Payouts verified onchain: Not yet
 - Token: No
 - Discount: 20% off with code ONCHAINPROPS
 - Last verified: 2026-08-27
@@ -454,7 +455,7 @@ Last updated: 2026-12-01
 - Payout frequency: On demand ($25 min after split) (https://www.hyrotrader.com/)
 - Payout speed: ~24h
 - Rules enforced onchain: No
-- Payouts verified onchain: Not yet
+- Payouts verified onchain: Yes
 - Token: No
 - Discount: 5% off with code DED5IJB
 - Published payout wallets: solana undefined Gry8B7fxWo6qce15A1ULPM7bC8YSkWghNDWQgYMNPCsS
