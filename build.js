@@ -805,6 +805,29 @@ const blogCards = () => posts.map((p) => `<a href="blog/${p.slug}" class="articl
     <div class="blog-card-meta"><span>${fmtDate(p.date)}</span><span aria-hidden="true">·</span><span>${p.minutes} min read</span></div>
 </a>`).join('\n\n');
 
+const footerDisclaimerBlock = (prefix = '') =>
+    `<p class="footer-disclaimer"><strong>Disclaimer:</strong> OnchainProps is an independent information aggregator. We do not operate any listed firm, do not hold or manage user funds, and are not a financial advisor. Nothing on this site is financial or investment advice, and listings are not endorsements. Trading involves risk of loss — always verify terms directly with each firm. <a href="${prefix}disclaimer.html">Full disclaimer</a>.</p>\n`
+    + `<p class="footer-disclaimer">Some links on this site are affiliate links. We may earn a commission if you sign up through them, at no extra cost to you. This never affects our rankings.</p>`;
+
+const syncFooterDisclaimer = (html, prefix = '') => {
+    let out = html;
+    if (!out.includes('<!-- GEN:BEGIN footer-disclaimer -->')) {
+        out = out.replace(
+            /(<div class="footer-bottom">[\s\S]*?)(<p class="footer-disclaimer">[\s\S]*?<\/p>\s*)+/,
+            '$1<!-- GEN:BEGIN footer-disclaimer -->\n                <!-- GEN:END footer-disclaimer -->\n'
+        );
+    }
+    out = inject(out, 'footer-disclaimer', footerDisclaimerBlock(prefix));
+    const discHref = `${prefix}disclaimer.html`;
+    if (!out.includes(`href="${discHref}"`) && out.includes(`href="${prefix}privacy.html"`)) {
+        out = out.replace(
+            `<a href="${prefix}privacy.html">Privacy Policy</a>`,
+            `<a href="${discHref}">Disclaimer</a>\n                <a href="${prefix}privacy.html">Privacy Policy</a>`
+        );
+    }
+    return out;
+};
+
 const postPage = (p) => {
     const url = `${SITE}/blog/${p.slug}`;
     const title = p.seoTitle ?? `${p.title} | ${BRAND}`;
@@ -914,10 +937,10 @@ ${more.map((o) => `                    <a href="${o.slug}" class="article-card b
     <footer>
         <div class="container footer-content">
             <div class="footer-brand"><span class="accent-text">Onchain</span>Props<p>The premier directory for decentralized capital and trading tools.</p></div>
-            <div class="footer-links"><a href="../#firms">Prop Firms</a><a href="../blog.html">Blog</a><a href="../resources.html">Resources</a><a href="../#faq">FAQ</a><a href="../discount-codes">Discount Codes</a><a href="../privacy.html">Privacy Policy</a></div>
+            <div class="footer-links"><a href="../#firms">Prop Firms</a><a href="../blog.html">Blog</a><a href="../resources.html">Resources</a><a href="../#faq">FAQ</a><a href="../discount-codes">Discount Codes</a><a href="../disclaimer.html">Disclaimer</a><a href="../privacy.html">Privacy Policy</a></div>
             <div class="footer-socials"><a href="https://github.com/genkisudo/onchainprops" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GitHub</a><a href="https://x.com/onchain_props" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">X</a><a href="https://t.me/wtfonchain" target="_blank" rel="noopener noreferrer" aria-label="Telegram">Telegram</a></div>
         </div>
-        <div class="footer-bottom"><div class="container"><p>&copy; ${year} ${BRAND}. From trenches with ❤️</p><p class="footer-disclaimer">This is not financial advice. Listings are not an endorsement. Always DYOR (Do Your Own Research) before trading or depositing funds.</p><p class="footer-disclaimer">Some links on this site are affiliate links. We may earn a commission if you sign up through them, at no extra cost to you. This never affects our rankings.</p></div></div>
+        <div class="footer-bottom"><div class="container"><p>&copy; ${year} ${BRAND}. From trenches with ❤️</p>${footerDisclaimerBlock('../')}</div></div>
     </footer>
     <script src="../script.js"></script>
     <script src="https://agents.dante-ai.com/embed.js" data-agent-id="9faaaeb8-0c93-4420-b124-c3b492f51d07" data-widget-key="wk_GOp-URDnnABK7UgHX5qRMCF-DZjKTnTO" crossorigin="anonymous" async></script>
@@ -1003,6 +1026,7 @@ ${url(`${SITE}/tools/glitch`, 'monthly', '0.7', 'Glitch — trading tool review'
 ${url(`${SITE}/discount-codes`, 'weekly', '0.7', 'Discount codes — current prop firm discount codes')}
 ${url(`${SITE}/blog.html`, 'weekly', '0.7', 'Blog — payout safety and onchain prop trading guides')}${postUrls}
 ${url(`${SITE}/resources`, 'monthly', '0.6', 'Resources — tools & guides for onchain traders')}
+${url(`${SITE}/disclaimer.html`, 'yearly', '0.3', 'Disclaimer — independent aggregator and risk notice', siteContentDate)}
 ${url(`${SITE}/privacy.html`, 'yearly', '0.3', 'Privacy policy', siteContentDate)}
 ${url(`${SITE}/llms.txt`, 'monthly', '0.5', 'llms.txt — for AI crawler discovery')}
 ${url(`${SITE}/llms-full.txt`, 'monthly', '0.5', 'llms-full.txt — extended AI crawler brief')}
@@ -1101,6 +1125,7 @@ const firmStatsBlock = (f, { button = false } = {}) => {
     if (button) ctaParts.push(ctaLink(f, 'top_cta'));
     if (f.discount) ctaParts.push(`<span class="firm-offer">Discount: ${offerHtml(f)} · <a href="../discount-codes">All codes</a></span>`);
     if (button && relFor(f, f.website).includes('sponsored')) ctaParts.push('<span class="firm-cta-note">Affiliate link</span>');
+    ctaParts.push('<span class="firm-cta-note">Independent listing — OnchainProps does not manage user funds or endorse this firm.</span>');
     const cta = ctaParts.length ? `\n<div class="firm-cta">\n    ${ctaParts.join('\n    ')}\n</div>` : '';
     return `<div class="firm-meta">\n${items}\n</div>${source}${firmPayoutsBlock(f)}${cta}`;
 };
@@ -1452,6 +1477,7 @@ const buildFirmPages = () => {
             }
             page = ensureGenMarkerBefore(page, 'firm-footer-extras', '</main>');
             page = inject(page, 'firm-footer-extras', firmFooterExtrasBlock(f));
+            page = syncFooterDisclaimer(page, '../');
         } catch (e) {
             throw new Error(`${file}: ${e.message} — ensure required GEN markers exist (see firms/hypernova.html)`);
         }
@@ -1490,6 +1516,7 @@ html = inject(html, 'table-controls-crypto', tableControls('crypto-prop-firms-ta
 html = inject(html, 'table-crypto', firmTableRows(cryptoPropFirms));
 html = inject(html, 'faq-list', faqAccordions());
 html = inject(html, 'newsletter', newsletterForm('home'));
+html = syncFooterDisclaimer(html, '');
 write('index.html', html);
 
 write('script.js', inject(read('script.js'), 'firm-hosts', firmHostsBlock(), 'js'));
@@ -1508,6 +1535,7 @@ blogHtml = inject(blogHtml, 'blog-schema', ldScript({
     }))
 }));
 blogHtml = inject(blogHtml, 'newsletter', newsletterForm('blog-index'));
+blogHtml = syncFooterDisclaimer(blogHtml, '');
 write('blog.html', blogHtml);
 
 fs.mkdirSync(path.join(ROOT, 'blog'), { recursive: true });
@@ -1529,8 +1557,12 @@ for (const f of allFirms) {
     else if (!f.hidden) firmPageWarnings.push(`compare.html: no firm card with ${key} markers for ${f.name}`);
 }
 if (compareHtml.includes('<!-- GEN:BEGIN newsletter -->')) compareHtml = inject(compareHtml, 'newsletter', newsletterForm('compare'));
+compareHtml = syncFooterDisclaimer(compareHtml, '');
 write('compare.html', compareHtml);
-write('discount-codes.html', inject(read('discount-codes.html'), 'discount-codes', discountCodesBlock()));
+write('discount-codes.html', syncFooterDisclaimer(inject(read('discount-codes.html'), 'discount-codes', discountCodesBlock()), ''));
+for (const [f, prefix] of [['resources.html', ''], ['privacy.html', ''], ['disclaimer.html', ''], ['404.html', '/'], ['tools/glitch.html', '../']]) {
+    write(f, syncFooterDisclaimer(read(f), prefix));
+}
 publishIndexNowKey();
 
 if (!/^\d+$/.test(KIT_FORM_ID)) console.warn('⚠ KIT_FORM_ID is not set in build.js — newsletter forms will not work until it is.');

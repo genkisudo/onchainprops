@@ -224,6 +224,14 @@
     <priority>0.6</priority>
   </url>
 
+  <!-- Disclaimer — independent aggregator and risk notice -->
+  <url>
+    <loc>https://onchainprops.xyz/disclaimer.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+
   <!-- Privacy policy -->
   <url>
     <loc>https://onchainprops.xyz/privacy.html</loc>
