@@ -812,8 +812,10 @@ const footerDisclaimerBlock = (prefix = '') =>
 const syncFooterDisclaimer = (html, prefix = '') => {
     let out = html;
     if (!out.includes('<!-- GEN:BEGIN footer-disclaimer -->')) {
+        // Keep the indent of the following </div>. A trailing \s* eats it, which
+        // left `</div>` at column 0 on every page the first time markers were added.
         out = out.replace(
-            /(<div class="footer-bottom">[\s\S]*?)(<p class="footer-disclaimer">[\s\S]*?<\/p>\s*)+/,
+            /(<div class="footer-bottom">[\s\S]*?[ \t]*)(?:<p class="footer-disclaimer">[\s\S]*?<\/p>\n(?:[ \t]*<p class="footer-disclaimer">[\s\S]*?<\/p>\n)*)/,
             '$1<!-- GEN:BEGIN footer-disclaimer -->\n                <!-- GEN:END footer-disclaimer -->\n'
         );
     }
@@ -1007,6 +1009,11 @@ const firmSitemapLastmod = (f) => {
     return dates.filter(Boolean).sort().pop();
 };
 
+// Hand-written pages. lastmod is the last significant edit of the page itself.
+// siteContentDate tracks firm, payout, and post data and must not be used here.
+const ABOUT_LASTMOD = '2026-12-05';
+const DISCLAIMER_LASTMOD = '2026-12-05';
+
 const sitemapXml = () => {
     const url = (loc, changefreq, priority, comment, lastmod = lastUpdated) => `
   <!-- ${comment} -->
@@ -1026,8 +1033,8 @@ ${url(`${SITE}/tools/glitch`, 'monthly', '0.7', 'Glitch — trading tool review'
 ${url(`${SITE}/discount-codes`, 'weekly', '0.7', 'Discount codes — current prop firm discount codes')}
 ${url(`${SITE}/blog.html`, 'weekly', '0.7', 'Blog — payout safety and onchain prop trading guides')}${postUrls}
 ${url(`${SITE}/resources`, 'monthly', '0.6', 'Resources — tools & guides for onchain traders')}
-${url(`${SITE}/about.html`, 'monthly', '0.5', 'About OnchainProps', siteContentDate)}
-${url(`${SITE}/disclaimer.html`, 'yearly', '0.3', 'Disclaimer — independent aggregator and risk notice', siteContentDate)}
+${url(`${SITE}/about.html`, 'monthly', '0.5', 'About OnchainProps', ABOUT_LASTMOD)}
+${url(`${SITE}/disclaimer.html`, 'yearly', '0.3', 'Disclaimer — independent aggregator and risk notice', DISCLAIMER_LASTMOD)}
 ${url(`${SITE}/privacy.html`, 'yearly', '0.3', 'Privacy policy', siteContentDate)}
 ${url(`${SITE}/llms.txt`, 'monthly', '0.5', 'llms.txt — for AI crawler discovery')}
 ${url(`${SITE}/llms-full.txt`, 'monthly', '0.5', 'llms-full.txt — extended AI crawler brief')}

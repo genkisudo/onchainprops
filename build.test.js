@@ -161,12 +161,29 @@ test('internal links and site URLs point to files that exist', () => {
     assert.deepEqual(broken, []);
 });
 
-test('every page with a footer disclaimer links Disclaimer in the footer nav', () => {
-    const missing = htmlFiles().filter((f) => {
+test('footer nav links About and Disclaimer, and the disclaimer block keeps its closing indent', () => {
+    const missing = [];
+    for (const f of htmlFiles()) {
         const html = readTmp(f);
-        return html.includes('<!-- GEN:BEGIN footer-disclaimer -->') && !/href="[^"]*disclaimer\.html">Disclaimer<\/a>/.test(html);
-    });
+        const nav = /<div class="footer-links">([\s\S]*?)<\/div>/.exec(html)?.[1];
+        if (nav) {
+            if (!/href="[^"]*about\.html">About Us<\/a>/.test(nav)) missing.push(`${f}: About Us`);
+            if (!/href="[^"]*disclaimer\.html">Disclaimer<\/a>/.test(nav)) missing.push(`${f}: Disclaimer`);
+        }
+        if (/<!-- GEN:END footer-disclaimer -->\n<\/div>/.test(html)) missing.push(`${f}: footer container close lost its indent`);
+    }
     assert.deepEqual(missing, []);
+});
+
+test('about and disclaimer sitemap dates stay on the page edit, not the data refresh', () => {
+    const lastmod = new Map();
+    for (const block of readTmp('sitemap.xml').matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+        const loc = /<loc>([^<]+)<\/loc>/.exec(block[1])?.[1];
+        const day = /<lastmod>([^<]+)<\/lastmod>/.exec(block[1])?.[1];
+        if (loc) lastmod.set(loc, day ?? null);
+    }
+    assert.equal(lastmod.get(`${SITE}/about.html`), '2026-12-05');
+    assert.equal(lastmod.get(`${SITE}/disclaimer.html`), '2026-12-05');
 });
 
 test('sitemap URLs point to files that exist', () => {
