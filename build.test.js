@@ -161,6 +161,14 @@ test('internal links and site URLs point to files that exist', () => {
     assert.deepEqual(broken, []);
 });
 
+test('every page with a footer disclaimer links Disclaimer in the footer nav', () => {
+    const missing = htmlFiles().filter((f) => {
+        const html = readTmp(f);
+        return html.includes('<!-- GEN:BEGIN footer-disclaimer -->') && !/href="[^"]*disclaimer\.html">Disclaimer<\/a>/.test(html);
+    });
+    assert.deepEqual(missing, []);
+});
+
 test('sitemap URLs point to files that exist', () => {
     const locs = [...readTmp('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
     assert.ok(locs.length > 0, 'sitemap.xml has no <loc> entries');
@@ -326,7 +334,9 @@ test('build drops a firm-webpage block once the firm is no longer eligible', () 
         assert.equal(hidden.includes('firm-webpage'), false);
         assert.equal(hidden.includes('"@type": "WebPage"'), false);
         assert.match(hidden, /<!-- panel-hash:[a-f0-9]{64} -->/);
-        assert.match(hidden, /<!-- panel-date:2026-11-26 -->/);
+        const panelDate = /<!-- panel-date:(\d{4}-\d{2}-\d{2}) -->/.exec(vantaOriginal)?.[1];
+        assert.ok(panelDate, 'vanta-trading.html has a panel-date');
+        assert.ok(hidden.includes(`<!-- panel-date:${panelDate} -->`));
 
         fs.copyFileSync(path.join(ROOT, 'firms.json'), firmsPath);
         runBuild(dir);
