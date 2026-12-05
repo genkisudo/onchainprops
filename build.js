@@ -756,8 +756,10 @@ const llmsFullTxt = () => {
         if (f.payoutsVerified) lines.push(`- Payouts verified onchain: ${VERIFIED_LABEL[f.payoutsVerified] ?? f.payoutsVerified}`);
         if (f.token) lines.push(`- Token: ${f.token}`);
         if (f.discount) lines.push(`- Discount: ${offerText(f)}`);
-        if (f.payoutWallets?.length) {
-            lines.push(`- Published payout wallets: ${f.payoutWallets.map((w) => `${w.chain} ${w.token} ${w.address}`).join('; ')}`);
+        const wallets = (f.payoutWallets ?? []).filter((w) => w.show !== false);
+        if (wallets.length) {
+            const walletText = (w) => [w.chain, w.tokens?.join('/'), w.role && `(${w.role})`, w.address].filter(Boolean).join(' ');
+            lines.push(`- Published payout wallets: ${wallets.map(walletText).join('; ')}`);
         }
         if (f.lastVerified) lines.push(`- Last verified: ${f.lastVerified}`);
         return lines.join('\n');
