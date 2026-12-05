@@ -4,6 +4,7 @@ description: Vanta Trading is a one-step prop firm from Taoshi, built on Bittens
 seoTitle: What Is Vanta Trading? Rules, Pricing & Payouts (2026)
 category: guides
 date: 2026-10-31
+updated: 2026-12-02
 tldr: Vanta Trading is a prop trading evaluation platform built on Bittensor Subnet 8 (Vanta Network). You pay a one-time fee, pass a one-step challenge with a 10% profit target on a simulated account, and earn weekly rewards in USD or stablecoins, with a 100% profit split by default.
 ---
 
