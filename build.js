@@ -622,7 +622,7 @@ const llmsTxt = () => {
     const table = (firms) => [
         '| Firm | Country | Profit Split | Max Account | Payout Frequency | Chain(s) | Website | Review |',
         '|------|---------|--------------|-------------|-------------------|----------|---------|--------|',
-        ...firms.map((f) => `| ${f.name} | ${f.country} | ${f.split} | ${f.maxAccount} | ${payoutFrequencyText(f)} | ${f.chain} | ${publicUrl(f)} | ${detailPath(f) ? `${SITE}/${detailPath(f)}` : '—'} |`)
+        ...firms.map((f) => `| ${f.name} | ${f.country ?? "—"} | ${f.split} | ${f.maxAccount} | ${payoutFrequencyText(f)} | ${f.chain} | ${publicUrl(f)} | ${detailPath(f) ? `${SITE}/${detailPath(f)}` : '—'} |`)
     ].join('\n');
     const payoutSources = visibleFirms.map((f) => `- ${f.name}: ${f.payoutSource}`).join('\n');
     const second = ranked[tiedTop.length];
