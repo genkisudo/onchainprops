@@ -363,18 +363,15 @@ const articleWordCount = (html) => {
 
 const SITE_ORIGIN = new URL(SITE).origin;
 
-const firmSlugFromHref = (href) => {
+// Same acceptance as mdInline: a scheme the renderer would not turn into an <a> is not a firm link.
+const firmSlugFromHref = (href, articleUrl) => {
     const raw = String(href).trim();
+    if (!/^(https?:\/\/|\/|\.\.?\/)/.test(raw)) return null;
+    let url;
+    try { url = new URL(raw, articleUrl); } catch { return null; }
+    if (url.origin !== SITE_ORIGIN) return null;
     let pathname;
-    if (/^[a-z][a-z0-9+.-]*:/i.test(raw)) {
-        let url;
-        try { url = new URL(raw); } catch { return null; }
-        if (url.origin !== SITE_ORIGIN) return null;
-        try { pathname = decodeURIComponent(url.pathname); } catch { return null; }
-    } else {
-        pathname = raw.split(/[?#]/)[0].replace(/^(?:\.\/|\.\.\/)+/, '/');
-        if (!pathname.startsWith('/')) pathname = `/${pathname}`;
-    }
+    try { pathname = decodeURIComponent(url.pathname); } catch { return null; }
     return /^\/firms\/([a-z0-9-]+)(?:\.html)?\/?$/.exec(pathname)?.[1] ?? null;
 };
 
@@ -385,7 +382,7 @@ const firmPageResolves = (slug) => [path.join(ROOT, 'firms', `${slug}.html`), pa
 const tableCells = (row) => row.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
 
 // A markdown table whose first column is entirely links to firm pages.
-const firmItemLists = (body, file) => {
+const firmItemLists = (body, file, articleUrl) => {
     const lists = [];
     for (const block of body.split(/\n(?=## )/)) {
         const h = /^## ([^\n]+)\n([\s\S]*)$/.exec(block);
@@ -404,7 +401,7 @@ const firmItemLists = (body, file) => {
             for (const row of rows.slice(2)) {
                 const cells = tableCells(row);
                 const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(cells[0] ?? '');
-                const slug = link && firmSlugFromHref(link[2]);
+                const slug = link && firmSlugFromHref(link[2], articleUrl);
                 const name = link && mdPlain(link[1]);
                 if (!link || !slug || !name) { firmTable = false; break; }
                 const description = head.map((label, n) => {
@@ -442,7 +439,7 @@ const posts = (() => {
         }));
         for (const k of ['title', 'description', 'category', 'date', 'tldr']) if (!meta[k]) throw new Error(`posts/${f}: frontmatter "${k}" is required`);
         if (!CATEGORIES[meta.category]) throw new Error(`posts/${f}: category must be one of ${Object.keys(CATEGORIES).join(', ')}`);
-        if (meta.howto != null && meta.howto !== 'true') throw new Error(`posts/${f}: howto must be true`);
+        if (meta.howto != null && meta.howto !== 'true' && meta.howto !== 'false') throw new Error(`posts/${f}: howto must be true or false`);
         if (meta.howto === 'true' && meta.howtoSection) throw new Error(`posts/${f}: set howto or howtoSection, not both`);
         if (meta.aboutSameAs && !meta.about) throw new Error(`posts/${f}: aboutSameAs requires about`);
         if (meta.aboutSameAs && !/^https:\/\/\S+$/.test(meta.aboutSameAs)) throw new Error(`posts/${f}: aboutSameAs must be an https URL`);
@@ -462,7 +459,7 @@ const posts = (() => {
         }
         return {
             ...meta, slug, body, faq, html, steps,
-            itemLists: firmItemLists(body, `posts/${f}`),
+            itemLists: firmItemLists(body, `posts/${f}`, `${SITE}/blog/${slug}`),
             words: articleWordCount(html),
             updated: meta.updated ?? meta.date, minutes: Math.max(1, Math.round(body.split(/\s+/).length / 200))
         };

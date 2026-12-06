@@ -916,6 +916,24 @@ tldr: Fixture only.
 | Firm | Note |
 |------|------|
 | [Hypernova](https://onchainprops.xyz.evil.example/firms/hypernova) | Yes |
+
+## Same directory
+
+| Firm | Note |
+|------|------|
+| [Hypernova](./firms/hypernova) | Yes |
+
+## Root relative
+
+| Firm | Note |
+|------|------|
+| [Hypernova](/firms/hypernova) | Yes |
+
+## Upper scheme
+
+| Firm | Note |
+|------|------|
+| [Hypernova](HTTPS://onchainprops.xyz/firms/hypernova) | Yes |
 `);
         const file = path.join(dir, 'posts/word-count-fixture.md');
         fs.writeFileSync(file, post);
@@ -924,12 +942,12 @@ tldr: Fixture only.
         const originLists = [...originHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
             .map((m) => JSON.parse(m[1]))
             .filter((b) => b['@type'] === 'ItemList');
-        assert.equal(originLists.length, 1);
-        assert.equal(originLists[0].name, 'On site');
+        assert.deepEqual(originLists.map((list) => list.name), ['On site', 'Root relative']);
         assert.deepEqual(originLists[0].itemListElement.map((item) => item.url), [
             `${SITE}/firms/hypernova`,
             `${SITE}/firms/index-only`
         ]);
+        assert.deepEqual(originLists[1].itemListElement.map((item) => item.url), [`${SITE}/firms/hypernova`]);
         const html = fs.readFileSync(path.join(dir, 'blog/word-count-fixture.html'), 'utf8');
         const raw = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]);
         const blocks = raw.map((json) => JSON.parse(json));
@@ -946,6 +964,14 @@ tldr: Fixture only.
             .matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
             .map((m) => JSON.parse(m[1]));
         assert.equal(skipped.some((b) => b['@type'] === 'ItemList'), false);
+
+        const tips = path.join(dir, 'posts/hyperliquid-trading-tips-jeff-yan.md');
+        fs.writeFileSync(tips, fs.readFileSync(tips, 'utf8').replace('\ncategory:', '\nhowto: false\ncategory:'));
+        runBuild(dir);
+        const tipsBlocks = [...fs.readFileSync(path.join(dir, 'blog/hyperliquid-trading-tips-jeff-yan.html'), 'utf8')
+            .matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+            .map((m) => JSON.parse(m[1]));
+        assert.equal(tipsBlocks.some((b) => b['@type'] === 'HowTo'), false);
     } finally {
         fs.rmSync(dir, { recursive: true, force: true });
     }
