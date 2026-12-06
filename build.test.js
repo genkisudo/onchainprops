@@ -833,11 +833,15 @@ test('HowTo opt-in rejects a post that does not yield numbered steps', () => {
     try {
         fs.cpSync(ROOT, dir, { recursive: true, filter: (src) => src === ROOT || !SKIP_DIRS.has(path.basename(src)) });
         const hyper = path.join(dir, 'posts/what-is-hyperliquid.md');
+        const blogHtml = fs.readFileSync(path.join(dir, 'blog.html'));
+        const blogPages = fs.readdirSync(path.join(dir, 'blog')).sort();
         fs.writeFileSync(hyper, fs.readFileSync(hyper, 'utf8').replace('\ncategory:', '\nhowto: true\ncategory:'));
         assert.throws(() => runBuild(dir), (err) => {
             assert.match(`${err.stderr ?? ''}\n${err.message}`, /what-is-hyperliquid: numbered steps required for HowTo JSON-LD/);
             return true;
         });
+        assert.deepEqual(fs.readFileSync(path.join(dir, 'blog.html')), blogHtml);
+        assert.deepEqual(fs.readdirSync(path.join(dir, 'blog')).sort(), blogPages);
 
         fs.copyFileSync(path.join(ROOT, 'posts/what-is-hyperliquid.md'), hyper);
         const legit = path.join(dir, 'posts/are-onchain-prop-firms-legit.md');
@@ -857,6 +861,55 @@ test('HowTo opt-in rejects a post that does not yield numbered steps', () => {
         ));
         assert.throws(() => runBuild(dir), (err) => {
             assert.match(`${err.stderr ?? ''}\n${err.message}`, /set howto or howtoSection, not both/);
+            return true;
+        });
+    } finally {
+        fs.rmSync(dir, { recursive: true, force: true });
+    }
+});
+
+test('wordCount splits list and table cells, and JSON-LD cannot close its script', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'onchainprops-words-'));
+    const post = `---
+title: Word count fixture
+description: Has </script> in it
+category: guides
+date: 2026-01-01
+tldr: Fixture only.
+---
+
+- one two
+- three
+
+| A | B |
+|---|---|
+| cell | cell |
+
+## Mixed
+
+| Firm | Note |
+|------|------|
+| [Missing](../firms/does-not-exist) | Yes |
+| plain text | No |
+`;
+    try {
+        fs.cpSync(ROOT, dir, { recursive: true, filter: (src) => src === ROOT || !SKIP_DIRS.has(path.basename(src)) });
+        const file = path.join(dir, 'posts/word-count-fixture.md');
+        fs.writeFileSync(file, post);
+        runBuild(dir);
+        const html = fs.readFileSync(path.join(dir, 'blog/word-count-fixture.html'), 'utf8');
+        const raw = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+        const blocks = raw.map((json) => JSON.parse(json));
+        const posting = blocks.find((b) => b['@type'] === 'BlogPosting');
+        assert.equal(posting.wordCount, 15);
+        assert.equal(posting.description, 'Has </script> in it');
+        assert.equal(blocks.some((b) => b['@type'] === 'ItemList'), false);
+        assert.ok(raw.some((json) => json.includes('\\u003c/script>')));
+        assert.equal(raw.some((json) => /<\/script/i.test(json)), false);
+
+        fs.writeFileSync(file, post.replace('| plain text | No |', '| [Nope](../firms/also-missing) | No |'));
+        assert.throws(() => runBuild(dir), (err) => {
+            assert.match(`${err.stderr ?? ''}\n${err.message}`, /ItemList link firms\/does-not-exist has no page/);
             return true;
         });
     } finally {

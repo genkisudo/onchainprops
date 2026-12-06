@@ -154,7 +154,8 @@ const baseDomain = (hostname) => String(hostname).toLowerCase().replace(/\.$/, '
 const detailPath = (f) => { const p = `firms/${firmSlug(f)}`; return fs.existsSync(path.join(ROOT, `${p}.html`)) ? p : null; };
 const relFor = (f, href) => f.isAffiliate === true && href === f.website ? 'sponsored noopener noreferrer' : 'noopener noreferrer';
 const joinNames = (arr) => arr.length <= 1 ? (arr[0] ?? '') : arr.length === 2 ? `${arr[0]} and ${arr[1]}` : `${arr.slice(0, -1).join(', ')}, and ${arr[arr.length - 1]}`;
-const jsonLd = (obj) => JSON.stringify(obj, null, 2);
+// `<` would end the surrounding script element. JSON.parse accepts `\u003c`.
+const jsonLd = (obj) => JSON.stringify(obj, null, 2).replace(/</g, '\\u003c');
 const ldScript = (obj) => `<script type="application/ld+json">\n${jsonLd(obj)}\n</script>`;
 const isoDay = (v) => { const d = String(v ?? '').slice(0, 10); return /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : null; };
 const isRealIsoDay = (v) => {
@@ -347,6 +348,19 @@ const howToListSteps = (body, section, file) => {
     });
 };
 
+const howToStepsReady = (steps) => steps.length > 0 && steps.every((s, i) => s.position === i + 1 && s.name && s.text);
+
+// Spaces at block, list, and table-cell boundaries. Inline tags stay adjacent.
+const articleWordCount = (html) => {
+    const text = decodeEntities(String(html)
+        .replace(/<\/(?:p|h[1-6]|li|td|th|tr|blockquote|div|table|thead|tbody|ul|ol)>/gi, ' ')
+        .replace(/<hr\b[^>]*>/gi, ' ')
+        .replace(/<[^>]+>/g, ''))
+        .replace(/\s+/g, ' ')
+        .trim();
+    return text ? text.split(' ').length : 0;
+};
+
 const firmSlugFromHref = (href) => {
     let rel = String(href).trim();
     if (rel.startsWith(SITE)) rel = rel.slice(SITE.length);
@@ -378,23 +392,26 @@ const firmItemLists = (body, file) => {
                 const cells = tableCells(row);
                 const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(cells[0] ?? '');
                 const slug = link && firmSlugFromHref(link[2]);
-                if (!link || !slug) { firmTable = false; break; }
-                if (!fs.existsSync(path.join(ROOT, `firms/${slug}.html`))) {
-                    throw new Error(`${file}: ItemList link firms/${slug} has no page`);
-                }
-                const name = mdPlain(link[1]);
-                if (!name) { firmTable = false; break; }
+                const name = link && mdPlain(link[1]);
+                if (!link || !slug || !name) { firmTable = false; break; }
                 const description = head.map((label, n) => {
                     const field = mdPlain(label);
                     const value = mdPlain(cells[n + 1] ?? '');
                     if (!field || !value) return '';
                     return /[.!?]$/.test(value) ? `${field}: ${value}` : `${field}: ${value}.`;
                 }).filter(Boolean).join(' ');
-                const item = { name, url: `${SITE}/firms/${slug}` };
+                const item = { name, url: `${SITE}/firms/${slug}`, slug };
                 if (description) item.description = description;
                 items.push(item);
             }
-            if (firmTable && items.length) lists.push({ name: sectionName, items });
+            if (!firmTable || !items.length) continue;
+            for (const item of items) {
+                if (!fs.existsSync(path.join(ROOT, `firms/${item.slug}.html`))) {
+                    throw new Error(`${file}: ItemList link firms/${item.slug} has no page`);
+                }
+                delete item.slug;
+            }
+            lists.push({ name: sectionName, items });
         }
     }
     return lists;
@@ -424,12 +441,16 @@ const posts = (() => {
             if (h[1] === '##') inFaq = /^(faq|frequently asked questions)$/i.test(h[2].trim());
             else if (inFaq) faq.push({ q: h[2].trim(), a: stripTags(mdBlocks(h[3].split(/\n-{3,}\s*(?:\n|$)/)[0])).replace(/\s+/g, ' ').trim() });
         }
+        const slug = f.replace(/\.md$/, '');
         const html = mdBlocks(body);
         const steps = meta.howtoSection ? howToListSteps(body, meta.howtoSection, `posts/${f}`) : howToSteps(body);
+        if ((meta.howto === 'true' || meta.howtoSection) && !howToStepsReady(steps)) {
+            throw new Error(`${slug}: numbered steps required for HowTo JSON-LD`);
+        }
         return {
-            ...meta, slug: f.replace(/\.md$/, ''), body, faq, html, steps,
+            ...meta, slug, body, faq, html, steps,
             itemLists: firmItemLists(body, `posts/${f}`),
-            words: decodeEntities(stripTags(html)).split(/\s+/).filter(Boolean).length,
+            words: articleWordCount(html),
             updated: meta.updated ?? meta.date, minutes: Math.max(1, Math.round(body.split(/\s+/).length / 200))
         };
     }).sort((a, b) => b.date.localeCompare(a.date));
@@ -969,9 +990,7 @@ const postPage = (p) => {
         mainEntity: p.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }))
     });
     if (p.howto === 'true' || p.howtoSection) {
-        if (!p.steps.length || p.steps.some((s, i) => s.position !== i + 1 || !s.name || !s.text)) {
-            throw new Error(`${p.slug}: numbered steps required for HowTo JSON-LD`);
-        }
+        if (!howToStepsReady(p.steps)) throw new Error(`${p.slug}: numbered steps required for HowTo JSON-LD`);
         schemas.push({
             '@context': 'https://schema.org', '@type': 'HowTo', name: p.howtoSection || p.title, description: p.description,
             step: p.steps.map((s) => ({ '@type': 'HowToStep', position: s.position, name: s.name, text: s.text }))
