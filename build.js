@@ -349,6 +349,7 @@ const howToListSteps = (body, section, file) => {
 };
 
 const howToStepsReady = (steps) => steps.length > 0 && steps.every((s, i) => s.position === i + 1 && s.name && s.text);
+const wantsHowTo = (meta) => meta.howto !== 'false' && (meta.howto === 'true' || Boolean(meta.howtoSection));
 
 // Spaces at block, list, and table-cell boundaries. Inline tags stay adjacent.
 const articleWordCount = (html) => {
@@ -453,8 +454,9 @@ const posts = (() => {
         }
         const slug = f.replace(/\.md$/, '');
         const html = mdBlocks(body);
-        const steps = meta.howtoSection ? howToListSteps(body, meta.howtoSection, `posts/${f}`) : howToSteps(body);
-        if ((meta.howto === 'true' || meta.howtoSection) && !howToStepsReady(steps)) {
+        const steps = !wantsHowTo(meta) ? []
+            : meta.howtoSection ? howToListSteps(body, meta.howtoSection, `posts/${f}`) : howToSteps(body);
+        if (wantsHowTo(meta) && !howToStepsReady(steps)) {
             throw new Error(`${slug}: numbered steps required for HowTo JSON-LD`);
         }
         return {
@@ -999,7 +1001,7 @@ const postPage = (p) => {
         '@context': 'https://schema.org', '@type': 'FAQPage',
         mainEntity: p.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }))
     });
-    if (p.howto === 'true' || p.howtoSection) {
+    if (wantsHowTo(p)) {
         if (!howToStepsReady(p.steps)) throw new Error(`${p.slug}: numbered steps required for HowTo JSON-LD`);
         schemas.push({
             '@context': 'https://schema.org', '@type': 'HowTo', name: p.howtoSection || p.title, description: p.description,

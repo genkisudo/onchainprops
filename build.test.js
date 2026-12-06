@@ -863,6 +863,16 @@ test('HowTo opt-in rejects a post that does not yield numbered steps', () => {
             assert.match(`${err.stderr ?? ''}\n${err.message}`, /set howto or howtoSection, not both/);
             return true;
         });
+
+        fs.writeFileSync(legit, original.replace(
+            'howtoSection: 6-Step Checklist: How to Verify an Onchain Prop Firm',
+            'howto: false\nhowtoSection: A Simple Pre-Purchase Routine'
+        ));
+        runBuild(dir);
+        const optedOut = [...fs.readFileSync(path.join(dir, 'blog/are-onchain-prop-firms-legit.html'), 'utf8')
+            .matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+            .map((m) => JSON.parse(m[1]));
+        assert.equal(optedOut.some((b) => b['@type'] === 'HowTo'), false);
     } finally {
         fs.rmSync(dir, { recursive: true, force: true });
     }
