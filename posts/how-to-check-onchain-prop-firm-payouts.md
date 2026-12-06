@@ -3,6 +3,7 @@ title: How to Check If an Onchain Prop Firm Is Still Paying Out (Red-Flag Checkl
 description: Onchain prop firms pay on public blockchains. Use a 30-second red-flag check, an AI agent, Grok, Dune and Discord to verify payouts before you buy a challenge.
 seoTitle: How to Check Onchain Prop Firm Payouts (2026)
 category: payout-safety
+howto: true
 date: 2026-11-22
 tldr: Onchain prop firms pay on public blockchains, so you can check real transfers instead of trusting screenshots. Find the payout wallet, have an AI agent summarize its outgoing transfers, scan X for recent complaints, check Dune dashboards, Onchain Props and Discord, and test with a small account first.
 ---

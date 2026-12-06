@@ -51,6 +51,7 @@ const BRAND = 'OnchainProps';
 const SITE = 'https://onchainprops.xyz';
 const ORG_ID = `${SITE}/#organization`;
 const WEBSITE_ID = `${SITE}/#website`;
+const BLOG_ID = `${SITE}/blog.html#blog`;
 const SCHEMA_NAME = 'Onchain Props';
 const SCHEMA_ALTERNATE_NAMES = ['OnchainProps', 'onchainprops.xyz'];
 const SCHEMA_DESCRIPTION = 'Onchain Props (onchainprops.xyz) is an independent comparison directory and review site for onchain crypto prop firms. It is not a prop firm and not an analytics tool.';
@@ -314,11 +315,90 @@ const mdBlocks = (body) => {
     return out.join('\n');
 };
 
+const mdPlain = (raw) => String(raw)
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/(^|[\s(])\*([^*\s][^*]*)\*(?=[\s).,;:!?]|$)/g, '$1$2')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+// "## 1. Heading" sections. Used when a post opts in with `howto: true`.
 const howToSteps = (body) => body.split(/\n(?=## )/).reduce((steps, block) => {
     const h = /^## (\d+)\.\s+(.+)\n([\s\S]*)$/.exec(block);
     if (h) steps.push({ position: Number(h[1]), name: `${h[1]}. ${h[2].trim()}`, text: stripTags(mdBlocks(h[3].trim())).replace(/\s+/g, ' ').trim() });
     return steps;
 }, []);
+
+// `howtoSection` names one ## heading. Only its `1. **Name.** text` lines become
+// steps, so a later numbered list in the same post is left out.
+const howToListSteps = (body, section, file) => {
+    const blocks = body.split(/\n(?=## )/).filter((b) => /^## ([^\n]+)/.exec(b)?.[1].trim() === section);
+    if (blocks.length !== 1) return [];
+    const lines = blocks[0].split('\n').filter((l) => /^\s*\d+\.\s+/.test(l));
+    if (!lines.length) return [];
+    return lines.map((line) => {
+        const m = /^\s*(\d+)\.\s+\*\*(.+?)\*\*\s+(\S.*)$/.exec(line);
+        if (!m) throw new Error(`${file}: HowTo list item needs a bold name and text: ${line.trim()}`);
+        const name = mdPlain(m[2]);
+        const text = mdPlain(m[3]);
+        if (!name || !text) throw new Error(`${file}: HowTo list item needs a bold name and text: ${line.trim()}`);
+        return { position: Number(m[1]), name, text };
+    });
+};
+
+const firmSlugFromHref = (href) => {
+    let rel = String(href).trim();
+    if (rel.startsWith(SITE)) rel = rel.slice(SITE.length);
+    else rel = rel.replace(/^\.\.\//, '/');
+    if (!rel.startsWith('/')) rel = `/${rel}`;
+    return /^\/firms\/([a-z0-9-]+)(?:\.html)?\/?(?:#[^#]*)?$/.exec(rel)?.[1] ?? null;
+};
+
+const tableCells = (row) => row.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
+
+// A markdown table whose first column is entirely links to firm pages.
+const firmItemLists = (body, file) => {
+    const lists = [];
+    for (const block of body.split(/\n(?=## )/)) {
+        const h = /^## ([^\n]+)\n([\s\S]*)$/.exec(block);
+        const sectionName = h && mdPlain(h[1]);
+        if (!sectionName) continue;
+        const lines = h[2].split('\n');
+        let i = 0;
+        while (i < lines.length) {
+            if (!/^\s*\|/.test(lines[i])) { i++; continue; }
+            const rows = [];
+            while (i < lines.length && /^\s*\|/.test(lines[i])) rows.push(lines[i++]);
+            if (rows.length < 3 || !/^\s*\|?\s*:?-{3,}/.test(rows[1])) continue;
+            const head = tableCells(rows[0]).slice(1);
+            const items = [];
+            let firmTable = true;
+            for (const row of rows.slice(2)) {
+                const cells = tableCells(row);
+                const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(cells[0] ?? '');
+                const slug = link && firmSlugFromHref(link[2]);
+                if (!link || !slug) { firmTable = false; break; }
+                if (!fs.existsSync(path.join(ROOT, `firms/${slug}.html`))) {
+                    throw new Error(`${file}: ItemList link firms/${slug} has no page`);
+                }
+                const name = mdPlain(link[1]);
+                if (!name) { firmTable = false; break; }
+                const description = head.map((label, n) => {
+                    const field = mdPlain(label);
+                    const value = mdPlain(cells[n + 1] ?? '');
+                    if (!field || !value) return '';
+                    return /[.!?]$/.test(value) ? `${field}: ${value}` : `${field}: ${value}.`;
+                }).filter(Boolean).join(' ');
+                const item = { name, url: `${SITE}/firms/${slug}` };
+                if (description) item.description = description;
+                items.push(item);
+            }
+            if (firmTable && items.length) lists.push({ name: sectionName, items });
+        }
+    }
+    return lists;
+};
 
 const posts = (() => {
     const dir = path.join(ROOT, 'posts');
@@ -332,6 +412,10 @@ const posts = (() => {
         }));
         for (const k of ['title', 'description', 'category', 'date', 'tldr']) if (!meta[k]) throw new Error(`posts/${f}: frontmatter "${k}" is required`);
         if (!CATEGORIES[meta.category]) throw new Error(`posts/${f}: category must be one of ${Object.keys(CATEGORIES).join(', ')}`);
+        if (meta.howto != null && meta.howto !== 'true') throw new Error(`posts/${f}: howto must be true`);
+        if (meta.howto === 'true' && meta.howtoSection) throw new Error(`posts/${f}: set howto or howtoSection, not both`);
+        if (meta.aboutSameAs && !meta.about) throw new Error(`posts/${f}: aboutSameAs requires about`);
+        if (meta.aboutSameAs && !/^https:\/\/\S+$/.test(meta.aboutSameAs)) throw new Error(`posts/${f}: aboutSameAs must be an https URL`);
         const body = m[2].trim(), faq = [];
         let inFaq = false;
         for (const block of body.split(/\n(?=#{2,3}\s)/)) {
@@ -340,8 +424,12 @@ const posts = (() => {
             if (h[1] === '##') inFaq = /^(faq|frequently asked questions)$/i.test(h[2].trim());
             else if (inFaq) faq.push({ q: h[2].trim(), a: stripTags(mdBlocks(h[3].split(/\n-{3,}\s*(?:\n|$)/)[0])).replace(/\s+/g, ' ').trim() });
         }
+        const html = mdBlocks(body);
+        const steps = meta.howtoSection ? howToListSteps(body, meta.howtoSection, `posts/${f}`) : howToSteps(body);
         return {
-            ...meta, slug: f.replace(/\.md$/, ''), body, faq, html: mdBlocks(body), steps: howToSteps(body),
+            ...meta, slug: f.replace(/\.md$/, ''), body, faq, html, steps,
+            itemLists: firmItemLists(body, `posts/${f}`),
+            words: decodeEntities(stripTags(html)).split(/\s+/).filter(Boolean).length,
             updated: meta.updated ?? meta.date, minutes: Math.max(1, Math.round(body.split(/\s+/).length / 200))
         };
     }).sort((a, b) => b.date.localeCompare(a.date));
@@ -836,14 +924,38 @@ const syncFooterDisclaimer = (html, prefix = '') => {
     return out;
 };
 
+const blogPosting = (p) => {
+    const url = `${SITE}/blog/${p.slug}`;
+    const node = {
+        '@type': 'BlogPosting',
+        '@id': `${url}#article`,
+        url,
+        headline: p.title,
+        description: p.description,
+        inLanguage: 'en',
+        articleSection: CATEGORIES[p.category],
+        wordCount: p.words,
+        datePublished: p.date,
+        dateModified: p.updated,
+        mainEntityOfPage: url,
+        image: `${SITE}/og-image.png`,
+        isPartOf: { '@type': 'Blog', '@id': BLOG_ID },
+        author: { '@type': 'Organization', '@id': ORG_ID, name: BRAND, url: `${SITE}/` },
+        publisher: { '@type': 'Organization', '@id': ORG_ID, name: BRAND, url: `${SITE}/` }
+    };
+    if (!p.words) delete node.wordCount;
+    if (p.about) {
+        node.about = { '@type': 'Thing', name: p.about };
+        if (p.aboutSameAs) node.about.sameAs = p.aboutSameAs;
+    }
+    return node;
+};
+
 const postPage = (p) => {
     const url = `${SITE}/blog/${p.slug}`;
     const title = p.seoTitle ?? `${p.title} | ${BRAND}`;
     const schemas = [{
-        '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.description,
-        datePublished: p.date, dateModified: p.updated, mainEntityOfPage: url, image: `${SITE}/og-image.png`,
-        author: { '@type': 'Organization', '@id': ORG_ID, name: BRAND, url: `${SITE}/` },
-        publisher: { '@type': 'Organization', '@id': ORG_ID, name: BRAND, url: `${SITE}/` }
+        '@context': 'https://schema.org', ...blogPosting(p)
     }, {
         '@context': 'https://schema.org', '@type': 'BreadcrumbList',
         itemListElement: [
@@ -856,11 +968,23 @@ const postPage = (p) => {
         '@context': 'https://schema.org', '@type': 'FAQPage',
         mainEntity: p.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }))
     });
-    if (p.slug === 'how-to-check-onchain-prop-firm-payouts') {
-        if (!p.steps.length) throw new Error(`${p.slug}: numbered steps required for HowTo JSON-LD`);
+    if (p.howto === 'true' || p.howtoSection) {
+        if (!p.steps.length || p.steps.some((s, i) => s.position !== i + 1 || !s.name || !s.text)) {
+            throw new Error(`${p.slug}: numbered steps required for HowTo JSON-LD`);
+        }
         schemas.push({
-            '@context': 'https://schema.org', '@type': 'HowTo', name: p.title, description: p.description,
+            '@context': 'https://schema.org', '@type': 'HowTo', name: p.howtoSection || p.title, description: p.description,
             step: p.steps.map((s) => ({ '@type': 'HowToStep', position: s.position, name: s.name, text: s.text }))
+        });
+    }
+    for (const list of p.itemLists) {
+        schemas.push({
+            '@context': 'https://schema.org', '@type': 'ItemList', name: list.name, numberOfItems: list.items.length,
+            itemListElement: list.items.map((item, i) => {
+                const li = { '@type': 'ListItem', position: i + 1, name: item.name, url: item.url };
+                if (item.description) li.description = item.description;
+                return li;
+            })
         });
     }
     const ld = schemas.map((s) => `    <script type="application/ld+json">\n${jsonLd(s).replace(/^/gm, '    ')}\n    </script>`).join('\n');
@@ -1538,15 +1662,11 @@ write('script.js', inject(read('script.js'), 'firm-hosts', firmHostsBlock(), 'js
 let blogHtml = read('blog.html');
 blogHtml = inject(blogHtml, 'blog-cards', blogCards());
 blogHtml = inject(blogHtml, 'blog-schema', ldScript({
-    '@context': 'https://schema.org', '@type': 'Blog', '@id': `${SITE}/blog.html#blog`,
+    '@context': 'https://schema.org', '@type': 'Blog', '@id': BLOG_ID,
     name: `${BRAND} Blog`, url: `${SITE}/blog.html`,
     description: 'Payout safety, profit-split breakdowns, and guides for onchain and Hyperliquid prop trading firms.',
     publisher: { '@type': 'Organization', '@id': ORG_ID, name: BRAND, url: `${SITE}/` },
-    blogPost: posts.map((p) => ({
-        '@type': 'BlogPosting', headline: p.title, description: p.description, url: `${SITE}/blog/${p.slug}`,
-        datePublished: p.date, dateModified: p.updated, image: `${SITE}/og-image.png`,
-        author: { '@type': 'Organization', '@id': ORG_ID, name: BRAND, url: `${SITE}/` }
-    }))
+    blogPost: posts.map((p) => blogPosting(p))
 }));
 blogHtml = inject(blogHtml, 'newsletter', newsletterForm('blog-index'));
 blogHtml = syncFooterDisclaimer(blogHtml, '');
