@@ -894,9 +894,42 @@ tldr: Fixture only.
 `;
     try {
         fs.cpSync(ROOT, dir, { recursive: true, filter: (src) => src === ROOT || !SKIP_DIRS.has(path.basename(src)) });
+        fs.mkdirSync(path.join(dir, 'firms/index-only'), { recursive: true });
+        fs.writeFileSync(path.join(dir, 'firms/index-only/index.html'), '<!DOCTYPE html><title>Index only</title>\n');
+        fs.writeFileSync(path.join(dir, 'posts/firm-link-origins.md'), `---
+title: Firm link origins
+description: Absolute firm links and a directory index.
+category: guides
+date: 2026-01-02
+tldr: Fixture only.
+---
+
+## On site
+
+| Firm | Note |
+|------|------|
+| [Hypernova](https://onchainprops.xyz/firms/hypernova) | Yes |
+| [Index Only](../firms/index-only) | Yes |
+
+## Off site
+
+| Firm | Note |
+|------|------|
+| [Hypernova](https://onchainprops.xyz.evil.example/firms/hypernova) | Yes |
+`);
         const file = path.join(dir, 'posts/word-count-fixture.md');
         fs.writeFileSync(file, post);
         runBuild(dir);
+        const originHtml = fs.readFileSync(path.join(dir, 'blog/firm-link-origins.html'), 'utf8');
+        const originLists = [...originHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+            .map((m) => JSON.parse(m[1]))
+            .filter((b) => b['@type'] === 'ItemList');
+        assert.equal(originLists.length, 1);
+        assert.equal(originLists[0].name, 'On site');
+        assert.deepEqual(originLists[0].itemListElement.map((item) => item.url), [
+            `${SITE}/firms/hypernova`,
+            `${SITE}/firms/index-only`
+        ]);
         const html = fs.readFileSync(path.join(dir, 'blog/word-count-fixture.html'), 'utf8');
         const raw = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]);
         const blocks = raw.map((json) => JSON.parse(json));
@@ -908,10 +941,11 @@ tldr: Fixture only.
         assert.equal(raw.some((json) => /<\/script/i.test(json)), false);
 
         fs.writeFileSync(file, post.replace('| plain text | No |', '| [Nope](../firms/also-missing) | No |'));
-        assert.throws(() => runBuild(dir), (err) => {
-            assert.match(`${err.stderr ?? ''}\n${err.message}`, /ItemList link firms\/does-not-exist has no page/);
-            return true;
-        });
+        runBuild(dir);
+        const skipped = [...fs.readFileSync(path.join(dir, 'blog/word-count-fixture.html'), 'utf8')
+            .matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+            .map((m) => JSON.parse(m[1]));
+        assert.equal(skipped.some((b) => b['@type'] === 'ItemList'), false);
     } finally {
         fs.rmSync(dir, { recursive: true, force: true });
     }

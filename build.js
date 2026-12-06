@@ -361,13 +361,26 @@ const articleWordCount = (html) => {
     return text ? text.split(' ').length : 0;
 };
 
+const SITE_ORIGIN = new URL(SITE).origin;
+
 const firmSlugFromHref = (href) => {
-    let rel = String(href).trim();
-    if (rel.startsWith(SITE)) rel = rel.slice(SITE.length);
-    else rel = rel.replace(/^\.\.\//, '/');
-    if (!rel.startsWith('/')) rel = `/${rel}`;
-    return /^\/firms\/([a-z0-9-]+)(?:\.html)?\/?(?:#[^#]*)?$/.exec(rel)?.[1] ?? null;
+    const raw = String(href).trim();
+    let pathname;
+    if (/^[a-z][a-z0-9+.-]*:/i.test(raw)) {
+        let url;
+        try { url = new URL(raw); } catch { return null; }
+        if (url.origin !== SITE_ORIGIN) return null;
+        try { pathname = decodeURIComponent(url.pathname); } catch { return null; }
+    } else {
+        pathname = raw.split(/[?#]/)[0].replace(/^(?:\.\/|\.\.\/)+/, '/');
+        if (!pathname.startsWith('/')) pathname = `/${pathname}`;
+    }
+    return /^\/firms\/([a-z0-9-]+)(?:\.html)?\/?$/.exec(pathname)?.[1] ?? null;
 };
+
+// Same files GitHub Pages will serve for /firms/<slug>: firms/<slug>.html or firms/<slug>/index.html.
+const firmPageResolves = (slug) => [path.join(ROOT, 'firms', `${slug}.html`), path.join(ROOT, 'firms', slug, 'index.html')]
+    .some((file) => fs.existsSync(file) && fs.statSync(file).isFile());
 
 const tableCells = (row) => row.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
 
@@ -405,12 +418,12 @@ const firmItemLists = (body, file) => {
                 items.push(item);
             }
             if (!firmTable || !items.length) continue;
-            for (const item of items) {
-                if (!fs.existsSync(path.join(ROOT, `firms/${item.slug}.html`))) {
-                    throw new Error(`${file}: ItemList link firms/${item.slug} has no page`);
-                }
-                delete item.slug;
+            const missing = items.find((item) => !firmPageResolves(item.slug));
+            if (missing) {
+                console.warn(`⚠ ${file}: skipping ItemList "${sectionName}"; firms/${missing.slug} does not resolve to a page`);
+                continue;
             }
+            for (const item of items) delete item.slug;
             lists.push({ name: sectionName, items });
         }
     }
