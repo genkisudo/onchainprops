@@ -3,6 +3,8 @@ title: What Is Hyperliquid?
 description: What is Hyperliquid? A plain-English guide to the onchain order book L1: HyperCore, HyperEVM, HIP-3 markets, builder codes and HIP-4 outcomes.
 seoTitle: What Is Hyperliquid? HyperCore, HIP-3 & Builder Codes
 category: guides
+about: Hyperliquid
+aboutSameAs: https://hyperliquid.xyz
 date: 2026-10-29
 tldr: Hyperliquid is a layer-1 blockchain built around an onchain exchange. Its core, HyperCore, runs perpetual futures and spot order books with one-block finality, and HyperEVM adds smart contracts on the same chain. HIP-3 lets anyone deploy perp markets, builder codes let apps earn fees on the trades they route, and HIP-4 adds outcome markets.
 ---

@@ -591,6 +591,54 @@ test('compare.html includes Payout Watch newsletter signup and allows Kit in CSP
     assert.ok(compare.includes('form-action https://app.kit.com;'), 'compare.html CSP missing form-action for Kit');
 });
 
+const jsonLdBlocks = (file) => [...readTmp(file).matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .map((m) => JSON.parse(m[1]));
+
+/** Null, undefined, blank strings, and empty arrays or objects are not valid JSON-LD values here. */
+const emptyJsonLdValues = (file, value, at = '$') => {
+    const problems = [];
+    const walk = (v, where) => {
+        if (v == null) { problems.push(`${file}: ${where} is ${v}`); return; }
+        if (typeof v === 'string') {
+            if (v.trim() === '') problems.push(`${file}: ${where} is empty`);
+            return;
+        }
+        if (typeof v === 'number') {
+            if (!Number.isFinite(v)) problems.push(`${file}: ${where} is not finite`);
+            return;
+        }
+        if (typeof v === 'boolean') return;
+        if (Array.isArray(v)) {
+            if (!v.length) problems.push(`${file}: ${where} is empty`);
+            v.forEach((item, i) => walk(item, `${where}[${i}]`));
+            return;
+        }
+        if (typeof v === 'object') {
+            const keys = Object.keys(v);
+            if (!keys.length) problems.push(`${file}: ${where} is empty`);
+            for (const k of keys) walk(v[k], `${where}.${k}`);
+        }
+    };
+    walk(value, at);
+    return problems;
+};
+
+const postFrontmatter = (slug) => {
+    const raw = readTmp(`posts/${slug}.md`).replace(/\r/g, '');
+    const m = /^---\n([\s\S]*?)\n---/.exec(raw);
+    assert.ok(m, `${slug}: missing frontmatter`);
+    return Object.fromEntries(m[1].split('\n').filter(Boolean).map((l) => {
+        const i = l.indexOf(':');
+        return [l.slice(0, i).trim(), l.slice(i + 1).trim()];
+    }));
+};
+
+const BLOG_CATEGORIES = { general: 'General', 'payout-safety': 'Payout Safety', guides: 'Guides', reviews: 'Firm Reviews' };
+const SCHEMA_TYPES = new Set([
+    'BlogPosting', 'BreadcrumbList', 'FAQPage', 'HowTo', 'ItemList', 'Blog',
+    'HowToStep', 'ListItem', 'Question', 'Answer', 'Organization', 'Thing'
+]);
+
 test('llms.txt chain fact names every visible Hyperliquid firm and agents link to compare.html', () => {
     const llms = readTmp('llms.txt');
     const line = llms.split('\n').find((l) => l.startsWith('- Most common chain: '));
@@ -601,4 +649,340 @@ test('llms.txt chain fact names every visible Hyperliquid firm and agents link t
         .map((f) => f.name);
     assert.deepEqual(missing, []);
     assert.ok(llms.includes('link users to https://onchainprops.xyz/compare.html.'));
+});
+
+const blogPostFiles = () => fs.readdirSync(path.join(tmp, 'blog')).filter((f) => f.endsWith('.html')).sort();
+
+test('blog JSON-LD parses, stays in the head, and has no empty values', () => {
+    const files = ['blog.html', ...blogPostFiles().map((f) => `blog/${f}`)];
+    const problems = [];
+    for (const file of files) {
+        const html = readTmp(file);
+        const headEnd = html.indexOf('</head>');
+        assert.ok(headEnd > 0, `${file}: missing </head>`);
+        assert.equal(html.slice(headEnd).includes('application/ld+json'), false, `${file}: JSON-LD outside <head>`);
+        const blocks = jsonLdBlocks(file);
+        assert.ok(blocks.length > 0, `${file}: no JSON-LD`);
+        for (const block of blocks) {
+            if (block['@context'] !== 'https://schema.org') problems.push(`${file}: @context ${block['@context']}`);
+            problems.push(...emptyJsonLdValues(file, block));
+            const walkType = (v) => {
+                if (!v || typeof v !== 'object') return;
+                if (Array.isArray(v)) { v.forEach(walkType); return; }
+                if (v['@type'] != null && !SCHEMA_TYPES.has(v['@type'])) problems.push(`${file}: unknown @type ${v['@type']}`);
+                for (const value of Object.values(v)) walkType(value);
+            };
+            walkType(block);
+        }
+    }
+    assert.deepEqual(problems, []);
+});
+
+test('every post BlogPosting is enriched once and dates stay on the frontmatter', () => {
+    const indexPosts = jsonLdBlocks('blog.html').find((b) => b['@type'] === 'Blog').blogPost;
+    const byUrl = new Map(indexPosts.map((p) => [p.url, p]));
+    assert.equal(jsonLdBlocks('blog.html').filter((b) => b['@type'] === 'BlogPosting').length, 0);
+    assert.equal(jsonLdBlocks('blog.html').filter((b) => b['@type'] === 'Blog').length, 1);
+    assert.equal(jsonLdBlocks('blog.html').filter((b) => b['@type'] === 'FAQPage').length, 0);
+
+    for (const file of blogPostFiles()) {
+        const slug = file.replace(/\.html$/, '');
+        const meta = postFrontmatter(slug);
+        const blocks = jsonLdBlocks(`blog/${file}`);
+        const types = blocks.map((b) => b['@type']);
+        assert.equal(types.filter((t) => t === 'BlogPosting').length, 1, slug);
+        assert.equal(types.filter((t) => t === 'BreadcrumbList').length, 1, slug);
+        assert.equal(types.filter((t) => t === 'FAQPage').length, 1, slug);
+        assert.ok(types.filter((t) => t === 'HowTo').length <= 1, slug);
+        assert.ok(types.filter((t) => t === 'ItemList').length <= 1, slug);
+
+        const url = `${SITE}/blog/${slug}`;
+        const posting = blocks.find((b) => b['@type'] === 'BlogPosting');
+        assert.equal(posting.url, url);
+        assert.equal(posting['@id'], `${url}#article`);
+        assert.equal(posting.inLanguage, 'en');
+        assert.equal(posting.articleSection, BLOG_CATEGORIES[meta.category]);
+        assert.equal(typeof posting.wordCount, 'number');
+        assert.ok(posting.wordCount > 100, `${slug} wordCount ${posting.wordCount}`);
+        assert.equal(posting.datePublished, meta.date);
+        assert.equal(posting.dateModified, meta.updated ?? meta.date);
+        assert.deepEqual(posting.isPartOf, { '@type': 'Blog', '@id': `${SITE}/blog.html#blog` });
+        assert.equal(posting.author['@type'], 'Organization');
+        assert.equal(posting.author.name, 'OnchainProps');
+        assert.equal(posting.aggregateRating, undefined);
+        assert.equal(posting.review, undefined);
+
+        const listed = byUrl.get(url);
+        assert.ok(listed, `${slug} missing from blog.html`);
+        assert.equal(listed['@id'], posting['@id']);
+        assert.equal(listed.wordCount, posting.wordCount);
+        assert.equal(listed.datePublished, posting.datePublished);
+        assert.equal(listed.dateModified, posting.dateModified);
+        assert.equal(listed.inLanguage, 'en');
+        assert.deepEqual(listed.about, posting.about);
+
+        const faq = blocks.find((b) => b['@type'] === 'FAQPage');
+        for (const q of faq.mainEntity) {
+            assert.equal(q['@type'], 'Question');
+            assert.equal(typeof q.name, 'string');
+            assert.ok(q.name.trim());
+            assert.equal(q.acceptedAnswer['@type'], 'Answer');
+            assert.equal(typeof q.acceptedAnswer.text, 'string');
+            assert.ok(q.acceptedAnswer.text.trim());
+        }
+    }
+});
+
+test('HowTo is opt-in and the payouts checklist is unchanged', () => {
+    const howtoOf = (slug) => jsonLdBlocks(`blog/${slug}.html`).filter((b) => b['@type'] === 'HowTo');
+    for (const slug of ['glitch-ai-trading-review', 'hyperliquid-trading-tips-jeff-yan', 'onchain-prop-trading', 'polymarket-prop-firms', 'what-is-hyperliquid', 'what-is-vanta-trading']) {
+        assert.deepEqual(howtoOf(slug), [], `${slug} must not emit a HowTo`);
+    }
+
+    const payouts = howtoOf('how-to-check-onchain-prop-firm-payouts');
+    assert.equal(payouts.length, 1);
+    assert.equal(payouts[0].name, 'How to Check If an Onchain Prop Firm Is Still Paying Out (Red-Flag Checklist)');
+    assert.deepEqual(payouts[0].step.map((s) => s.name), [
+        '1. Have an AI Agent Check the Payout Wallet',
+        '2. Ask Grok What Traders Are Saying on X',
+        '3. Check Dune Dashboards',
+        '4. Check Onchain Props',
+        '5. Check Their Discord'
+    ]);
+    payouts[0].step.forEach((s, i) => {
+        assert.equal(s['@type'], 'HowToStep');
+        assert.equal(s.position, i + 1);
+        assert.ok(s.text.trim());
+    });
+    assert.match(payouts[0].step[0].text, /0x… over the last 30 days/);
+    assert.equal(payouts[0].step[4].text, 'The team should actively reply to users\' questions. An empty Discord is a red flag.');
+
+    const legit = howtoOf('are-onchain-prop-firms-legit');
+    assert.equal(legit.length, 1);
+    assert.equal(legit[0].name, '6-Step Checklist: How to Verify an Onchain Prop Firm');
+    assert.notEqual(legit[0].name, postFrontmatter('are-onchain-prop-firms-legit').title);
+    assert.deepEqual(legit[0].step.map((s) => [s.position, s.name]), [
+        [1, 'Find real payouts with transaction hashes.'],
+        [2, 'Check the treasury or reserve.'],
+        [3, 'See where the rules live.'],
+        [4, 'Know which dashboard you\'re reading.'],
+        [5, 'Check how the firm makes money.'],
+        [6, 'Look at the team and the entity.']
+    ]);
+    assert.equal(legit[0].step[4].text, 'Does it earn when you win, or when you fail? A firm that lives on evaluation fees and B-books its traders does not need you to succeed. See how prop firms make money for the A-book vs B-book breakdown.');
+    const legitJson = JSON.stringify(legit[0]);
+    assert.equal(legitJson.includes('three recent payouts'), false);
+    assert.equal(legitJson.includes('smallest account'), false);
+
+    const money = howtoOf('how-do-prop-firms-make-money');
+    assert.equal(money.length, 1);
+    assert.equal(money[0].name, 'Are Crypto Prop Firms Legit? How to Check');
+    assert.deepEqual(money[0].step.map((s) => s.name), [
+        'Follow the incentives.',
+        'Verify hedging onchain.',
+        'Verify payouts onchain.',
+        'Check the treasury.',
+        'Know which dashboard you\'re reading.'
+    ]);
+    assert.match(money[0].step[2].text, /^Payouts sent in stablecoins/);
+    assert.match(money[0].step[2].text, /Hypernova goes further/);
+    assert.equal(money[0].step[2].text.includes(']('), false);
+    assert.equal(money[0].step[2].text.includes('../firms'), false);
+});
+
+test('a firm-link markdown table becomes one ItemList of firm pages', () => {
+    const lists = jsonLdBlocks('blog/are-onchain-prop-firms-legit.html').filter((b) => b['@type'] === 'ItemList');
+    assert.equal(lists.length, 1);
+    const list = lists[0];
+    assert.equal(list.name, 'Where Each Firm Stands on Payout Verification');
+    assert.equal(list.numberOfItems, 7);
+    assert.deepEqual(list.itemListElement.map((item) => ({
+        position: item.position, name: item.name, url: item.url, description: item.description
+    })), [
+        { position: 1, name: 'Hypernova', url: `${SITE}/firms/hypernova`, description: 'Payouts verified: Yes. Rules onchain: Yes.' },
+        { position: 2, name: 'Propr', url: `${SITE}/firms/propr`, description: 'Payouts verified: Yes. Rules onchain: No.' },
+        { position: 3, name: 'DojiFunded', url: `${SITE}/firms/dojifunded`, description: 'Payouts verified: Yes. Rules onchain: No (evaluation data onchain).' },
+        { position: 4, name: 'Carrot Funding', url: `${SITE}/firms/carrot-funding`, description: 'Payouts verified: Yes. Rules onchain: No.' },
+        { position: 5, name: 'Vanta Trading', url: `${SITE}/firms/vanta-trading`, description: 'Payouts verified: Work in progress. Rules onchain: No.' },
+        { position: 6, name: 'Iceberg', url: `${SITE}/firms/iceberg`, description: 'Payouts verified: No. Rules onchain: No.' },
+        { position: 7, name: 'Cashed', url: `${SITE}/firms/cashed`, description: 'Payouts verified: No. Rules onchain: No.' }
+    ]);
+    for (const item of list.itemListElement) {
+        assert.equal(item['@type'], 'ListItem');
+        const page = `${new URL(item.url).pathname.replace(/^\//, '')}.html`;
+        assert.ok(fs.existsSync(path.join(tmp, page)), page);
+    }
+    for (const file of blogPostFiles()) {
+        if (file === 'are-onchain-prop-firms-legit.html') continue;
+        assert.equal(jsonLdBlocks(`blog/${file}`).filter((b) => b['@type'] === 'ItemList').length, 0, file);
+    }
+});
+
+test('what-is-hyperliquid about is the frontmatter Thing and other posts have none', () => {
+    const posting = jsonLdBlocks('blog/what-is-hyperliquid.html').find((b) => b['@type'] === 'BlogPosting');
+    assert.deepEqual(posting.about, { '@type': 'Thing', name: 'Hyperliquid', sameAs: 'https://hyperliquid.xyz' });
+    for (const file of blogPostFiles()) {
+        if (file === 'what-is-hyperliquid.html') continue;
+        const other = jsonLdBlocks(`blog/${file}`).find((b) => b['@type'] === 'BlogPosting');
+        assert.equal(other.about, undefined, file);
+    }
+});
+
+test('HowTo opt-in rejects a post that does not yield numbered steps', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'onchainprops-howto-'));
+    try {
+        fs.cpSync(ROOT, dir, { recursive: true, filter: (src) => src === ROOT || !SKIP_DIRS.has(path.basename(src)) });
+        const hyper = path.join(dir, 'posts/what-is-hyperliquid.md');
+        const blogHtml = fs.readFileSync(path.join(dir, 'blog.html'));
+        const blogPages = fs.readdirSync(path.join(dir, 'blog')).sort();
+        fs.writeFileSync(hyper, fs.readFileSync(hyper, 'utf8').replace('\ncategory:', '\nhowto: true\ncategory:'));
+        assert.throws(() => runBuild(dir), (err) => {
+            assert.match(`${err.stderr ?? ''}\n${err.message}`, /what-is-hyperliquid: numbered steps required for HowTo JSON-LD/);
+            return true;
+        });
+        assert.deepEqual(fs.readFileSync(path.join(dir, 'blog.html')), blogHtml);
+        assert.deepEqual(fs.readdirSync(path.join(dir, 'blog')).sort(), blogPages);
+
+        fs.copyFileSync(path.join(ROOT, 'posts/what-is-hyperliquid.md'), hyper);
+        const legit = path.join(dir, 'posts/are-onchain-prop-firms-legit.md');
+        const original = fs.readFileSync(legit, 'utf8');
+        fs.writeFileSync(legit, original.replace(
+            'howtoSection: 6-Step Checklist: How to Verify an Onchain Prop Firm',
+            'howtoSection: A Simple Pre-Purchase Routine'
+        ));
+        assert.throws(() => runBuild(dir), (err) => {
+            assert.match(`${err.stderr ?? ''}\n${err.message}`, /HowTo list item needs a bold name and text/);
+            return true;
+        });
+
+        fs.writeFileSync(legit, original.replace(
+            'howtoSection: 6-Step Checklist: How to Verify an Onchain Prop Firm',
+            'howto: true\nhowtoSection: 6-Step Checklist: How to Verify an Onchain Prop Firm'
+        ));
+        assert.throws(() => runBuild(dir), (err) => {
+            assert.match(`${err.stderr ?? ''}\n${err.message}`, /set howto or howtoSection, not both/);
+            return true;
+        });
+
+        fs.writeFileSync(legit, original.replace(
+            'howtoSection: 6-Step Checklist: How to Verify an Onchain Prop Firm',
+            'howto: false\nhowtoSection: A Simple Pre-Purchase Routine'
+        ));
+        runBuild(dir);
+        const optedOut = [...fs.readFileSync(path.join(dir, 'blog/are-onchain-prop-firms-legit.html'), 'utf8')
+            .matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+            .map((m) => JSON.parse(m[1]));
+        assert.equal(optedOut.some((b) => b['@type'] === 'HowTo'), false);
+    } finally {
+        fs.rmSync(dir, { recursive: true, force: true });
+    }
+});
+
+test('wordCount splits list and table cells, and JSON-LD cannot close its script', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'onchainprops-words-'));
+    const post = `---
+title: Word count fixture
+description: Has </script> in it
+category: guides
+date: 2026-01-01
+tldr: Fixture only.
+---
+
+- one two
+- three
+
+| A | B |
+|---|---|
+| cell | cell |
+
+## Mixed
+
+| Firm | Note |
+|------|------|
+| [Missing](../firms/does-not-exist) | Yes |
+| plain text | No |
+`;
+    try {
+        fs.cpSync(ROOT, dir, { recursive: true, filter: (src) => src === ROOT || !SKIP_DIRS.has(path.basename(src)) });
+        fs.mkdirSync(path.join(dir, 'firms/index-only'), { recursive: true });
+        fs.writeFileSync(path.join(dir, 'firms/index-only/index.html'), '<!DOCTYPE html><title>Index only</title>\n');
+        fs.writeFileSync(path.join(dir, 'posts/firm-link-origins.md'), `---
+title: Firm link origins
+description: Absolute firm links and a directory index.
+category: guides
+date: 2026-01-02
+tldr: Fixture only.
+---
+
+## On site
+
+| Firm | Note |
+|------|------|
+| [Hypernova](https://onchainprops.xyz/firms/hypernova) | Yes |
+| [Index Only](../firms/index-only) | Yes |
+
+## Off site
+
+| Firm | Note |
+|------|------|
+| [Hypernova](https://onchainprops.xyz.evil.example/firms/hypernova) | Yes |
+
+## Same directory
+
+| Firm | Note |
+|------|------|
+| [Hypernova](./firms/hypernova) | Yes |
+
+## Root relative
+
+| Firm | Note |
+|------|------|
+| [Hypernova](/firms/hypernova) | Yes |
+
+## Upper scheme
+
+| Firm | Note |
+|------|------|
+| [Hypernova](HTTPS://onchainprops.xyz/firms/hypernova) | Yes |
+`);
+        const file = path.join(dir, 'posts/word-count-fixture.md');
+        fs.writeFileSync(file, post);
+        runBuild(dir);
+        const originHtml = fs.readFileSync(path.join(dir, 'blog/firm-link-origins.html'), 'utf8');
+        const originLists = [...originHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+            .map((m) => JSON.parse(m[1]))
+            .filter((b) => b['@type'] === 'ItemList');
+        assert.deepEqual(originLists.map((list) => list.name), ['On site', 'Root relative']);
+        assert.deepEqual(originLists[0].itemListElement.map((item) => item.url), [
+            `${SITE}/firms/hypernova`,
+            `${SITE}/firms/index-only`
+        ]);
+        assert.deepEqual(originLists[1].itemListElement.map((item) => item.url), [`${SITE}/firms/hypernova`]);
+        const html = fs.readFileSync(path.join(dir, 'blog/word-count-fixture.html'), 'utf8');
+        const raw = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+        const blocks = raw.map((json) => JSON.parse(json));
+        const posting = blocks.find((b) => b['@type'] === 'BlogPosting');
+        assert.equal(posting.wordCount, 15);
+        assert.equal(posting.description, 'Has </script> in it');
+        assert.equal(blocks.some((b) => b['@type'] === 'ItemList'), false);
+        assert.ok(raw.some((json) => json.includes('\\u003c/script>')));
+        assert.equal(raw.some((json) => /<\/script/i.test(json)), false);
+
+        fs.writeFileSync(file, post.replace('| plain text | No |', '| [Nope](../firms/also-missing) | No |'));
+        runBuild(dir);
+        const skipped = [...fs.readFileSync(path.join(dir, 'blog/word-count-fixture.html'), 'utf8')
+            .matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+            .map((m) => JSON.parse(m[1]));
+        assert.equal(skipped.some((b) => b['@type'] === 'ItemList'), false);
+
+        const tips = path.join(dir, 'posts/hyperliquid-trading-tips-jeff-yan.md');
+        fs.writeFileSync(tips, fs.readFileSync(tips, 'utf8').replace('\ncategory:', '\nhowto: false\ncategory:'));
+        runBuild(dir);
+        const tipsBlocks = [...fs.readFileSync(path.join(dir, 'blog/hyperliquid-trading-tips-jeff-yan.html'), 'utf8')
+            .matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+            .map((m) => JSON.parse(m[1]));
+        assert.equal(tipsBlocks.some((b) => b['@type'] === 'HowTo'), false);
+    } finally {
+        fs.rmSync(dir, { recursive: true, force: true });
+    }
 });

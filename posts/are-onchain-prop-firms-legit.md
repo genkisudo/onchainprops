@@ -3,6 +3,7 @@ title: Are Onchain Prop Firms Legit? How to Verify a Payout Before You Buy a Cha
 description: Are onchain prop firms legit? A 6-step checklist to verify payouts, treasuries and rules onchain before paying for a challenge, plus where each firm stands.
 seoTitle: Are Onchain Prop Firms Legit? Verify Payouts (2026)
 category: payout-safety
+howtoSection: 6-Step Checklist: How to Verify an Onchain Prop Firm
 date: 2026-11-01
 tldr: Some onchain prop firms are legit and some aren't, and you can check before you pay. Look for payouts with public transaction hashes, a visible treasury or reserve, rules enforced by smart contracts, public hedging, and a named team. The fewer of these a firm can show, the more you are taking its word for it.
 ---
