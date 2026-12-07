@@ -301,7 +301,7 @@
       "maxLeverage": "5x",
       "payoutsVerified": "No",
       "lastVerified": "2026-12-05",
-      "updated": "2026-12-01",
+      "updated": "2026-12-05",
       "pageHook": "the Verifiable Prop Firm, trading on Hyperliquid with an onchain HyperEVM vault, published payout tx hashes, and NFT challenges."
     },
     {
@@ -349,7 +349,7 @@
       "maxLeverage": "25x",
       "payoutsVerified": "Yes",
       "lastVerified": "2026-12-01",
-      "updated": "2026-12-01",
+      "updated": "2026-12-04",
       "pageHook": "Instant Funding or 1-Step Unlimited accounts, with USDC payouts from a public Arbitrum pool.",
       "payoutWallets": [
         {
@@ -643,7 +643,7 @@
       "payoutSource": "https://www.hyrotrader.com/",
       "payoutsVerified": "Yes",
       "lastVerified": "2026-11-04",
-      "updated": "2026-12-01",
+      "updated": "2026-12-04",
       "pageHook": "Crypto futures firm with Zero, One and Two-Step plans.",
       "discountCode": "DED5IJB",
       "discount": "5% off",
