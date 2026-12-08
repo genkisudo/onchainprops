@@ -170,7 +170,7 @@ Last updated: 2026-12-01
 - Payouts verified onchain: Yes
 - Token: No
 - Published payout wallets: arbitrum USDC (payout) 0x920973eebffd3bf7da14dd9fb52bd3bea1664c67; arbitrum USDC (reserve) 0x43c5f0a81d538a527dbf35d27faa583ac7fada07; arbitrum USDC (internal) 0x429d8f223acb622e5e748f6a7bdf1235b2334fcb; arbitrum USDC (payout) 0x761483b729517b88c0f368935910a519dd00f201; arbitrum USDC (internal) 0x88ee7cb41813639cac63f2f3209502d75388a44c; arbitrum USDC (internal) 0x924e3ed4fc2130b103470270b403b2a4ac808240
-- Last verified: 2026-11-17
+- Last verified: 2026-12-08
 
 #### Vanta Trading
 - Summary: prop firm from Taoshi, the team behind Bittensor Subnet 8, with a trader-selectable reward split and automatic promotion to larger Pro accounts.

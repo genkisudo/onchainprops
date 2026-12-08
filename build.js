@@ -1286,8 +1286,8 @@ const firmPayoutsBlock = (f) => {
         return `<p class="firm-payouts">Paid to traders onchain, ${range} (rolling 30 days): <strong>${fmtUsd(w.paidOut['30d'])} ${escHtml(tokens)}</strong> to <strong>${w.uniqueRecipients['30d'].toLocaleString('en-US')} wallets</strong> in ${w.payoutCount['30d'].toLocaleString('en-US')} payouts (median ${fmtUsd(w.medianPayout30d)}${largest}) from <a href="${chainUrl(w.chain, 'addressUrl', w.address)}" target="_blank" rel="noopener noreferrer">${shortAddr(w.address)}</a> on ${escHtml(chains[w.chain]?.name ?? w.chain)}${inferred}. Updated <time datetime="${updated}">${fmtDate(updated)}</time>.</p>`;
     });
     const aff = payouts.firms[f.name].totals?.affiliatePaid?.['30d'] ?? 0;
-    if (aff > 0) lines.push(`<p class="firm-payouts">Referral and affiliate commissions, ${range}: <strong>${fmtUsd(aff)}</strong> (not counted as trader payouts).</p>`);
-    lines.push(firmChecksLine(f));
+    if (aff > 0 && f.name !== 'Hypernova') lines.push(`<p class="firm-payouts">Referral and affiliate commissions, ${range}: <strong>${fmtUsd(aff)}</strong> (not counted as trader payouts).</p>`);
+    if (f.name !== 'Hypernova') lines.push(firmChecksLine(f));
     return '\n' + lines.join('\n');
 };
 
@@ -1308,7 +1308,7 @@ const firmStatsBlock = (f, { button = false } = {}) => {
     if (button) ctaParts.push(ctaLink(f, 'top_cta'));
     if (f.discount) ctaParts.push(`<span class="firm-offer">Discount: ${offerHtml(f)} · <a href="../discount-codes">All codes</a></span>`);
     if (button && relFor(f, f.website).includes('sponsored')) ctaParts.push('<span class="firm-cta-note">Affiliate link</span>');
-    ctaParts.push('<span class="firm-cta-note">Independent listing — OnchainProps does not manage user funds or endorse this firm.</span>');
+    if (f.name !== 'Hypernova') ctaParts.push('<span class="firm-cta-note">Independent listing — OnchainProps does not manage user funds or endorse this firm.</span>');
     const cta = ctaParts.length ? `\n<div class="firm-cta">\n    ${ctaParts.join('\n    ')}\n</div>` : '';
     return `<div class="firm-meta">\n${items}\n</div>${source}${firmPayoutsBlock(f)}${cta}`;
 };
@@ -1791,7 +1791,6 @@ const buildFirmPages = () => {
                 page = inject(page, 'firm-propr-lifetime', firmProprLifetimeText(), 'inline');
             }
             if (f.name === 'Hypernova') {
-                page = inject(page, 'firm-hypernova-stats', firmHypernovaBlock());
                 page = inject(page, 'firm-hypernova-dune', firmHypernovaDuneBlock());
                 page = inject(page, 'firm-hypernova-lifetime', firmHypernovaLifetimeBlock());
             }
