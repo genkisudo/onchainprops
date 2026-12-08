@@ -16,8 +16,16 @@ const QUERIES = {
     reserves: 9266620,    // Hypernova Balances: wallet, symbol, balance
     evalStats: 9266623,   // Eval & Funded Account Stats: eval_accounts, funded_accounts, pass_rate_pct
     traders: 9266621,     // Unique Traders: day DESC, cumulative_eval_accounts, cumulative_unique_traders
-    revenue: 9266638       // Total Assessment Revenue: total_revenue_usdc
+    revenue: 9266638,      // Total Assessment Revenue: total_revenue_usdc
+    fundedPaid: 9268208,   // Funded Accounts Paid: funded_accounts, paid_funded_accounts
+    wallets: 9268210       // Wallets: Payouts vs Fees: wallets, ever_paid, up_after_fees, ...
 };
+const FUNNEL_KEYS = ['fundedAccounts', 'paidFundedAccounts', 'wallets', 'paidWallets', 'upAfterFees', 'upAfterListFees', 'feesUsd', 'listFeesUsd', 'walletPaidUsd'];
+const isValidFunnel = (f) => Boolean(
+    f && FUNNEL_KEYS.every((k) => isNum(f[k]) && f[k] >= 0) &&
+    f.paidFundedAccounts <= f.fundedAccounts && f.paidWallets <= f.wallets &&
+    f.upAfterFees <= f.paidWallets && f.upAfterListFees <= f.paidWallets
+);
 const POLL_MS = 5000, MAX_WAIT_MS = 10 * 60e3;
 
 const isValidDune = (d) => Boolean(
@@ -57,7 +65,8 @@ const select = (raw) => {
         return Math.max(0, num(row.balance, `${label} balance`));
     };
     const ev = raw.evalStats?.[0], tr = raw.traders?.[0], rev = raw.revenue?.[0];
-    if (!ev || !tr || !rev) throw new Error('a query returned no rows');
+    const fp = raw.fundedPaid?.[0], wl = raw.wallets?.[0];
+    if (!ev || !tr || !rev || !fp || !wl) throw new Error('a query returned no rows');
     const evalAccounts = num(ev.eval_accounts, 'eval_accounts'), passedEvals = num(ev.funded_accounts, 'funded_accounts');
     if (!evalAccounts) throw new Error('eval_accounts is zero');
     const out = {
@@ -68,8 +77,23 @@ const select = (raw) => {
         passedEvals,
         passRatePct: Math.round((passedEvals / evalAccounts) * 100),
         uniqueTraders: num(tr.cumulative_unique_traders, 'cumulative_unique_traders'),
-        revenueUsd: Math.round(num(rev.total_revenue_usdc, 'total_revenue_usdc'))
+        revenueUsd: Math.round(num(rev.total_revenue_usdc, 'total_revenue_usdc')),
+        // Funnel: accounts (funded -> paid) and wallets (bought -> paid -> up after fees).
+        // upAfterFees uses USDC actually paid; upAfterListFees uses list price
+        // (assessmentFee, free promo accounts included), Payout Junction's basis.
+        funnel: {
+            fundedAccounts: num(fp.funded_accounts, 'funded_accounts'),
+            paidFundedAccounts: num(fp.paid_funded_accounts, 'paid_funded_accounts'),
+            wallets: num(wl.wallets, 'wallets'),
+            paidWallets: num(wl.ever_paid, 'ever_paid'),
+            upAfterFees: num(wl.up_after_fees, 'up_after_fees'),
+            upAfterListFees: num(wl.up_after_list_fees, 'up_after_list_fees'),
+            feesUsd: Math.round(num(wl.fees_usd, 'fees_usd')),
+            listFeesUsd: Math.round(num(wl.list_fees_usd, 'list_fees_usd')),
+            walletPaidUsd: Math.round(num(wl.paid_usd, 'paid_usd'))
+        }
     };
+    if (!isValidFunnel(out.funnel)) throw new Error('funnel failed validation');
     if (!isValidDune(out)) throw new Error('selected payload failed validation');
     return out;
 };
@@ -81,4 +105,4 @@ if (require.main === module) {
     }).catch((e) => { console.error(`dune.js failed: ${e.message}`); process.exit(1); });
 }
 
-module.exports = { select, isValidDune, QUERIES };
+module.exports = { select, isValidDune, isValidFunnel, QUERIES };
