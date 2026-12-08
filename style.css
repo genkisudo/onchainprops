@@ -1047,6 +1047,36 @@ h1, h2, h3, h4 {
 
 .hn-tile-wide { grid-column: 1 / -1; }
 
+.hn-tk-list {
+    list-style: none;
+    margin: 0.4rem 0 0;
+    padding: 0;
+    font-size: 0.85rem;
+}
+
+.hn-tk-list li {
+    display: flex;
+    gap: 0.6rem;
+    align-items: baseline;
+    padding: 0.3rem 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.hn-tk-amt {
+    min-width: 5.5rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+}
+
+.hn-tk-to { flex: 1; color: var(--text-secondary); }
+
+.hn-tk-time {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+
 .hn-ref {
     stroke: var(--text-secondary);
     stroke-width: 1;

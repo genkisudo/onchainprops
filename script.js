@@ -554,6 +554,67 @@ const loadLiveReserves = async () => {
     }
 };
 
+/**
+ * Live "latest trader payouts" list for a [data-live-payouts] block (Hypernova page). Reads USDC
+ * Transfer logs out of the payout vault over the last ~14 hours of Arbitrum blocks, drops transfers
+ * to the firm's own wallets, then batch-reads block timestamps. Keeps the build-time list on failure
+ * and tops a quiet window up with build-time rows.
+ */
+const loadLivePayouts = async () => {
+    const box = document.querySelector('[data-live-payouts]');
+    if (!box) return;
+    const list = box.querySelector('ol');
+    const own = new Set(box.dataset.own.split(','));
+    const topicAddr = (a) => '0x' + a.slice(2).toLowerCase().padStart(64, '0');
+    const rpc = async (body) => {
+        const res = await fetch('https://arb1.arbitrum.io/rpc', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+    };
+    try {
+        const head = await rpc({ jsonrpc: '2.0', id: 1, method: 'eth_blockNumber', params: [] });
+        const from = Math.max(0, parseInt(head.result, 16) - 200000);
+        const logs = await rpc({ jsonrpc: '2.0', id: 1, method: 'eth_getLogs', params: [{
+            address: box.dataset.usdc, fromBlock: '0x' + from.toString(16), toBlock: 'latest',
+            topics: ['0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef', topicAddr(box.dataset.vault)]
+        }] });
+        if (!Array.isArray(logs.result)) throw new Error(logs.error?.message ?? 'bad getLogs');
+        const live = logs.result
+            .filter((l) => !l.removed && BigInt(l.data) > 0n)
+            .map((l) => ({ to: '0x' + l.topics[2].slice(26), amount: Number(BigInt(l.data)) / 1e6, hash: l.transactionHash, block: parseInt(l.blockNumber, 16), idx: parseInt(l.logIndex, 16) }))
+            .filter((t) => !own.has(t.to))
+            .sort((a, b) => b.block - a.block || b.idx - a.idx)
+            .slice(0, 10);
+        const blocks = [...new Set(live.map((t) => t.block))];
+        if (blocks.length) {
+            const res = await rpc(blocks.map((b, i) => ({ jsonrpc: '2.0', id: i, method: 'eth_getBlockByNumber', params: ['0x' + b.toString(16), false] })));
+            const ts = new Map(res.map((r) => [blocks[r.id], parseInt(r.result.timestamp, 16)]));
+            live.forEach((t) => { t.ts = ts.get(t.block); });
+        }
+        const seen = new Set(live.map((t) => t.hash));
+        const rows = live.filter((t) => t.ts).map((t) => ({ ...t, html: null }));
+        // Quiet window: keep the newest build-time rows that are older than anything live.
+        const oldest = Math.min(...rows.map((r) => r.ts), Infinity);
+        for (const li of list.querySelectorAll('li')) {
+            if (rows.length >= 10) break;
+            const hash = li.querySelector('.hn-tk-time')?.href.split('/tx/')[1];
+            const t = Date.parse(li.querySelector('time')?.dateTime) / 1000;
+            if (hash && !seen.has(hash) && t < oldest) rows.push({ ts: t, html: li.outerHTML });
+        }
+        const fmtAmt = (n) => `$${n.toLocaleString('en-US', { minimumFractionDigits: n >= 100 ? 0 : 2, maximumFractionDigits: n >= 100 ? 0 : 2 })}`;
+        const ago = (t) => {
+            const m = Math.max(0, Math.round((Date.now() / 1000 - t) / 60));
+            return m < 1 ? 'just now' : m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} d ago`;
+        };
+        const short = (a) => `${a.slice(0, 6)}…${a.slice(-4)}`;
+        list.innerHTML = rows.map((r) => r.html ?? `<li><span class="hn-tk-amt">${fmtAmt(r.amount)}</span> <span class="hn-tk-to">to <a href="https://arbiscan.io/address/${r.to}" target="_blank" rel="noopener noreferrer">${short(r.to)}</a></span> <a class="hn-tk-time" href="https://arbiscan.io/tx/${r.hash}" target="_blank" rel="noopener noreferrer"><time datetime="${new Date(r.ts * 1000).toISOString()}">${ago(r.ts)}</time></a></li>`).join('');
+        const time = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC' });
+        box.querySelector('[data-status]').textContent = `Live from Arbitrum, read at ${time} UTC.`;
+    } catch (e) {
+        console.error('Live payouts fetch failed:', e);
+    }
+};
+
 document.addEventListener('DOMContentLoaded', () => {
     try {
         setupObservers();
@@ -564,6 +625,7 @@ document.addEventListener('DOMContentLoaded', () => {
         setupCompareExtras();
         loadVantaReserve();
         loadLiveReserves();
+        loadLivePayouts();
         setupBlogFilters();
     } catch (e) {
         console.error('App initialization failure:', e);

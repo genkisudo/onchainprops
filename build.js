@@ -40,6 +40,8 @@ const payouts = (() => {
     return Object.values(data.firms ?? {}).some(Array.isArray) ? null : data;
 })();
 // Chain registry for payout wallets: explorer names and URL patterns (also read by payouts.js)
+// payouts.js state: the last 31 days of transfers per wallet (Hypernova payout ticker)
+const payoutsState = fs.existsSync(path.join(ROOT, 'payouts-state.json')) ? JSON.parse(read('payouts-state.json')) : null;
 const chains = JSON.parse(read('chains.json'));
 const buyback = loadValidated('buyback.json', isValidBuyback);
 const vault = loadValidated('vault.json', isValidVault);
@@ -1515,10 +1517,41 @@ const hypernovaReservesBlock = () => {
 `;
 };
 
+/**
+ * Hypernova's last 10 trader payouts, newest first. The build renders them from payouts-state.json
+ * (payouts.js keeps the last 31 days of transfers); script.js (loadLivePayouts) replaces them with
+ * live USDC transfers out of the payout vault read from Arbitrum, skipping the firm's own wallets.
+ * Every vault outflow is a requestPayout() trader payout (the indexer's rules show no other kind).
+ * @returns {string}
+ */
+const hypernovaPayoutTicker = () => {
+    const firm = allFirms.find((f) => f.name === 'Hypernova');
+    const vault = firm?.payoutWallets?.find((w) => w.role === 'payout' && !w.outflowKind);
+    const state = payoutsState?.wallets?.[`${vault?.chain}:${vault?.address}`];
+    const items = (state?.recent ?? []).filter((t) => t.kind === 'payout').sort((x, y) => y.ts - x.ts).slice(0, 10);
+    if (!vault || !items.length) return '';
+    const own = firm.payoutWallets.map((w) => w.address.toLowerCase()).join(',');
+    const short = (a) => `${a.slice(0, 6)}…${a.slice(-4)}`;
+    const fmtAmt = (n) => `$${n.toLocaleString('en-US', { minimumFractionDigits: n >= 100 ? 0 : 2, maximumFractionDigits: n >= 100 ? 0 : 2 })}`;
+    const when = (ts) => { const iso = new Date(ts * 1000).toISOString(); return `${fmtDate(iso.slice(0, 10)).replace(/, \d{4}$/, '')}, ${iso.slice(11, 16)} UTC`; };
+    const rows = items.map((t) => {
+        const hash = t.id.split('::')[0];
+        return `        <li><span class="hn-tk-amt">${fmtAmt(t.amount)}</span> <span class="hn-tk-to">to <a href="https://arbiscan.io/address/${t.cp}" target="_blank" rel="noopener noreferrer">${short(t.cp)}</a></span> <a class="hn-tk-time" href="https://arbiscan.io/tx/${hash}" target="_blank" rel="noopener noreferrer"><time datetime="${new Date(t.ts * 1000).toISOString()}">${when(t.ts)}</time></a></li>`;
+    }).join('\n');
+    return `<section class="hn-ticker" aria-label="Latest Hypernova trader payouts" data-live-payouts data-vault="${vault.address}" data-own="${own}" data-usdc="0xaf88d065e77c8cC2239327C5EDb3A432268e5831">
+    <p class="hn-foot"><strong>Latest trader payouts</strong> from the payout vault, each linked to its Arbiscan transaction</p>
+    <ol class="hn-tk-list" aria-live="polite">
+${rows}
+    </ol>
+    <p class="hn-source" data-status>As of the last daily index; live payouts load from Arbitrum when JavaScript is on.</p>
+</section>
+`;
+};
+
 /** Independent onchain check of Hypernova from our Dune queries (dune.json), reserves first. */
 const firmHypernovaDuneBlock = () => {
     const updated = checkFeed(dune, 'Hypernova Dune section', 'dune.json', 'updatedAt', 3, 'dune.js');
-    const reserves = hypernovaReservesBlock();
+    const reserves = hypernovaReservesBlock() + hypernovaPayoutTicker();
     if (!updated) return reserves;
     const n = (v) => Math.round(v).toLocaleString('en-US');
     return `${reserves}<section class="hn-dune" aria-label="Hypernova onchain data from Dune">
