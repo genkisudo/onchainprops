@@ -116,7 +116,7 @@ const setupObservers = () => {
         }
     );
     observeOnce(
-        document.querySelectorAll('#firm-table-body tr, #prediction-markets-table-body tr, #crypto-prop-firms-table-body tr'),
+        document.querySelectorAll('#firm-table-body tr'),
         { threshold: 0.25 },
         (row) => {
             const name = row.dataset.firmName ?? '';
@@ -398,10 +398,13 @@ const setupFirmTables = () => {
         const toolbar = document.querySelector(`.table-toolbar[data-controls-for="${table.id}"]`);
         const headers = [...table.querySelectorAll('thead th[data-sort-key]')];
         const filterBtns = toolbar ? [...toolbar.querySelectorAll('.table-filter')] : [];
+        const tabBtns = [...document.querySelectorAll(`.table-tabs[data-tabs-for="${table.id}"] .table-tab`)];
         const sortSelect = toolbar?.querySelector('.table-sort-select');
         const countEl = toolbar?.querySelector('.table-count');
         const resetBtn = toolbar?.querySelector('.table-reset-btn');
-        const state = { filter: 'all', sortKey: null, sortDir: null };
+        const state = { category: 'all', filter: 'all', sortKey: null, sortDir: null };
+        const inCategory = (row) => state.category === 'all' || row.dataset.category === state.category;
+        const hasFilter = (row, key) => (row.dataset.filters ?? '').split(/\s+/).includes(key);
 
         const sortTypeFor = (key) => headers.find((h) => h.dataset.sortKey === key)?.dataset.sortType ?? 'num';
 
@@ -426,8 +429,7 @@ const setupFirmTables = () => {
             const frag = document.createDocumentFragment();
             let visible = 0;
             for (const row of ordered) {
-                const match = state.filter === 'all'
-                    || (row.dataset.filters ?? '').split(/\s+/).includes(state.filter);
+                const match = inCategory(row) && (state.filter === 'all' || hasFilter(row, state.filter));
                 row.hidden = !match;
                 if (match) visible++;
                 frag.appendChild(row);
@@ -438,8 +440,20 @@ const setupFirmTables = () => {
                 const active = th.dataset.sortKey === state.sortKey;
                 th.setAttribute('aria-sort', active ? (state.sortDir === 'asc' ? 'ascending' : 'descending') : 'none');
             });
+            // Pill counts follow the active tab; a pill no firm in the tab matches is hidden.
+            const tabRows = rows.filter(inCategory);
             filterBtns.forEach((btn) => {
                 const active = btn.dataset.filter === state.filter;
+                btn.classList.toggle('is-active', active);
+                btn.setAttribute('aria-pressed', String(active));
+                if (btn.dataset.filter === 'all') return;
+                const n = tabRows.filter((r) => hasFilter(r, btn.dataset.filter)).length;
+                const countSpan = btn.querySelector('.table-filter-count');
+                if (countSpan) countSpan.textContent = String(n);
+                btn.hidden = n === 0 && !active;
+            });
+            tabBtns.forEach((btn) => {
+                const active = btn.dataset.category === state.category;
                 btn.classList.toggle('is-active', active);
                 btn.setAttribute('aria-pressed', String(active));
             });
@@ -453,11 +467,12 @@ const setupFirmTables = () => {
                 }
             }
             if (countEl) {
+                const total = tabRows.length;
                 countEl.textContent = state.filter === 'all'
-                    ? `${rows.length} ${rows.length === 1 ? 'firm' : 'firms'}`
-                    : `Showing ${visible} of ${rows.length} firms`;
+                    ? `${total} ${total === 1 ? 'firm' : 'firms'}`
+                    : `Showing ${visible} of ${total} firms`;
             }
-            if (resetBtn) resetBtn.hidden = state.filter === 'all' && !state.sortKey;
+            if (resetBtn) resetBtn.hidden = state.category === 'all' && state.filter === 'all' && !state.sortKey;
         };
 
         headers.forEach((th) => {
@@ -503,7 +518,33 @@ const setupFirmTables = () => {
             analytics.track('Table Sorted', { section, column: state.sortKey ?? 'default', direction: state.sortDir ?? 'default' });
         });
 
+        const selectCategory = (category) => {
+            if (!tabBtns.some((b) => b.dataset.category === category)) return false;
+            state.category = category;
+            // Drop a filter the new tab has no firms for, so the table never goes empty silently.
+            if (state.filter !== 'all' && !rows.some((r) => inCategory(r) && hasFilter(r, state.filter))) state.filter = 'all';
+            apply();
+            return true;
+        };
+        tabBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                selectCategory(btn.dataset.category);
+                const visible = rows.filter((r) => !r.hidden).length;
+                analytics.track('Table Category Selected', { section, category: state.category, 'visible count': visible });
+            });
+        });
+
+        // Old links to the separate tables (#crypto-firms, #prediction-firms) open the matching tab.
+        const HASH_TABS = { '#crypto-firms': 'offchain', '#prediction-firms': 'prediction' };
+        const openHashTab = () => {
+            const category = HASH_TABS[location.hash];
+            if (category) selectCategory(category);
+        };
+        window.addEventListener('hashchange', openHashTab);
+        openHashTab();
+
         resetBtn?.addEventListener('click', () => {
+            state.category = 'all';
             state.filter = 'all';
             state.sortKey = null;
             state.sortDir = null;

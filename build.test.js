@@ -479,26 +479,55 @@ test('hidden firms carry no payout fields and no generated rows', () => {
     }
 });
 
-test('main table renders nine columns including payout speed; secondary tables render five', () => {
+test('one firm table lists every visible firm with eight cells, one line per cell and one Best for label', () => {
     const index = readTmp('index.html');
     const main = /<!-- GEN:BEGIN table-firms -->([\s\S]*?)<!-- GEN:END table-firms -->/.exec(index);
     assert.ok(main, 'table-firms markers missing');
-    const rows = [...main[1].matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/g)];
-    const visibleMain = firmsData().propFirms.filter((f) => !f.hidden);
-    assert.equal(rows.length, visibleMain.length);
-    for (let i = 0; i < rows.length; i++) {
-        assert.equal((rows[i][1].match(/<td\b/g) ?? []).length, 9);
-        assert.ok(rows[i][1].includes('data-label="Payout Speed"'), visibleMain[i].name);
-        assert.equal(rows[i][1].includes(">On demand<"), false, visibleMain[i].name);
-        assert.equal(rows[i][1].includes(visibleMain[i].payoutSource), false, `${visibleMain[i].name} leaked payoutSource`);
+    for (const key of ['table-prediction', 'table-crypto', 'table-controls-prediction', 'table-controls-crypto']) {
+        assert.equal(index.includes(`GEN:BEGIN ${key} `), false, `${key} should be merged into the firm table`);
     }
-    for (const key of ['table-prediction', 'table-crypto']) {
-        const other = new RegExp(`<!-- GEN:BEGIN ${key} -->([\\s\\S]*?)<!-- GEN:END ${key} -->`).exec(index);
-        assert.ok(other, key);
-        const subRows = [...other[1].matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/g)];
-        assert.ok(subRows.length > 0, key);
-        for (const r of subRows) assert.equal((r[1].match(/<td\b/g) ?? []).length, 5, key);
-        assert.equal(other[1].includes('Payout Frequency'), false, key);
+    const d = firmsData();
+    const expected = [
+        ...d.propFirms.filter((f) => !f.hidden).map((f) => [f, 'onchain']),
+        ...d.cryptoPropFirms.map((f) => [f, 'offchain']),
+        ...d.predictionMarketFirms.map((f) => [f, 'prediction'])
+    ];
+    const rows = [...main[1].matchAll(/<tr\b([^>]*)>([\s\S]*?)<\/tr>/g)];
+    assert.equal(rows.length, expected.length);
+    for (let i = 0; i < rows.length; i++) {
+        const [f, category] = expected[i];
+        const [, attrs, cells] = rows[i];
+        assert.ok(attrs.includes(`data-firm-name="${f.name}"`), `row ${i + 1} should be ${f.name}`);
+        assert.ok(attrs.includes(`data-category="${category}"`), `${f.name} category`);
+        assert.equal((cells.match(/<td\b/g) ?? []).length, 8, f.name);
+        for (const label of ['Paid (30d)', 'Split', '$100k Price', 'Payout Speed', 'Profit Target', 'Max Drawdown']) {
+            assert.ok(cells.includes(`data-label="${label}"`), `${f.name}: missing ${label}`);
+        }
+        for (const gone of ['Max Account', 'Daily Drawdown', 'Token', 'trust-chip', '<br']) {
+            assert.equal(cells.includes(gone), false, `${f.name}: ${gone} should not be in the table`);
+        }
+        assert.equal((cells.match(/class="best-for"/g) ?? []).length, 1, `${f.name}: exactly one Best for label`);
+        assert.equal((cells.match(/class="discount-pill"/g) ?? []).length, f.discount ? 1 : 0, `${f.name}: discount pill`);
+        assert.equal(cells.includes('>On demand<'), false, f.name);
+        // A payoutSource that is the firm's own homepage legitimately appears as the Visit link.
+        if (f.payoutSource && ![f.website, f.publicUrl].includes(f.payoutSource)) {
+            assert.equal(cells.includes(f.payoutSource), false, `${f.name} leaked payoutSource`);
+        }
+    }
+});
+
+test('firm table has a category tab per list and Paid (30d) only where payouts are onchain', () => {
+    const index = readTmp('index.html');
+    for (const [key, label] of [['all', 'All'], ['onchain', 'Crypto (onchain)'], ['offchain', 'Crypto (offchain)'], ['prediction', 'Prediction markets']]) {
+        assert.ok(index.includes(`class="table-tab${key === 'all' ? ' is-active' : ''}" data-category="${key}"`), `missing ${key} tab`);
+        assert.ok(index.includes(`>${label} <span`), `tab label ${label}`);
+    }
+    const payouts = JSON.parse(readTmp('payouts.json'));
+    for (const f of visibleFirms()) {
+        const row = new RegExp(`<tr[^>]*data-firm-name="${f.name}"[^>]*>`).exec(index)?.[0];
+        assert.ok(row, f.name);
+        const shown = (payouts.firms?.[f.name]?.wallets ?? []).some((w) => w.role === 'payout' && w.show !== false && w.payoutCount?.lifetime > 0 && w.lastSuccessAt);
+        assert.equal(/data-sort-paid="\d+"/.test(row), shown, `${f.name}: Paid (30d) ${shown ? 'missing' : 'should be —'}`);
     }
 });
 
@@ -539,13 +568,12 @@ test('llms.txt has the payout frequency column and one source per visible firm',
     assert.deepEqual(problems, []);
 });
 
-test('all three firm tables have sorting controls, valid sort attributes, and Visit CTAs', () => {
+test('the firm table has sorting controls, valid sort attributes, and Visit CTAs', () => {
     const index = readTmp('index.html');
-    for (const tableId of ['firm-table', 'prediction-markets-table', 'crypto-prop-firms-table']) {
-        assert.ok(index.includes(`id="${tableId}"`), `missing table ${tableId}`);
-        assert.ok(index.includes(`data-controls-for="${tableId}"`), `missing toolbar for ${tableId}`);
-        assert.ok(index.includes(`id="sort-${tableId}"`), `missing mobile sort select for ${tableId}`);
-    }
+    assert.ok(index.includes('id="firm-table"'), 'missing firm-table');
+    assert.ok(index.includes('data-controls-for="firm-table"'), 'missing toolbar');
+    assert.ok(index.includes('data-tabs-for="firm-table"'), 'missing category tabs');
+    assert.ok(index.includes('id="sort-firm-table"'), 'missing mobile sort select');
     // "No $100k" / "Coming soon" must emit empty data-sort-price so they always sort last.
     const o2Row = /<tr[^>]*data-firm-name="o2 Turbo"[^>]*>/.exec(index)?.[0];
     assert.ok(o2Row, 'missing o2 Turbo row');

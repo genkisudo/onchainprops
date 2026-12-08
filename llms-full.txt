@@ -36,7 +36,7 @@ The following table lists all tracked onchain prop firms:
 | Catalyst | TBC | Fixed payout | $50,000 | One-time on pass | Polymarket | https://www.tradecatalyst.com/ | https://onchainprops.xyz/firms/catalyst |
 | Cashed | TBC | Up to 90% | $322,500 | Daily (1 per account per 24h; paid Mon–Fri) | Hyperliquid / Polymarket | https://www.cashed.fun/ | https://onchainprops.xyz/firms/cashed |
 
-### Crypto Prop Firms
+### Crypto (offchain) Prop Firms
 
 | Firm | Country | Profit Split | Max Account | Payout Frequency | Chain(s) | Website | Review |
 |------|---------|--------------|-------------|-------------------|----------|---------|--------|
@@ -407,7 +407,7 @@ Last updated: 2026-12-01
 - Token: No
 - Last verified: 2026-10-29
 
-### Crypto Prop Firms
+### Crypto (offchain) Prop Firms
 
 #### Breakout
 - Summary: Kraken-owned crypto firm with static drawdowns.
@@ -474,7 +474,9 @@ Onchain Props (onchainprops.xyz) is an independent comparison directory for onch
 
 ### What is an onchain prop firm?
 
-An onchain prop trading firm provides capital to traders, typically in cryptocurrency, requiring them to pass an evaluation phase by trading on decentralized exchanges (DEXs) or specific onchain protocols rather than legacy brokers.
+An onchain prop firm funds traders who prove their skill. You pay for an evaluation, trade a simulated account, and if you hit the target within the risk rules, you get a funded account and keep a share of the profits.
+
+What makes it onchain: trading happens on decentralized exchanges like Hyperliquid, or on prediction markets like Polymarket, instead of traditional brokers. Payouts are typically sent in stablecoins, so they can be verified on the blockchain.
 
 ### Are onchain prop firm payouts safe?
 

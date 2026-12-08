@@ -36,7 +36,7 @@ The following table lists all tracked onchain prop firms:
 | Catalyst | TBC | Fixed payout | $50,000 | One-time on pass | Polymarket | https://www.tradecatalyst.com/ | https://onchainprops.xyz/firms/catalyst |
 | Cashed | TBC | Up to 90% | $322,500 | Daily (1 per account per 24h; paid Mon–Fri) | Hyperliquid / Polymarket | https://www.cashed.fun/ | https://onchainprops.xyz/firms/cashed |
 
-### Crypto Prop Firms
+### Crypto (offchain) Prop Firms
 
 | Firm | Country | Profit Split | Max Account | Payout Frequency | Chain(s) | Website | Review |
 |------|---------|--------------|-------------|-------------------|----------|---------|--------|
