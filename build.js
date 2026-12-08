@@ -1454,11 +1454,15 @@ const hypernovaReservesBlock = () => {
     const vault = wallets.find((w) => w.role === 'payout' && w.balances?.USDC != null);
     const reserve = wallets.find((w) => w.role === 'reserve');
     if (!vault || !reserve) return '';
-    const pTime = vault.lastSuccessAt, dTime = dune?.updatedAt;
-    const useDune = dune?.reserves && dTime && (!pTime || dTime > pTime);
+    // A payouts.js snapshot is only as fresh as its older wallet (one can fail and keep a stale balance).
+    const pOk = reserve.balances?.USDC != null && vault.lastSuccessAt && reserve.lastSuccessAt;
+    const pTime = pOk ? [vault.lastSuccessAt, reserve.lastSuccessAt].sort()[0] : null;
+    const dTime = dune?.reserves ? dune.updatedAt : null;
+    if (!pTime && !dTime) return '';
+    const useDune = dTime && (!pTime || dTime > pTime);
     const snap = useDune
         ? { reserve: dune.reserves.treasuryUsd, vault: dune.reserves.vaultUsd, at: dTime }
-        : { reserve: reserve.balances?.USDC ?? 0, vault: vault.balances.USDC, at: pTime };
+        : { reserve: reserve.balances.USDC, vault: vault.balances.USDC, at: pTime };
     const perDay = (firm.totals?.paidOut?.['7d'] ?? 0) / 7;
     const total = snap.reserve + snap.vault;
     const days = perDay > 0 ? total / perDay : null;
@@ -1476,9 +1480,10 @@ const hypernovaReservesBlock = () => {
 /** Independent onchain check of Hypernova from our Dune queries (dune.json), reserves first. */
 const firmHypernovaDuneBlock = () => {
     const updated = checkFeed(dune, 'Hypernova Dune section', 'dune.json', 'updatedAt', 3, 'dune.js');
-    if (!updated) return '';
+    const reserves = hypernovaReservesBlock();
+    if (!updated) return reserves;
     const n = (v) => Math.round(v).toLocaleString('en-US');
-    return `${hypernovaReservesBlock()}<section class="hn-dune" aria-label="Hypernova onchain data from Dune">
+    return `${reserves}<section class="hn-dune" aria-label="Hypernova onchain data from Dune">
     <p class="hn-foot"><strong>Onchain check via Dune:</strong> eval pass rate <strong>${dune.passRatePct}%</strong> (${n(dune.passedEvals)} of ${n(dune.evalAccounts)} evaluations) · ${n(dune.uniqueTraders)} traders · ${fmtUsd(dune.revenueUsd)} lifetime evaluation revenue</p>
     <p class="hn-source">Source: Arbitrum contract events and USDC transfers, our <a href="${escAttr(dune.dashboardUrl)}" target="_blank" rel="noopener noreferrer">Dune dashboard</a> (<a href="https://github.com/genkisudo/onchainprops/tree/main/dune/queries" target="_blank" rel="noopener noreferrer">SQL on GitHub</a>), refreshed daily. Pass rate counts every evaluation opened, including ones still running. Last updated <time datetime="${escAttr(dune.updatedAt)}">${fmtDate(updated)}</time>.</p>
 </section>`;
