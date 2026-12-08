@@ -1,4 +1,4 @@
-# Daily refresh: fetch external stats (balance, buyback, hypernova, payouts, propr, vault),
+# Daily refresh: fetch external stats (balance, buyback, dune, hypernova, payouts, propr, vault),
 # rebuild derived HTML, and commit once if anything changed.
 # Triggers are schedule + manual only (never pull_request) so fork PRs cannot access secrets.
 name: Daily data refresh
@@ -37,6 +37,12 @@ jobs:
             node "$s" || echo "::warning::$s failed; keeping existing snapshot"
           done
 
+      - name: Run Hypernova Dune queries
+        continue-on-error: true
+        env:
+          DUNE_API_KEY: ${{ secrets.DUNE_API_KEY }}
+        run: node dune.js || echo "::warning::dune.js failed; keeping existing snapshot"
+
       # After hypernova.js / propr.js: payouts.js cross-checks against their files.
       - name: Index payout wallets (Etherscan, Base RPC, Helius)
         continue-on-error: true
@@ -49,7 +55,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          FEEDS="balance.json payouts.json payouts-state.json buyback.json hypernova.json propr.json vault.json"
+          FEEDS="balance.json payouts.json payouts-state.json buyback.json dune.json hypernova.json propr.json vault.json"
           CHANGED=$(git diff --name-only -- $FEEDS)
           if [ -z "$CHANGED" ]; then echo "No feeds changed."; exit 0; fi
           for f in $CHANGED; do cp "$f" "$RUNNER_TEMP/$f"; done

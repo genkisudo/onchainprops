@@ -12,6 +12,7 @@ const path = require('path');
 const { isValidBuyback } = require('./buyback');
 const { isValidVault } = require('./vault');
 const { isValidHypernova } = require('./hypernova');
+const { isValidDune } = require('./dune');
 const { isValidPropr } = require('./propr');
 
 const ROOT = __dirname;
@@ -43,6 +44,7 @@ const chains = JSON.parse(read('chains.json'));
 const buyback = loadValidated('buyback.json', isValidBuyback);
 const vault = loadValidated('vault.json', isValidVault);
 const hypernova = loadValidated('hypernova.json', isValidHypernova);
+const dune = loadValidated('dune.json', isValidDune);
 const propr = loadValidated('propr.json', isValidPropr);
 const faqs = JSON.parse(read('faq.json'));
 
@@ -1439,6 +1441,17 @@ ${tiles.replace(/^/gm, '        ')}
 </section>`;
 };
 
+/** Independent onchain check of Hypernova from our Dune queries (dune.json), reserves first. */
+const firmHypernovaDuneBlock = () => {
+    const updated = checkFeed(dune, 'Hypernova Dune section', 'dune.json', 'updatedAt', 3, 'dune.js');
+    if (!updated) return '';
+    const n = (v) => Math.round(v).toLocaleString('en-US'), r = dune.reserves;
+    return `<section class="hn-dune" aria-label="Hypernova onchain data from Dune">
+    <p class="hn-foot"><strong>Onchain check via Dune:</strong> USDC reserves <strong>${fmtUsd(r.treasuryUsd + r.vaultUsd)}</strong> (treasury ${fmtUsd(r.treasuryUsd)}, payout vault ${fmtUsd(r.vaultUsd)}) · eval pass rate <strong>${dune.passRatePct}%</strong> (${n(dune.passedEvals)} of ${n(dune.evalAccounts)} evaluations) · ${n(dune.uniqueTraders)} traders · ${fmtUsd(dune.revenueUsd)} lifetime evaluation revenue</p>
+    <p class="hn-source">Source: Arbitrum contract events and USDC transfers, our <a href="${escAttr(dune.dashboardUrl)}" target="_blank" rel="noopener noreferrer">Dune dashboard</a>, refreshed daily. Pass rate counts every evaluation opened, including ones still running. Last updated <time datetime="${escAttr(dune.updatedAt)}">${fmtDate(updated)}</time>.</p>
+</section>`;
+};
+
 const hypernovaLifetimeUsd = () => (hypernova && !hypernova.invalid ? fmtUsd(hypernova.lifetime.payoutsUsd) : '');
 const firmHypernovaLifetimeBlock = () => {
     if (!hypernova || hypernova.invalid) return '';
@@ -1647,6 +1660,7 @@ const buildFirmPages = () => {
             }
             if (f.name === 'Hypernova') {
                 page = inject(page, 'firm-hypernova-stats', firmHypernovaBlock());
+                page = inject(page, 'firm-hypernova-dune', firmHypernovaDuneBlock());
                 page = inject(page, 'firm-hypernova-lifetime', firmHypernovaLifetimeBlock());
             }
             page = ensureGenMarkerBefore(page, 'firm-footer-extras', '</main>');
