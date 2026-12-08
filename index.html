@@ -56,17 +56,13 @@
     <!-- Content Security Policy
          Breakdown:
            default-src 'none'       — deny everything not explicitly listed
-           script-src 'self' agents.dante-ai.com
-                                    — script.js + Dante AI chat widget; JSON-LD (application/ld+json) blocks are exempt (data, not JS)
-           style-src 'self' 'unsafe-inline' fonts.googleapis.com agents.dante-ai.com
-                                    — style.css + Google Fonts CSS + Shadow DOM <style> in FaqAccordion + Dante widget.css
+           script-src 'self'        — script.js; JSON-LD (application/ld+json) blocks are exempt (data, not JS)
+           style-src 'self' 'unsafe-inline' fonts.googleapis.com
+                                    — style.css + Google Fonts CSS + inline styles
            font-src fonts.gstatic.com — Google Fonts woff2 files
-           img-src 'self' data: agents.dante-ai.com
-                                    — favicons, apple-touch-icon; data: for base64 images; Dante launcher icons
+           img-src 'self' data:     — favicons, apple-touch-icon; data: for base64 images
            manifest-src 'self'      — site.webmanifest
-           connect-src              — Kit newsletter signup + Amplitude API + Dante AI config/API
-           frame-src agents.dante-ai.com
-                                    — Dante AI chat panel iframe
+           connect-src              — Kit newsletter signup + Amplitude API
            object-src 'none'        — no Flash/plugins
            base-uri 'self'          — prevent <base> tag injection hijacking relative URLs
            form-action              — Kit newsletter signup (no-JS fallback POST)
@@ -74,13 +70,12 @@
     -->
     <meta http-equiv="Content-Security-Policy" content="
         default-src 'none';
-        script-src 'self' https://agents.dante-ai.com;
-        style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://agents.dante-ai.com;
+        script-src 'self';
+        style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
         font-src https://fonts.gstatic.com;
-        img-src 'self' data: https://agents.dante-ai.com;
+        img-src 'self' data:;
         manifest-src 'self';
-        connect-src https://api.amplitude.com https://api2.amplitude.com https://analytics.eu.amplitude.com https://agents.dante-ai.com https://app.kit.com;
-        frame-src https://agents.dante-ai.com;
+        connect-src https://api.amplitude.com https://api2.amplitude.com https://analytics.eu.amplitude.com https://app.kit.com;
         object-src 'none';
         base-uri 'self';
         form-action https://app.kit.com;
@@ -433,8 +428,6 @@
                 <div class="update-badge">updated in December 2026</div>
                 <!-- GEN:END update-badge -->
                 <h2>Prop Firm Comparison</h2>
-                <p>Every firm we track in one table. Paid (30d) is what a firm sent to traders onchain in the last
-                    30 days, read from its payout wallets; "—" means its payouts can't be verified onchain yet.</p>
             </div>
 
             <!-- Old links to the separate offchain / prediction tables land here; script.js opens the matching tab -->
@@ -990,19 +983,6 @@
     <!-- Scripts -->
     <script src="script.js"></script>
 
-    <!-- Dante AI Chatbot Widget — floating chat bubble trained on the FAQ.
-         data-widget-key is a public, client-side embed key (it ships to every
-         visitor by design), not a secret. Lock usage to this domain in the
-         Dante dashboard (Allowed Domains → onchainprops.xyz) to prevent the key
-         being reused on other sites against the free-tier message quota.
-         Loads only from https://agents.dante-ai.com (see CSP above). -->
-    <script
-        src="https://agents.dante-ai.com/embed.js"
-        data-agent-id="9faaaeb8-0c93-4420-b124-c3b492f51d07"
-        data-widget-key="wk_GOp-URDnnABK7UgHX5qRMCF-DZjKTnTO"
-        crossorigin="anonymous"
-        async>
-    </script>
 </body>
 
 </html>
