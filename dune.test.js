@@ -35,3 +35,13 @@ test('isValidDune rejects more passes than evaluations', () => {
     const out = select(raw());
     assert.equal(isValidDune({ ...out, passedEvals: out.evalAccounts + 1 }), false);
 });
+
+test('dune-sync maps every query file to an id, and dune.js queries are in the repo', () => {
+    const fs = require('node:fs');
+    const { queryId } = require('./dune-sync');
+    const { QUERIES } = require('./dune');
+    const ids = fs.readdirSync('dune/queries').filter((f) => f.endsWith('.sql')).map(queryId);
+    assert.ok(ids.length && ids.every(Number.isInteger));
+    for (const id of [...Object.values(QUERIES), 9266599]) assert.ok(ids.includes(id), `dune/queries is missing query ${id}`);
+    assert.equal(queryId('notes.sql'), null);
+});

@@ -1,0 +1,26 @@
+# Push Dune query SQL from dune/queries/ to Dune when it changes on main.
+# The repo is the source of truth for these queries (see CLAUDE.md).
+name: Dune query sync
+
+on:
+  push:
+    branches: [main]
+    paths: ['dune/queries/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Push changed SQL to Dune
+        env:
+          DUNE_API_KEY: ${{ secrets.DUNE_API_KEY }}
+        run: node dune-sync.js
