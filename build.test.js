@@ -197,6 +197,8 @@ test('about and disclaimer sitemap dates stay on the page edit, not the data ref
         assert.equal(lastmod.get(`${SITE}/`), '2099-01-01');
         assert.equal(lastmod.get(`${SITE}/about.html`), '2026-12-05');
         assert.equal(lastmod.get(`${SITE}/disclaimer.html`), '2026-12-05');
+        assert.equal(lastmod.get(`${SITE}/compare.html`), '2099-01-01');
+        assert.equal(lastmod.get(`${SITE}/discount-codes`), '2099-01-01');
     } finally {
         fs.rmSync(dir, { recursive: true, force: true });
     }

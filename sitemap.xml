@@ -12,14 +12,14 @@
   <!-- Compare Firms — long-form comparison article -->
   <url>
     <loc>https://onchainprops.xyz/compare.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <!-- Hypernova — firm review & evaluation details -->
   <url>
     <loc>https://onchainprops.xyz/firms/hypernova</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -33,7 +33,7 @@
   <!-- Propr — firm review & evaluation details -->
   <url>
     <loc>https://onchainprops.xyz/firms/propr</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -47,7 +47,7 @@
   <!-- Vest Capital — firm review & evaluation details -->
   <url>
     <loc>https://onchainprops.xyz/firms/vest-capital</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -140,7 +140,7 @@
   <!-- Discount codes — current prop firm discount codes -->
   <url>
     <loc>https://onchainprops.xyz/discount-codes</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>

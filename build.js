@@ -1178,6 +1178,11 @@ const firmSitemapLastmod = (f) => {
 // siteContentDate tracks firm, payout, and post data and must not be used here.
 const ABOUT_LASTMOD = '2026-12-05';
 const DISCLAIMER_LASTMOD = '2026-12-05';
+// Hand-written pages that also carry GEN blocks: last real edit (prose, CTAs or rows),
+// or lastUpdated if that is later. Bump the constant when you edit the page by hand.
+const COMPARE_LASTMOD = '2026-12-08';
+const DISCOUNT_CODES_LASTMOD = '2026-12-08';
+const laterOf = (...d) => d.filter(Boolean).sort().pop();
 
 const sitemapXml = () => {
     const url = (loc, changefreq, priority, comment, lastmod = lastUpdated) => `
@@ -1193,9 +1198,9 @@ const sitemapXml = () => {
     return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${url(`${SITE}/`, 'weekly', '1.0', 'Main page — single-page app, all content lives here', siteContentDate)}
-${url(`${SITE}/compare.html`, 'weekly', '0.8', 'Compare Firms — long-form comparison article')}${firmUrls}
+${url(`${SITE}/compare.html`, 'weekly', '0.8', 'Compare Firms — long-form comparison article', laterOf(lastUpdated, COMPARE_LASTMOD))}${firmUrls}
 ${url(`${SITE}/tools/glitch`, 'monthly', '0.7', 'Glitch — trading tool review')}
-${url(`${SITE}/discount-codes`, 'weekly', '0.7', 'Discount codes — current prop firm discount codes')}
+${url(`${SITE}/discount-codes`, 'weekly', '0.7', 'Discount codes — current prop firm discount codes', laterOf(lastUpdated, DISCOUNT_CODES_LASTMOD))}
 ${url(`${SITE}/blog.html`, 'weekly', '0.7', 'Blog — payout safety and onchain prop trading guides')}${postUrls}
 ${url(`${SITE}/resources`, 'monthly', '0.6', 'Resources — tools & guides for onchain traders')}
 ${url(`${SITE}/about.html`, 'monthly', '0.5', 'About OnchainProps', ABOUT_LASTMOD)}
