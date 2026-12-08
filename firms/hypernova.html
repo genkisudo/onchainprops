@@ -291,9 +291,15 @@
                     </ol>
                     <p class="hn-source" data-status>As of the last daily index; live payouts load from Arbitrum when JavaScript is on.</p>
                 </section>
-                <section class="hn-dune" aria-label="Hypernova onchain data from Dune">
-                    <p class="hn-foot"><strong>Onchain check via Dune:</strong> eval pass rate <strong>20%</strong> (2,963 of 15,074 evaluations) · 2,563 traders · $4.95M lifetime evaluation revenue</p>
-                    <p class="hn-source">Source: Arbitrum contract events and USDC transfers, our <a href="https://dune.com/blockchain_explorators/hypernova-on-chain" target="_blank" rel="noopener noreferrer">Dune dashboard</a> (<a href="https://github.com/genkisudo/onchainprops/tree/main/dune/queries" target="_blank" rel="noopener noreferrer">SQL on GitHub</a>), refreshed daily. Pass rate counts every evaluation opened, including ones still running. Last updated <time datetime="2026-12-08T16:00:27.106Z">Dec 8, 2026</time>.</p>
+                <section class="hn-dune hn-funnel" aria-label="Hypernova evaluation to payout funnel, onchain">
+                    <p class="hn-foot"><strong>From evaluation to payout</strong>, onchain: of 100 evaluations, about <strong>20 pass</strong> and <strong>10 get paid</strong></p>
+                    <ol class="hn-fn">
+                        <li><span class="hn-fn-label">Evaluations</span><span class="hn-fn-bar"><span style="width:100.0%"></span></span><span class="hn-fn-n">15,074</span><span class="hn-fn-rate"></span></li>
+                        <li><span class="hn-fn-label">Passed</span><span class="hn-fn-bar"><span style="width:19.7%"></span></span><span class="hn-fn-n">2,963</span><span class="hn-fn-rate">20%</span></li>
+                        <li><span class="hn-fn-label">Paid out</span><span class="hn-fn-bar"><span style="width:9.7%"></span></span><span class="hn-fn-n">1,464</span><span class="hn-fn-rate">9.7% · 49% of passed</span></li>
+                    </ol>
+                    <p class="hn-fn-wallets">By wallet: <strong>580</strong> of 2,563 ever paid (23%) · <strong>305</strong> (12%) got back more than they paid in fees (255 if free promo accounts count at list price).</p>
+                    <p class="hn-source">Source: Arbitrum contract events and USDC transfers, our <a href="https://dune.com/blockchain_explorators/hypernova-on-chain" target="_blank" rel="noopener noreferrer">Dune dashboard</a> (<a href="https://github.com/genkisudo/onchainprops/tree/main/dune/queries" target="_blank" rel="noopener noreferrer">SQL on GitHub</a>), refreshed daily. Evaluations include free promo accounts and ones still running. Last updated <time datetime="2026-12-08T16:00:27.106Z">Dec 8, 2026</time>.</p>
                 </section>
                 <!-- GEN:END firm-hypernova-dune -->
                 <div class="firm-detail-content">

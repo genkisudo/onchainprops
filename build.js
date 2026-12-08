@@ -1554,9 +1554,33 @@ const firmHypernovaDuneBlock = () => {
     const reserves = hypernovaReservesBlock() + hypernovaPayoutTicker();
     if (!updated) return reserves;
     const n = (v) => Math.round(v).toLocaleString('en-US');
-    return `${reserves}<section class="hn-dune" aria-label="Hypernova onchain data from Dune">
+    const pct = (a, b) => (b ? (a / b) * 100 : 0);
+    const p1 = (v) => (v < 10 ? v.toFixed(1) : Math.round(v)) + '%';
+    const f = dune.funnel;
+    const source = `<p class="hn-source">Source: Arbitrum contract events and USDC transfers, our <a href="${escAttr(dune.dashboardUrl)}" target="_blank" rel="noopener noreferrer">Dune dashboard</a> (<a href="https://github.com/genkisudo/onchainprops/tree/main/dune/queries" target="_blank" rel="noopener noreferrer">SQL on GitHub</a>), refreshed daily. Evaluations include free promo accounts and ones still running. Last updated <time datetime="${escAttr(dune.updatedAt)}">${fmtDate(updated)}</time>.</p>`;
+    if (!f) {
+        return `${reserves}<section class="hn-dune" aria-label="Hypernova onchain data from Dune">
     <p class="hn-foot"><strong>Onchain check via Dune:</strong> eval pass rate <strong>${dune.passRatePct}%</strong> (${n(dune.passedEvals)} of ${n(dune.evalAccounts)} evaluations) · ${n(dune.uniqueTraders)} traders · ${fmtUsd(dune.revenueUsd)} lifetime evaluation revenue</p>
-    <p class="hn-source">Source: Arbitrum contract events and USDC transfers, our <a href="${escAttr(dune.dashboardUrl)}" target="_blank" rel="noopener noreferrer">Dune dashboard</a> (<a href="https://github.com/genkisudo/onchainprops/tree/main/dune/queries" target="_blank" rel="noopener noreferrer">SQL on GitHub</a>), refreshed daily. Pass rate counts every evaluation opened, including ones still running. Last updated <time datetime="${escAttr(dune.updatedAt)}">${fmtDate(updated)}</time>.</p>
+    ${source}
+</section>`;
+    }
+    const steps = [
+        ['Evaluations', dune.evalAccounts, ''],
+        ['Passed', f.fundedAccounts, `${p1(pct(f.fundedAccounts, dune.evalAccounts))}`],
+        ['Paid out', f.paidFundedAccounts, `${p1(pct(f.paidFundedAccounts, dune.evalAccounts))} · ${p1(pct(f.paidFundedAccounts, f.fundedAccounts))} of passed`]
+    ];
+    const rows = steps.map(([label, v, rate]) => {
+        const w = Math.max(1.5, pct(v, dune.evalAccounts)).toFixed(1);
+        return `<li><span class="hn-fn-label">${label}</span><span class="hn-fn-bar"><span style="width:${w}%"></span></span><span class="hn-fn-n">${n(v)}</span><span class="hn-fn-rate">${rate}</span></li>`;
+    }).join('\n        ');
+    const per100 = (v) => Math.round(pct(v, dune.evalAccounts));
+    return `${reserves}<section class="hn-dune hn-funnel" aria-label="Hypernova evaluation to payout funnel, onchain">
+    <p class="hn-foot"><strong>From evaluation to payout</strong>, onchain: of 100 evaluations, about <strong>${per100(f.fundedAccounts)} pass</strong> and <strong>${per100(f.paidFundedAccounts)} get paid</strong></p>
+    <ol class="hn-fn">
+        ${rows}
+    </ol>
+    <p class="hn-fn-wallets">By wallet: <strong>${n(f.paidWallets)}</strong> of ${n(f.wallets)} ever paid (${p1(pct(f.paidWallets, f.wallets))}) · <strong>${n(f.upAfterFees)}</strong> (${p1(pct(f.upAfterFees, f.wallets))}) got back more than they paid in fees (${n(f.upAfterListFees)} if free promo accounts count at list price).</p>
+    ${source}
 </section>`;
 };
 
