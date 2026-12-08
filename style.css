@@ -1045,6 +1045,16 @@ h1, h2, h3, h4 {
     gap: 0.7rem;
 }
 
+.hn-tile-wide { grid-column: 1 / -1; }
+
+.hn-ref {
+    stroke: var(--text-secondary);
+    stroke-width: 1;
+    stroke-dasharray: 3 3;
+    opacity: 0.6;
+    vector-effect: non-scaling-stroke;
+}
+
 .hn-tile {
     min-width: 0;
     display: flex;
