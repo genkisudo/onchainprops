@@ -1,13 +1,24 @@
 {
-  "updatedAt": "2026-12-08T11:16:53.806Z",
+  "updatedAt": "2026-12-08T16:00:27.106Z",
   "dashboardUrl": "https://dune.com/blockchain_explorators/hypernova-on-chain",
   "reserves": {
     "treasuryUsd": 160180,
-    "vaultUsd": 22199
+    "vaultUsd": 13326
   },
-  "evalAccounts": 15011,
-  "passedEvals": 2955,
+  "evalAccounts": 15074,
+  "passedEvals": 2963,
   "passRatePct": 20,
-  "uniqueTraders": 2558,
-  "revenueUsd": 4927356
+  "uniqueTraders": 2563,
+  "revenueUsd": 4949712,
+  "funnel": {
+    "fundedAccounts": 2963,
+    "paidFundedAccounts": 1464,
+    "wallets": 2563,
+    "paidWallets": 580,
+    "upAfterFees": 305,
+    "upAfterListFees": 255,
+    "feesUsd": 4949712,
+    "listFeesUsd": 5316427,
+    "walletPaidUsd": 4796108
+  }
 }
