@@ -581,15 +581,16 @@ const loadLivePayouts = async () => {
         if (!Array.isArray(logs.result)) throw new Error(logs.error?.message ?? 'bad getLogs');
         const live = logs.result
             .filter((l) => !l.removed && BigInt(l.data) > 0n)
-            .map((l) => ({ to: '0x' + l.topics[2].slice(26), amount: Number(BigInt(l.data)) / 1e6, hash: l.transactionHash, block: parseInt(l.blockNumber, 16), idx: parseInt(l.logIndex, 16) }))
-            .filter((t) => !own.has(t.to))
+            .map((l) => ({ to: ('0x' + String(l.topics?.[2]).slice(26)).toLowerCase(), amount: Number(BigInt(l.data)) / 1e6, hash: String(l.transactionHash).toLowerCase(), block: parseInt(l.blockNumber, 16), idx: parseInt(l.logIndex, 16) }))
+            // Only well-formed hex reaches innerHTML below, whatever the node returns.
+            .filter((t) => /^0x[0-9a-f]{40}$/.test(t.to) && /^0x[0-9a-f]{64}$/.test(t.hash) && Number.isFinite(t.amount) && !own.has(t.to))
             .sort((a, b) => b.block - a.block || b.idx - a.idx)
             .slice(0, 10);
         const blocks = [...new Set(live.map((t) => t.block))];
         if (blocks.length) {
             const res = await rpc(blocks.map((b, i) => ({ jsonrpc: '2.0', id: i, method: 'eth_getBlockByNumber', params: ['0x' + b.toString(16), false] })));
-            const ts = new Map(res.map((r) => [blocks[r.id], parseInt(r.result.timestamp, 16)]));
-            live.forEach((t) => { t.ts = ts.get(t.block); });
+            const ts = new Map((Array.isArray(res) ? res : []).map((r) => [blocks[r.id], parseInt(r?.result?.timestamp, 16)]));
+            live.forEach((t) => { const v = ts.get(t.block); t.ts = v > 0 ? v : null; });
         }
         const seen = new Set(live.map((t) => t.hash));
         const rows = live.filter((t) => t.ts).map((t) => ({ ...t, html: null }));
@@ -601,6 +602,7 @@ const loadLivePayouts = async () => {
             const t = Date.parse(li.querySelector('time')?.dateTime) / 1000;
             if (hash && !seen.has(hash) && t < oldest) rows.push({ ts: t, html: li.outerHTML });
         }
+        if (!rows.length) throw new Error('no payouts to show');
         const fmtAmt = (n) => `$${n.toLocaleString('en-US', { minimumFractionDigits: n >= 100 ? 0 : 2, maximumFractionDigits: n >= 100 ? 0 : 2 })}`;
         const ago = (t) => {
             const m = Math.max(0, Math.round((Date.now() / 1000 - t) / 60));
@@ -608,6 +610,8 @@ const loadLivePayouts = async () => {
         };
         const short = (a) => `${a.slice(0, 6)}…${a.slice(-4)}`;
         list.innerHTML = rows.map((r) => r.html ?? `<li><span class="hn-tk-amt">${fmtAmt(r.amount)}</span> <span class="hn-tk-to">to <a href="https://arbiscan.io/address/${r.to}" target="_blank" rel="noopener noreferrer">${short(r.to)}</a></span> <a class="hn-tk-time" href="https://arbiscan.io/tx/${r.hash}" target="_blank" rel="noopener noreferrer"><time datetime="${new Date(r.ts * 1000).toISOString()}">${ago(r.ts)}</time></a></li>`).join('');
+        // Build-time rows kept for a quiet window switch to the same relative time as the live ones.
+        list.querySelectorAll('time').forEach((el) => { el.textContent = ago(Date.parse(el.dateTime) / 1000); });
         const time = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC' });
         box.querySelector('[data-status]').textContent = `Live from Arbitrum, read at ${time} UTC.`;
     } catch (e) {
