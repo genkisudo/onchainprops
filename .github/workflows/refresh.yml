@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: daily-refresh
@@ -50,6 +51,25 @@ jobs:
           ETHERSCAN_API_KEY: ${{ secrets.ETHERSCAN_API_KEY }}
           HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
         run: node payouts.js
+
+      # Internal only: report to the job summary and keep one open issue
+      # labelled payout-watch up to date (closed when all clear).
+      - name: Payout Watch
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node watch.js > "$RUNNER_TEMP/watch.md"
+          cat "$RUNNER_TEMP/watch.md" >> "$GITHUB_STEP_SUMMARY"
+          COUNT=$(node watch.js --json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).length))')
+          ISSUE=$(gh issue list --label payout-watch --state open --json number --jq '.[0].number // empty')
+          if [ "$COUNT" -gt 0 ]; then
+            gh label create payout-watch --color B60205 --description "Payout Watch alerts (internal)" --force >/dev/null
+            if [ -n "$ISSUE" ]; then gh issue edit "$ISSUE" --body-file "$RUNNER_TEMP/watch.md"
+            else gh issue create --title "Payout Watch: anomalies detected" --label payout-watch --body-file "$RUNNER_TEMP/watch.md"; fi
+          elif [ -n "$ISSUE" ]; then
+            gh issue close "$ISSUE" --comment "All clear as of $(date -u +%FT%TZ)."
+          fi
 
       - name: Rebuild and commit if changed
         run: |
