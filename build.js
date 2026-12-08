@@ -1441,13 +1441,50 @@ ${tiles.replace(/^/gm, '        ')}
 </section>`;
 };
 
+/**
+ * Hypernova USDC reserves. Balances move many times an hour, so script.js reads them live from
+ * Arbitrum on page load (loadLiveReserves); the figures rendered here are the fallback: the newer
+ * of the Dune snapshot and the payouts.js snapshot, with its time. Coverage = reserves / average
+ * daily trader payouts over the last 7 days (payouts.json); the 30-day flow is the reserve wallet's.
+ * @returns {string}
+ */
+const hypernovaReservesBlock = () => {
+    const firm = payouts?.firms?.Hypernova;
+    const wallets = firm?.wallets ?? [];
+    const vault = wallets.find((w) => w.role === 'payout' && w.balances?.USDC != null);
+    const reserve = wallets.find((w) => w.role === 'reserve');
+    if (!vault || !reserve) return '';
+    // A payouts.js snapshot is only as fresh as its older wallet (one can fail and keep a stale balance).
+    const pOk = reserve.balances?.USDC != null && vault.lastSuccessAt && reserve.lastSuccessAt;
+    const pTime = pOk ? [vault.lastSuccessAt, reserve.lastSuccessAt].sort()[0] : null;
+    const dTime = dune?.reserves ? dune.updatedAt : null;
+    if (!pTime && !dTime) return '';
+    const useDune = dTime && (!pTime || dTime > pTime);
+    const snap = useDune
+        ? { reserve: dune.reserves.treasuryUsd, vault: dune.reserves.vaultUsd, at: dTime }
+        : { reserve: reserve.balances.USDC, vault: vault.balances.USDC, at: pTime };
+    const perDay = (firm.totals?.paidOut?.['7d'] ?? 0) / 7;
+    const total = snap.reserve + snap.vault;
+    const days = perDay > 0 ? total / perDay : null;
+    const net = (reserve.in30d ?? 0) - (reserve.out30d ?? 0);
+    const link = (a) => `https://arbiscan.io/address/${a}`;
+    const short = (a) => `${a.slice(0, 6)}…${a.slice(-4)}`;
+    const atText = `${fmtDate(snap.at.slice(0, 10))}, ${snap.at.slice(11, 16)} UTC`;
+    return `<section class="hn-reserves" aria-label="Hypernova USDC reserves" data-live-reserves data-usdc="0xaf88d065e77c8cC2239327C5EDb3A432268e5831" data-per-day="${Math.round(perDay)}">
+    <p class="hn-foot"><strong>USDC reserves</strong> <strong data-total>${fmtUsd(total)}</strong> (payout reserve <a href="${link(reserve.address)}" target="_blank" rel="noopener noreferrer" data-wallet="${reserve.address}">${short(reserve.address)}</a> <span data-amount="${reserve.address}">${fmtUsd(snap.reserve)}</span>, payout vault <a href="${link(vault.address)}" target="_blank" rel="noopener noreferrer" data-wallet="${vault.address}">${short(vault.address)}</a> <span data-amount="${vault.address}">${fmtUsd(snap.vault)}</span>)${days != null ? ` · covers <strong data-days>${days.toFixed(1)} days</strong> of payouts at the 7-day average (${fmtUsd(perDay)}/day)` : ''}</p>
+    <p class="hn-source"><span data-status>Snapshot as of <time datetime="${escAttr(snap.at)}">${atText}</time>; balances change many times an hour.</span> Reserve wallet, last 30 days: ${fmtUsd(reserve.in30d ?? 0)} in, ${fmtUsd(reserve.out30d ?? 0)} out (net ${net < 0 ? '−' : '+'}${fmtUsd(Math.abs(net))}). Hypernova tops the vault up from the reserve, so a low vault balance alone does not mean payouts stop.</p>
+</section>
+`;
+};
+
 /** Independent onchain check of Hypernova from our Dune queries (dune.json), reserves first. */
 const firmHypernovaDuneBlock = () => {
     const updated = checkFeed(dune, 'Hypernova Dune section', 'dune.json', 'updatedAt', 3, 'dune.js');
-    if (!updated) return '';
-    const n = (v) => Math.round(v).toLocaleString('en-US'), r = dune.reserves;
-    return `<section class="hn-dune" aria-label="Hypernova onchain data from Dune">
-    <p class="hn-foot"><strong>Onchain check via Dune:</strong> USDC reserves <strong>${fmtUsd(r.treasuryUsd + r.vaultUsd)}</strong> (treasury ${fmtUsd(r.treasuryUsd)}, payout vault ${fmtUsd(r.vaultUsd)}) · eval pass rate <strong>${dune.passRatePct}%</strong> (${n(dune.passedEvals)} of ${n(dune.evalAccounts)} evaluations) · ${n(dune.uniqueTraders)} traders · ${fmtUsd(dune.revenueUsd)} lifetime evaluation revenue</p>
+    const reserves = hypernovaReservesBlock();
+    if (!updated) return reserves;
+    const n = (v) => Math.round(v).toLocaleString('en-US');
+    return `${reserves}<section class="hn-dune" aria-label="Hypernova onchain data from Dune">
+    <p class="hn-foot"><strong>Onchain check via Dune:</strong> eval pass rate <strong>${dune.passRatePct}%</strong> (${n(dune.passedEvals)} of ${n(dune.evalAccounts)} evaluations) · ${n(dune.uniqueTraders)} traders · ${fmtUsd(dune.revenueUsd)} lifetime evaluation revenue</p>
     <p class="hn-source">Source: Arbitrum contract events and USDC transfers, our <a href="${escAttr(dune.dashboardUrl)}" target="_blank" rel="noopener noreferrer">Dune dashboard</a> (<a href="https://github.com/genkisudo/onchainprops/tree/main/dune/queries" target="_blank" rel="noopener noreferrer">SQL on GitHub</a>), refreshed daily. Pass rate counts every evaluation opened, including ones still running. Last updated <time datetime="${escAttr(dune.updatedAt)}">${fmtDate(updated)}</time>.</p>
 </section>`;
 };
