@@ -1,0 +1,13 @@
+{
+  "updatedAt": "2026-12-08T11:16:53.806Z",
+  "dashboardUrl": "https://dune.com/blockchain_explorators/hypernova-on-chain",
+  "reserves": {
+    "treasuryUsd": 160180,
+    "vaultUsd": 22199
+  },
+  "evalAccounts": 15011,
+  "passedEvals": 2955,
+  "passRatePct": 19.7,
+  "uniqueTraders": 2558,
+  "revenueUsd": 4927356
+}
