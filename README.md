@@ -4,7 +4,7 @@
 
 The live site is **[https://onchainprops.xyz/](https://onchainprops.xyz/)**. This repository is the source for that site, which is a static vanilla HTML/JS project hosted on GitHub Pages.
 
-Use the site to compare evaluations, profit splits, account sizes, chains, drawdown rules, and payout verification across the firms listed below. Listings are not endorsements, and this is not financial advice. Some outbound links on the site are affiliate links; the site states that this does not affect its rankings.
+Use the site to compare onchain payouts, profit splits, $100k prices, payout speed, profit targets, drawdown rules and payout verification across the firms listed below. Listings are not endorsements, and this is not financial advice. Some outbound links on the site are affiliate links; the site states that this does not affect its rankings.
 
 ## What is an onchain prop firm?
 
@@ -24,58 +24,66 @@ An onchain prop trading firm provides capital to traders, typically in cryptocur
 - **Machine-readable firm data:** [https://onchainprops.xyz/firms.json](https://onchainprops.xyz/firms.json)
 - **AI-oriented summary:** [https://onchainprops.xyz/llms.txt](https://onchainprops.xyz/llms.txt)
 
-Individual firm reviews are linked in the tables below.
+Individual firm reviews are linked from the firm names in the tables below.
 
 ## Firms covered
 
-The directory currently reviews **18 firms**, grouped the way the site groups them. Figures below are from [`firms.json`](https://onchainprops.xyz/firms.json), last updated **30 November 2026**. Terms change often — check the live review page and the `lastVerified` date before relying on a number. Quote splits exactly as written; do not round a conditional split to its maximum. “TBC”, “soon”, and blank fields mean the value is unknown.
+The directory currently lists **16 firms** in one comparison table on [the homepage](https://onchainprops.xyz/#firms), with tabs for **All**, **Crypto (onchain)**, **Crypto (offchain)** and **Prediction markets**. The snapshot below mirrors that table, grouped by tab. Firm data comes from [`firms.json`](https://onchainprops.xyz/firms.json) (last updated **1 December 2026**); the Paid (30d) figures are as of **8 December 2026** and refresh daily on the site. Terms change often, so check the live table and the firm’s review page before relying on a number.
 
-### Onchain prop firms
+How to read the columns (the same rules the site uses):
 
-These are the core onchain funding firms in the directory. Most that are live today run on Hyperliquid; others use or plan to use Hyperliquid, or run on venues such as Arbitrum, Base, or gTrade.
+- **Paid (30d):** trader payouts sent from the firm’s known payout wallets over the last 30 days, read from the chain. `—` means no onchain payout data yet, not that the firm doesn’t pay.
+- **Split:** the maximum profit split. “Up to” means the top split depends on plan, add-ons or history.
+- **$100k price:** the cheapest $100k plan at list price, without promos. `—` means no $100k plan, or not launched yet.
+- **Payout speed:** *Instant* (automatic, under a minute), *Within 24h*, or *Scheduled* (slower than a day).
+- **Profit target:** the lowest target across plans. *None* means instant funding with no evaluation.
+- **Max drawdown:** the maximum drawdown range across plans.
+- `—` anywhere means the data is missing.
 
-| Firm | Review | Chain | Profit split | Max account | Payouts verified | Rules onchain | Last verified |
+### Crypto (onchain)
+
+Firms whose trading runs on a blockchain venue, mostly Hyperliquid, with some on Arbitrum, Base or Fuel.
+
+| Firm | Best for | Chain | Paid (30d) | Split | $100k price | Payout speed | Profit target | Max drawdown |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [Hypernova](https://onchainprops.xyz/firms/hypernova) | Instant payouts | Hyperliquid / Arbitrum | $2.17M | Up to 90% | $400 | Instant | 9% | 3-8% |
+| [Vanta Trading](https://onchainprops.xyz/firms/vanta-trading) | Large accounts | Bittensor / Hyperliquid | — | Up to 100% | $549 | Scheduled | 10% | 5% |
+| [Propr](https://onchainprops.xyz/firms/propr) | API trading | Hyperliquid | $1.11M | 80% | $450 | Within 24h | 9% | 3-8% |
+| [Bungee Funded Perps](https://onchainprops.xyz/firms/bungee-funded-perps) | Base traders | Base / Hyperliquid | — | 80% | $360 | Within 24h | 9% | 3-6% |
+| [Vest Capital](https://onchainprops.xyz/firms/vest-capital) | Multi-asset trading | Arbitrum / Base | — | Up to 95% | — | Within 24h | None | 2-8% |
+| [Carrot Funding](https://onchainprops.xyz/firms/carrot-funding) | Best price for $100k account | Hyperliquid | — | Up to 90% | $309 | Within 24h | 5% | 3-8% |
+| [Iceberg](https://onchainprops.xyz/firms/iceberg) | Instant funding | Hyperliquid | $78K | 80% | — | Scheduled | None | 6% |
+| [Northbook](https://onchainprops.xyz/firms/northbook) | Early access | Hyperliquid (prices only) | — | Up to 90% | $425 | Instant | 9% | 3-8% |
+| [o2 Turbo](https://onchainprops.xyz/firms/o2-turbo) | Keeping 100% | Fuel | — | 100% | — | Instant | 9% | 4-6% |
+| [FUNDED by FOXIFY](https://onchainprops.xyz/firms/funded-by-foxify) | Flash funding | Hyperliquid (soon) | — | Up to 90% | — | Instant | 15% | 10-20% |
+
+### Crypto (offchain)
+
+Crypto-focused funded trading firms whose trading and payouts are not onchain. Kept apart from the onchain firms above.
+
+| Firm | Best for | Paid (30d) | Split | $100k price | Payout speed | Profit target | Max drawdown |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Hypernova | [Review](https://onchainprops.xyz/firms/hypernova) | Hyperliquid | 80% (90% add-on) | $300,000 | Yes | Yes | 2026-11-17 |
-| Propr | [Review](https://onchainprops.xyz/firms/propr) | Hyperliquid | 80% | $300,000 | Yes | No | 2026-11-17 |
-| Bungee Funded Perps | [Review](https://onchainprops.xyz/firms/bungee-funded-perps) | Base / Hyperliquid | 80% | $100,000 | No | No | 2026-11-27 |
-| Vanta Trading | [Review](https://onchainprops.xyz/firms/vanta-trading) | Bittensor / Hyperliquid | Up to 100% | $1,000,000 | Work in progress | No | 2026-11-21 |
-| Iceberg | [Review](https://onchainprops.xyz/firms/iceberg) | Hyperliquid | 80% | $100,000 | No | No | 2026-10-16 |
-| Cashed | [Review](https://onchainprops.xyz/firms/cashed) | Hyperliquid / Polymarket | Up to 90% | $322,500 | No | No | 2026-10-29 |
-| Carrot Funding | [Review](https://onchainprops.xyz/firms/carrot-funding) | Hyperliquid | Up to 90% | $100,000 | No | No | 2026-12-05 |
-| DojiFunded | [Review](https://onchainprops.xyz/firms/dojifunded) | Arbitrum | Up to 90% | $100,000 | Yes | No | 2026-08-27 |
-| FUNDED by FOXIFY | [Review](https://onchainprops.xyz/firms/funded-by-foxify) | Hyperliquid (soon) | Up to 90% | $10,000 | No | No | 2026-06-26 |
-| Northbook | [Review](https://onchainprops.xyz/firms/northbook) | Hyperliquid (prices only) | 80% (90% add-on) | $100,000 | No | No | 2026-11-27 |
-| o2 Turbo | [Review](https://onchainprops.xyz/firms/o2-turbo) | Fuel | 100% | $20,000 | No | Yes | 2026-11-28 |
+| [Breakout](https://onchainprops.xyz/firms/breakout) | Static drawdowns | — | Up to 90% | — | Within 24h | 9% | 3-6% |
+| [SizeProp](https://onchainprops.xyz/firms/sizeprop) | High splits | — | Up to 95% | — | Within 24h | — | — |
+| [HyroTrader](https://onchainprops.xyz/firms/hyrotrader) | Flexible plan types | $313K | Up to 90% | — | Within 24h | 10% | 5-10% |
 
-As of December 2026, the directory’s own FAQ states that Vanta Trading offers the highest listed profit split (up to 100%) and the largest listed max account ($1,000,000, reached through automatic promotion to Pro). Those are snapshot figures from the comparison table, not a recommendation.
+### Prediction markets
 
-### Prediction market prop firms
+Funded firms that trade prediction markets (Polymarket), alone or alongside perps. A longer comparison is in [Polymarket Prop Firms](https://onchainprops.xyz/blog/polymarket-prop-firms).
 
-Funded firms focused on prediction markets (Polymarket).
+| Firm | Best for | Chain | Paid (30d) | Split | $100k price | Payout speed | Profit target | Max drawdown |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [Funding Predicts](https://onchainprops.xyz/firms/funding-predicts) | Polymarket traders | Polymarket | — | Up to 90% | — | Scheduled | — | — |
+| [Catalyst](https://onchainprops.xyz/firms/catalyst) | Low-cost entry | Polymarket | — | Fixed payout | — | — | 12% | 4-5% trailing |
+| [Cashed](https://onchainprops.xyz/firms/cashed) | Perps + prediction markets | Hyperliquid / Polymarket | — | Up to 90% | $466 | Within 24h | None | 3-8% |
 
-| Firm | Review | Chain | Profit split | Max account | Payouts verified | Rules onchain | Last verified |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Funding Predicts | [Review](https://onchainprops.xyz/firms/funding-predicts) | Polymarket | Up to 90% | $150,000 | — | TBC | 2026-08-27 |
-| Catalyst | [Review](https://onchainprops.xyz/firms/catalyst) | Polymarket | Fixed payout | $50,000 | No | No | 2026-11-03 |
-
-A longer comparison of Polymarket prop firms is in [Polymarket Prop Firms](https://onchainprops.xyz/blog/polymarket-prop-firms).
-
-### Crypto prop firms
-
-Funded trading firms focused on crypto, not limited to onchain execution. These are kept in a separate category from the onchain firms above.
-
-| Firm | Review | Profit split | Max account | Payouts verified | Rules onchain | Last verified |
-| --- | --- | --- | --- | --- | --- | --- |
-| Breakout | [Review](https://onchainprops.xyz/firms/breakout) | 80% (90% add-on) | $200,000 | No | No | 2026-11-17 |
-| SizeProp | [Review](https://onchainprops.xyz/firms/sizeprop) | Up to 95% | $100,000 | No | No | 2026-08-21 |
-| HyroTrader | [Review](https://onchainprops.xyz/firms/hyrotrader) | Up to 90% | $200,000 | No | No | 2026-11-04 |
+On the site, filter pills narrow the table to firms with **verified payouts** (currently Hypernova, Propr, Iceberg and HyroTrader), instant payouts, payouts within 24h, rules onchain, Hyperliquid, a $100k plan, or a discount. Current discount codes are on [the discount codes page](https://onchainprops.xyz/discount-codes.html). “Best for” labels are editorial picks, not rankings.
 
 ## How reviews and payout verification work
 
 Profit split and account size are easy to compare. Whether a firm actually pays is the part that costs traders money, and on a public chain it is something you can check. Onchain Props records, for each firm it can, whether **payouts have been verified** and whether **rules are enforced onchain**.
 
-A **Yes** for payouts verified means payouts were found that could be checked (for example, with public transaction hashes). It is not a safety guarantee. A **No** does not mean a firm is a scam; it means payouts have not been verified yet, so you would be relying on trust. **Work in progress** means verification is incomplete. Statuses change — use the live table and the firm’s review page.
+A **Yes** for payouts verified means payouts were found that could be checked (for example, with public transaction hashes). It is not a safety guarantee. A **No** does not mean a firm is a scam; it means payouts have not been verified yet, so you would be relying on trust. **Work in progress** means verification is incomplete. Statuses change. Use the live table’s Verified payouts filter and the firm’s review page.
 
 ### Checklist before paying for a challenge
 
