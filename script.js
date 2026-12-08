@@ -512,6 +512,48 @@ const setupFirmTables = () => {
     });
 };
 
+/**
+ * Live USDC balances for a [data-live-reserves] block (Hypernova page). Reads balanceOf for each
+ * [data-wallet] straight from a public Arbitrum node; the build-time snapshot stays if it fails.
+ */
+const loadLiveReserves = async () => {
+    const box = document.querySelector('[data-live-reserves]');
+    if (!box) return;
+    const token = box.dataset.usdc;
+    const addrs = [...new Set([...box.querySelectorAll('[data-wallet]')].map((a) => a.dataset.wallet))];
+    const rpcs = ['https://arb1.arbitrum.io/rpc', 'https://arbitrum-one-rpc.publicnode.com'];
+    const balanceOf = async (addr) => {
+        const body = JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'eth_call',
+            params: [{ to: token, data: '0x70a08231' + addr.slice(2).toLowerCase().padStart(64, '0') }, 'latest'] });
+        for (const url of rpcs) {
+            try {
+                const res = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body });
+                const j = await res.json();
+                if (typeof j?.result === 'string' && j.result.startsWith('0x')) return Number(BigInt(j.result)) / 1e6;
+            } catch { /* try the next node */ }
+        }
+        throw new Error(`no balance for ${addr}`);
+    };
+    const fmt = (n) => n >= 1e6 ? `$${(n / 1e6).toFixed(2)}M` : n >= 1e4 ? `$${Math.round(n / 1e3)}K` : `$${Math.round(n).toLocaleString('en-US')}`;
+    try {
+        const values = await Promise.all(addrs.map(balanceOf));
+        let total = 0;
+        addrs.forEach((a, i) => {
+            total += values[i];
+            const el = box.querySelector(`[data-amount="${a}"]`);
+            if (el) el.textContent = fmt(values[i]);
+        });
+        box.querySelector('[data-total]').textContent = fmt(total);
+        const perDay = Number(box.dataset.perDay);
+        const daysEl = box.querySelector('[data-days]');
+        if (daysEl && perDay > 0) daysEl.textContent = `${(total / perDay).toFixed(1)} days`;
+        const time = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC' });
+        box.querySelector('[data-status]').textContent = `Live from Arbitrum, read at ${time} UTC.`;
+    } catch (e) {
+        console.error('Live reserves fetch failed:', e);
+    }
+};
+
 document.addEventListener('DOMContentLoaded', () => {
     try {
         setupObservers();
@@ -521,6 +563,7 @@ document.addEventListener('DOMContentLoaded', () => {
         setupFirmTables();
         setupCompareExtras();
         loadVantaReserve();
+        loadLiveReserves();
         setupBlogFilters();
     } catch (e) {
         console.error('App initialization failure:', e);
