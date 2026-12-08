@@ -26,7 +26,7 @@
       "payoutSource": "https://hypernova.xyz/docs/payouts",
       "payoutsVerified": "Yes",
       "lastVerified": "2026-11-17",
-      "updated": "2026-12-01",
+      "updated": "2026-12-08",
       "pageHook": "Rules and payouts in smart contracts on Arbitrum.",
       "payoutWallets": [
         {
@@ -164,7 +164,7 @@
       "aiAgents": "Yes",
       "payoutsVerified": "Yes",
       "lastVerified": "2026-12-01",
-      "updated": "2026-12-01",
+      "updated": "2026-12-08",
       "pageHook": "Hyperliquid perps firm that publishes payouts and reserve wallets.",
       "payoutWallets": [
         {
@@ -274,7 +274,7 @@
       "maxLeverage": "100x",
       "payoutsVerified": "No",
       "lastVerified": "2026-12-01",
-      "updated": "2026-12-01",
+      "updated": "2026-12-08",
       "pageHook": "funded accounts on the Vest Markets perp exchange across crypto, stocks, indices, FX and commodities, with 1-Step evaluations, instant funding and a static drawdown.",
       "price100k": "No $100k",
       "priceCheckedAt": "2026-12-01",
