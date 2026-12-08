@@ -1223,8 +1223,55 @@ h1, h2, h3, h4 {
     color: var(--text-secondary);
 }
 
+.hn-funnel { margin-bottom: 1.75rem; }
+.hn-fn {
+    list-style: none;
+    margin: 0.6rem 0 0.7rem;
+    padding: 0;
+    display: grid;
+    gap: 0.45rem;
+}
+.hn-fn li {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr 4.2rem 9.5rem;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.84rem;
+}
+.hn-fn-label { color: var(--text-secondary); }
+.hn-fn-bar {
+    height: 0.55rem;
+    border-radius: 999px;
+    background: var(--border-color);
+    overflow: hidden;
+}
+.hn-fn-bar span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--accent);
+}
+.hn-fn li:nth-child(1) .hn-fn-bar span { opacity: 0.45; }
+.hn-fn li:nth-child(2) .hn-fn-bar span { opacity: 0.7; }
+.hn-fn-n {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+.hn-fn-rate { color: var(--text-faint); font-size: 0.76rem; }
+.firm-detail .hn-fn-wallets {
+    margin: 0 0 0.35rem;
+    font-size: 0.8rem;
+    line-height: 1.55;
+    color: var(--text-secondary);
+}
+.hn-fn-wallets strong { color: var(--text-primary); font-weight: 600; }
+
 @media (max-width: 480px) {
     .hn-grid { grid-template-columns: 1fr; }
+    .hn-fn li { grid-template-columns: 5rem 1fr 3.6rem; }
+    .hn-fn-rate { grid-column: 2 / -1; margin-top: -0.3rem; }
     .hn-range { display: none; }
 }
 
