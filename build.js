@@ -1448,7 +1448,7 @@ const firmHypernovaDuneBlock = () => {
     const n = (v) => Math.round(v).toLocaleString('en-US'), r = dune.reserves;
     return `<section class="hn-dune" aria-label="Hypernova onchain data from Dune">
     <p class="hn-foot"><strong>Onchain check via Dune:</strong> USDC reserves <strong>${fmtUsd(r.treasuryUsd + r.vaultUsd)}</strong> (treasury ${fmtUsd(r.treasuryUsd)}, payout vault ${fmtUsd(r.vaultUsd)}) · eval pass rate <strong>${dune.passRatePct}%</strong> (${n(dune.passedEvals)} of ${n(dune.evalAccounts)} evaluations) · ${n(dune.uniqueTraders)} traders · ${fmtUsd(dune.revenueUsd)} lifetime evaluation revenue</p>
-    <p class="hn-source">Source: Arbitrum contract events and USDC transfers, our <a href="${escAttr(dune.dashboardUrl)}" target="_blank" rel="noopener noreferrer">Dune dashboard</a>, refreshed daily. Pass rate counts every evaluation opened, including ones still running. Last updated <time datetime="${escAttr(dune.updatedAt)}">${fmtDate(updated)}</time>.</p>
+    <p class="hn-source">Source: Arbitrum contract events and USDC transfers, our <a href="${escAttr(dune.dashboardUrl)}" target="_blank" rel="noopener noreferrer">Dune dashboard</a> (<a href="https://github.com/genkisudo/onchainprops/tree/main/dune/queries" target="_blank" rel="noopener noreferrer">SQL on GitHub</a>), refreshed daily. Pass rate counts every evaluation opened, including ones still running. Last updated <time datetime="${escAttr(dune.updatedAt)}">${fmtDate(updated)}</time>.</p>
 </section>`;
 };
 
