@@ -1400,6 +1400,38 @@ const statsKit = (days) => {
     return { short, int, sum, bars, line, svg, tile, chip, first, last };
 };
 
+/**
+ * Full-width tile: trader payouts as a share of fee revenue (both from hypernova.json, same days).
+ * The chart is the trailing 7-day ratio, on a fixed scale that always includes the 100% line,
+ * so "paid out more than it took in" reads at a glance. Neutral wording: over 100% is good for
+ * traders today and a sustainability question, not a verdict either way.
+ * @returns {string}
+ */
+const hypernovaPayoutRatioTile = (days, { short, svg, tile }) => {
+    const paid = days.reduce((t, d) => t + d.payoutUsd, 0), fees = days.reduce((t, d) => t + (d.revenueUsd ?? 0), 0);
+    if (!(fees > 0) || days.some((d) => d.revenueUsd == null)) return '';
+    const pct = (paid / fees) * 100;
+    const W = 200, H = 52, step = W / days.length;
+    const ratios = days.map((d, i) => {
+        const win = days.slice(Math.max(0, i - 6), i + 1);
+        const f = win.reduce((t, x) => t + x.revenueUsd, 0);
+        return f > 0 ? (win.reduce((t, x) => t + x.payoutUsd, 0) / f) * 100 : null;
+    });
+    const valid = ratios.filter((r) => r != null);
+    const hi = Math.max(...valid, 100) * 1.08, lo = Math.min(...valid, 100) * 0.92, span = hi - lo || 1;
+    const y = (v) => 4 + (1 - (v - lo) / span) * (H - 10);
+    const pts = ratios.map((r, i) => (r == null ? null : [(i + 0.5) * step, y(r)])).filter(Boolean);
+    const path = pts.map(([px, py], i) => `${i ? 'L' : 'M'}${px.toFixed(2)} ${py.toFixed(2)}`).join('');
+    const hit = days.map((d, i) => ratios[i] == null ? '' : `<rect x="${(i * step).toFixed(2)}" y="0" width="${step.toFixed(2)}" height="${H}" fill="transparent"><title>7 days to ${short(d.date)}: ${Math.round(ratios[i])}% of fees paid out</title></rect>`).join('');
+    const ref = `<line class="hn-ref" x1="0" x2="${W}" y1="${y(100).toFixed(2)}" y2="${y(100).toFixed(2)}"/>`;
+    const lt = hypernova?.lifetime;
+    const lifetime = lt?.revenueUsd > 0 ? ` (lifetime: ${Math.round((lt.payoutsUsd / lt.revenueUsd) * 100)}%)` : '';
+    const range = `${short(days[0].date)} to ${short(days[days.length - 1].date)}`;
+    const chart = svg(`Trader payouts as a share of fee revenue, trailing 7 days, ${range}; dashed line is 100%`, `${ref}<path class="hn-line" pathLength="1" d="${path}"/>${hit}`);
+    const sub = `${fmtUsd(paid)} paid to traders vs ${fmtUsd(fees)} in evaluation fees${lifetime}. Over 100%: payouts exceeded fees. Chart: trailing 7 days, dashed line 100%`;
+    return tile('Payouts vs. fees', `${Math.round(pct)}%`, sub, chart).replace('<div class="hn-tile">', '<div class="hn-tile hn-tile-wide">');
+};
+
 const firmHypernovaBlock = () => {
     const updated = checkFeed(hypernova, 'Hypernova stats section', 'hypernova.json', 'updatedAt', 3, 'hypernova.js');
     if (!updated) return '';
@@ -1411,8 +1443,9 @@ const firmHypernovaBlock = () => {
         tile('Paid to traders', fmtUsd(payoutSum), `${int(payoutN)} payouts · avg ${fmtUsd(payoutSum / payoutN)}`, svg(`Daily payouts, ${range}`, bars('payoutUsd', fmtUsd))),
         tile('Funded AUM', fmtUsd(last.fundedAumUsd), `${int(last.fundedTraders)} funded traders`, svg(`Funded trader AUM, ${range}`, line('fundedAumUsd', fmtUsd, 'hn-g-aum')), chip(`${aumPct >= 0 ? '▲' : '▼'} ${Math.abs(aumPct).toFixed(0)}%`, aumPct < 0)),
         tile('New signups', `+${int(last.signups - first.signups)}`, `${int(last.signups)} total · +${int(last.paidUsers - first.paidUsers)} paid`, svg(`Cumulative signups, ${range}`, line('signups', int, 'hn-g-sign'))),
-        tile('Accounts funded', `+${int(last.fundedUsers - first.fundedUsers)}`, `${int(last.fundedUsers)} all time`, svg(`Cumulative funded accounts, ${range}`, line('fundedUsers', int, 'hn-g-fund')))
-    ].join('\n');
+        tile('Accounts funded', `+${int(last.fundedUsers - first.fundedUsers)}`, `${int(last.fundedUsers)} all time`, svg(`Cumulative funded accounts, ${range}`, line('fundedUsers', int, 'hn-g-fund'))),
+        hypernovaPayoutRatioTile(hypernova.days, { short, svg, tile })
+    ].filter(Boolean).join('\n');
     const markets = hypernova.topMarkets.slice(0, 3).map((m) => `${escHtml(m.symbol)} ${Math.round(m.sharePct)}%`).join(', ');
     return `<section class="hn-stats" aria-label="Hypernova stats, last 30 days">
     <header class="hn-head"><h3><span class="hn-pulse" aria-hidden="true"></span>Hypernova, as reported by Hypernova</h3><span class="hn-range">${short(first.date)} – ${short(last.date)}</span></header>
