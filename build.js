@@ -705,7 +705,7 @@ const offerHtml = (f, placement = 'firm_offer') => f.discountCode
     ? `${escHtml(f.discount)} with code ${copyCodeBtn(f, placement, { inline: true })}`
     : `${escHtml(f.discount)} through our link`;
 const offerText = (f) => (f.discountCode ? `${f.discount} with code ${f.discountCode}` : `${f.discount} through our link`);
-const ctaLink = (f, placement, cls = 'btn btn-primary', label = `Visit ${f.name} ↗`) => {
+const ctaLink = (f, placement, cls = 'btn btn-primary', label = f.ctaLabel ?? `Visit ${f.name} ↗`) => {
     const copyAttr = f.discountCode ? ` data-copy-code="${escAttr(f.discountCode)}"` : '';
     const aria = label === 'Visit ↗' ? ` aria-label="Visit ${escAttr(f.name)}"` : '';
     return `<a href="${escAttr(f.website)}" class="${cls}" target="_blank" rel="${relFor(f, f.website)}" data-firm="${escAttr(f.name)}" data-placement="${placement}"${copyAttr}${aria}>${escHtml(label)}</a>`;
@@ -1263,16 +1263,19 @@ const firmPayoutsBlock = (f) => {
     if (!wallets.length) return '';
     const updated = payouts.generatedAt.slice(0, 10);
     if (Date.now() - Date.parse(payouts.generatedAt) > 3 * 86400e3) firmPageWarnings.push(`${f.name}: payouts.json is older than 3 days (${updated}) — run payouts.js`);
+    const end = payouts.generatedAt.slice(0, 10);
+    const start = new Date(Date.parse(payouts.generatedAt) - 30 * 86400e3).toISOString().slice(0, 10);
+    const range = `${fmtDate(start).replace(/, \d{4}$/, '')} – ${fmtDate(end)}`;
     const lines = wallets.map((w) => {
         const largest = w.largestPayout30d
             ? `, largest <a href="${chainUrl(w.chain, 'txUrl', w.largestPayout30d.hash)}" target="_blank" rel="noopener noreferrer">${fmtUsd(w.largestPayout30d.amount)}</a>`
             : '';
         const tokens = (w.tokensPaid30d?.length ? w.tokensPaid30d : w.tokens).join('/');
         const inferred = w.source === 'inferred' ? ' (sender inferred from payout transactions; the firm does not publish this address)' : '';
-        return `<p class="firm-payouts">Paid to traders onchain, last 30 days: <strong>${fmtUsd(w.paidOut['30d'])} ${escHtml(tokens)}</strong> to <strong>${w.uniqueRecipients['30d'].toLocaleString('en-US')} wallets</strong> in ${w.payoutCount['30d'].toLocaleString('en-US')} payouts (median ${fmtUsd(w.medianPayout30d)}${largest}) from <a href="${chainUrl(w.chain, 'addressUrl', w.address)}" target="_blank" rel="noopener noreferrer">${shortAddr(w.address)}</a> on ${escHtml(chains[w.chain]?.name ?? w.chain)}${inferred}. Updated <time datetime="${updated}">${fmtDate(updated)}</time>.</p>`;
+        return `<p class="firm-payouts">Paid to traders onchain, ${range} (rolling 30 days): <strong>${fmtUsd(w.paidOut['30d'])} ${escHtml(tokens)}</strong> to <strong>${w.uniqueRecipients['30d'].toLocaleString('en-US')} wallets</strong> in ${w.payoutCount['30d'].toLocaleString('en-US')} payouts (median ${fmtUsd(w.medianPayout30d)}${largest}) from <a href="${chainUrl(w.chain, 'addressUrl', w.address)}" target="_blank" rel="noopener noreferrer">${shortAddr(w.address)}</a> on ${escHtml(chains[w.chain]?.name ?? w.chain)}${inferred}. Updated <time datetime="${updated}">${fmtDate(updated)}</time>.</p>`;
     });
     const aff = payouts.firms[f.name].totals?.affiliatePaid?.['30d'] ?? 0;
-    if (aff > 0) lines.push(`<p class="firm-payouts">Referral and affiliate commissions, last 30 days: <strong>${fmtUsd(aff)}</strong> (not counted as trader payouts).</p>`);
+    if (aff > 0) lines.push(`<p class="firm-payouts">Referral and affiliate commissions, ${range}: <strong>${fmtUsd(aff)}</strong> (not counted as trader payouts).</p>`);
     lines.push(firmChecksLine(f));
     return '\n' + lines.join('\n');
 };
@@ -1316,7 +1319,7 @@ const discountCodesBlock = () => {
         const review = detailPath(f);
         const name = review ? `<a href="${review}">${escHtml(f.name)}</a>` : escHtml(f.name);
         const code = f.discountCode ? copyCodeBtn(f, 'discount_page') : 'Applied through our link';
-        const visitLabel = f.discountCode ? 'Copy & Visit ↗' : `Visit ${f.name} ↗`;
+        const visitLabel = f.discountCode ? 'Copy & Visit ↗' : (f.ctaLabel ?? `Visit ${f.name} ↗`);
         return `        <tr>
             <td class="firm-name">${name}</td>
             <td class="val-highlight" data-label="Discount">${escHtml(f.discount)}</td>
@@ -1403,7 +1406,7 @@ const firmHypernovaBlock = () => {
     ].join('\n');
     const markets = hypernova.topMarkets.slice(0, 3).map((m) => `${escHtml(m.symbol)} ${Math.round(m.sharePct)}%`).join(', ');
     return `<section class="hn-stats" aria-label="Hypernova stats, last 30 days">
-    <header class="hn-head"><h3><span class="hn-pulse" aria-hidden="true"></span>Hypernova, last 30 days</h3><span class="hn-range">${short(first.date)} – ${short(last.date)}</span></header>
+    <header class="hn-head"><h3><span class="hn-pulse" aria-hidden="true"></span>Hypernova, as reported by Hypernova</h3><span class="hn-range">${short(first.date)} – ${short(last.date)}</span></header>
     <div class="hn-grid">
 ${tiles.replace(/^/gm, '        ')}
     </div>

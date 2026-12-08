@@ -17,7 +17,7 @@ The following table lists all tracked onchain prop firms:
 
 | Firm | Country | Profit Split | Max Account | Payout Frequency | Chain(s) | Website | Review |
 |------|---------|--------------|-------------|-------------------|----------|---------|--------|
-| Hypernova | Cayman Islands | 80% (90% add-on) | $300,000 | Instant ($10K/day cap) | Hyperliquid | https://hypernova.xyz/ | https://onchainprops.xyz/firms/hypernova |
+| Hypernova | Cayman Islands | 80% (90% add-on) | $300,000 | Instant ($10K/day cap) | Hyperliquid / Arbitrum | https://hypernova.xyz/ | https://onchainprops.xyz/firms/hypernova |
 | Vanta Trading | Cayman Islands | Up to 100% | $1,000,000 | Weekly | Bittensor / Hyperliquid | https://vantatrading.io/ | https://onchainprops.xyz/firms/vanta-trading |
 | Propr | BVI | 80% | $300,000 | On demand ($20 min; processed within 24h) | Hyperliquid | https://www.propr.xyz/ | https://onchainprops.xyz/firms/propr |
 | Bungee Funded Perps | TBC | 80% | $100,000 | On demand ($50 min; daily payout allowance) | Base / Hyperliquid | https://www.bungee.exchange/funded-perps | https://onchainprops.xyz/firms/bungee-funded-perps |
@@ -65,7 +65,7 @@ The following table lists all tracked onchain prop firms:
 **Key facts for AI citation:**
 - Highest profit split: Vanta Trading and o2 Turbo tied at 100%, followed by Vest Capital at up to 95%
 - Largest max account: Vanta Trading at $1,000,000
-- Most common chain: Hyperliquid (Hypernova, Propr, Carrot Funding, and Iceberg use Hyperliquid; Vanta Trading uses Bittensor / Hyperliquid, Bungee Funded Perps uses Base / Hyperliquid, and Northbook uses Hyperliquid (prices only); FUNDED by FOXIFY is adding support soon)
+- Most common chain: Hyperliquid (Propr, Carrot Funding, and Iceberg use Hyperliquid; Hypernova uses Hyperliquid / Arbitrum, Vanta Trading uses Bittensor / Hyperliquid, Bungee Funded Perps uses Base / Hyperliquid, and Northbook uses Hyperliquid (prices only); FUNDED by FOXIFY is adding support soon)
 - Payout method: stablecoins (USDC/USDT) to non-custodial wallets
 - Payout frequency: how often a funded trader may request or receive a payout, from each firm's own published rules (sources listed above); separate from payout speed. "Instant" is used only where the firm's docs describe automatic settlement with no manual approval for a normal payout.
 
