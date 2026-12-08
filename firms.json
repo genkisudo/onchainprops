@@ -130,10 +130,7 @@
       "payoutSource": "https://www.vantatrading.io/rules",
       "payoutsVerified": "Work in progress",
       "scaledCapitalLabel": "Scaled capital up to $1M",
-      "bestFor": [
-        { "label": "Best for keeping 100%", "check": "split" },
-        { "label": "Best for large accounts", "check": "account" }
-      ],
+      "bestFor": { "label": "Best for large accounts", "check": "account" },
       "lastVerified": "2026-12-01",
       "updated": "2026-12-02",
       "pageHook": "prop firm from Taoshi, the team behind Bittensor Subnet 8, with a trader-selectable reward split and automatic promotion to larger Pro accounts."
@@ -215,6 +212,7 @@
     },
     {
       "name": "Bungee Funded Perps",
+      "bestFor": { "label": "Best for Base traders" },
       "country": "TBC",
       "split": "80%",
       "maxAccount": "$100,000",
@@ -256,6 +254,7 @@
     },
     {
       "name": "Vest Capital",
+      "bestFor": { "label": "Best for multi-asset trading" },
       "country": "TBC",
       "split": "Up to 95%",
       "maxAccount": "$50,000",
@@ -331,6 +330,7 @@
     },
     {
       "name": "Iceberg",
+      "bestFor": { "label": "Best for instant funding" },
       "country": "TBC",
       "split": "80%",
       "maxAccount": "$100,000",
@@ -424,6 +424,7 @@
     },
     {
       "name": "Northbook",
+      "bestFor": { "label": "Best for early access" },
       "country": "TBC",
       "split": "80% (90% add-on)",
       "maxAccount": "$100,000",
@@ -479,6 +480,7 @@
     },
     {
       "name": "FUNDED by FOXIFY",
+      "bestFor": { "label": "Best for flash funding" },
       "country": "BVI",
       "split": "Up to 90%",
       "maxAccount": "$10,000",
@@ -506,6 +508,7 @@
   "predictionMarketFirms": [
     {
       "name": "Funding Predicts",
+      "bestFor": { "label": "Best for Polymarket traders" },
       "country": "USA",
       "split": "Up to 90%",
       "maxAccount": "$150,000",
@@ -529,6 +532,7 @@
     },
     {
       "name": "Catalyst",
+      "bestFor": { "label": "Best for low-cost entry" },
       "country": "TBC",
       "split": "Fixed payout",
       "maxAccount": "$50,000",
@@ -551,7 +555,7 @@
     },
     {
       "name": "Cashed",
-      "bestFor": { "label": "Best for prediction markets" },
+      "bestFor": { "label": "Best for perps + prediction markets" },
       "country": "TBC",
       "split": "Up to 90%",
       "maxAccount": "$322,500",
@@ -582,6 +586,7 @@
   "cryptoPropFirms": [
     {
       "name": "Breakout",
+      "bestFor": { "label": "Best for static drawdowns" },
       "country": "TBC",
       "split": "80% (90% add-on)",
       "maxAccount": "$200,000",
@@ -606,6 +611,7 @@
     },
     {
       "name": "SizeProp",
+      "bestFor": { "label": "Best for high splits" },
       "country": "TBC",
       "split": "Up to 95%",
       "maxAccount": "$100,000",
@@ -629,6 +635,7 @@
     },
     {
       "name": "HyroTrader",
+      "bestFor": { "label": "Best for flexible plan types" },
       "country": "UAE / BVI",
       "split": "Up to 90%",
       "maxAccount": "$200,000",

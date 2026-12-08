@@ -102,7 +102,7 @@ const payoutTier = (f) => {
 };
 const payoutSpeedCell = (f) => {
     const key = payoutTier(f);
-    if (!key) return `<span class="payout-tier payout-tier--tbc">TBC</span>`;
+    if (!key) return '<span class="cell-empty" title="Payout speed not published">—</span>';
     const t = PAYOUT_TIERS[key];
     const bars = [1, 2, 3].map((n) => `<i${n <= t.bars ? ' class="on"' : ''}></i>`).join('');
     return `<span class="payout-tier payout-tier--${key}"><span class="payout-meter" aria-hidden="true">${bars}</span>${t.label}</span>`;
@@ -479,40 +479,44 @@ const siteContentDate = [
 ].map(isoDay).filter(Boolean).sort().pop();
 
 // Homepage tables, FAQs, schemas, script.js host map
-const firmChips = (f) => {
-    const chips = [];
-    if (f.rulesOnchain === 'Yes' && f.name !== 'o2 Turbo') chips.push(['', 'Rules onchain', 'Evaluation rules are enforced by smart contracts — verifiable on the blockchain']);
-    if (f.scaledCapitalLabel) chips.push(['', f.scaledCapitalLabel, 'Account size scales up as you hit profit targets']);
-    if (f.aiAgents === 'Yes') chips.push(['🤖', 'AI agents trading', 'Supports automated trading by AI agents']);
-    if (f.scaledCapital === 'Yes') chips.push(['💰', 'Scaled capital', 'Account size scales up as you hit profit targets']);
-    if (f.bestSplit === 'Yes') chips.push(['🏆', f.split?.includes('100%') ? '100% reward split' : 'Best profit split', 'Highest profit split among onchain prop firms in this directory']);
-    if (f.bestLeverage === 'Yes') chips.push(['⚡', 'Max leverage', `Highest max leverage among onchain prop firms in this directory (${f.maxLeverage})`]);
-    if (f.discount) chips.push(['🎟', f.discount, f.discountCode ? `${f.discount} with code ${f.discountCode}` : `${f.discount} through our link`]);
-    return chips.map(([icon, text, title]) =>
-        `<span class="trust-chip"${icon ? ` data-icon="${icon}"` : ''} title="${escAttr(title)}">${escHtml(text)}</span>`
-    ).join('');
-};
+// One discount pill per firm, always right after the firm name. Feature badges are gone;
+// features like "Rules onchain" live in the filter pills instead.
+const discountPill = (f) => (f.discount
+    ? `<span class="discount-pill" title="${escAttr(offerText(f))}">${escHtml(f.discount)}</span>`
+    : '');
 
-// "Best for" labels: hand-set `bestFor: { label, check }` in firms.json. `check` names a
-// data claim the build verifies, warning (never changing the label) when another firm now beats it.
+// "Best for" labels: exactly one hand-set `bestFor: { label, check }` per visible firm in firms.json.
+// `check` names a data claim the build verifies, warning (never changing the label) when another
+// firm now beats it.
 const BEST_FOR_CHECKS = {
     fastest: { value: (f) => (payoutTier(f) === 'instant' ? payoutSpeedInfo(f).secs : null), lower: true },
     cheapest: { value: (f) => parsePrice100k(f.price100k), lower: true },
     split: { value: (f) => parseSplit(f.split ?? '')?.max ?? null, lower: false },
     account: { value: (f) => parseMoney(f.maxAccount), lower: false }
 };
-// bestFor is one { label, check } or an array of them (a firm can hold several labels).
-const bestForList = (f) => [f.bestFor ?? []].flat();
-for (const f of propFirms) for (const bf of bestForList(f)) {
-    const key = bf.check;
+for (const f of visibleFirms) {
+    if (!f.bestFor?.label || Array.isArray(f.bestFor)) {
+        throw new Error(`${f.name}: every firm needs exactly one bestFor { label } in firms.json`);
+    }
+}
+for (const f of propFirms) {
+    const { label, check: key } = f.bestFor;
     if (!key) continue;
     const c = BEST_FOR_CHECKS[key];
     if (!c) { console.warn(`⚠ ${f.name}: unknown bestFor.check "${key}"`); continue; }
     const own = c.value(f);
     const beaten = propFirms.find((o) => o !== f && c.value(o) !== null && (own === null || (c.lower ? c.value(o) < own : c.value(o) > own)));
-    if (beaten) console.warn(`⚠ ${f.name}: "${bf.label}" is out of date, ${beaten.name} now beats it on ${key}`);
+    if (beaten) console.warn(`⚠ ${f.name}: "${label}" is out of date, ${beaten.name} now beats it on ${key}`);
 }
-const bestForLine = (f) => bestForList(f).map((bf) => `<div class="best-for">${escHtml(bf.label)}</div>`).join('');
+const bestForLine = (f) => `<div class="best-for">${escHtml(f.bestFor.label)}</div>`;
+
+// The homepage firm table: every visible firm in one table, with a category tab per firms.json list.
+const TABLE_CATEGORIES = [
+    { key: 'onchain', label: 'Crypto (onchain)', firms: propFirms },
+    { key: 'offchain', label: 'Crypto (offchain)', firms: cryptoPropFirms },
+    { key: 'prediction', label: 'Prediction markets', firms: predictionMarketFirms }
+];
+const tableFirms = TABLE_CATEGORIES.flatMap((c) => c.firms.map((f) => ({ f, category: c.key })));
 
 const TABLE_FILTERS = [
     { key: 'verified', label: 'Verified payouts', match: (f) => f.payoutsVerified === 'Yes' },
@@ -524,70 +528,92 @@ const TABLE_FILTERS = [
     { key: 'discount', label: 'Discounts', match: (f) => Boolean(f.discount) }
 ];
 
-const firmSortDataAttrs = (f, { showProfitTarget = false } = {}) => {
-    const split = parseSplit(f.split);
-    const maxAcc = parseMoney(f.maxAccount);
+/** Trader payouts over the rolling 30 days from the firm's shown payout wallets, or null without onchain data. */
+const paid30d = (f) => {
+    const wallets = firmPayoutWallets(f);
+    return wallets.length ? wallets.reduce((sum, w) => sum + (w.paidOut['30d'] ?? 0), 0) : null;
+};
+
+// One line, one format per column. Cells that shorten the firms.json text keep it in a tooltip.
+const NO_DATA = '<span class="cell-empty" aria-label="No data">—</span>';
+const cellWithTitle = (text, full) => (full && full !== text
+    ? `<span title="${escAttr(full)}">${escHtml(text)}</span>`
+    : escHtml(text));
+const paidCell = (f) => {
+    const n = paid30d(f);
+    return n === null
+        ? '<span class="cell-empty" title="No onchain payout data for this firm yet">—</span>'
+        : `<span title="Paid to traders onchain over the last 30 days, from the firm's payout wallets">${fmtUsd(n)}</span>`;
+};
+const splitCell = (f) => {
+    const sp = parseSplit(f.split ?? '');
+    if (!sp) return f.split ? escHtml(f.split) : NO_DATA;
+    return cellWithTitle(sp.upTo ? `Up to ${sp.max}%` : `${sp.max}%`, f.split);
+};
+const priceCell = (f) => {
+    const n = parsePrice100k(f.price100k);
+    if (n === null) return f.price100k ? `<span class="cell-empty" title="${escAttr(f.price100k)}">—</span>` : NO_DATA;
+    return cellWithTitle(fmtMoney(n), f.price100k);
+};
+const targetCell = (f) => {
+    const n = parseProfitTargetSort(f.profitTarget);
+    if (n === null) return NO_DATA;
+    return cellWithTitle(n === 0 ? 'None' : `${n}%`, f.profitTarget);
+};
+const textCell = (s) => (s ? escHtml(s) : NO_DATA);
+
+const firmSortDataAttrs = (f, category) => {
+    const split = parseSplit(f.split ?? '');
+    const price = parsePrice100k(f.price100k);
+    const tier = payoutTier(f), speed = tier ? PAYOUT_TIERS[tier].rank * 1e7 + payoutSpeedInfo(f).secs : null;
+    const target = parseProfitTargetSort(f.profitTarget);
+    const maxDd = parseDrawdownSort(f.maxDrawdown);
+    const paid = paid30d(f);
+    const num = (n) => (n !== null && n !== undefined ? String(n) : '');
     const attrs = [
+        ['data-category', category],
         ['data-sort-name', f.name.toLowerCase()],
-        ['data-sort-split', split ? String(split.max) : ''],
-        ['data-sort-account', maxAcc !== null ? String(maxAcc) : '']
+        ['data-sort-paid', num(paid === null ? null : Math.round(paid))],
+        ['data-sort-split', num(split?.max)],
+        ['data-sort-price', num(price)],
+        ['data-sort-speed', num(speed)],
+        ['data-sort-target', num(target)],
+        ['data-sort-max-dd', num(maxDd)]
     ];
-    if (showProfitTarget) {
-        const price = parsePrice100k(f.price100k);
-        const tier = payoutTier(f), speed = tier ? PAYOUT_TIERS[tier].rank * 1e7 + payoutSpeedInfo(f).secs : null;
-        const target = parseProfitTargetSort(f.profitTarget);
-        const dailyDd = parseDrawdownSort(f.dailyDrawdown);
-        const maxDd = parseDrawdownSort(f.maxDrawdown);
-        attrs.push(
-            ['data-sort-price', price !== null ? String(price) : ''],
-            ['data-sort-speed', speed !== null ? String(speed) : ''],
-            ['data-sort-target', target !== null ? String(target) : ''],
-            ['data-sort-daily-dd', dailyDd !== null ? String(dailyDd) : ''],
-            ['data-sort-max-dd', maxDd !== null ? String(maxDd) : '']
-        );
-    } else {
-        const token = parseTokenSort(f.token);
-        attrs.push(['data-sort-token', token !== null ? String(token) : '']);
-    }
     const filters = TABLE_FILTERS.filter((flt) => flt.match(f)).map((flt) => flt.key);
     if (filters.length) attrs.push(['data-filters', filters.join(' ')]);
     return attrs.map(([k, v]) => `${k}="${escAttr(v)}"`).join(' ');
 };
 
-const tableControls = (tableId, firms, { showProfitTarget = false } = {}) => {
-    const allowed = showProfitTarget
-        ? TABLE_FILTERS
-        : TABLE_FILTERS.filter((flt) => flt.key === 'discount' || flt.key === 'verified');
-    const pills = allowed
+const tableControls = (tableId) => {
+    const firms = tableFirms.map((r) => r.f);
+    const tabs = [{ key: 'all', label: 'All', count: firms.length }, ...TABLE_CATEGORIES.map((c) => ({ key: c.key, label: c.label, count: c.firms.length }))]
+        .filter((t) => t.count > 0);
+    const tabsHtml = `<div class="table-tabs" role="group" aria-label="Firm category" data-tabs-for="${tableId}">\n`
+        + tabs.map((t, i) => `    <button type="button" class="table-tab${i === 0 ? ' is-active' : ''}" data-category="${t.key}" aria-pressed="${i === 0}">${escHtml(t.label)} <span class="table-filter-count">${t.count}</span></button>`).join('\n')
+        + `\n</div>`;
+    // Pill counts are for the All tab; script.js recounts them (and hides empty ones) per tab.
+    const pills = TABLE_FILTERS
         .map((flt) => ({ ...flt, count: firms.filter(flt.match).length }))
         .filter((flt) => flt.count > 0 && flt.count < firms.length);
     const filterHtml = pills.length
         ? `<div class="table-filters" role="group" aria-label="Filter firms">\n`
-            + `    <button type="button" class="table-filter is-active" data-filter="all" aria-pressed="true">All <span class="table-filter-count">${firms.length}</span></button>\n`
             + pills.map((p) => `    <button type="button" class="table-filter" data-filter="${p.key}" aria-pressed="false">${escHtml(p.label)} <span class="table-filter-count">${p.count}</span></button>`).join('\n')
             + `\n</div>`
         : '';
-    const sortOptions = showProfitTarget
-        ? [
-            ['default', 'Default order'],
-            ['price:asc', '$100k Price: Low to high'],
-            ['split:desc', 'Profit Split: High to low'],
-            ['account:desc', 'Max Account: High to low'],
-            ['speed:asc', 'Payout Speed: Fastest'],
-            ['target:asc', 'Profit Target: Lowest'],
-            ['daily-dd:desc', 'Daily Drawdown: Widest'],
-            ['max-dd:desc', 'Max Drawdown: Widest'],
-            ['name:asc', 'Firm Name: A to Z']
-        ]
-        : [
-            ['default', 'Default order'],
-            ['split:desc', 'Profit Split: High to low'],
-            ['account:desc', 'Max Account: High to low'],
-            ['token:asc', 'Token: Yes first'],
-            ['name:asc', 'Firm Name: A to Z']
-        ];
+    const sortOptions = [
+        ['default', 'Default order'],
+        ['paid:desc', 'Paid (30d): Highest'],
+        ['split:desc', 'Split: High to low'],
+        ['price:asc', '$100k Price: Low to high'],
+        ['speed:asc', 'Payout Speed: Fastest'],
+        ['target:asc', 'Profit Target: Lowest'],
+        ['max-dd:desc', 'Max Drawdown: Widest'],
+        ['name:asc', 'Firm Name: A to Z']
+    ];
     const selectId = `sort-${tableId}`;
-    return `<div class="table-toolbar" data-controls-for="${tableId}">
+    return `${tabsHtml}
+<div class="table-toolbar" data-controls-for="${tableId}">
 ${filterHtml ? filterHtml.replace(/^/gm, '    ') + '\n' : ''}    <div class="table-toolbar-meta">
         <span class="table-count" aria-live="polite">${firms.length} ${firms.length === 1 ? 'firm' : 'firms'}</span>
         <button type="button" class="table-reset-btn" hidden>Reset</button>
@@ -601,21 +627,17 @@ ${sortOptions.map(([val, label]) => `                <option value="${val}">${es
 </div>`;
 };
 
-const firmTableRows = (firms, { showProfitTarget = false } = {}) => firms.map((f, i) => {
+const firmTableRows = () => tableFirms.map(({ f, category }, i) => {
     const url = `firms/${firmSlug(f)}`;
-    const middle = showProfitTarget
-        ? `    <td data-label="$100k Price">${escHtml(f.price100k ?? 'TBC')}</td>
-    <td data-label="Payout Speed">${payoutSpeedCell(f)}</td>
-    <td data-label="Profit Target">${escHtml(f.profitTarget ?? 'TBC')}</td>
-    <td data-label="Daily Drawdown">${escHtml(f.dailyDrawdown ?? 'TBC')}</td>
-    <td data-label="Max Drawdown">${escHtml(f.maxDrawdown ?? 'TBC')}</td>`
-        : `    <td class="val-highlight" data-label="Token">${escHtml(f.token)}</td>`;
     const visitBtn = ctaLink(f, 'table_cta', 'btn firm-visit-btn', 'Visit ↗');
-    return `<tr data-firm-name="${escAttr(f.name)}" data-firm-rank="${i + 1}" data-firm-url="${url}" ${firmSortDataAttrs(f, { showProfitTarget })}>
-    <td><a href="${url}" class="firm-name firm-name-link">${escHtml(f.name)}</a>${firmChips(f)}${showProfitTarget ? bestForLine(f) : ''}<div class="firm-sub">${escHtml(f.chain)}</div></td>
-    <td class="val-highlight" data-label="Profit Split">${escHtml(f.split)}</td>
-    <td class="val-highlight" data-label="Max Account">${escHtml(f.maxAccount)}</td>
-${middle}
+    return `<tr data-firm-name="${escAttr(f.name)}" data-firm-rank="${i + 1}" data-firm-url="${url}" ${firmSortDataAttrs(f, category)}>
+    <td><div class="firm-name-line"><a href="${url}" class="firm-name firm-name-link">${escHtml(f.name)}</a>${discountPill(f)}</div>${bestForLine(f)}${f.chain ? `<div class="firm-sub">${escHtml(f.chain)}</div>` : ''}</td>
+    <td class="val-highlight" data-label="Paid (30d)">${paidCell(f)}</td>
+    <td class="val-highlight" data-label="Split">${splitCell(f)}</td>
+    <td data-label="$100k Price">${priceCell(f)}</td>
+    <td data-label="Payout Speed">${payoutSpeedCell(f)}</td>
+    <td data-label="Profit Target">${targetCell(f)}</td>
+    <td data-label="Max Drawdown">${textCell(f.maxDrawdown)}</td>
     <td data-label="Firm"><div class="firm-row-actions"><a href="${url}" class="btn btn-secondary firm-view-btn" aria-label="View ${escAttr(f.name)} review">Review</a>${visitBtn}</div></td>
 </tr>`;
 }).join('\n');
@@ -687,7 +709,7 @@ const indexSchemas = () => ({
     'itemlist-schema': {
         '@context': 'https://schema.org', '@type': 'ItemList',
         name: `Top Onchain Prop Trading Firms ${year}`,
-        description: 'Onchain proprietary trading platforms listed in the homepage comparison table',
+        description: 'Onchain proprietary trading platforms in the Crypto (onchain) tab of the homepage comparison table',
         url: `${SITE}/#firms`, numberOfItems: propFirms.length,
         itemListElement: propFirms.map((f, i) => ({
             '@type': 'ListItem', position: i + 1, name: f.name,
@@ -783,7 +805,7 @@ ${table(propFirms)}
 
 ${table(predictionMarketFirms)}
 
-### Crypto Prop Firms
+### Crypto (offchain) Prop Firms
 
 ${table(cryptoPropFirms)}
 
@@ -895,7 +917,7 @@ const llmsFullTxt = () => {
     const firmGroups = [
         ['Onchain Prop Firms', propFirms],
         ['Prediction Markets Prop Firms', predictionMarketFirms],
-        ['Crypto Prop Firms', cryptoPropFirms]
+        ['Crypto (offchain) Prop Firms', cryptoPropFirms]
     ].map(([title, list]) => `### ${title}\n\n${list.map(firmProfile).join('\n\n')}`).join('\n\n');
 
     const faqSec = resolvedFaqs.map((item) =>
@@ -1770,12 +1792,8 @@ html = inject(html, 'og-description', `<meta property="og:description"\n    cont
 html = inject(html, 'twitter-description', `<meta name="twitter:description"\n    content="${escAttr(DIRECTORY_DESCRIPTION)}">`);
 for (const [k, obj] of Object.entries(indexSchemas())) html = inject(html, k, ldScript(obj));
 html = inject(html, 'update-badge', `<div class="update-badge">updated in ${monthYear}</div>`);
-html = inject(html, 'table-controls-firms', tableControls('firm-table', propFirms, { showProfitTarget: true }));
-html = inject(html, 'table-firms', firmTableRows(propFirms, { showProfitTarget: true }));
-html = inject(html, 'table-controls-prediction', tableControls('prediction-markets-table', predictionMarketFirms));
-html = inject(html, 'table-prediction', firmTableRows(predictionMarketFirms));
-html = inject(html, 'table-controls-crypto', tableControls('crypto-prop-firms-table', cryptoPropFirms));
-html = inject(html, 'table-crypto', firmTableRows(cryptoPropFirms));
+html = inject(html, 'table-controls-firms', tableControls('firm-table'));
+html = inject(html, 'table-firms', firmTableRows());
 html = inject(html, 'faq-list', faqAccordions());
 html = inject(html, 'newsletter', newsletterForm('home'));
 html = syncFooterDisclaimer(html, '');

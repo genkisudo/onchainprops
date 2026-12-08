@@ -663,6 +663,59 @@ h1, h2, h3, h4 {
     margin-bottom: 0.9rem;
 }
 
+/* Category tabs above the firm table (All / Crypto onchain / offchain / Prediction markets) */
+.table-tabs {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    margin-bottom: 0.9rem;
+    padding: 0.25rem;
+    background: var(--bg-elev);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+}
+
+.table-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.5rem 0.95rem;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    font-family: 'Inter', 'Inter Fallback', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.table-tab:hover {
+    color: var(--text-primary);
+}
+
+.table-tab.is-active {
+    background: var(--bg-card-hover);
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+}
+
+.anchor-alias {
+    display: block;
+}
+
+.cell-empty {
+    color: var(--text-faint);
+}
+
+/* One line per cell in the firm table */
+@media (min-width: 641px) {
+    .prop-table-main td:not(:first-child) {
+        white-space: nowrap;
+    }
+}
+
 .table-filters {
     display: flex;
     flex-wrap: wrap;
@@ -683,6 +736,10 @@ h1, h2, h3, h4 {
     font-weight: 500;
     cursor: pointer;
     transition: var(--transition);
+}
+
+.table-filter[hidden] {
+    display: none;
 }
 
 .table-filter:hover {
@@ -2056,35 +2113,26 @@ footer {
     }
 }
 
-/* ── Trust chip — "Rules onchain" payout-safety signal ── */
-.trust-chip {
+/* ── Firm cell: name + one optional discount pill, one "Best for" line, chain ── */
+.firm-name-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem 0.5rem;
+}
+
+.discount-pill {
     display: inline-flex;
     align-items: center;
-    gap: 0.3rem;
-    margin-left: 0.55rem;
-    padding: 0.14rem 0.55rem;
-    background: var(--accent-soft);
-    border: 1px solid var(--accent-line);
+    padding: 0.1rem 0.5rem;
+    border: 1px dashed rgba(232, 181, 98, 0.55);
     border-radius: var(--radius-pill);
-    color: var(--accent);
-    font-size: 0.67rem;
+    background: rgba(232, 181, 98, 0.08);
+    color: #e8b562;
+    font-size: 0.68rem;
     font-weight: 600;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
     white-space: nowrap;
-    vertical-align: 2px;
     cursor: help;
-}
-
-.trust-chip::before {
-    content: '✓';
-    font-size: 0.72rem;
-    line-height: 1;
-}
-
-.trust-chip[data-icon]::before {
-    content: attr(data-icon);
-    font-size: 0.8rem;
 }
 
 /* discount-codes.html & click-to-copy discount buttons */
@@ -2157,14 +2205,6 @@ footer {
 
 .copy-code-btn.is-copied .copy-code-label {
     color: var(--accent);
-}
-
-@media (max-width: 640px) {
-    /* name cell becomes flex-column at this width; chip drops below the name */
-    .trust-chip {
-        margin-left: 0;
-        margin-top: 0.15rem;
-    }
 }
 
 /* ============================================================
@@ -2699,7 +2739,6 @@ footer {
 .payout-tier--instant { --tier: var(--accent); }
 .payout-tier--day { --tier: #8fb8f0; }
 .payout-tier--scheduled { --tier: #c9b28a; }
-.payout-tier--tbc { --tier: var(--text-faint); padding-left: 0.6rem; }
 
 .payout-meter {
     display: inline-flex;
@@ -2736,13 +2775,9 @@ footer {
     display: block;
     width: fit-content;
     margin-top: 0.3rem;
-    color: var(--text-secondary);
+    color: var(--accent);
     font-size: 0.74rem;
     font-weight: 600;
-}
-.best-for::before {
-    content: '★ ';
-    color: var(--accent);
 }
 
 /* ── Firm Review Page: Compare Alternatives & Contextual Newsletter ── */
