@@ -19,7 +19,7 @@ test('select builds a valid dune.json payload', () => {
     const out = select(raw());
     assert.ok(isValidDune(out));
     assert.deepEqual(out.reserves, { treasuryUsd: 160180, vaultUsd: 22209 });
-    assert.equal(out.passRatePct, 19.7);
+    assert.equal(out.passRatePct, 20);
     assert.equal(out.uniqueTraders, 2558);
     assert.equal(out.revenueUsd, 4927356);
 });

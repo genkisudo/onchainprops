@@ -66,7 +66,7 @@ const select = (raw) => {
         reserves: { treasuryUsd: Math.round(wallet('Treasury')), vaultUsd: Math.round(wallet('Vault')) },
         evalAccounts,
         passedEvals,
-        passRatePct: Number(((passedEvals / evalAccounts) * 100).toFixed(1)),
+        passRatePct: Math.round((passedEvals / evalAccounts) * 100),
         uniqueTraders: num(tr.cumulative_unique_traders, 'cumulative_unique_traders'),
         revenueUsd: Math.round(num(rev.total_revenue_usdc, 'total_revenue_usdc'))
     };
