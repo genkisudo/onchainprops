@@ -1070,7 +1070,7 @@ const postPage = (p) => {
     <meta name="twitter:title" content="${escAttr(title)}">
     <meta name="twitter:description" content="${escAttr(p.description)}">
     <meta name="twitter:image" content="${SITE}/og-image.png">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://agents.dante-ai.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://agents.dante-ai.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://agents.dante-ai.com; manifest-src 'self'; connect-src https://api.amplitude.com https://api2.amplitude.com https://analytics.eu.amplitude.com https://agents.dante-ai.com https://app.kit.com; frame-src https://agents.dante-ai.com; object-src 'none'; base-uri 'self'; form-action https://app.kit.com; upgrade-insecure-requests;">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; manifest-src 'self'; connect-src https://api.amplitude.com https://api2.amplitude.com https://analytics.eu.amplitude.com https://app.kit.com; object-src 'none'; base-uri 'self'; form-action https://app.kit.com; upgrade-insecure-requests;">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="theme-color" content="#14161b">
     <link rel="icon" type="image/x-icon" href="../favicon.ico">
@@ -1134,7 +1134,6 @@ ${more.map((o) => `                    <a href="${o.slug}" class="article-card b
         <div class="footer-bottom"><div class="container"><p>&copy; ${year} ${BRAND}. From trenches with ❤️</p>${footerDisclaimerBlock('../')}</div></div>
     </footer>
     <script src="../script.js"></script>
-    <script src="https://agents.dante-ai.com/embed.js" data-agent-id="9faaaeb8-0c93-4420-b124-c3b492f51d07" data-widget-key="wk_GOp-URDnnABK7UgHX5qRMCF-DZjKTnTO" crossorigin="anonymous" async></script>
 </body>
 </html>
 `;
