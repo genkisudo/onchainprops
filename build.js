@@ -1226,6 +1226,7 @@ const sitemapXml = () => {
 ${url(`${SITE}/`, 'weekly', '1.0', 'Main page — single-page app, all content lives here', siteContentDate)}
 ${url(`${SITE}/compare.html`, 'weekly', '0.8', 'Compare Firms — long-form comparison article', laterOf(lastUpdated, COMPARE_LASTMOD))}${firmUrls}
 ${url(`${SITE}/tools/glitch`, 'monthly', '0.7', 'Glitch — trading tool review')}
+${url(`${SITE}/ev-calculator.html`, 'monthly', '0.7', 'Prop Firm EV Calculator — expected value of a 1-step evaluation')}
 ${url(`${SITE}/discount-codes`, 'weekly', '0.7', 'Discount codes — current prop firm discount codes', laterOf(lastUpdated, DISCOUNT_CODES_LASTMOD))}
 ${url(`${SITE}/blog.html`, 'weekly', '0.7', 'Blog — payout safety and onchain prop trading guides')}${postUrls}
 ${url(`${SITE}/resources`, 'monthly', '0.6', 'Resources — tools & guides for onchain traders')}

@@ -130,6 +130,14 @@
     <priority>0.7</priority>
   </url>
 
+  <!-- Prop Firm EV Calculator — expected value of a 1-step evaluation -->
+  <url>
+    <loc>https://onchainprops.xyz/ev-calculator.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
   <!-- Discount codes — current prop firm discount codes -->
   <url>
     <loc>https://onchainprops.xyz/discount-codes</loc>
