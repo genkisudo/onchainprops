@@ -433,8 +433,7 @@
                 <div class="update-badge">updated in December 2026</div>
                 <!-- GEN:END update-badge -->
                 <h2>Prop Firm Comparison</h2>
-                <p>Every firm we track in one table. Paid (30d) is what a firm sent to traders onchain in the last
-                    30 days, read from its payout wallets; "—" means its payouts can't be verified onchain yet.</p>
+                <p>Every firm we track in one table.</p>
             </div>
 
             <!-- Old links to the separate offchain / prediction tables land here; script.js opens the matching tab -->
@@ -483,7 +482,7 @@
                     <thead>
                         <tr>
                             <th scope="col" aria-sort="none" data-sort-key="name" data-sort-type="text" data-default-dir="asc"><button type="button" class="sort-btn">Firm<span class="sort-indicator" aria-hidden="true"></span></button></th>
-                            <th scope="col" aria-sort="none" data-sort-key="paid" data-sort-type="num" data-default-dir="desc" title="Paid to traders onchain over the last 30 days, from each firm's payout wallets. — means no onchain payout data"><button type="button" class="sort-btn">Paid (30d)<span class="sort-indicator" aria-hidden="true"></span></button></th>
+                            <th scope="col" aria-sort="none" data-sort-key="paid" data-sort-type="num" data-default-dir="desc" title="Paid to traders onchain over the last 30 days, from each firm's payout wallets. Not tracked means we don't track the firm's payout wallets yet"><button type="button" class="sort-btn">Paid (30d)<span class="sort-indicator" aria-hidden="true"></span></button></th>
                             <th scope="col" aria-sort="none" data-sort-key="split" data-sort-type="num" data-default-dir="desc" title="Highest profit split available"><button type="button" class="sort-btn">Split<span class="sort-indicator" aria-hidden="true"></span></button></th>
                             <th scope="col" aria-sort="none" data-sort-key="price" data-sort-type="num" data-default-dir="asc" title="Cheapest $100k evaluation, list price"><button type="button" class="sort-btn">$100k Price<span class="sort-indicator" aria-hidden="true"></span></button></th>
                             <th scope="col" aria-sort="none" data-sort-key="speed" data-sort-type="num" data-default-dir="asc" title="How fast a payout reaches your wallet: Instant, within 24 hours, or on a schedule, from each firm's own docs"><button type="button" class="sort-btn">Payout Speed<span class="sort-indicator" aria-hidden="true"></span></button></th>
@@ -506,7 +505,7 @@
                         </tr>
                         <tr data-firm-name="Vanta Trading" data-firm-rank="2" data-firm-url="firms/vanta-trading" data-category="onchain" data-sort-name="vanta trading" data-sort-paid="" data-sort-split="100" data-sort-price="549" data-sort-speed="30604800" data-sort-target="10" data-sort-max-dd="5" data-filters="hyperliquid has-100k">
                             <td><div class="firm-name-line"><a href="firms/vanta-trading" class="firm-name firm-name-link">Vanta Trading</a></div><div class="best-for">Best for large accounts</div><div class="firm-sub">Bittensor / Hyperliquid</div></td>
-                            <td class="val-highlight" data-label="Paid (30d)"><span class="cell-empty" title="No onchain payout data for this firm yet">—</span></td>
+                            <td class="val-highlight" data-label="Paid (30d)"><span class="cell-empty cell-untracked" title="We don't track this firm's payout wallets yet, so its payouts aren't verified onchain">Not tracked</span></td>
                             <td class="val-highlight" data-label="Split">Up to 100%</td>
                             <td data-label="$100k Price"><span title="From $549">$549</span></td>
                             <td data-label="Payout Speed"><span class="payout-tier payout-tier--scheduled"><span class="payout-meter" aria-hidden="true"><i class="on"></i><i></i><i></i></span>Scheduled</span></td>
@@ -526,7 +525,7 @@
                         </tr>
                         <tr data-firm-name="Bungee Funded Perps" data-firm-rank="4" data-firm-url="firms/bungee-funded-perps" data-category="onchain" data-sort-name="bungee funded perps" data-sort-paid="" data-sort-split="80" data-sort-price="360" data-sort-speed="20086400" data-sort-target="9" data-sort-max-dd="6" data-filters="within-24h hyperliquid has-100k">
                             <td><div class="firm-name-line"><a href="firms/bungee-funded-perps" class="firm-name firm-name-link">Bungee Funded Perps</a></div><div class="best-for">Best for Base traders</div><div class="firm-sub">Base / Hyperliquid</div></td>
-                            <td class="val-highlight" data-label="Paid (30d)"><span class="cell-empty" title="No onchain payout data for this firm yet">—</span></td>
+                            <td class="val-highlight" data-label="Paid (30d)"><span class="cell-empty cell-untracked" title="We don't track this firm's payout wallets yet, so its payouts aren't verified onchain">Not tracked</span></td>
                             <td class="val-highlight" data-label="Split">80%</td>
                             <td data-label="$100k Price"><span title="From $360">$360</span></td>
                             <td data-label="Payout Speed"><span class="payout-tier payout-tier--day"><span class="payout-meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Within 24h</span></td>
@@ -536,7 +535,7 @@
                         </tr>
                         <tr data-firm-name="Vest Capital" data-firm-rank="5" data-firm-url="firms/vest-capital" data-category="onchain" data-sort-name="vest capital" data-sort-paid="" data-sort-split="95" data-sort-price="" data-sort-speed="20086400" data-sort-target="0" data-sort-max-dd="8" data-filters="within-24h discount">
                             <td><div class="firm-name-line"><a href="firms/vest-capital" class="firm-name firm-name-link">Vest Capital</a><span class="discount-pill" title="5% off through our link">5% off</span></div><div class="best-for">Best for multi-asset trading</div><div class="firm-sub">Arbitrum / Base</div></td>
-                            <td class="val-highlight" data-label="Paid (30d)"><span class="cell-empty" title="No onchain payout data for this firm yet">—</span></td>
+                            <td class="val-highlight" data-label="Paid (30d)"><span class="cell-empty cell-untracked" title="We don't track this firm's payout wallets yet, so its payouts aren't verified onchain">Not tracked</span></td>
                             <td class="val-highlight" data-label="Split">Up to 95%</td>
                             <td data-label="$100k Price"><span class="cell-empty" title="No $100k">—</span></td>
                             <td data-label="Payout Speed"><span class="payout-tier payout-tier--day"><span class="payout-meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Within 24h</span></td>
@@ -546,7 +545,7 @@
                         </tr>
                         <tr data-firm-name="Carrot Funding" data-firm-rank="6" data-firm-url="firms/carrot-funding" data-category="onchain" data-sort-name="carrot funding" data-sort-paid="" data-sort-split="90" data-sort-price="309" data-sort-speed="20086400" data-sort-target="5" data-sort-max-dd="8" data-filters="within-24h hyperliquid has-100k">
                             <td><div class="firm-name-line"><a href="firms/carrot-funding" class="firm-name firm-name-link">Carrot Funding</a></div><div class="best-for">Best price for $100k account</div><div class="firm-sub">Hyperliquid</div></td>
-                            <td class="val-highlight" data-label="Paid (30d)"><span class="cell-empty" title="No onchain payout data for this firm yet">—</span></td>
+                            <td class="val-highlight" data-label="Paid (30d)"><span class="cell-empty cell-untracked" title="We don't track this firm's payout wallets yet, so its payouts aren't verified onchain">Not tracked</span></td>
                             <td class="val-highlight" data-label="Split">Up to 90%</td>
                             <td data-label="$100k Price"><span title="From $309">$309</span></td>
                             <td data-label="Payout Speed"><span class="payout-tier payout-tier--day"><span class="payout-meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Within 24h</span></td>
@@ -566,7 +565,7 @@
                         </tr>
                         <tr data-firm-name="Northbook" data-firm-rank="8" data-firm-url="firms/northbook" data-category="onchain" data-sort-name="northbook" data-sort-paid="" data-sort-split="90" data-sort-price="425" data-sort-speed="10000000" data-sort-target="9" data-sort-max-dd="8" data-filters="instant hyperliquid has-100k">
                             <td><div class="firm-name-line"><a href="firms/northbook" class="firm-name firm-name-link">Northbook</a></div><div class="best-for">Best for early access</div><div class="firm-sub">Hyperliquid (prices only)</div></td>
-                            <td class="val-highlight" data-label="Paid (30d)"><span class="cell-empty" title="No onchain payout data for this firm yet">—</span></td>
+                            <td class="val-highlight" data-label="Paid (30d)"><span class="cell-empty cell-untracked" title="We don't track this firm's payout wallets yet, so its payouts aren't verified onchain">Not tracked</span></td>
                             <td class="val-highlight" data-label="Split"><span title="80% (90% add-on)">Up to 90%</span></td>
                             <td data-label="$100k Price"><span title="From $425">$425</span></td>
                             <td data-label="Payout Speed"><span class="payout-tier payout-tier--instant"><span class="payout-meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>Instant</span></td>
@@ -576,7 +575,7 @@
                         </tr>
                         <tr data-firm-name="o2 Turbo" data-firm-rank="9" data-firm-url="firms/o2-turbo" data-category="onchain" data-sort-name="o2 turbo" data-sort-paid="" data-sort-split="100" data-sort-price="" data-sort-speed="10000000" data-sort-target="9" data-sort-max-dd="6" data-filters="instant rules-onchain discount">
                             <td><div class="firm-name-line"><a href="firms/o2-turbo" class="firm-name firm-name-link">o2 Turbo</a><span class="discount-pill" title="10% off first account with code 6MCG82BC">10% off first account</span></div><div class="best-for">Best for keeping 100%</div><div class="firm-sub">Fuel</div></td>
-                            <td class="val-highlight" data-label="Paid (30d)"><span class="cell-empty" title="No onchain payout data for this firm yet">—</span></td>
+                            <td class="val-highlight" data-label="Paid (30d)"><span class="cell-empty cell-untracked" title="We don't track this firm's payout wallets yet, so its payouts aren't verified onchain">Not tracked</span></td>
                             <td class="val-highlight" data-label="Split">100%</td>
                             <td data-label="$100k Price"><span class="cell-empty" title="No $100k">—</span></td>
                             <td data-label="Payout Speed"><span class="payout-tier payout-tier--instant"><span class="payout-meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>Instant</span></td>
@@ -586,7 +585,7 @@
                         </tr>
                         <tr data-firm-name="FUNDED by FOXIFY" data-firm-rank="10" data-firm-url="firms/funded-by-foxify" data-category="onchain" data-sort-name="funded by foxify" data-sort-paid="" data-sort-split="90" data-sort-price="" data-sort-speed="10000000" data-sort-target="15" data-sort-max-dd="20" data-filters="instant hyperliquid">
                             <td><div class="firm-name-line"><a href="firms/funded-by-foxify" class="firm-name firm-name-link">FUNDED by FOXIFY</a></div><div class="best-for">Best for flash funding</div><div class="firm-sub">Hyperliquid (soon)</div></td>
-                            <td class="val-highlight" data-label="Paid (30d)"><span class="cell-empty" title="No onchain payout data for this firm yet">—</span></td>
+                            <td class="val-highlight" data-label="Paid (30d)"><span class="cell-empty cell-untracked" title="We don't track this firm's payout wallets yet, so its payouts aren't verified onchain">Not tracked</span></td>
                             <td class="val-highlight" data-label="Split">Up to 90%</td>
                             <td data-label="$100k Price"><span class="cell-empty" title="Coming soon">—</span></td>
                             <td data-label="Payout Speed"><span class="payout-tier payout-tier--instant"><span class="payout-meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>Instant</span></td>
@@ -596,7 +595,7 @@
                         </tr>
                         <tr data-firm-name="Breakout" data-firm-rank="11" data-firm-url="firms/breakout" data-category="offchain" data-sort-name="breakout" data-sort-paid="" data-sort-split="90" data-sort-price="" data-sort-speed="20086400" data-sort-target="9" data-sort-max-dd="6" data-filters="within-24h">
                             <td><div class="firm-name-line"><a href="firms/breakout" class="firm-name firm-name-link">Breakout</a></div><div class="best-for">Best for static drawdowns</div></td>
-                            <td class="val-highlight" data-label="Paid (30d)"><span class="cell-empty" title="No onchain payout data for this firm yet">—</span></td>
+                            <td class="val-highlight" data-label="Paid (30d)"><span class="cell-empty cell-untracked" title="We don't track this firm's payout wallets yet, so its payouts aren't verified onchain">Not tracked</span></td>
                             <td class="val-highlight" data-label="Split"><span title="80% (90% add-on)">Up to 90%</span></td>
                             <td data-label="$100k Price"><span class="cell-empty" aria-label="No data">—</span></td>
                             <td data-label="Payout Speed"><span class="payout-tier payout-tier--day"><span class="payout-meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Within 24h</span></td>
@@ -606,7 +605,7 @@
                         </tr>
                         <tr data-firm-name="SizeProp" data-firm-rank="12" data-firm-url="firms/sizeprop" data-category="offchain" data-sort-name="sizeprop" data-sort-paid="" data-sort-split="95" data-sort-price="" data-sort-speed="20086400" data-sort-target="" data-sort-max-dd="" data-filters="within-24h discount">
                             <td><div class="firm-name-line"><a href="firms/sizeprop" class="firm-name firm-name-link">SizeProp</a><span class="discount-pill" title="10% off with code ONCHAINPROPS">10% off</span></div><div class="best-for">Best for high splits</div></td>
-                            <td class="val-highlight" data-label="Paid (30d)"><span class="cell-empty" title="No onchain payout data for this firm yet">—</span></td>
+                            <td class="val-highlight" data-label="Paid (30d)"><span class="cell-empty cell-untracked" title="We don't track this firm's payout wallets yet, so its payouts aren't verified onchain">Not tracked</span></td>
                             <td class="val-highlight" data-label="Split">Up to 95%</td>
                             <td data-label="$100k Price"><span class="cell-empty" aria-label="No data">—</span></td>
                             <td data-label="Payout Speed"><span class="payout-tier payout-tier--day"><span class="payout-meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Within 24h</span></td>
@@ -626,7 +625,7 @@
                         </tr>
                         <tr data-firm-name="Funding Predicts" data-firm-rank="14" data-firm-url="firms/funding-predicts" data-category="prediction" data-sort-name="funding predicts" data-sort-paid="" data-sort-split="90" data-sort-price="" data-sort-speed="30604800" data-sort-target="" data-sort-max-dd="" data-filters="discount">
                             <td><div class="firm-name-line"><a href="firms/funding-predicts" class="firm-name firm-name-link">Funding Predicts</a><span class="discount-pill" title="20% off with code ONCHAINPROPS">20% off</span></div><div class="best-for">Best for Polymarket traders</div><div class="firm-sub">Polymarket</div></td>
-                            <td class="val-highlight" data-label="Paid (30d)"><span class="cell-empty" title="No onchain payout data for this firm yet">—</span></td>
+                            <td class="val-highlight" data-label="Paid (30d)"><span class="cell-empty cell-untracked" title="We don't track this firm's payout wallets yet, so its payouts aren't verified onchain">Not tracked</span></td>
                             <td class="val-highlight" data-label="Split">Up to 90%</td>
                             <td data-label="$100k Price"><span class="cell-empty" aria-label="No data">—</span></td>
                             <td data-label="Payout Speed"><span class="payout-tier payout-tier--scheduled"><span class="payout-meter" aria-hidden="true"><i class="on"></i><i></i><i></i></span>Scheduled</span></td>
@@ -636,7 +635,7 @@
                         </tr>
                         <tr data-firm-name="Catalyst" data-firm-rank="15" data-firm-url="firms/catalyst" data-category="prediction" data-sort-name="catalyst" data-sort-paid="" data-sort-split="" data-sort-price="" data-sort-speed="" data-sort-target="12" data-sort-max-dd="5">
                             <td><div class="firm-name-line"><a href="firms/catalyst" class="firm-name firm-name-link">Catalyst</a></div><div class="best-for">Best for low-cost entry</div><div class="firm-sub">Polymarket</div></td>
-                            <td class="val-highlight" data-label="Paid (30d)"><span class="cell-empty" title="No onchain payout data for this firm yet">—</span></td>
+                            <td class="val-highlight" data-label="Paid (30d)"><span class="cell-empty cell-untracked" title="We don't track this firm's payout wallets yet, so its payouts aren't verified onchain">Not tracked</span></td>
                             <td class="val-highlight" data-label="Split">Fixed payout</td>
                             <td data-label="$100k Price"><span class="cell-empty" aria-label="No data">—</span></td>
                             <td data-label="Payout Speed"><span class="cell-empty" title="Payout speed not published">—</span></td>
@@ -648,41 +647,6 @@
                     </tbody>
                 </table>
             </div>
-
-            <!-- Trading Tools -->
-            <div id="trading-tools" class="section-header" style="margin-top: 4rem;">
-                <h3>Trading Tools</h3>
-                <p>Tools we've reviewed for onchain traders.</p>
-            </div>
-            <div class="resource-list">
-                <a href="tools/glitch" class="resource-item">
-                    <span class="resource-tag">Tool</span>
-                    <span class="resource-body">
-                        <span class="resource-title">Glitch</span>
-                        <span class="resource-desc">AI strategy lab: build, backtest and stress-test setups, then deploy them into Vanta accounts</span>
-                    </span>
-                    <span class="resource-arrow">→</span>
-                </a>
-            </div>
-
-            <!-- Cashback -->
-            <div id="cashback" class="section-header" style="margin-top: 4rem;">
-                <h3>Cashback</h3>
-                <p>Get 3% cashback on prop trading challenge purchases with the ether.fi card.</p>
-            </div>
-            <div class="resource-list">
-                <a href="https://www.ether.fi/@327dc90e" class="resource-item" target="_blank"
-                    rel="noopener noreferrer sponsored">
-                    <span class="resource-tag">Cashback</span>
-                    <span class="resource-body">
-                        <span class="resource-title">ether.fi — 3% cashback</span>
-                        <span class="resource-desc">Pay for prop trading challenges with ether.fi and earn 3% cashback on
-                            every purchase (referral link).</span>
-                    </span>
-                    <span class="resource-arrow">→</span>
-                </a>
-            </div>
-
         </section>
 
         <!-- Resources Hub -->

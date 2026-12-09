@@ -544,7 +544,7 @@ const cellWithTitle = (text, full) => (full && full !== text
 const paidCell = (f) => {
     const n = paid30d(f);
     return n === null
-        ? '<span class="cell-empty" title="No onchain payout data for this firm yet">—</span>'
+        ? '<span class="cell-empty cell-untracked" title="We don\'t track this firm\'s payout wallets yet, so its payouts aren\'t verified onchain">Not tracked</span>'
         : `<span title="Paid to traders onchain over the last 30 days, from the firm's payout wallets">${fmtUsd(n)}</span>`;
 };
 const splitCell = (f) => {
