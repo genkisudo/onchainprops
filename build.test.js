@@ -489,8 +489,8 @@ test('one firm table lists every visible firm with eight cells, one line per cel
     const d = firmsData();
     const expected = [
         ...d.propFirms.filter((f) => !f.hidden).map((f) => [f, 'onchain']),
-        ...d.cryptoPropFirms.map((f) => [f, 'offchain']),
-        ...d.predictionMarketFirms.map((f) => [f, 'prediction'])
+        ...d.cryptoPropFirms.filter((f) => !f.hidden).map((f) => [f, 'offchain']),
+        ...d.predictionMarketFirms.filter((f) => !f.hidden).map((f) => [f, 'prediction'])
     ];
     const rows = [...main[1].matchAll(/<tr\b([^>]*)>([\s\S]*?)<\/tr>/g)];
     assert.equal(rows.length, expected.length);

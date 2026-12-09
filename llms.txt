@@ -34,7 +34,6 @@ The following table lists all tracked onchain prop firms:
 |------|---------|--------------|-------------|-------------------|----------|---------|--------|
 | Funding Predicts | USA | Up to 90% | $150,000 | Weekly (Varies by plan; Elite on demand) | Polymarket | https://fundingpredicts.com/ | https://onchainprops.xyz/firms/funding-predicts |
 | Catalyst | TBC | Fixed payout | $50,000 | One-time on pass | Polymarket | https://www.tradecatalyst.com/ | https://onchainprops.xyz/firms/catalyst |
-| Cashed | TBC | Up to 90% | $322,500 | Daily (1 per account per 24h; paid Mon–Fri) | Hyperliquid / Polymarket | https://www.cashed.fun/ | https://onchainprops.xyz/firms/cashed |
 
 ### Crypto (offchain) Prop Firms
 
@@ -57,7 +56,6 @@ The following table lists all tracked onchain prop firms:
 - FUNDED by FOXIFY: https://docs.foxify.trade/
 - Funding Predicts: https://fundingpredicts.com/
 - Catalyst: https://help.tradecatalyst.com/en/articles/14895329-how-do-payouts-and-my-wallet-work
-- Cashed: https://www.cashed.fun/rulebook
 - Breakout: https://www.breakoutprop.com/
 - SizeProp: https://help.sizeprop.com/en/articles/13414614-can-i-request-a-payout-at-any-time
 - HyroTrader: https://www.hyrotrader.com/

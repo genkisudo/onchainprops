@@ -34,7 +34,6 @@ The following table lists all tracked onchain prop firms:
 |------|---------|--------------|-------------|-------------------|----------|---------|--------|
 | Funding Predicts | USA | Up to 90% | $150,000 | Weekly (Varies by plan; Elite on demand) | Polymarket | https://fundingpredicts.com/ | https://onchainprops.xyz/firms/funding-predicts |
 | Catalyst | TBC | Fixed payout | $50,000 | One-time on pass | Polymarket | https://www.tradecatalyst.com/ | https://onchainprops.xyz/firms/catalyst |
-| Cashed | TBC | Up to 90% | $322,500 | Daily (1 per account per 24h; paid Mon–Fri) | Hyperliquid / Polymarket | https://www.cashed.fun/ | https://onchainprops.xyz/firms/cashed |
 
 ### Crypto (offchain) Prop Firms
 
@@ -57,7 +56,6 @@ The following table lists all tracked onchain prop firms:
 - FUNDED by FOXIFY: https://docs.foxify.trade/
 - Funding Predicts: https://fundingpredicts.com/
 - Catalyst: https://help.tradecatalyst.com/en/articles/14895329-how-do-payouts-and-my-wallet-work
-- Cashed: https://www.cashed.fun/rulebook
 - Breakout: https://www.breakoutprop.com/
 - SizeProp: https://help.sizeprop.com/en/articles/13414614-can-i-request-a-payout-at-any-time
 - HyroTrader: https://www.hyrotrader.com/
@@ -386,26 +384,6 @@ Last updated: 2026-12-01
 - Payouts verified onchain: Not yet
 - Token: No
 - Last verified: 2026-11-03
-
-#### Cashed
-- Summary: deposit-multiplier funding across perps and prediction markets, with USDC payouts on BNB Smart Chain.
-- Review page: https://onchainprops.xyz/firms/cashed
-- Official website: https://www.cashed.fun/
-- Country: TBC
-- Chain / markets: Hyperliquid and Polymarket
-- Profit split: Up to 90%
-- Max account: $322,500
-- $100k evaluation price: From $466 (checked 2026-12-01)
-- Profit target: None / 8-12%
-- Daily drawdown: 2-5%
-- Max drawdown: 3-8%
-- Max leverage: 10x
-- Payout frequency: Daily (1 per account per 24h; paid Mon–Fri) (https://www.cashed.fun/rulebook)
-- Payout speed: 24h
-- Rules enforced onchain: No
-- Payouts verified onchain: Not yet
-- Token: No
-- Last verified: 2026-10-29
 
 ### Crypto (offchain) Prop Firms
 

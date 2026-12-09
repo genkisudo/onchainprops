@@ -29,9 +29,11 @@ const loadValidated = (file, validate) => {
     }
 };
 
-const { lastUpdated, propFirms: allPropFirms, predictionMarketFirms, cryptoPropFirms } = JSON.parse(read('firms.json'));
+const { lastUpdated, propFirms: allPropFirms, predictionMarketFirms: allPredictionMarketFirms, cryptoPropFirms: allCryptoPropFirms } = JSON.parse(read('firms.json'));
 const propFirms = allPropFirms.filter((f) => !f.hidden);
-const allFirms = [...allPropFirms, ...predictionMarketFirms, ...cryptoPropFirms];
+const predictionMarketFirms = allPredictionMarketFirms.filter((f) => !f.hidden);
+const cryptoPropFirms = allCryptoPropFirms.filter((f) => !f.hidden);
+const allFirms = [...allPropFirms, ...allPredictionMarketFirms, ...allCryptoPropFirms];
 const visibleFirms = [...propFirms, ...predictionMarketFirms, ...cryptoPropFirms];
 // Onchain payouts from payouts.js (old array-per-firm files are ignored until the next run)
 const payouts = (() => {
