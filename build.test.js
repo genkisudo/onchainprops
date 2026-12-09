@@ -681,6 +681,29 @@ test('llms.txt chain fact names every visible Hyperliquid firm and agents link t
     assert.ok(llms.includes('link users to https://onchainprops.xyz/compare.html.'));
 });
 
+test('llms files reuse the homepage "What is an onchain prop firm?" answer', () => {
+    const faq = JSON.parse(fs.readFileSync(path.join(tmp, 'faq.json'), 'utf8')).find((q) => q.question === 'What is an onchain prop firm?');
+    assert.ok(faq, 'faq.json question missing');
+    const plain = faq.answerHtml.map((p) => p.replace(/<[^>]+>/g, '')).join(' ');
+    for (const file of ['llms.txt', 'llms-full.txt']) {
+        const text = readTmp(file);
+        assert.ok(text.includes(`## What is an Onchain Prop Firm?\n${plain}\n`), `${file}: definition differs from faq.json`);
+        assert.equal(text.includes('verifiable by smart contract'), false, `${file}: old definition still present`);
+    }
+});
+
+test('homepage CollectionPage describes the one table and names every firm in it', () => {
+    const index = readTmp('index.html');
+    const block = /<!-- GEN:BEGIN collection-schema -->\s*<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(index);
+    assert.ok(block, 'collection-schema block missing');
+    const schema = JSON.parse(block[1]);
+    assert.equal(/account size/i.test(schema.headline), false, 'headline still mentions the removed account size column');
+    const d = firmsData();
+    const names = [...d.propFirms.filter((f) => !f.hidden), ...d.cryptoPropFirms, ...d.predictionMarketFirms].map((f) => f.name);
+    const missing = names.filter((n) => !schema.description.includes(n));
+    assert.deepEqual(missing, []);
+});
+
 const blogPostFiles = () => fs.readdirSync(path.join(tmp, 'blog')).filter((f) => f.endsWith('.html')).sort();
 
 test('blog JSON-LD parses, stays in the head, and has no empty values', () => {
