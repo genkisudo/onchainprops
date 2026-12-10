@@ -830,6 +830,7 @@ An onchain prop trading firm provides capital to traders in cryptocurrency. Trad
 
 ## Trading Tools
 - [Glitch](${SITE}/tools/glitch) — AI strategy lab: describe a setup in plain English or Pine Script, agents build and backtest it after fees and slippage, a Skeptic agent retests on unseen data; deploys straight into Vanta prop accounts. Free beta; $19–$79/mo.
+- [Prop Firm EV Calculator](${SITE}/ev-calculator.html) — free calculator for a one-step evaluation: enter the fee, expected payout, pass rate and payout probability (or estimate the pass rate from win rate, risk-to-reward ratio, risk per trade, profit target and max drawdown) to get expected value, break-even pass rate, cost per funded account and ROI. Simplified model: it ignores trailing drawdown, daily loss limits, consistency rules and minimum days.
 
 ${postsSec}## Content Sections
 - **Onchain Prop Firms** — Directory of funded prop trading platforms, split comparisons, account sizes
@@ -1206,8 +1207,10 @@ const ABOUT_LASTMOD = '2026-12-05';
 const DISCLAIMER_LASTMOD = '2026-12-05';
 // Hand-written pages that also carry GEN blocks: last real edit (prose, CTAs or rows),
 // or lastUpdated if that is later. Bump the constant when you edit the page by hand.
-const COMPARE_LASTMOD = '2026-12-08';
+const COMPARE_LASTMOD = '2026-12-09';
 const DISCOUNT_CODES_LASTMOD = '2026-12-08';
+const RESOURCES_LASTMOD = '2026-12-09';
+const EV_CALCULATOR_LASTMOD = '2026-12-09';
 const laterOf = (...d) => d.filter(Boolean).sort().pop();
 
 const sitemapXml = () => {
@@ -1226,10 +1229,10 @@ const sitemapXml = () => {
 ${url(`${SITE}/`, 'weekly', '1.0', 'Main page — single-page app, all content lives here', siteContentDate)}
 ${url(`${SITE}/compare.html`, 'weekly', '0.8', 'Compare Firms — long-form comparison article', laterOf(lastUpdated, COMPARE_LASTMOD))}${firmUrls}
 ${url(`${SITE}/tools/glitch`, 'monthly', '0.7', 'Glitch — trading tool review')}
-${url(`${SITE}/ev-calculator.html`, 'monthly', '0.7', 'Prop Firm EV Calculator — expected value of a 1-step evaluation')}
+${url(`${SITE}/ev-calculator.html`, 'monthly', '0.7', 'Prop Firm EV Calculator — expected value of a 1-step evaluation', laterOf(lastUpdated, EV_CALCULATOR_LASTMOD))}
 ${url(`${SITE}/discount-codes`, 'weekly', '0.7', 'Discount codes — current prop firm discount codes', laterOf(lastUpdated, DISCOUNT_CODES_LASTMOD))}
 ${url(`${SITE}/blog.html`, 'weekly', '0.7', 'Blog — payout safety and onchain prop trading guides')}${postUrls}
-${url(`${SITE}/resources`, 'monthly', '0.6', 'Resources — tools & guides for onchain traders')}
+${url(`${SITE}/resources`, 'monthly', '0.6', 'Resources — tools & guides for onchain traders', laterOf(lastUpdated, RESOURCES_LASTMOD))}
 ${url(`${SITE}/about.html`, 'monthly', '0.5', 'About OnchainProps', ABOUT_LASTMOD)}
 ${url(`${SITE}/disclaimer.html`, 'yearly', '0.3', 'Disclaimer — independent aggregator and risk notice', DISCLAIMER_LASTMOD)}
 ${url(`${SITE}/privacy.html`, 'yearly', '0.3', 'Privacy policy', siteContentDate)}

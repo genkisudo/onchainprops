@@ -204,6 +204,22 @@ test('about and disclaimer sitemap dates stay on the page edit, not the data ref
     }
 });
 
+test('sitemap dates for hand-edited pages are not older than their last edit', () => {
+    const sitemap = readTmp('sitemap.xml');
+    const lastmodOf = (loc) => new RegExp(`<loc>${loc.replace(/[.]/g, '\\.')}</loc>\\s*<lastmod>([^<]+)</lastmod>`).exec(sitemap)?.[1];
+    // Floors, not exact dates: bump the constants in build.js when you edit these pages by hand.
+    assert.ok(lastmodOf(`${SITE}/ev-calculator.html`) >= '2026-12-09', 'ev-calculator.html lastmod predates the page');
+    assert.ok(lastmodOf(`${SITE}/resources`) >= '2026-12-09', 'resources lastmod predates the Trading Tools move');
+    assert.ok(lastmodOf(`${SITE}/compare.html`) >= '2026-12-09', 'compare.html lastmod predates the Cashed edit');
+});
+
+test('llms files list the EV calculator under Trading Tools', () => {
+    for (const f of ['llms.txt', 'llms-full.txt']) {
+        const tools = /## Trading Tools\n([\s\S]*?)\n\n/.exec(readTmp(f))?.[1] ?? '';
+        assert.ok(tools.includes(`[Prop Firm EV Calculator](${SITE}/ev-calculator.html)`), `${f}: EV calculator missing from Trading Tools`);
+    }
+});
+
 test('sitemap URLs point to files that exist', () => {
     const locs = [...readTmp('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
     assert.ok(locs.length > 0, 'sitemap.xml has no <loc> entries');
