@@ -1,48 +1,48 @@
 {
   "address": "5EBzTWPQxHR1f4fYMTvz1ohtworfFJvYgd5YXZofiQrEmuYn",
-  "updatedAt": "2026-12-10T23:16:54.433Z",
-  "block": 9695031,
-  "taoUsd": "144.85",
-  "taoUsdAt": "2026-12-10T23:16:46.447Z",
-  "liquidTao": "2.9139",
-  "liquidUsd": "422.08",
+  "updatedAt": "2026-12-11T23:48:00.046Z",
+  "block": 9702382,
+  "taoUsd": "146.37",
+  "taoUsdAt": "2026-12-11T23:47:50.274Z",
+  "liquidTao": "2.9115",
+  "liquidUsd": "426.16",
   "reservedTao": "0.0000",
-  "stakedAlphaTao": "510.6333",
-  "stakedAlphaUsd": "73965.24",
-  "totalTao": "513.5473",
-  "totalUsd": "74387.32",
+  "stakedAlphaTao": "393.7869",
+  "stakedAlphaUsd": "57638.59",
+  "totalTao": "396.6984",
+  "totalUsd": "58064.75",
   "positions": [
     {
       "netuid": 8,
-      "hotkey": "5EPeU7Y8bqokEVf31ZWPZkP3F7Kv1v3ALuhnpp5T5Fvfjp85",
-      "alpha": "7291.0697",
-      "priceTao": "0.036783",
-      "tao": "268.1899",
-      "usd": "38847.31"
+      "hotkey": "5FeNwZ5oAqcJMitNqGx71vxGRWJhsdTqxFGVwPRfg8h2UZmo",
+      "alpha": "6553.7055",
+      "priceTao": "0.036530",
+      "tao": "239.4084",
+      "usd": "35042.20"
     },
     {
       "netuid": 8,
-      "hotkey": "5FeNwZ5oAqcJMitNqGx71vxGRWJhsdTqxFGVwPRfg8h2UZmo",
-      "alpha": "6545.8533",
-      "priceTao": "0.036783",
-      "tao": "240.7784",
-      "usd": "34876.75"
+      "hotkey": "5EPeU7Y8bqokEVf31ZWPZkP3F7Kv1v3ALuhnpp5T5Fvfjp85",
+      "alpha": "4180.5609",
+      "priceTao": "0.036530",
+      "tao": "152.7168",
+      "usd": "22353.16"
     },
     {
       "netuid": 8,
       "hotkey": "5ChvVnkWEcRhaW5pFNt3w5gq1KnJbTMseHwxba5JD3oGwRaw",
-      "alpha": "44.4659",
-      "priceTao": "0.036783",
-      "tao": "1.6356",
-      "usd": "236.92"
+      "alpha": "44.6867",
+      "priceTao": "0.036530",
+      "tao": "1.6324",
+      "usd": "238.94"
     },
     {
       "netuid": 8,
       "hotkey": "5DkVUF5APWRLLwLYJtZ48g71E4KyksaS2h6YC8LzrRSUR4s8",
-      "alpha": "0.8003",
-      "priceTao": "0.036783",
-      "tao": "0.0294",
-      "usd": "4.26"
+      "alpha": "0.8010",
+      "priceTao": "0.036530",
+      "tao": "0.0293",
+      "usd": "4.28"
     }
   ]
 }
