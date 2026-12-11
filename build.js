@@ -834,8 +834,8 @@ An onchain prop trading firm provides capital to traders in cryptocurrency. Trad
 ${postsSec}## Content Sections
 - **Onchain Prop Firms** — Directory of funded prop trading platforms, split comparisons, account sizes
 - **Guides to third-party onchain data tools** — articles that mention tools such as Nansen, Dune, or Arkham. Those products are not Onchain Props, and this site is not an analytics terminal.
-- **Hyperliquid** — L1 perpetuals guide: 100,000+ TPS, sub-100ms latency, $8B+ daily volume Q1 2026
-- **AI Agents & Prediction Markets** — LLM trading bots, Polymarket strategies, autonomous agents
+- **Hyperliquid** — [What Is Hyperliquid?](${SITE}/blog/what-is-hyperliquid): HyperCore order books, HyperEVM and HIPs, based on Hyperliquid's official docs
+- **Prediction Markets & AI Tools** — [Polymarket prop firms compared](${SITE}/blog/polymarket-prop-firms) and the [Glitch AI strategy builder review](${SITE}/blog/glitch-ai-trading-review)
 - **Learning Resources** — Comprehensive guides on crypto, DeFi, and onchain trading fundamentals
 - **FAQ** — Common questions about onchain prop trading, crypto payouts, and risk
 

@@ -568,6 +568,21 @@ test('llms.txt has the payout frequency column and one source per visible firm',
     assert.deepEqual(problems, []);
 });
 
+test('llms Content Sections link only to built pages and carry no unsourced throughput or volume figures', () => {
+    for (const file of ['llms.txt', 'llms-full.txt']) {
+        const llms = readTmp(file);
+        const start = llms.indexOf('## Content Sections');
+        assert.ok(start >= 0, `${file}: Content Sections missing`);
+        const end = llms.indexOf('\n## ', start + 1);
+        const section = llms.slice(start, end === -1 ? undefined : end);
+        assert.doesNotMatch(section, /\bTPS\b|daily volume|latency/i, `${file}: Content Sections quote an unsourced performance figure`);
+        const missing = [...section.matchAll(/\]\((https:\/\/onchainprops\.xyz\/[^)#]*)\)/g)]
+            .map((m) => m[1].replace(`${SITE}/`, ''))
+            .filter((p) => !fs.existsSync(path.join(tmp, p.endsWith('.html') ? p : `${p}.html`)));
+        assert.deepEqual(missing, [], `${file}: Content Sections link to pages that do not exist`);
+    }
+});
+
 test('the firm table has sorting controls, valid sort attributes, and Visit CTAs', () => {
     const index = readTmp('index.html');
     assert.ok(index.includes('id="firm-table"'), 'missing firm-table');
