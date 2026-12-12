@@ -277,6 +277,13 @@ const resolvedFaqs = faqs.map((item) => ({
     paragraphs: item.dynamic === 'highest-split' ? highestSplitAnswer() : item.dynamic === 'chains' ? chainsAnswer() : item.answerHtml
 }));
 
+/** Plain-text answer of a homepage FAQ (faq.json), so llms.txt reuses the visible wording. */
+const faqPlain = (question) => {
+    const item = resolvedFaqs.find((q) => q.question === question);
+    if (!item) throw new Error(`faq.json has no question "${question}"`);
+    return item.paragraphs.map(stripTags).join(' ');
+};
+
 // Blog markdown parser & loader
 const mdInline = (raw) => escHtml(raw)
     .replace(/`([^`]+)`/g, '<code>$1</code>')
@@ -701,8 +708,8 @@ const indexSchemas = () => ({
     'collection-schema': {
         '@context': 'https://schema.org', '@type': 'CollectionPage',
         name: `Top Onchain Prop Trading Firms ${year}`,
-        headline: 'Compare Top Onchain Prop Trading Firms by Profit Split & Account Size',
-        description: `Complete comparison of the best onchain proprietary trading platforms. Includes ${joinNames(propFirms.map((f) => f.name))}.`,
+        headline: `Prop Firm Comparison: Onchain Payouts, Profit Splits and Prices ${year}`,
+        description: `Onchain crypto, offchain crypto and prediction market prop firms compared in one table by onchain payouts (30 days), profit split, $100k price, payout speed, profit target and max drawdown. Includes ${joinNames(tableFirms.map(({ f }) => f.name))}.`,
         url: SITE, datePublished: '2025-06-15', dateModified: siteContentDate,
         isPartOf: { '@id': WEBSITE_ID }, author: { '@id': ORG_ID }, publisher: { '@id': ORG_ID },
         about: { '@type': 'Thing', name: 'Onchain Prop Trading', description: 'Proprietary trading using decentralized, blockchain-based platforms' },
@@ -826,7 +833,7 @@ Current discount codes for listed firms (full list: ${SITE}/discount-codes):
 ${discountFirms().map((f) => `- ${f.name}: ${offerText(f)}`).join('\n')}
 ` : ''}
 ## What is an Onchain Prop Firm?
-An onchain prop trading firm provides capital to traders in cryptocurrency. Traders must pass an evaluation phase — demonstrating consistent profitability within drawdown rules — then receive a funded account. Profits are split between the trader and the firm, with the trader's share paid directly to their non-custodial crypto wallet via stablecoins. This differs from traditional prop firms in that execution is transparent, on-chain, and verifiable by smart contract.
+${faqPlain('What is an onchain prop firm?')}
 
 ## Trading Tools
 - [Glitch](${SITE}/tools/glitch) — AI strategy lab: describe a setup in plain English or Pine Script, agents build and backtest it after fees and slippage, a Skeptic agent retests on unseen data; deploys straight into Vanta prop accounts. Free beta; $19–$79/mo.
