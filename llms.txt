@@ -69,6 +69,7 @@ The following table lists all tracked onchain prop firms:
 
 ## Discount Codes
 Current discount codes for listed firms (full list: https://onchainprops.xyz/discount-codes):
+- Vanta Trading: 5% extra off with code ONCHAINPROPS
 - Propr: 30% off first purchase with code ONCHAINPROPS
 - Vest Capital: 5% off through our link
 - o2 Turbo: 10% off first account with code 6MCG82BC

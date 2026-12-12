@@ -735,7 +735,7 @@ const offerHtml = (f, placement = 'firm_offer') => f.discountCode
 const offerText = (f) => (f.discountCode ? `${f.discount} with code ${f.discountCode}` : `${f.discount} through our link`);
 const ctaLink = (f, placement, cls = 'btn btn-primary', label = f.ctaLabel ?? `Visit ${f.name} ↗`) => {
     const copyAttr = f.discountCode ? ` data-copy-code="${escAttr(f.discountCode)}"` : '';
-    const aria = label === 'Visit ↗' ? ` aria-label="Visit ${escAttr(f.name)}"` : '';
+    const aria = (label === 'Visit ↗' || label === 'Visit') ? ` aria-label="Visit ${escAttr(f.name)}"` : '';
     return `<a href="${escAttr(f.website)}" class="${cls}" target="_blank" rel="${relFor(f, f.website)}" data-firm="${escAttr(f.name)}" data-placement="${placement}"${copyAttr}${aria}>${escHtml(label)}</a>`;
 };
 const discountFirms = () => visibleFirms.filter((f) => f.discount);
@@ -1207,7 +1207,7 @@ const DISCLAIMER_LASTMOD = '2026-12-05';
 // Hand-written pages that also carry GEN blocks: last real edit (prose, CTAs or rows),
 // or lastUpdated if that is later. Bump the constant when you edit the page by hand.
 const COMPARE_LASTMOD = '2026-12-08';
-const DISCOUNT_CODES_LASTMOD = '2026-12-08';
+const DISCOUNT_CODES_LASTMOD = '2026-12-12';
 const laterOf = (...d) => d.filter(Boolean).sort().pop();
 
 const sitemapXml = () => {
@@ -1348,23 +1348,23 @@ const compareCtaBlock = (f) => {
     return `<div class="ca-firm-actions">\n    ${links.join('\n    ')}\n</div>`;
 };
 
+// Discount page: one short figure per firm ("30%"), full offer text in the tooltip.
+const shortDiscount = (d) => d.match(/^\d+(?:\.\d+)?%/)?.[0] ?? d;
 const discountCodesBlock = () => {
     const firms = discountFirms();
     if (!firms.length) return '<p>No discount codes are live right now. Check back soon.</p>';
     const rows = firms.map((f) => {
         const review = detailPath(f);
         const name = review ? `<a href="${review}">${escHtml(f.name)}</a>` : escHtml(f.name);
-        const code = f.discountCode ? copyCodeBtn(f, 'discount_page') : 'Applied through our link';
-        const visitLabel = f.discountCode ? 'Copy & Visit ↗' : (f.ctaLabel ?? `Visit ${f.name} ↗`);
+        const code = f.discountCode ? copyCodeBtn(f, 'discount_page') : '<span class="discount-auto">Applied via link</span>';
         return `        <tr>
             <td class="firm-name">${name}</td>
-            <td class="val-highlight" data-label="Discount">${escHtml(f.discount)}</td>
+            <td class="discount-value" data-label="Discount"><span title="${escAttr(f.discount)}">${escHtml(shortDiscount(f.discount))}</span></td>
             <td data-label="Code">${code}</td>
-            <td data-label="Last checked">${f.lastVerified ? `<time datetime="${f.lastVerified}">${fmtDate(f.lastVerified)}</time>` : '—'}</td>
-            <td data-label="Firm">${ctaLink(f, 'discount_page', 'btn btn-primary firm-visit-btn', visitLabel)}</td>
+            <td class="discount-cta">${ctaLink(f, 'discount_page', 'btn discount-visit-btn', 'Visit')}</td>
         </tr>`;
     }).join('\n');
-    return `<div class="table-container">\n<table class="prop-table" aria-label="Prop firm discount codes">\n    <thead><tr><th scope="col">Firm</th><th scope="col">Discount</th><th scope="col">Code</th><th scope="col">Last checked</th><th scope="col"><span class="visually-hidden">Link</span></th></tr></thead>\n    <tbody>\n${rows}\n    </tbody>\n</table>\n</div>`;
+    return `<div class="table-container discount-table-wrap">\n<table class="prop-table discount-table" aria-label="Prop firm discount codes">\n    <thead><tr><th scope="col">Firm</th><th scope="col">Discount</th><th scope="col">Code</th><th scope="col"><span class="visually-hidden">Link</span></th></tr></thead>\n    <tbody>\n${rows}\n    </tbody>\n</table>\n</div>`;
 };
 
 const firmBuybackBlock = () => {
