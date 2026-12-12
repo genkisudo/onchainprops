@@ -12,7 +12,7 @@
   <!-- Compare Firms — long-form comparison article -->
   <url>
     <loc>https://onchainprops.xyz/compare.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -133,7 +133,7 @@
   <!-- Prop Firm EV Calculator — expected value of a 1-step evaluation -->
   <url>
     <loc>https://onchainprops.xyz/ev-calculator.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -220,7 +220,7 @@
   <!-- Resources — tools & guides for onchain traders -->
   <url>
     <loc>https://onchainprops.xyz/resources</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
