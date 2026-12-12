@@ -33,7 +33,7 @@ The following table lists all tracked onchain prop firms:
 | Firm | Country | Profit Split | Max Account | Payout Frequency | Chain(s) | Website | Review |
 |------|---------|--------------|-------------|-------------------|----------|---------|--------|
 | Funding Predicts | USA | Up to 90% | $150,000 | Weekly (Varies by plan; Elite on demand) | Polymarket | https://fundingpredicts.com/ | https://onchainprops.xyz/firms/funding-predicts |
-| Catalyst | TBC | Fixed payout | $50,000 | One-time on pass | Polymarket | https://www.tradecatalyst.com/ | https://onchainprops.xyz/firms/catalyst |
+| Catalyst | TBC | Fixed payout | $100,000 | One-time on pass | Kalshi / Polymarket | https://www.tradecatalyst.com/ | https://onchainprops.xyz/firms/catalyst |
 
 ### Crypto (offchain) Prop Firms
 
@@ -54,7 +54,7 @@ The following table lists all tracked onchain prop firms:
 - Northbook: https://northbook.xyz/rulebook/rules
 - o2 Turbo: https://docs.o2.app/turbo
 - FUNDED by FOXIFY: https://docs.foxify.trade/
-- Funding Predicts: https://fundingpredicts.com/
+- Funding Predicts: https://fundingpredicts.com/faq
 - Catalyst: https://help.tradecatalyst.com/en/articles/14895329-how-do-payouts-and-my-wallet-work
 - Breakout: https://www.breakoutprop.com/
 - SizeProp: https://help.sizeprop.com/en/articles/13414614-can-i-request-a-payout-at-any-time
@@ -361,22 +361,27 @@ Last updated: 2026-12-01
 - Chain / markets: Polymarket
 - Profit split: Up to 90%
 - Max account: $150,000
-- Payout frequency: Weekly (Varies by plan; Elite on demand) (https://fundingpredicts.com/)
+- $100k evaluation price: $359 (checked 2026-12-12)
+- Profit target: 6-12%
+- Daily drawdown: 2-3%
+- Max drawdown: 3.7-5%
+- Payout frequency: Weekly (Varies by plan; Elite on demand) (https://fundingpredicts.com/faq)
 - Payout speed: Weekly
 - Rules enforced onchain: TBC
 - Payouts verified onchain: Not yet
 - Token: No
 - Discount: 20% off with code ONCHAINPROPS
-- Last verified: 2026-08-27
+- Last verified: 2026-12-12
 
 #### Catalyst
-- Summary: Polymarket prop firm with low one-time fees, simulated accounts, and a fixed payout instead of a profit split.
+- Summary: Kalshi and Polymarket challenge with low one-time fees, simulated accounts, and a fixed payout instead of a profit split.
 - Review page: https://onchainprops.xyz/firms/catalyst
 - Official website: https://www.tradecatalyst.com/
 - Country: TBC
-- Chain / markets: Polymarket
+- Chain / markets: Kalshi and Polymarket
 - Profit split: Fixed payout
-- Max account: $50,000
+- Max account: $100,000
+- $100k evaluation price: $389 (checked 2026-12-12)
 - Profit target: 12-15%
 - Daily drawdown: None
 - Max drawdown: 4-5% trailing
@@ -385,7 +390,7 @@ Last updated: 2026-12-01
 - Rules enforced onchain: No
 - Payouts verified onchain: Not yet
 - Token: No
-- Last verified: 2026-11-03
+- Last verified: 2026-12-12
 
 ### Crypto (offchain) Prop Firms
 

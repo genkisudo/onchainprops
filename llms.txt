@@ -33,7 +33,7 @@ The following table lists all tracked onchain prop firms:
 | Firm | Country | Profit Split | Max Account | Payout Frequency | Chain(s) | Website | Review |
 |------|---------|--------------|-------------|-------------------|----------|---------|--------|
 | Funding Predicts | USA | Up to 90% | $150,000 | Weekly (Varies by plan; Elite on demand) | Polymarket | https://fundingpredicts.com/ | https://onchainprops.xyz/firms/funding-predicts |
-| Catalyst | TBC | Fixed payout | $50,000 | One-time on pass | Polymarket | https://www.tradecatalyst.com/ | https://onchainprops.xyz/firms/catalyst |
+| Catalyst | TBC | Fixed payout | $100,000 | One-time on pass | Kalshi / Polymarket | https://www.tradecatalyst.com/ | https://onchainprops.xyz/firms/catalyst |
 
 ### Crypto (offchain) Prop Firms
 
@@ -54,7 +54,7 @@ The following table lists all tracked onchain prop firms:
 - Northbook: https://northbook.xyz/rulebook/rules
 - o2 Turbo: https://docs.o2.app/turbo
 - FUNDED by FOXIFY: https://docs.foxify.trade/
-- Funding Predicts: https://fundingpredicts.com/
+- Funding Predicts: https://fundingpredicts.com/faq
 - Catalyst: https://help.tradecatalyst.com/en/articles/14895329-how-do-payouts-and-my-wallet-work
 - Breakout: https://www.breakoutprop.com/
 - SizeProp: https://help.sizeprop.com/en/articles/13414614-can-i-request-a-payout-at-any-time
