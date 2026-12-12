@@ -119,6 +119,8 @@
       "dailyDrawdown": "3% or 5%",
       "maxDrawdown": "5%",
       "website": "https://vantatrading.io/?ref=ONCHAINPROPS",
+      "discountCode": "ONCHAINPROPS",
+      "discount": "5% extra off",
       "publicUrl": "https://vantatrading.io/",
       "chain": "Bittensor / Hyperliquid",
       "chainPhrase": "Bittensor Subnet 8 (Vanta Network), with prices from Hyperliquid",
