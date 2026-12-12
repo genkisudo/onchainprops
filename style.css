@@ -2207,6 +2207,105 @@ footer {
     color: var(--accent);
 }
 
+/* discount-codes.html: restrained, ledger-style table */
+.discount-table-wrap {
+    background: transparent;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-strong);
+    box-shadow: none;
+    margin: 1.75rem 0 1.25rem;
+}
+
+.discount-table th {
+    background: var(--bg-elev);
+    color: var(--text-secondary);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    border-bottom: 1px solid var(--border-strong);
+}
+
+.discount-table tbody tr {
+    cursor: default;
+}
+
+.discount-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.discount-table .firm-name {
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.discount-table .firm-name a {
+    color: var(--text-primary);
+    text-decoration: none;
+}
+
+.discount-table .firm-name a:hover {
+    color: var(--accent);
+}
+
+.discount-value {
+    font-family: 'Space Grotesk', 'Space Grotesk Fallback', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+}
+
+.discount-table .discount-code {
+    padding: 0.25em 0.6em;
+    background: transparent;
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    color: var(--text-primary);
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+}
+
+.discount-table .copy-code-btn:hover .discount-code {
+    border-color: var(--accent-line);
+}
+
+.discount-auto {
+    color: var(--text-faint);
+    font-size: 0.85rem;
+}
+
+.discount-cta {
+    text-align: right;
+    width: 1%;
+}
+
+.btn.discount-visit-btn {
+    padding: 0.42rem 1.1rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    background: transparent;
+    border: 1px solid var(--border-strong);
+    color: var(--text-primary);
+    white-space: nowrap;
+}
+
+.btn.discount-visit-btn:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+    transform: none;
+}
+
+@media (max-width: 640px) {
+    .discount-cta {
+        width: auto;
+        text-align: left;
+    }
+    .btn.discount-visit-btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+
 /* ============================================================
    Blog listing page
    ============================================================ */
