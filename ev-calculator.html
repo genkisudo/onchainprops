@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1-Step Prop Firm EV Calculator | OnchainProps</title>
+    <meta name="description"
+        content="Calculate the Expected Value (EV), break-even pass rate, cost per funded account, and ROI of a one-step classic prop firm evaluation.">
+    <link rel="canonical" href="https://onchainprops.xyz/ev-calculator.html">
+
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://onchainprops.xyz/ev-calculator.html">
+    <meta property="og:title" content="1-Step Prop Firm EV Calculator | OnchainProps">
+    <meta property="og:description"
+        content="Calculate the Expected Value (EV), break-even pass rate, cost per funded account, and ROI of a one-step classic prop firm evaluation.">
+    <meta property="og:image" content="https://onchainprops.xyz/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@onchain_props">
+    <meta name="twitter:title" content="1-Step Prop Firm EV Calculator | OnchainProps">
+    <meta name="twitter:description"
+        content="Calculate the Expected Value (EV), break-even pass rate, cost per funded account, and ROI of a one-step classic prop firm evaluation.">
+    <meta name="twitter:image" content="https://onchainprops.xyz/og-image.png">
+    <meta name="theme-color" content="#14161b">
+
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "1-Step Prop Firm EV Calculator",
+      "url": "https://onchainprops.xyz/ev-calculator.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "description": "Calculate the Expected Value (EV), break-even pass rate, expected cost per funded account, and ROI of a one-step classic prop firm evaluation.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "isPartOf": { "@id": "https://onchainprops.xyz/#website" },
+      "publisher": { "@id": "https://onchainprops.xyz/#organization" }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://onchainprops.xyz/" },
+        { "@type": "ListItem", "position": 2, "name": "EV Calculator", "item": "https://onchainprops.xyz/ev-calculator.html" }
+      ]
+    }
+    </script>
+
+    <style>
+        :root {
+            --bg-primary: #14161b;
+            --bg-elev: #191c22;
+            --bg-elev-2: #1e222a;
+            --bg-input: #121419;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --border-strong: rgba(255, 255, 255, 0.14);
+            --accent: #67d2b4;
+            --accent-ink: #08110e;
+            --accent-soft: rgba(103, 210, 180, 0.12);
+            --accent-line: rgba(103, 210, 180, 0.32);
+            --positive: #67d2b4;
+            --positive-soft: rgba(103, 210, 180, 0.10);
+            --positive-line: rgba(103, 210, 180, 0.28);
+            --negative: #f87171;
+            --negative-soft: rgba(248, 113, 113, 0.10);
+            --negative-line: rgba(248, 113, 113, 0.28);
+            --warning: #fbbf24;
+            --text-primary: #e9ebef;
+            --text-secondary: #9aa1ad;
+            --text-faint: #6b7280;
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background:
+                radial-gradient(900px 420px at 50% -140px, rgba(103, 210, 180, 0.08), transparent 70%),
+                var(--bg-primary);
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* Header */
+        .topbar {
+            border-bottom: 1px solid var(--border-color);
+            background: rgba(20, 22, 27, 0.85);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+
+        .topbar-inner {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand {
+            font-weight: 700;
+            font-size: 1.05rem;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        .brand:hover {
+            text-decoration: none;
+        }
+
+        .brand span {
+            color: var(--accent);
+        }
+
+        .back-link {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            transition: color 0.15s ease;
+        }
+
+        .back-link:hover {
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        /* Main single-column container */
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 36px 20px 56px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .page-head {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            width: fit-content;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--accent);
+            background: var(--accent-soft);
+            border: 1px solid var(--accent-line);
+            border-radius: 999px;
+            padding: 3px 10px;
+        }
+
+        h1 {
+            font-size: clamp(1.65rem, 4vw, 2.05rem);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* Card */
+        .card {
+            background: var(--bg-elev);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Mode Toggle */
+        .mode-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .mode-label {
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+        }
+
+        .segmented {
+            display: inline-grid;
+            grid-template-columns: 1fr 1fr;
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 3px;
+            gap: 3px;
+        }
+
+        .segmented button {
+            appearance: none;
+            border: 0;
+            background: transparent;
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 7px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.15s ease, color 0.15s ease;
+        }
+
+        .segmented button:hover {
+            color: var(--text-primary);
+        }
+
+        .segmented button[aria-pressed="true"] {
+            background: var(--bg-elev-2);
+            color: var(--accent);
+            box-shadow: inset 0 0 0 1px var(--accent-line);
+        }
+
+        .segmented button:focus-visible,
+        .copy-btn:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        /* Form fields — single column */
+        .fields {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .field-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        label {
+            font-size: 0.92rem;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .field-hint {
+            font-size: 0.78rem;
+            color: var(--text-faint);
+        }
+
+        .input-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .affix {
+            position: absolute;
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+            font-weight: 500;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .affix-prefix {
+            left: 14px;
+        }
+
+        .affix-suffix {
+            right: 14px;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            background: var(--bg-input);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 11px 14px;
+            font-family: inherit;
+            font-size: 1rem;
+            font-variant-numeric: tabular-nums;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+            -moz-appearance: textfield;
+        }
+
+        input[type="number"]::-webkit-outer-spin-button,
+        input[type="number"]::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        input[type="number"].has-prefix {
+            padding-left: 30px;
+        }
+
+        input[type="number"].has-suffix {
+            padding-right: 40px;
+        }
+
+        input[type="number"]:hover {
+            border-color: var(--border-strong);
+        }
+
+        input[type="number"]:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-soft);
+        }
+
+        input[type="number"][readonly] {
+            background: rgba(103, 210, 180, 0.05);
+            border-color: var(--accent-line);
+            color: var(--accent);
+            cursor: default;
+        }
+
+        .estimate-panel {
+            background: var(--bg-elev-2);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .estimate-panel[hidden] {
+            display: none;
+        }
+
+        .estimate-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .estimate-title {
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--accent);
+        }
+
+        .estimate-badge {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .estimate-badge strong {
+            color: var(--text-primary);
+        }
+
+        /* Results */
+        .ev-hero {
+            border-radius: var(--radius-md);
+            padding: 22px 20px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-elev-2);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            transition: border-color 0.15s ease, background 0.15s ease;
+        }
+
+        .ev-hero.is-positive {
+            background: var(--positive-soft);
+            border-color: var(--positive-line);
+        }
+
+        .ev-hero.is-negative {
+            background: var(--negative-soft);
+            border-color: var(--negative-line);
+        }
+
+        .ev-label-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .ev-label {
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-secondary);
+        }
+
+        .ev-verdict {
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 2px 9px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-secondary);
+        }
+
+        .ev-hero.is-positive .ev-verdict {
+            background: rgba(103, 210, 180, 0.18);
+            color: var(--positive);
+        }
+
+        .ev-hero.is-negative .ev-verdict {
+            background: rgba(248, 113, 113, 0.18);
+            color: var(--negative);
+        }
+
+        .ev-value {
+            font-size: clamp(2.1rem, 6vw, 2.75rem);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            font-variant-numeric: tabular-nums;
+            color: var(--text-primary);
+        }
+
+        .ev-hero.is-positive .ev-value {
+            color: var(--positive);
+        }
+
+        .ev-hero.is-negative .ev-value {
+            color: var(--negative);
+        }
+
+        .ev-sub {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Metric rows */
+        .metrics {
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+
+        .metric-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 14px 16px;
+            background: var(--bg-input);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .metric-row:last-child {
+            border-bottom: 0;
+        }
+
+        .metric-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .metric-name {
+            font-size: 0.92rem;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .metric-formula {
+            font-size: 0.76rem;
+            color: var(--text-faint);
+            font-family: var(--font-mono);
+        }
+
+        .metric-val {
+            font-size: 1.05rem;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+            color: var(--text-primary);
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .metric-val.is-positive {
+            color: var(--positive);
+        }
+
+        .metric-val.is-negative {
+            color: var(--negative);
+        }
+
+        .metric-val.is-warn {
+            color: var(--warning);
+        }
+
+        /* Formula note */
+        .formula-note {
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 0.86rem;
+            color: var(--text-secondary);
+        }
+
+        .formula-note strong {
+            color: var(--text-primary);
+        }
+
+        .formula-code {
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            color: var(--accent);
+            background: rgba(103, 210, 180, 0.06);
+            border: 1px solid var(--accent-line);
+            border-radius: 6px;
+            padding: 8px 10px;
+            overflow-x: auto;
+        }
+
+        .actions-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .copy-btn {
+            appearance: none;
+            background: var(--bg-elev-2);
+            color: var(--text-primary);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-sm);
+            padding: 8px 13px;
+            font-family: inherit;
+            font-size: 0.83rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: border-color 0.15s ease, color 0.15s ease;
+        }
+
+        .copy-btn:hover {
+            border-color: var(--accent-line);
+            color: var(--accent);
+        }
+
+        .reset-btn {
+            background: transparent;
+            color: var(--text-secondary);
+            border-color: var(--border-color);
+        }
+
+        /* Disclaimer box */
+        .disclaimer-box {
+            font-size: 0.84rem;
+            color: var(--text-secondary);
+            background: var(--bg-elev);
+            border: 1px solid var(--border-color);
+            border-left: 3px solid var(--text-faint);
+            border-radius: var(--radius-sm);
+            padding: 14px 16px;
+        }
+
+        .disclaimer-box strong {
+            color: var(--text-primary);
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border-color);
+            margin-top: auto;
+            padding: 24px 20px;
+        }
+
+        .footer-inner {
+            max-width: 680px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            font-size: 0.82rem;
+            color: var(--text-faint);
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+        }
+
+        .footer-links a:hover {
+            color: var(--text-primary);
+        }
+
+        @media (max-width: 520px) {
+            main {
+                padding: 24px 14px 40px;
+            }
+
+            .card {
+                padding: 18px;
+            }
+
+            .metric-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 4px;
+            }
+
+            .metric-val {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a href="./" class="brand"><span>Onchain</span>Props</a>
+            <a href="./" class="back-link">← Back to Directory</a>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-head">
+            <span class="eyebrow">1-Step Classic Challenge</span>
+            <h1>Prop Firm EV Calculator</h1>
+            <p class="subtitle">Estimate the Expected Value, break-even pass rate, cost per funded account, and ROI of a one-step evaluation.</p>
+        </div>
+
+        <section class="card" aria-label="Calculator inputs">
+            <div class="mode-row">
+                <span class="mode-label">Pass Rate Input</span>
+                <div class="segmented" role="group" aria-label="Calculator mode">
+                    <button type="button" id="btn-simple" aria-pressed="true">Simple mode</button>
+                    <button type="button" id="btn-estimate" aria-pressed="false">Estimate mode</button>
+                </div>
+            </div>
+
+            <div class="fields">
+                <div class="field">
+                    <div class="field-head">
+                        <label for="eval-fee">Evaluation fee</label>
+                        <span class="field-hint">Upfront challenge cost</span>
+                    </div>
+                    <div class="input-wrap">
+                        <span class="affix affix-prefix" aria-hidden="true">$</span>
+                        <input id="eval-fee" class="has-prefix" type="number" inputmode="decimal" min="0" step="any" value="500" placeholder="500">
+                    </div>
+                </div>
+
+                <div class="field">
+                    <div class="field-head">
+                        <label for="expected-payout">Expected payout if successful</label>
+                        <span class="field-hint">Your net take-home after split</span>
+                    </div>
+                    <div class="input-wrap">
+                        <span class="affix affix-prefix" aria-hidden="true">$</span>
+                        <input id="expected-payout" class="has-prefix" type="number" inputmode="decimal" min="0" step="any" value="4000" placeholder="4000">
+                    </div>
+                </div>
+
+                <div id="estimate-panel" class="estimate-panel" hidden>
+                    <div class="estimate-header">
+                        <span class="estimate-title">Pass Rate Estimator</span>
+                        <span class="estimate-badge">Edge / trade: <strong id="edge-per-trade">+0.13R</strong></span>
+                    </div>
+
+                    <div class="field">
+                        <div class="field-head">
+                            <label for="win-rate">Win rate</label>
+                            <span class="field-hint">0 – 100%</span>
+                        </div>
+                        <div class="input-wrap">
+                            <input id="win-rate" class="has-suffix" type="number" inputmode="decimal" min="0" max="100" step="any" value="45" placeholder="45">
+                            <span class="affix affix-suffix" aria-hidden="true">%</span>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <div class="field-head">
+                            <label for="rr-ratio">Risk-to-Reward ratio</label>
+                            <span class="field-hint">Reward per 1R risked (e.g. 1.5)</span>
+                        </div>
+                        <div class="input-wrap">
+                            <input id="rr-ratio" class="has-suffix" type="number" inputmode="decimal" min="0" step="any" value="1.5" placeholder="1.5">
+                            <span class="affix affix-suffix" aria-hidden="true">R</span>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <div class="field-head">
+                            <label for="risk-pct">Risk per trade (% of max drawdown)</label>
+                            <span class="field-hint">e.g. 10% = 10 losses to fail</span>
+                        </div>
+                        <div class="input-wrap">
+                            <input id="risk-pct" class="has-suffix" type="number" inputmode="decimal" min="0.1" max="100" step="any" value="10" placeholder="10">
+                            <span class="affix affix-suffix" aria-hidden="true">%</span>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <div class="field-head">
+                            <label for="profit-target">Profit target (1-step rule)</label>
+                            <span class="field-hint">% of account size</span>
+                        </div>
+                        <div class="input-wrap">
+                            <input id="profit-target" class="has-suffix" type="number" inputmode="decimal" min="0.1" step="any" value="10" placeholder="10">
+                            <span class="affix affix-suffix" aria-hidden="true">%</span>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <div class="field-head">
+                            <label for="max-drawdown">Max drawdown (1-step rule)</label>
+                            <span class="field-hint">% of account size</span>
+                        </div>
+                        <div class="input-wrap">
+                            <input id="max-drawdown" class="has-suffix" type="number" inputmode="decimal" min="0.1" step="any" value="6" placeholder="6">
+                            <span class="affix affix-suffix" aria-hidden="true">%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <div class="field-head">
+                        <label for="pass-rate" id="pass-rate-label">Pass rate</label>
+                        <span class="field-hint" id="pass-rate-hint">Chance of passing the 1-step eval</span>
+                    </div>
+                    <div class="input-wrap">
+                        <input id="pass-rate" class="has-suffix" type="number" inputmode="decimal" min="0" max="100" step="any" value="25" placeholder="25">
+                        <span class="affix affix-suffix" aria-hidden="true">%</span>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <div class="field-head">
+                        <label for="payout-prob">Payout probability given pass</label>
+                        <span class="field-hint">Chance of reaching payout once funded</span>
+                    </div>
+                    <div class="input-wrap">
+                        <input id="payout-prob" class="has-suffix" type="number" inputmode="decimal" min="0" max="100" step="any" value="60" placeholder="60">
+                        <span class="affix affix-suffix" aria-hidden="true">%</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="card" aria-label="Calculated results" aria-live="polite">
+            <div id="ev-hero" class="ev-hero">
+                <div class="ev-label-row">
+                    <span class="ev-label">Expected Value (EV)</span>
+                    <span id="ev-verdict" class="ev-verdict">—</span>
+                </div>
+                <div id="out-ev" class="ev-value">$0.00</div>
+                <div id="out-ev-sub" class="ev-sub">Expected net profit or loss per evaluation attempt</div>
+            </div>
+
+            <div class="metrics">
+                <div class="metric-row">
+                    <div class="metric-info">
+                        <span class="metric-name">Combined success probability</span>
+                        <span class="metric-formula">Pass Rate × Payout Prob</span>
+                    </div>
+                    <span id="out-combined" class="metric-val">—</span>
+                </div>
+
+                <div class="metric-row">
+                    <div class="metric-info">
+                        <span class="metric-name">Break-even pass rate</span>
+                        <span class="metric-formula">Fee / (Payout Prob × Expected Payout)</span>
+                    </div>
+                    <span id="out-breakeven" class="metric-val">—</span>
+                </div>
+
+                <div class="metric-row">
+                    <div class="metric-info">
+                        <span class="metric-name">Expected cost per funded account</span>
+                        <span class="metric-formula">Fee / Pass Rate</span>
+                    </div>
+                    <span id="out-cost-funded" class="metric-val">—</span>
+                </div>
+
+                <div class="metric-row">
+                    <div class="metric-info">
+                        <span class="metric-name">ROI per attempt</span>
+                        <span class="metric-formula">EV / Fee</span>
+                    </div>
+                    <span id="out-roi" class="metric-val">—</span>
+                </div>
+            </div>
+
+            <div class="formula-note">
+                <strong>How it's calculated</strong>
+                <div class="formula-code">EV = (Pass Rate × Payout Probability given Pass × Expected Payout) − Eval Fee</div>
+                <p>
+                    Each attempt costs the evaluation fee upfront. Only the fraction of attempts that both pass the
+                    evaluation and reach a funded payout generate the expected payout. Subtracting the fee gives the
+                    average gain or loss per attempt.
+                </p>
+            </div>
+
+            <div class="actions-row">
+                <button type="button" id="copy-link-btn" class="copy-btn">Copy shareable link</button>
+                <button type="button" id="reset-btn" class="copy-btn reset-btn">Reset defaults</button>
+            </div>
+        </section>
+
+        <aside class="disclaimer-box" aria-label="Assumptions and disclaimer">
+            <strong>Assumptions &amp; Disclaimer:</strong> This uses a simplified formula. Real EV depends on
+            path-dependent rules (trailing drawdown, daily loss limits, consistency, minimum days). This is an
+            approximation.
+        </aside>
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-links">
+                <a href="./#firms">Prop Firms</a>
+                <a href="compare.html">Compare Firms</a>
+                <a href="discount-codes">Discount Codes</a>
+                <a href="resources">Resources</a>
+                <a href="about.html">About Us</a>
+                <a href="disclaimer.html">Disclaimer</a>
+                <a href="privacy.html">Privacy Policy</a>
+            </div>
+            <p>&copy; 2026 OnchainProps. Independent prop firm directory — not financial advice.</p>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            'use strict';
+
+            const DEFAULTS = {
+                mode: 'simple',
+                fee: 500,
+                payout: 4000,
+                passRate: 25,
+                payoutProb: 60,
+                winRate: 45,
+                rr: 1.5,
+                riskPct: 10,
+                target: 10,
+                drawdown: 6
+            };
+
+            const els = {
+                btnSimple: document.getElementById('btn-simple'),
+                btnEstimate: document.getElementById('btn-estimate'),
+                estimatePanel: document.getElementById('estimate-panel'),
+                edgePerTrade: document.getElementById('edge-per-trade'),
+                fee: document.getElementById('eval-fee'),
+                payout: document.getElementById('expected-payout'),
+                passRate: document.getElementById('pass-rate'),
+                passRateLabel: document.getElementById('pass-rate-label'),
+                passRateHint: document.getElementById('pass-rate-hint'),
+                payoutProb: document.getElementById('payout-prob'),
+                winRate: document.getElementById('win-rate'),
+                rr: document.getElementById('rr-ratio'),
+                riskPct: document.getElementById('risk-pct'),
+                target: document.getElementById('profit-target'),
+                drawdown: document.getElementById('max-drawdown'),
+                evHero: document.getElementById('ev-hero'),
+                evVerdict: document.getElementById('ev-verdict'),
+                outEv: document.getElementById('out-ev'),
+                outEvSub: document.getElementById('out-ev-sub'),
+                outCombined: document.getElementById('out-combined'),
+                outBreakeven: document.getElementById('out-breakeven'),
+                outCostFunded: document.getElementById('out-cost-funded'),
+                outRoi: document.getElementById('out-roi'),
+                copyLinkBtn: document.getElementById('copy-link-btn'),
+                resetBtn: document.getElementById('reset-btn')
+            };
+
+            let mode = DEFAULTS.mode;
+            let savedSimplePassRate = String(DEFAULTS.passRate);
+
+            function parseNum(input) {
+                const raw = input.value.trim();
+                if (raw === '') return null;
+                const n = Number(raw);
+                return Number.isFinite(n) ? n : null;
+            }
+
+            function clamp(val, min, max) {
+                return Math.min(Math.max(val, min), max);
+            }
+
+            function formatCurrency(val, signed) {
+                const abs = Math.abs(val);
+                const formatted = abs.toLocaleString('en-US', {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                });
+                if (signed) {
+                    if (val > 0) return '+$' + formatted;
+                    if (val < 0) return '-$' + formatted;
+                    return '$0.00';
+                }
+                return (val < 0 ? '-$' : '$') + formatted;
+            }
+
+            function formatPercent(decimalVal, signed) {
+                const pct = decimalVal * 100;
+                const formatted = Math.abs(pct).toLocaleString('en-US', {
+                    minimumFractionDigits: 1,
+                    maximumFractionDigits: 2
+                });
+                if (signed) {
+                    if (pct > 0) return '+' + formatted + '%';
+                    if (pct < 0) return '-' + formatted + '%';
+                    return '0.0%';
+                }
+                return (pct < 0 ? '-' : '') + formatted + '%';
+            }
+
+            /**
+             * Closed-form drift-diffusion hitting probability approximation
+             * for a 1-step evaluation (no Monte Carlo simulation).
+             */
+            function estimatePassRate(winRatePct, rr, riskPctOfDD, targetPct, drawdownPct) {
+                if (
+                    winRatePct === null || rr === null || riskPctOfDD === null ||
+                    targetPct === null || drawdownPct === null
+                ) {
+                    return { prob: null, edge: null };
+                }
+
+                const p = clamp(winRatePct / 100, 0, 1);
+                const r = Math.max(rr, 0);
+                const risk = Math.max(riskPctOfDD, 0);
+                const target = Math.max(targetPct, 0);
+                const dd = Math.max(drawdownPct, 0);
+
+                const edge = p * r - (1 - p);
+
+                if (risk <= 0 || target <= 0 || dd <= 0) {
+                    return { prob: null, edge };
+                }
+                if (p === 0 || r === 0) {
+                    return { prob: 0, edge };
+                }
+                if (p === 1) {
+                    return { prob: 1, edge };
+                }
+
+                const lossesToFail = 100 / risk;
+                const winsToPass = lossesToFail * (target / dd);
+                const variance = p * (1 - p) * Math.pow(r + 1, 2);
+
+                if (variance <= 0) {
+                    return { prob: edge > 0 ? 1 : 0, edge };
+                }
+
+                if (Math.abs(edge) < 1e-9) {
+                    return { prob: clamp(lossesToFail / (winsToPass + lossesToFail), 0, 1), edge };
+                }
+
+                const theta = (2 * edge) / variance;
+                let prob;
+                if (theta > 0) {
+                    const num = 1 - Math.exp(-theta * lossesToFail);
+                    const den = 1 - Math.exp(-theta * (winsToPass + lossesToFail));
+                    prob = den === 0 ? 0 : num / den;
+                } else {
+                    const alpha = -theta;
+                    const eA = Math.exp(-alpha * winsToPass);
+                    const eTotal = Math.exp(-alpha * (winsToPass + lossesToFail));
+                    const den = 1 - eTotal;
+                    prob = den === 0 ? 0 : (eA - eTotal) / den;
+                }
+
+                return { prob: clamp(prob, 0, 1), edge };
+            }
+
+            function setMode(nextMode) {
+                if (nextMode === mode) return;
+                if (nextMode === 'estimate') {
+                    savedSimplePassRate = els.passRate.value;
+                } else {
+                    els.passRate.value = savedSimplePassRate;
+                }
+                mode = nextMode;
+                syncModeUI();
+                calculate();
+            }
+
+            function syncModeUI() {
+                const isEstimate = mode === 'estimate';
+                els.btnSimple.setAttribute('aria-pressed', String(!isEstimate));
+                els.btnEstimate.setAttribute('aria-pressed', String(isEstimate));
+                els.estimatePanel.hidden = !isEstimate;
+                els.passRate.readOnly = isEstimate;
+                els.passRateLabel.textContent = isEstimate ? 'Estimated pass rate' : 'Pass rate';
+                els.passRateHint.textContent = isEstimate
+                    ? 'Roughly estimated from the inputs above'
+                    : 'Chance of passing the 1-step eval';
+            }
+
+            function calculate() {
+                const feeRaw = parseNum(els.fee);
+                const payoutRaw = parseNum(els.payout);
+                const payoutProbRaw = parseNum(els.payoutProb);
+
+                let passRateDec = null;
+
+                if (mode === 'estimate') {
+                    const est = estimatePassRate(
+                        parseNum(els.winRate),
+                        parseNum(els.rr),
+                        parseNum(els.riskPct),
+                        parseNum(els.target),
+                        parseNum(els.drawdown)
+                    );
+
+                    if (est.edge === null) {
+                        els.edgePerTrade.textContent = '—';
+                    } else if (Math.abs(est.edge) < 1e-9) {
+                        els.edgePerTrade.textContent = '0.00R';
+                    } else {
+                        const sign = est.edge > 0 ? '+' : '';
+                        els.edgePerTrade.textContent = sign + est.edge.toFixed(2) + 'R';
+                    }
+
+                    if (est.prob === null) {
+                        els.passRate.value = '';
+                        passRateDec = null;
+                    } else {
+                        passRateDec = est.prob;
+                        els.passRate.value = (est.prob * 100).toFixed(2);
+                    }
+                } else {
+                    const passRaw = parseNum(els.passRate);
+                    passRateDec = passRaw === null ? null : clamp(passRaw, 0, 100) / 100;
+                }
+
+                const fee = feeRaw === null ? null : Math.max(feeRaw, 0);
+                const payout = payoutRaw === null ? null : Math.max(payoutRaw, 0);
+                const payoutProbDec = payoutProbRaw === null ? null : clamp(payoutProbRaw, 0, 100) / 100;
+
+                // Combined success probability
+                const combined = (passRateDec !== null && payoutProbDec !== null)
+                    ? passRateDec * payoutProbDec
+                    : null;
+
+                // Primary EV formula: EV = (Pass Rate × Payout Prob × Expected Payout) - Fee
+                const ev = (combined !== null && payout !== null && fee !== null)
+                    ? (combined * payout) - fee
+                    : null;
+
+                // Break-even pass rate: Fee / (Payout Prob × Expected Payout)
+                const denomBreakeven = (payoutProbDec !== null && payout !== null)
+                    ? payoutProbDec * payout
+                    : 0;
+                const breakeven = (fee !== null && denomBreakeven > 0)
+                    ? fee / denomBreakeven
+                    : null;
+
+                // Expected cost to get one funded account: Fee / Pass Rate
+                const costPerFunded = (fee !== null && passRateDec !== null && passRateDec > 0)
+                    ? fee / passRateDec
+                    : null;
+
+                // ROI per attempt: EV / Fee
+                const roi = (ev !== null && fee !== null && fee > 0)
+                    ? ev / fee
+                    : null;
+
+                // Render EV hero
+                els.evHero.classList.remove('is-positive', 'is-negative');
+                if (ev === null) {
+                    els.outEv.textContent = '—';
+                    els.evVerdict.textContent = 'Enter inputs';
+                    els.outEvSub.textContent = 'Fill in fee, expected payout, pass rate, and payout probability';
+                } else {
+                    els.outEv.textContent = formatCurrency(ev, true);
+                    if (ev > 0.004) {
+                        els.evHero.classList.add('is-positive');
+                        els.evVerdict.textContent = 'Positive EV';
+                    } else if (ev < -0.004) {
+                        els.evHero.classList.add('is-negative');
+                        els.evVerdict.textContent = 'Negative EV';
+                    } else {
+                        els.evVerdict.textContent = 'Break-even';
+                    }
+                    const expectedGross = combined * payout;
+                    els.outEvSub.textContent =
+                        'Expected payout ' + formatCurrency(expectedGross, false) +
+                        ' − Fee ' + formatCurrency(fee, false);
+                }
+
+                // Render secondary outputs
+                els.outCombined.textContent = combined === null ? '—' : formatPercent(combined, false);
+
+                els.outBreakeven.classList.remove('is-warn');
+                if (breakeven === null) {
+                    els.outBreakeven.textContent = '—';
+                } else if (breakeven > 1) {
+                    els.outBreakeven.textContent = formatPercent(breakeven, false) + ' (>100%)';
+                    els.outBreakeven.classList.add('is-warn');
+                } else {
+                    els.outBreakeven.textContent = formatPercent(breakeven, false);
+                }
+
+                els.outCostFunded.textContent = costPerFunded === null
+                    ? '—'
+                    : formatCurrency(costPerFunded, false);
+
+                els.outRoi.classList.remove('is-positive', 'is-negative');
+                if (roi === null) {
+                    els.outRoi.textContent = '—';
+                } else {
+                    els.outRoi.textContent = formatPercent(roi, true);
+                    if (roi > 0.0001) els.outRoi.classList.add('is-positive');
+                    else if (roi < -0.0001) els.outRoi.classList.add('is-negative');
+                }
+            }
+
+            function loadFromQueryParams() {
+                const params = new URLSearchParams(window.location.search);
+                const map = [
+                    ['fee', els.fee],
+                    ['payout', els.payout],
+                    ['passRate', els.passRate],
+                    ['payoutProb', els.payoutProb],
+                    ['winRate', els.winRate],
+                    ['rr', els.rr],
+                    ['riskPct', els.riskPct],
+                    ['target', els.target],
+                    ['drawdown', els.drawdown]
+                ];
+
+                for (const [key, input] of map) {
+                    if (params.has(key)) {
+                        const val = Number(params.get(key));
+                        if (Number.isFinite(val) && val >= 0) {
+                            input.value = String(val);
+                        }
+                    }
+                }
+
+                savedSimplePassRate = els.passRate.value;
+
+                if (params.get('mode') === 'estimate') {
+                    mode = 'estimate';
+                }
+                syncModeUI();
+            }
+
+            function buildShareUrl() {
+                const url = new URL(window.location.href);
+                const p = url.searchParams;
+                p.set('mode', mode);
+                if (els.fee.value !== '') p.set('fee', els.fee.value); else p.delete('fee');
+                if (els.payout.value !== '') p.set('payout', els.payout.value); else p.delete('payout');
+                if (els.payoutProb.value !== '') p.set('payoutProb', els.payoutProb.value); else p.delete('payoutProb');
+
+                if (mode === 'estimate') {
+                    p.delete('passRate');
+                    if (els.winRate.value !== '') p.set('winRate', els.winRate.value);
+                    if (els.rr.value !== '') p.set('rr', els.rr.value);
+                    if (els.riskPct.value !== '') p.set('riskPct', els.riskPct.value);
+                    if (els.target.value !== '') p.set('target', els.target.value);
+                    if (els.drawdown.value !== '') p.set('drawdown', els.drawdown.value);
+                } else {
+                    if (els.passRate.value !== '') p.set('passRate', els.passRate.value); else p.delete('passRate');
+                    p.delete('winRate');
+                    p.delete('rr');
+                    p.delete('riskPct');
+                    p.delete('target');
+                    p.delete('drawdown');
+                }
+                return url.toString();
+            }
+
+            function resetDefaults() {
+                els.fee.value = String(DEFAULTS.fee);
+                els.payout.value = String(DEFAULTS.payout);
+                els.passRate.value = String(DEFAULTS.passRate);
+                els.payoutProb.value = String(DEFAULTS.payoutProb);
+                els.winRate.value = String(DEFAULTS.winRate);
+                els.rr.value = String(DEFAULTS.rr);
+                els.riskPct.value = String(DEFAULTS.riskPct);
+                els.target.value = String(DEFAULTS.target);
+                els.drawdown.value = String(DEFAULTS.drawdown);
+                savedSimplePassRate = String(DEFAULTS.passRate);
+                mode = DEFAULTS.mode;
+                syncModeUI();
+                calculate();
+            }
+
+            els.btnSimple.addEventListener('click', function () { setMode('simple'); });
+            els.btnEstimate.addEventListener('click', function () { setMode('estimate'); });
+
+            [
+                els.fee, els.payout, els.passRate, els.payoutProb,
+                els.winRate, els.rr, els.riskPct, els.target, els.drawdown
+            ].forEach(function (input) {
+                input.addEventListener('input', calculate);
+            });
+
+            els.copyLinkBtn.addEventListener('click', function () {
+                const shareUrl = buildShareUrl();
+                const original = els.copyLinkBtn.textContent;
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(shareUrl).then(function () {
+                        els.copyLinkBtn.textContent = 'Link copied!';
+                        setTimeout(function () { els.copyLinkBtn.textContent = original; }, 1600);
+                    }).catch(function () {
+                        window.prompt('Copy this link:', shareUrl);
+                    });
+                } else {
+                    window.prompt('Copy this link:', shareUrl);
+                }
+            });
+
+            els.resetBtn.addEventListener('click', resetDefaults);
+
+            loadFromQueryParams();
+            calculate();
+        })();
+    </script>
+</body>
+
+</html>

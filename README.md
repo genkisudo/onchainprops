@@ -32,7 +32,7 @@ The directory currently lists **16 firms** in one comparison table on [the homep
 
 How to read the columns (the same rules the site uses):
 
-- **Paid (30d):** trader payouts sent from the firm’s known payout wallets over the last 30 days, read from the chain. `—` means no onchain payout data yet, not that the firm doesn’t pay.
+- **Paid (30d):** trader payouts sent from the firm’s known payout wallets over the last 30 days, read from the chain. `—` (shown as “Not tracked” on the site) means we don’t track the firm’s payout wallets yet, not that the firm doesn’t pay.
 - **Split:** the maximum profit split. “Up to” means the top split depends on plan, add-ons or history.
 - **$100k price:** the cheapest $100k plan at list price, without promos. `—` means no $100k plan, or not launched yet.
 - **Payout speed:** *Instant* (automatic, under a minute), *Within 24h*, or *Scheduled* (slower than a day).

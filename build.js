@@ -29,9 +29,11 @@ const loadValidated = (file, validate) => {
     }
 };
 
-const { lastUpdated, propFirms: allPropFirms, predictionMarketFirms, cryptoPropFirms } = JSON.parse(read('firms.json'));
+const { lastUpdated, propFirms: allPropFirms, predictionMarketFirms: allPredictionMarketFirms, cryptoPropFirms: allCryptoPropFirms } = JSON.parse(read('firms.json'));
 const propFirms = allPropFirms.filter((f) => !f.hidden);
-const allFirms = [...allPropFirms, ...predictionMarketFirms, ...cryptoPropFirms];
+const predictionMarketFirms = allPredictionMarketFirms.filter((f) => !f.hidden);
+const cryptoPropFirms = allCryptoPropFirms.filter((f) => !f.hidden);
+const allFirms = [...allPropFirms, ...allPredictionMarketFirms, ...allCryptoPropFirms];
 const visibleFirms = [...propFirms, ...predictionMarketFirms, ...cryptoPropFirms];
 // Onchain payouts from payouts.js (old array-per-firm files are ignored until the next run)
 const payouts = (() => {
@@ -274,6 +276,13 @@ const resolvedFaqs = faqs.map((item) => ({
     question: item.question,
     paragraphs: item.dynamic === 'highest-split' ? highestSplitAnswer() : item.dynamic === 'chains' ? chainsAnswer() : item.answerHtml
 }));
+
+/** Plain-text answer of a homepage FAQ (faq.json), so llms.txt reuses the visible wording. */
+const faqPlain = (question) => {
+    const item = resolvedFaqs.find((q) => q.question === question);
+    if (!item) throw new Error(`faq.json has no question "${question}"`);
+    return item.paragraphs.map(stripTags).join(' ');
+};
 
 // Blog markdown parser & loader
 const mdInline = (raw) => escHtml(raw)
@@ -542,7 +551,7 @@ const cellWithTitle = (text, full) => (full && full !== text
 const paidCell = (f) => {
     const n = paid30d(f);
     return n === null
-        ? '<span class="cell-empty" title="No onchain payout data for this firm yet">—</span>'
+        ? '<span class="cell-empty cell-untracked" title="We don\'t track this firm\'s payout wallets yet, so its payouts aren\'t verified onchain">Not tracked</span>'
         : `<span title="Paid to traders onchain over the last 30 days, from the firm's payout wallets">${fmtUsd(n)}</span>`;
 };
 const splitCell = (f) => {
@@ -699,8 +708,8 @@ const indexSchemas = () => ({
     'collection-schema': {
         '@context': 'https://schema.org', '@type': 'CollectionPage',
         name: `Top Onchain Prop Trading Firms ${year}`,
-        headline: 'Compare Top Onchain Prop Trading Firms by Profit Split & Account Size',
-        description: `Complete comparison of the best onchain proprietary trading platforms. Includes ${joinNames(propFirms.map((f) => f.name))}.`,
+        headline: `Prop Firm Comparison: Onchain Payouts, Profit Splits and Prices ${year}`,
+        description: `Onchain crypto, offchain crypto and prediction market prop firms compared in one table by onchain payouts (30 days), profit split, $100k price, payout speed, profit target and max drawdown. Includes ${joinNames(tableFirms.map(({ f }) => f.name))}.`,
         url: SITE, datePublished: '2025-06-15', dateModified: siteContentDate,
         isPartOf: { '@id': WEBSITE_ID }, author: { '@id': ORG_ID }, publisher: { '@id': ORG_ID },
         about: { '@type': 'Thing', name: 'Onchain Prop Trading', description: 'Proprietary trading using decentralized, blockchain-based platforms' },
@@ -733,7 +742,7 @@ const offerHtml = (f, placement = 'firm_offer') => f.discountCode
 const offerText = (f) => (f.discountCode ? `${f.discount} with code ${f.discountCode}` : `${f.discount} through our link`);
 const ctaLink = (f, placement, cls = 'btn btn-primary', label = f.ctaLabel ?? `Visit ${f.name} ↗`) => {
     const copyAttr = f.discountCode ? ` data-copy-code="${escAttr(f.discountCode)}"` : '';
-    const aria = label === 'Visit ↗' ? ` aria-label="Visit ${escAttr(f.name)}"` : '';
+    const aria = (label === 'Visit ↗' || label === 'Visit') ? ` aria-label="Visit ${escAttr(f.name)}"` : '';
     return `<a href="${escAttr(f.website)}" class="${cls}" target="_blank" rel="${relFor(f, f.website)}" data-firm="${escAttr(f.name)}" data-placement="${placement}"${copyAttr}${aria}>${escHtml(label)}</a>`;
 };
 const discountFirms = () => visibleFirms.filter((f) => f.discount);
@@ -824,7 +833,7 @@ Current discount codes for listed firms (full list: ${SITE}/discount-codes):
 ${discountFirms().map((f) => `- ${f.name}: ${offerText(f)}`).join('\n')}
 ` : ''}
 ## What is an Onchain Prop Firm?
-An onchain prop trading firm provides capital to traders in cryptocurrency. Traders must pass an evaluation phase — demonstrating consistent profitability within drawdown rules — then receive a funded account. Profits are split between the trader and the firm, with the trader's share paid directly to their non-custodial crypto wallet via stablecoins. This differs from traditional prop firms in that execution is transparent, on-chain, and verifiable by smart contract.
+${faqPlain('What is an onchain prop firm?')}
 
 ## Trading Tools
 - [Glitch](${SITE}/tools/glitch) — AI strategy lab: describe a setup in plain English or Pine Script, agents build and backtest it after fees and slippage, a Skeptic agent retests on unseen data; deploys straight into Vanta prop accounts. Free beta; $19–$79/mo.
@@ -832,8 +841,8 @@ An onchain prop trading firm provides capital to traders in cryptocurrency. Trad
 ${postsSec}## Content Sections
 - **Onchain Prop Firms** — Directory of funded prop trading platforms, split comparisons, account sizes
 - **Guides to third-party onchain data tools** — articles that mention tools such as Nansen, Dune, or Arkham. Those products are not Onchain Props, and this site is not an analytics terminal.
-- **Hyperliquid** — L1 perpetuals guide: 100,000+ TPS, sub-100ms latency, $8B+ daily volume Q1 2026
-- **AI Agents & Prediction Markets** — LLM trading bots, Polymarket strategies, autonomous agents
+- **Hyperliquid** — [What Is Hyperliquid?](${SITE}/blog/what-is-hyperliquid): HyperCore order books, HyperEVM and HIPs, based on Hyperliquid's official docs
+- **Prediction Markets & AI Tools** — [Polymarket prop firms compared](${SITE}/blog/polymarket-prop-firms) and the [Glitch AI strategy builder review](${SITE}/blog/glitch-ai-trading-review)
 - **Learning Resources** — Comprehensive guides on crypto, DeFi, and onchain trading fundamentals
 - **FAQ** — Common questions about onchain prop trading, crypto payouts, and risk
 
@@ -1204,7 +1213,7 @@ const DISCLAIMER_LASTMOD = '2026-12-05';
 // Hand-written pages that also carry GEN blocks: last real edit (prose, CTAs or rows),
 // or lastUpdated if that is later. Bump the constant when you edit the page by hand.
 const COMPARE_LASTMOD = '2026-12-08';
-const DISCOUNT_CODES_LASTMOD = '2026-12-08';
+const DISCOUNT_CODES_LASTMOD = '2026-12-12';
 const laterOf = (...d) => d.filter(Boolean).sort().pop();
 
 const sitemapXml = () => {
@@ -1223,6 +1232,7 @@ const sitemapXml = () => {
 ${url(`${SITE}/`, 'weekly', '1.0', 'Main page — single-page app, all content lives here', siteContentDate)}
 ${url(`${SITE}/compare.html`, 'weekly', '0.8', 'Compare Firms — long-form comparison article', laterOf(lastUpdated, COMPARE_LASTMOD))}${firmUrls}
 ${url(`${SITE}/tools/glitch`, 'monthly', '0.7', 'Glitch — trading tool review')}
+${url(`${SITE}/ev-calculator.html`, 'monthly', '0.7', 'Prop Firm EV Calculator — expected value of a 1-step evaluation')}
 ${url(`${SITE}/discount-codes`, 'weekly', '0.7', 'Discount codes — current prop firm discount codes', laterOf(lastUpdated, DISCOUNT_CODES_LASTMOD))}
 ${url(`${SITE}/blog.html`, 'weekly', '0.7', 'Blog — payout safety and onchain prop trading guides')}${postUrls}
 ${url(`${SITE}/resources`, 'monthly', '0.6', 'Resources — tools & guides for onchain traders')}
@@ -1344,23 +1354,23 @@ const compareCtaBlock = (f) => {
     return `<div class="ca-firm-actions">\n    ${links.join('\n    ')}\n</div>`;
 };
 
+// Discount page: one short figure per firm ("30%"), full offer text in the tooltip.
+const shortDiscount = (d) => d.match(/^\d+(?:\.\d+)?%/)?.[0] ?? d;
 const discountCodesBlock = () => {
     const firms = discountFirms();
     if (!firms.length) return '<p>No discount codes are live right now. Check back soon.</p>';
     const rows = firms.map((f) => {
         const review = detailPath(f);
         const name = review ? `<a href="${review}">${escHtml(f.name)}</a>` : escHtml(f.name);
-        const code = f.discountCode ? copyCodeBtn(f, 'discount_page') : 'Applied through our link';
-        const visitLabel = f.discountCode ? 'Copy & Visit ↗' : (f.ctaLabel ?? `Visit ${f.name} ↗`);
+        const code = f.discountCode ? copyCodeBtn(f, 'discount_page') : '<span class="discount-auto">Applied via link</span>';
         return `        <tr>
             <td class="firm-name">${name}</td>
-            <td class="val-highlight" data-label="Discount">${escHtml(f.discount)}</td>
+            <td class="discount-value" data-label="Discount"><span title="${escAttr(f.discount)}">${escHtml(shortDiscount(f.discount))}</span></td>
             <td data-label="Code">${code}</td>
-            <td data-label="Last checked">${f.lastVerified ? `<time datetime="${f.lastVerified}">${fmtDate(f.lastVerified)}</time>` : '—'}</td>
-            <td data-label="Firm">${ctaLink(f, 'discount_page', 'btn btn-primary firm-visit-btn', visitLabel)}</td>
+            <td class="discount-cta">${ctaLink(f, 'discount_page', 'btn discount-visit-btn', 'Visit')}</td>
         </tr>`;
     }).join('\n');
-    return `<div class="table-container">\n<table class="prop-table" aria-label="Prop firm discount codes">\n    <thead><tr><th scope="col">Firm</th><th scope="col">Discount</th><th scope="col">Code</th><th scope="col">Last checked</th><th scope="col"><span class="visually-hidden">Link</span></th></tr></thead>\n    <tbody>\n${rows}\n    </tbody>\n</table>\n</div>`;
+    return `<div class="table-container discount-table-wrap">\n<table class="prop-table discount-table" aria-label="Prop firm discount codes">\n    <thead><tr><th scope="col">Firm</th><th scope="col">Discount</th><th scope="col">Code</th><th scope="col"><span class="visually-hidden">Link</span></th></tr></thead>\n    <tbody>\n${rows}\n    </tbody>\n</table>\n</div>`;
 };
 
 const firmBuybackBlock = () => {
