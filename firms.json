@@ -119,6 +119,8 @@
       "dailyDrawdown": "3% or 5%",
       "maxDrawdown": "5%",
       "website": "https://vantatrading.io/?ref=ONCHAINPROPS",
+      "discountCode": "ONCHAINPROPS",
+      "discount": "5% extra off",
       "publicUrl": "https://vantatrading.io/",
       "chain": "Bittensor / Hyperliquid",
       "chainPhrase": "Bittensor Subnet 8 (Vanta Network), with prices from Hyperliquid",
@@ -473,7 +475,7 @@
       "payoutsVerified": "No",
       "maxLeverage": "3x",
       "lastVerified": "2026-11-28",
-      "updated": "2026-12-02",
+      "updated": "2026-12-10",
       "pageHook": "Fuel spot exchange that funds traders from its own pool.",
       "discountCode": "6MCG82BC",
       "discount": "10% off first account"
