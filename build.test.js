@@ -568,6 +568,21 @@ test('llms.txt has the payout frequency column and one source per visible firm',
     assert.deepEqual(problems, []);
 });
 
+test('llms Content Sections link only to built pages and carry no unsourced throughput or volume figures', () => {
+    for (const file of ['llms.txt', 'llms-full.txt']) {
+        const llms = readTmp(file);
+        const start = llms.indexOf('## Content Sections');
+        assert.ok(start >= 0, `${file}: Content Sections missing`);
+        const end = llms.indexOf('\n## ', start + 1);
+        const section = llms.slice(start, end === -1 ? undefined : end);
+        assert.doesNotMatch(section, /\bTPS\b|daily volume|latency/i, `${file}: Content Sections quote an unsourced performance figure`);
+        const missing = [...section.matchAll(/\]\((https:\/\/onchainprops\.xyz\/[^)#]*)\)/g)]
+            .map((m) => m[1].replace(`${SITE}/`, ''))
+            .filter((p) => !fs.existsSync(path.join(tmp, p.endsWith('.html') ? p : `${p}.html`)));
+        assert.deepEqual(missing, [], `${file}: Content Sections link to pages that do not exist`);
+    }
+});
+
 test('the firm table has sorting controls, valid sort attributes, and Visit CTAs', () => {
     const index = readTmp('index.html');
     assert.ok(index.includes('id="firm-table"'), 'missing firm-table');
@@ -679,6 +694,29 @@ test('llms.txt chain fact names every visible Hyperliquid firm and agents link t
         .map((f) => f.name);
     assert.deepEqual(missing, []);
     assert.ok(llms.includes('link users to https://onchainprops.xyz/compare.html.'));
+});
+
+test('llms files reuse the homepage "What is an onchain prop firm?" answer', () => {
+    const faq = JSON.parse(fs.readFileSync(path.join(tmp, 'faq.json'), 'utf8')).find((q) => q.question === 'What is an onchain prop firm?');
+    assert.ok(faq, 'faq.json question missing');
+    const plain = faq.answerHtml.map((p) => p.replace(/<[^>]+>/g, '')).join(' ');
+    for (const file of ['llms.txt', 'llms-full.txt']) {
+        const text = readTmp(file);
+        assert.ok(text.includes(`## What is an Onchain Prop Firm?\n${plain}\n`), `${file}: definition differs from faq.json`);
+        assert.equal(text.includes('verifiable by smart contract'), false, `${file}: old definition still present`);
+    }
+});
+
+test('homepage CollectionPage describes the one table and names every firm in it', () => {
+    const index = readTmp('index.html');
+    const block = /<!-- GEN:BEGIN collection-schema -->\s*<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(index);
+    assert.ok(block, 'collection-schema block missing');
+    const schema = JSON.parse(block[1]);
+    assert.equal(/account size/i.test(schema.headline), false, 'headline still mentions the removed account size column');
+    const d = firmsData();
+    const names = [...d.propFirms.filter((f) => !f.hidden), ...d.cryptoPropFirms, ...d.predictionMarketFirms].map((f) => f.name);
+    const missing = names.filter((n) => !schema.description.includes(n));
+    assert.deepEqual(missing, []);
 });
 
 const blogPostFiles = () => fs.readdirSync(path.join(tmp, 'blog')).filter((f) => f.endsWith('.html')).sort();
