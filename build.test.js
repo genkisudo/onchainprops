@@ -730,7 +730,7 @@ test('homepage CollectionPage describes the one table and names every firm in it
     const schema = JSON.parse(block[1]);
     assert.equal(/account size/i.test(schema.headline), false, 'headline still mentions the removed account size column');
     const d = firmsData();
-    const names = [...d.propFirms.filter((f) => !f.hidden), ...d.cryptoPropFirms, ...d.predictionMarketFirms].map((f) => f.name);
+    const names = [...d.propFirms, ...d.cryptoPropFirms, ...d.predictionMarketFirms].filter((f) => !f.hidden).map((f) => f.name);
     const missing = names.filter((n) => !schema.description.includes(n));
     assert.deepEqual(missing, []);
 });
