@@ -1,48 +1,48 @@
 {
   "address": "5EBzTWPQxHR1f4fYMTvz1ohtworfFJvYgd5YXZofiQrEmuYn",
-  "updatedAt": "2026-12-12T22:34:17.959Z",
-  "block": 9709214,
-  "taoUsd": "147.95",
-  "taoUsdAt": "2026-12-12T22:34:07.611Z",
-  "liquidTao": "2.9100",
-  "liquidUsd": "430.53",
+  "updatedAt": "2026-12-13T22:02:30.383Z",
+  "block": 9716251,
+  "taoUsd": "148.72",
+  "taoUsdAt": "2026-12-13T22:02:12.383Z",
+  "liquidTao": "2.9084",
+  "liquidUsd": "432.53",
   "reservedTao": "0.0000",
-  "stakedAlphaTao": "420.9082",
-  "stakedAlphaUsd": "62273.37",
-  "totalTao": "423.8182",
-  "totalUsd": "62703.90",
+  "stakedAlphaTao": "454.6915",
+  "stakedAlphaUsd": "67621.71",
+  "totalTao": "457.5998",
+  "totalUsd": "68054.25",
   "positions": [
     {
       "netuid": 8,
       "hotkey": "5FeNwZ5oAqcJMitNqGx71vxGRWJhsdTqxFGVwPRfg8h2UZmo",
-      "alpha": "6561.1592",
-      "priceTao": "0.036497",
-      "tao": "239.4600",
-      "usd": "35428.11"
+      "alpha": "6568.9972",
+      "priceTao": "0.036578",
+      "tao": "240.2827",
+      "usd": "35734.85"
     },
     {
       "netuid": 8,
       "hotkey": "5EPeU7Y8bqokEVf31ZWPZkP3F7Kv1v3ALuhnpp5T5Fvfjp85",
-      "alpha": "4925.9479",
-      "priceTao": "0.036497",
-      "tao": "179.7804",
-      "usd": "26598.51"
+      "alpha": "5815.7190",
+      "priceTao": "0.036578",
+      "tao": "212.7291",
+      "usd": "31637.07"
     },
     {
       "netuid": 8,
       "hotkey": "5ChvVnkWEcRhaW5pFNt3w5gq1KnJbTMseHwxba5JD3oGwRaw",
-      "alpha": "44.8962",
-      "priceTao": "0.036497",
-      "tao": "1.6386",
-      "usd": "242.42"
+      "alpha": "45.1167",
+      "priceTao": "0.036578",
+      "tao": "1.6503",
+      "usd": "245.43"
     },
     {
       "netuid": 8,
       "hotkey": "5DkVUF5APWRLLwLYJtZ48g71E4KyksaS2h6YC8LzrRSUR4s8",
-      "alpha": "0.8017",
-      "priceTao": "0.036497",
-      "tao": "0.0293",
-      "usd": "4.33"
+      "alpha": "0.8025",
+      "priceTao": "0.036578",
+      "tao": "0.0294",
+      "usd": "4.37"
     }
   ]
 }
