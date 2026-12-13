@@ -12,7 +12,7 @@
   <!-- Compare Firms — long-form comparison article -->
   <url>
     <loc>https://onchainprops.xyz/compare.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -89,14 +89,14 @@
   <!-- Funding Predicts — firm review & evaluation details -->
   <url>
     <loc>https://onchainprops.xyz/firms/funding-predicts</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <!-- Catalyst — firm review & evaluation details -->
   <url>
     <loc>https://onchainprops.xyz/firms/catalyst</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

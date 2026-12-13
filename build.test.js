@@ -210,7 +210,53 @@ test('sitemap dates for hand-edited pages are not older than their last edit', (
     // Floors, not exact dates: bump the constants in build.js when you edit these pages by hand.
     assert.ok(lastmodOf(`${SITE}/ev-calculator.html`) >= '2026-12-09', 'ev-calculator.html lastmod predates the page');
     assert.ok(lastmodOf(`${SITE}/resources`) >= '2026-12-09', 'resources lastmod predates the Trading Tools move');
-    assert.ok(lastmodOf(`${SITE}/compare.html`) >= '2026-12-09', 'compare.html lastmod predates the Cashed edit');
+    assert.ok(lastmodOf(`${SITE}/compare.html`) >= '2026-12-13', 'compare.html lastmod predates the Catalyst badge edit');
+});
+
+test('post-merge health-check corrections stay in source and generated copies', () => {
+    const readRoot = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
+    const catalyst = /<!-- Firm card: Catalyst -->[\s\S]*?<!-- GEN:BEGIN compare-cta-catalyst -->/.exec(readRoot('compare.html'))?.[0] ?? '';
+    assert.match(catalyst, /Fixed payout up to \$6K/);
+    assert.match(catalyst, />Max \$100,000</);
+    assert.match(catalyst, />Kalshi \/ Polymarket</);
+    assert.doesNotMatch(catalyst, /\$3K|Max \$50,000/);
+
+    const privacy = readRoot('privacy.html');
+    assert.equal((privacy.match(/chat widget/gi) ?? []).length, 0);
+    assert.match(privacy, /<h2>Email<\/h2>/);
+    assert.doesNotMatch(privacy, /Email and chat/);
+    assert.match(privacy, /Amplitude analytics and an optional newsletter email/);
+
+    const firms = JSON.parse(readRoot('firms.json'));
+    assert.equal(firms.lastUpdated, '2026-12-01');
+    for (const name of ['Funding Predicts', 'Catalyst']) {
+        const firm = firms.predictionMarketFirms.find((f) => f.name === name);
+        assert.equal(firm.updated, '2026-12-12', name);
+    }
+
+    const section = /### Funding Predicts\n([\s\S]*?)\n### PolyFundr/.exec(readRoot('posts/polymarket-prop-firms.md'))?.[1] ?? '';
+    assert.match(section, /no minimum trading days/);
+    assert.match(section, /5 trading days per 7-day cycle/);
+    assert.match(section, /entries at or below 85¢/);
+    assert.match(section, /Elite accounts \(\$10K–\$100K\)/);
+    assert.match(section, /\$10K–\$150K Standard/);
+    assert.doesNotMatch(section, /5 minimum trading days|7-day wait|\$5K–\$100K|10–90¢/);
+
+    for (const f of ['blog/polymarket-prop-firms.html', 'llms-full.txt']) {
+        const text = readRoot(f);
+        assert.match(text, /no minimum trading days/);
+        assert.match(text, /5 trading days per 7-day cycle/);
+        assert.match(text, /entries at or below 85¢|at or below 85¢/);
+        assert.doesNotMatch(text, /5 minimum trading days|7-day wait before the first payout|Elite Challenge accounts \(\$5K–\$100K\)|10–90¢ entry band/);
+    }
+
+    const readme = readRoot('README.md');
+    assert.match(readme, /\| \[Funding Predicts\]\([^)]+\) \| Polymarket traders \| Polymarket \| — \| Up to 90% \| \$359 \| Scheduled \| 6% \| 3\.7-5% \|/);
+    assert.match(readme, /\| \[Catalyst\]\([^)]+\) \| Low-cost entry \| Kalshi \/ Polymarket \| — \| Fixed payout \| \$389 \| — \| 12% \| 4-5% trailing \|/);
+
+    const carrot = readRoot('firms/carrot-funding.html');
+    assert.match(carrot, /transparency page<\/a>\. Its historical/);
+    assert.doesNotMatch(carrot, /transparency page<\/a>,\./);
 });
 
 test('llms files list the EV calculator under Trading Tools', () => {

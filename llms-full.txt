@@ -1501,8 +1501,8 @@ One more thing. Every firm below runs **simulated** accounts. Your trades never 
 
 ### Funding Predicts
 
-- **Evaluation:** single phase. $10K–$150K Standard accounts for $85–$535. 6% target, trailing end-of-day drawdown, daily loss limit, 35% consistency rule, 5 minimum trading days, 10–90¢ entry band. 30 days, extendable to 45 ([pricing](https://fundingpredicts.com/), [FAQ](https://fundingpredicts.com/faq)).
-- **Payouts:** KYC is required before your first payout. Standard accounts: up to 90% split, paid weekly through Rise, with a 7-day wait before the first payout and a $100,000 lifetime cap per trader. Elite Challenge accounts ($5K–$100K): 80% split, paid on demand after 3 qualifying profit days, with a per-request cap and no lifetime cap. Its FAQ says crypto payouts are "temporarily under maintenance" ([FAQ](https://fundingpredicts.com/faq)).
+- **Evaluation:** single phase. $10K–$150K Standard accounts for $85–$535. 6% target, trailing end-of-day drawdown, daily loss limit, 35% consistency rule, no minimum trading days, entries at or below 85¢. 30 days, extendable to 45 ([pricing](https://fundingpredicts.com/), [FAQ](https://fundingpredicts.com/faq)).
+- **Payouts:** KYC is required before your first payout. Standard accounts: up to 90% split, paid weekly through Rise, with 5 trading days per 7-day cycle and a $100,000 lifetime cap per trader. Elite accounts ($10K–$100K): 80% split, paid on demand after 3 qualifying profit days, with a per-request cap and no lifetime cap. Its FAQ says crypto payouts are "temporarily under maintenance" ([FAQ](https://fundingpredicts.com/faq)).
 - **Onchain:** payout wallet not disclosed. Backed by MyFundedFutures. The site states accounts are simulated and not connected to Polymarket.
 
 Our review: [Funding Predicts](https://onchainprops.xyz/firms/funding-predicts) · [Get a challenge](https://fundingpredicts.com/purchase?ref=ONCHAINPROPS)
