@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T21:29:49.518Z",
+  "generatedAt": "2026-12-14T22:32:40.697Z",
   "firms": {
     "Hypernova": {
       "totals": {
@@ -565,15 +565,15 @@
           "24h": 0,
           "7d": 2539.56,
           "30d": 8416.54,
-          "lifetime": 107026.54
+          "lifetime": 119525.03
         },
         "payoutCount": {
           "30d": 13,
-          "lifetime": 101
+          "lifetime": 145
         },
         "uniqueRecipients": {
           "30d": 7,
-          "lifetime": 30
+          "lifetime": 47
         },
         "affiliatePaid": {
           "30d": 0,
@@ -639,17 +639,8 @@
           "firstActivity": "2026-09-25",
           "lastPayout": "2026-12-01T14:20:09.000Z",
           "spamDropped": 2,
-          "lastSuccessAt": "2026-12-14T21:29:49.518Z",
+          "lastSuccessAt": "2026-12-14T22:32:40.697Z",
           "error": null,
-          "verification": {
-            "method": "receipt-check",
-            "transactions": 62,
-            "verified": 62,
-            "rejected": 0,
-            "unverifiable": 0,
-            "status": "verified",
-            "checkedAt": "2026-12-14T21:29:49.518Z"
-          },
           "historyLimited": false
         },
         {
@@ -704,7 +695,7 @@
           "firstActivity": "2026-10-02",
           "lastPayout": "2026-12-11T15:27:15.000Z",
           "spamDropped": 159,
-          "lastSuccessAt": "2026-12-14T21:29:49.518Z",
+          "lastSuccessAt": "2026-12-14T22:32:40.697Z",
           "error": null,
           "historyLimited": false
         },
@@ -725,15 +716,15 @@
             "24h": 0,
             "7d": 0,
             "30d": 0,
-            "lifetime": 12208.9
+            "lifetime": 9458.03
           },
           "payoutCount": {
             "30d": 0,
-            "lifetime": 14
+            "lifetime": 13
           },
           "uniqueRecipients": {
             "30d": 0,
-            "lifetime": 12
+            "lifetime": 11
           },
           "tokensPaid30d": [],
           "medianPayout30d": 0,
@@ -750,20 +741,59 @@
           },
           "fundedIn30d": 0,
           "internalOut30d": 0,
-          "firstActivity": "2026-08-26",
-          "lastPayout": "2026-09-23T17:40:47.000Z",
+          "firstActivity": "2026-07-29",
+          "lastPayout": "2026-09-23T09:10:24.000Z",
           "spamDropped": 0,
-          "lastSuccessAt": "2026-12-14T21:29:49.518Z",
+          "lastSuccessAt": "2026-12-14T22:32:40.697Z",
           "error": null,
-          "verification": {
-            "method": "receipt-check",
-            "transactions": 21,
-            "verified": 21,
-            "rejected": 0,
-            "unverifiable": 0,
-            "status": "verified",
-            "checkedAt": "2026-12-14T21:29:49.518Z"
+          "historyLimited": false
+        },
+        {
+          "chain": "arbitrum",
+          "address": "0x77f252b5a4c1192efe09fcd7f9934a39c62ec85e",
+          "role": "payout",
+          "label": "Payout executor EOA",
+          "source": "published",
+          "sourceUrl": "https://api.carrotfunding.io/transparency/payouts",
+          "evidence": "Carrot's public payout list includes 18 USDC payouts from this address on Arbitrum, 2025-12-15 to 2026-08-24.",
+          "tokens": [
+            "USDC"
+          ],
+          "balances": {},
+          "paidOut": {
+            "24h": 0,
+            "7d": 0,
+            "30d": 0,
+            "lifetime": 15249.36
           },
+          "payoutCount": {
+            "30d": 0,
+            "lifetime": 45
+          },
+          "uniqueRecipients": {
+            "30d": 0,
+            "lifetime": 21
+          },
+          "tokensPaid30d": [],
+          "medianPayout30d": 0,
+          "largestPayout30d": null,
+          "affiliatePaid": {
+            "30d": 0,
+            "count30d": 0,
+            "lifetime": 0
+          },
+          "otherOut": {
+            "30d": 0,
+            "count30d": 0,
+            "lifetime": 0
+          },
+          "fundedIn30d": 0,
+          "internalOut30d": 0,
+          "firstActivity": "2025-03-19",
+          "lastPayout": "2026-08-26T11:56:45.000Z",
+          "spamDropped": 155,
+          "lastSuccessAt": "2026-12-14T22:32:40.697Z",
+          "error": null,
           "historyLimited": false
         },
         {
@@ -781,20 +811,24 @@
           },
           "in30d": 0,
           "out30d": 0,
-          "spamDropped": 2,
-          "lastSuccessAt": "2026-12-14T21:29:49.518Z",
+          "spamDropped": 1,
+          "lastSuccessAt": "2026-12-14T22:32:40.697Z",
           "error": null,
-          "verification": {
-            "method": "receipt-check",
-            "transactions": 61,
-            "verified": 47,
-            "rejected": 0,
-            "unverifiable": 14,
-            "status": "partial",
-            "checkedAt": "2026-12-14T21:29:49.518Z"
-          }
+          "historyLimited": false
         }
-      ]
+      ],
+      "checks": {
+        "selfReport": {
+          "from": "2026-11-14",
+          "to": "2026-12-13",
+          "days": 30,
+          "ours": 8416.54,
+          "reported": 5678.72,
+          "diffPct": 48.21,
+          "ok": false
+        },
+        "selfReportSource": "carrot.json"
+      }
     }
   }
 }

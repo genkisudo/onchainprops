@@ -138,7 +138,7 @@ A GitHub Actions workflow runs the same script on every push to `main` and commi
 
 **On-chain payout numbers.** `payouts.js` reads each firm's `payoutWallets` in `firms.json` and writes `payouts.json` (what the site shows) plus `payouts-state.json` (cursors, so the next run is incremental). Ethereum and Arbitrum use Etherscan V2 (`ETHERSCAN_API_KEY`, free tier). Base and HyperEVM use public RPCs; HyperEVM re-checks every transfer against a canonical node before counting it. Solana uses Helius (`HELIUS_API_KEY`). No paid API and no server at runtime: the site only reads the committed JSON.
 
-Carrot Funding is indexed on both HyperEVM and Arbitrum. The payout sender `0x4aab…2571` is counted on each chain. Transfers between Carrot's own wallets, and deposits into Felix or HyperLend, are not trader payouts. Details are in [onchain-fetcher.md](onchain-fetcher.md).
+Carrot Funding is indexed on both HyperEVM and Arbitrum. The payout sender `0x4aab…2571` and the payout executor `0x77f2…c85e` are counted on each chain. Transfers between Carrot's own wallets, including its treasury address, and deposits into Felix, HyperLend, Across or Circle, are not trader payouts. `carrot.js` reads Carrot's public payout list (no API key) into `carrot.json`, and the indexer compares those days with the on-chain totals. Details are in [onchain-fetcher.md](onchain-fetcher.md).
 
 `.github/workflows/onchain-refresh.yml` runs that indexer every 6 hours and on demand. The default opens or updates one pull request (`bot/onchain-refresh`) instead of pushing to `main`, so a person reviews the new JSON before GitHub Pages redeploys. A run that only moves timestamps does not open a PR. The daily `refresh.yml` workflow fetches the other stats feeds and does not index payouts.
 

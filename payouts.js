@@ -599,7 +599,7 @@ if (require.main === module) {
             chains: read('chains.json'),
             state: readOut('payouts-state.json', { wallets: {} }),
             log: console.log,
-            selfReports: Object.fromEntries(['hypernova.json', 'propr.json'].map((f) => [f, read(f, null)])),
+            selfReports: Object.fromEntries(['hypernova.json', 'propr.json', 'carrot.json'].map((f) => [f, read(f, null)])),
             llama: (slug) => fetchLlama(slug)
         });
         fs.writeFileSync(path.join(outDir, 'payouts-state.json'), JSON.stringify(result.state) + '\n');

@@ -1296,7 +1296,12 @@ const firmChecksLine = (f) => {
         if (!c.ok) firmPageWarnings.push(`${f.name}: onchain payouts differ from ${CHECK_NAMES[k](f)} by ${c.diffPct}% (${c.from}..${c.to}) — check payoutWallets`);
     }
     const ok = done.filter(([, c]) => c.ok);
-    if (!ok.length) return `<p class="firm-payouts-check">Not independently checked: ${escHtml(f.name)} publishes no daily payout figures we can compare against.</p>`;
+    if (!ok.length && !done.length) return `<p class="firm-payouts-check">Not independently checked: ${escHtml(f.name)} publishes no daily payout figures we can compare against.</p>`;
+    if (!ok.length) {
+        const [, first] = done[0];
+        const parts = done.map(([k, c]) => `${CHECK_NAMES[k](f)} (${fmtUsd(c.reported)} listed, ${fmtUsd(c.ours)} onchain, ${c.diffPct > 0 ? '+' : ''}${Number(c.diffPct).toFixed(1)}%)`);
+        return `<p class="firm-payouts-check">Cross-checked over ${first.days} complete days (${fmtDate(first.from)} to ${fmtDate(first.to)}): differs from ${parts.join(' and ')}.</p>`;
+    }
     const [, first] = ok[0];
     const parts = ok.map(([k, c]) => `${CHECK_NAMES[k](f)} within ${Math.abs(c.diffPct).toFixed(1)}%`);
     return `<p class="firm-payouts-check">Cross-checked over ${first.days} complete days (${fmtDate(first.from)} to ${fmtDate(first.to)}): matches ${parts.join(' and ')}.</p>`;
