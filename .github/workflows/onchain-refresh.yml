@@ -1,0 +1,99 @@
+# On-chain refresh (every 6h): index payout wallets from firms.json (incl. HyperEVM / Carrot Funding),
+# rebuild derived HTML, then either open/update a PR (default, safe) or commit straight to main.
+#
+# Mode: `pr` (default) pushes the branch `bot/onchain-refresh` and opens/updates ONE pull request, so a human
+# reviews data changes before Pages redeploys. `commit` mirrors refresh.yml (rebase + push to main).
+# Switch with the repo variable ONCHAIN_REFRESH_MODE=commit, or the manual-run input.
+#
+# PR mode needs: Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests".
+# Note: PRs created with GITHUB_TOKEN do not trigger test.yml; open/close the PR once or use a PAT/GitHub App
+# token if you want CI on them.
+#
+# Triggers are schedule + manual only (never pull_request) so fork PRs cannot reach secrets.
+# refresh.yml no longer indexes payouts. Both workflows share the `daily-refresh` concurrency
+# group so a daily stats refresh never overlaps a payout index.
+name: On-chain refresh
+
+on:
+  schedule:
+    - cron: '15 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'pr (open/update a PR) or commit (push to main)'
+        type: choice
+        options: [pr, commit]
+        default: pr
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: daily-refresh
+  cancel-in-progress: false
+
+env:
+  MODE: ${{ inputs.mode || vars.ONCHAIN_REFRESH_MODE || 'pr' }}
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60  # first HyperEVM backfill: ~110 bulk windows per wallet + receipt checks (minutes), then incremental
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Index payout wallets (HyperEVM RPC, Etherscan V2, Base RPC, Helius)
+        env:
+          ETHERSCAN_API_KEY: ${{ secrets.ETHERSCAN_API_KEY }}
+          HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
+        run: node payouts.js
+
+      - name: Rebuild, then commit or open a PR if anything changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          FEEDS="payouts.json payouts-state.json"
+          CHANGED=$(git diff --name-only -- $FEEDS)
+          if [ -z "$CHANGED" ]; then echo "No feeds changed."; exit 0; fi
+          # Skip runs that only moved a timestamp (generatedAt / lastSuccessAt / cursors) in payouts.json.
+          # payouts-state.json always moves (cursors), so only payouts.json decides whether the site changes.
+          if ! git diff -U0 -- payouts.json | grep -E '^[+-] ' | grep -vE '"(generatedAt|lastSuccessAt|checkedAt)"' | grep -q .; then
+            echo "Only timestamps changed; not publishing."; exit 0
+          fi
+          node build.js
+          key=$(tr -d '[:space:]' < _indexnow/key.txt)
+          ADD="$FEEDS index.html compare.html discount-codes.html script.js llms.txt llms-full.txt sitemap.xml feed.xml firms blog.html blog ${key}.txt"
+
+          if [ "$MODE" = "commit" ]; then
+            for i in 1 2 3; do
+              git add $ADD
+              git diff --cached --quiet && { echo "Nothing changed."; exit 0; }
+              git commit -q -m "chore: on-chain refresh [skip ci]"
+              git fetch -q origin main
+              git rebase -q -X theirs origin/main || { git rebase --abort; git reset -q --hard origin/main; exit 1; }
+              git push -q origin HEAD:main && exit 0
+              sleep $((i * 10))
+            done
+            exit 1
+          fi
+
+          BRANCH=bot/onchain-refresh
+          git checkout -q -B "$BRANCH"
+          git add $ADD
+          git diff --cached --quiet && { echo "Nothing changed."; exit 0; }
+          git commit -q -m "chore: on-chain refresh"
+          git push -q --force origin "$BRANCH"
+          if [ -z "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')" ]; then
+            gh pr create --base main --head "$BRANCH" \
+              --title "chore: on-chain payout data refresh" \
+              --body "Automated refresh of \`payouts.json\` / \`payouts-state.json\` plus the regenerated pages (\`node build.js\`). Review the per-wallet \`verification\` and \`error\` fields before merging. Merging redeploys GitHub Pages."
+          else
+            echo "Existing PR updated by the force-push."
+          fi

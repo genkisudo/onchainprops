@@ -270,8 +270,9 @@ Last updated: 2026-12-01
 - Payout frequency: On demand (USDC, min 100, Arbitrum or HyperEVM) (https://carrotfunding.io/rulebook/)
 - Payout speed: Within 24h
 - Rules enforced onchain: No
-- Payouts verified onchain: Not yet
-- Last verified: 2026-12-05
+- Payouts verified onchain: Yes
+- Published payout wallets: hyperevm USDC (payout) 0x4aabfcc667caf17275624044ca0d96fad11e2571; arbitrum USDC (payout) 0x4aabfcc667caf17275624044ca0d96fad11e2571; hyperevm USDC (payout) 0x77f252b5a4c1192efe09fcd7f9934a39c62ec85e; hyperevm USDC (reserve) 0xb3dca456864678b906854b3d118369c021b0df66; hyperevm (internal) 0xada3df31614438ec8c96470148d52ce30a037071; hyperevm (internal) 0xe081b03dbaca5f0dacdd4c61e5bb665db1c2396d; hyperevm (internal) 0x930739ab33e3a2b27a0b286cf15093bee21ef5cc; hyperevm (internal) 0x8a862fd6c12f9ad34c9c2ff45ab2b6712e8cea27; hyperevm (internal) 0x00a89d7a5a02160f20150ebea7a2b5e4879a1a8b; hyperevm (internal) 0x744e4f26ee30213989216e1632d9be3547c4885b; hyperevm (internal) 0x35e63ea3eb0fb7a3bc543c71fb66412e1f6b0e04; hyperevm (internal) 0x6b9e773128f453f5c2c60935ee2de2cbc5390a24; hyperevm (internal) 0x7890e0ff3d76f71a3d33b17fb5b3f3866512485b
+- Last verified: 2026-12-14
 
 #### Iceberg
 - Summary: Instant Funding or 1-Step Unlimited accounts, with USDC payouts from a public Arbitrum pool.

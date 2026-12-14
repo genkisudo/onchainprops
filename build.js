@@ -1336,8 +1336,8 @@ const firmStatsBlock = (f, { button = false } = {}) => {
         ['Country', /^tbc$/i.test(f.country ?? '') ? '' : f.country]
     ].filter(([, v]) => v);
     const items = pairs.map(([k, v]) => `    <span class="firm-meta-item">${k}: <strong>${escHtml(v)}</strong></span>`).join('\n');
-    const chain = firmPayoutWallets(f)[0]?.chain;
-    const source = chain ? `\n<p class="firm-verified">Data from ${chains[chain]?.explorerName ?? 'Etherscan'}</p>` : '';
+    const explorers = [...new Set(firmPayoutWallets(f).map((w) => chains[w.chain]?.explorerName).filter(Boolean))];
+    const source = explorers.length ? `\n<p class="firm-verified">Data from ${explorers.join(' and ')}</p>` : '';
     const ctaParts = [];
     if (button) ctaParts.push(ctaLink(f, 'top_cta'));
     if (f.discount) ctaParts.push(`<span class="firm-offer">Discount: ${offerHtml(f)} · <a href="../discount-codes">All codes</a></span>`);
