@@ -1396,8 +1396,7 @@ const firmVaultBlock = () => {
         ['Vault value', fmtUsdExact(vault.accountValueUsd)],
         ['PnL all time', signed(vault.pnlAllTimeUsd)],
         ['PnL 30 days', signed(vault.pnl30dUsd)],
-        vault.leaderCommission !== null && ['Leader commission', `${Number((vault.leaderCommission * 100).toFixed(2))}%`],
-        ['Depositors', String(vault.depositors)]
+        vault.leaderCommission !== null && ['Leader commission', `${Number((vault.leaderCommission * 100).toFixed(2))}%`]
     ].filter(Boolean);
     return `<div class="firm-buyback">
     <h3>Hyperliquid Vault</h3>
