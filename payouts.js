@@ -186,11 +186,43 @@ const etherscanProvider = (chain, { key = process.env.ETHERSCAN_API_KEY, fetchIm
     };
 };
 
-/** Public JSON-RPC with eth_getLogs (Base). Block timestamps are fetched concurrently. */
+/**
+ * Public JSON-RPC with eth_getLogs (Base, HyperEVM). Block timestamps are fetched concurrently.
+ *
+ * Optional `chain.bulkLogRpc` ({ url, maxRange }) is a third-party endpoint that accepts much wider
+ * eth_getLogs windows than the canonical `rpcUrls` (HyperEVM's public nodes cap at 1000 blocks). It is used
+ * for discovery only: every discovered transfer is re-checked against the canonical RPC via
+ * eth_getTransactionReceipt (status 1 and an identical Transfer log), so a wrong or malicious bulk node can
+ * hide transfers (a gap) but cannot invent them. `verification` is returned for the output JSON.
+ */
 const rpcProvider = (chain, { fetchImpl = fetch, delay = 150 } = {}) => {
     const call = rpcClient(chain.rpcUrls, { fetchImpl, delay });
+    const bulk = chain.bulkLogRpc ? rpcClient([chain.bulkLogRpc.url], { fetchImpl, delay, attempts: 3 }) : null;
     const hex = (n) => '0x' + n.toString(16);
     const topic = (a) => '0x' + a.slice(2).toLowerCase().padStart(64, '0');
+    const maxVerify = chain.maxVerifyTxs ?? 400;
+
+    /** getLogs over [lo, hi] in windows the endpoint accepts; the bulk node first, canonical RPC on failure. */
+    const logsIn = async (lo, hi, address, topics) => {
+        const out = [];
+        for (let a = lo; a <= hi; a += chain.maxRange) {
+            out.push(...await call('eth_getLogs', [{ fromBlock: hex(a), toBlock: hex(Math.min(hi, a + chain.maxRange - 1)), address, topics }]));
+        }
+        return out;
+    };
+    const getLogs = async (lo, hi, address, topics) => {
+        if (!bulk) return logsIn(lo, hi, address, topics);
+        const step = chain.bulkLogRpc.maxRange;
+        const out = [];
+        for (let a = lo; a <= hi; a += step) {
+            const b = Math.min(hi, a + step - 1);
+            try { out.push(...await bulk('eth_getLogs', [{ fromBlock: hex(a), toBlock: hex(b), address, topics }])); }
+            catch { out.push(...await logsIn(a, b, address, topics)); }
+        }
+        return out;
+    };
+    const sameLog = (a, b) => a.address.toLowerCase() === b.address.toLowerCase() && a.data === b.data
+        && a.topics.length === b.topics.length && a.topics.every((t, i) => t.toLowerCase() === b.topics[i].toLowerCase());
 
     return {
         async fetchNew(w, cursor) {
@@ -198,17 +230,33 @@ const rpcProvider = (chain, { fetchImpl = fetch, delay = 150 } = {}) => {
             const start = cursor == null
                 ? Math.max(w.startBlock ?? 0, head - (chain.maxBackfillBlocks ?? head))
                 : Math.max(0, cursor - chain.marginBlocks);
-            const logs = [];
+            let logs = [];
             for (const sym of w.tokens) {
                 const token = chain.tokens[sym];
-                for (let lo = start; lo <= head; lo += chain.maxRange) {
-                    const hi = Math.min(head, lo + chain.maxRange - 1);
-                    for (const topics of [[TRANSFER_TOPIC, topic(w.address)], [TRANSFER_TOPIC, null, topic(w.address)]]) {
-                        for (const l of await call('eth_getLogs', [{ fromBlock: hex(lo), toBlock: hex(hi), address: token.address, topics }])) {
-                            logs.push({ l, sym, token });
-                        }
-                    }
+                for (const topics of [[TRANSFER_TOPIC, topic(w.address)], [TRANSFER_TOPIC, null, topic(w.address)]]) {
+                    for (const l of await getLogs(start, head, token.address, topics)) logs.push({ l, sym, token });
                 }
+            }
+            let verification = null;
+            if (bulk) {
+                const hashes = [...new Set(logs.map(({ l }) => l.transactionHash))];
+                const newest = new Map(logs.map(({ l }) => [l.transactionHash, parseInt(l.blockNumber, 16)]));
+                const checked = hashes.sort((a, b) => newest.get(b) - newest.get(a)).slice(0, maxVerify);
+                const bad = new Set(), ok = new Set(), unknown = new Set();
+                await pool(checked, 4, async (h) => {
+                    const mine = logs.filter(({ l }) => l.transactionHash === h).map(({ l }) => l);
+                    let rc;
+                    try { rc = await call('eth_getTransactionReceipt', [h], { requireResult: true }); }
+                    catch { unknown.add(h); return; } // no receipt on any canonical node (e.g. system-level transfers)
+                    (rc.status === '0x1' && mine.every((l) => rc.logs.some((x) => sameLog(x, l))) ? ok : bad).add(h);
+                });
+                const dropped = new Set([...bad, ...unknown, ...hashes.filter((h) => !checked.includes(h))].filter((h) => !ok.has(h)));
+                logs = logs.filter(({ l }) => !dropped.has(l.transactionHash));
+                verification = {
+                    method: 'receipt-check',
+                    transactions: hashes.length, verified: ok.size, rejected: bad.size, unverifiable: unknown.size + Math.max(0, hashes.length - checked.length),
+                    status: bad.size ? 'rejected-some' : ok.size === hashes.length ? 'verified' : 'partial'
+                };
             }
             const blockTs = new Map();
             await pool(new Set(logs.map(({ l }) => l.blockNumber)), 6, async (b) => {
@@ -223,7 +271,7 @@ const rpcProvider = (chain, { fetchImpl = fetch, delay = 150 } = {}) => {
                     amount: units(l.data, token.decimals), token: sym
                 });
             }
-            return { rows: [...rows.values()], cursor: head };
+            return { rows: [...rows.values()], cursor: head, verification };
         },
         txMeta: (hashes) => rpcTxMeta(chain.rpcUrls, hashes, { fetchImpl }),
         async balances(w) {
@@ -372,7 +420,7 @@ const walletSummary = (w, ws, nowTs) => {
         tokens: w.tokens, balances: w.showBalance === false ? null : ws.balances ?? {},
         ...(w.show === false && { show: false })
     };
-    const status = { spamDropped: ws.spamDropped, lastSuccessAt: ws.lastSuccessAt, error: ws.error };
+    const status = { spamDropped: ws.spamDropped, lastSuccessAt: ws.lastSuccessAt, error: ws.error, ...(ws.verification && { verification: ws.verification }) };
     if (w.role === 'reserve') {
         return {
             ...base,
@@ -478,7 +526,7 @@ const run = async ({ firmsData, chains, state, providers = PROVIDERS, now = Date
             attempted++;
             try {
                 const provider = (made[w.chain] ??= providers[chain.provider](chain));
-                const { rows, cursor } = await provider.fetchNew(w, ws.cursor);
+                const { rows, cursor, verification } = await provider.fetchNew(w, ws.cursor);
                 if (w.rules?.length && !w.event) {
                     const known = new Set(ws.recent.map((r) => r.id));
                     const addr = norm(w.address);
@@ -490,6 +538,7 @@ const run = async ({ firmsData, chains, state, providers = PROVIDERS, now = Date
                 applyRows(ws, rows, norm(w.address), sets, nowTs, { rules: w.rules, outflowKind: w.outflowKind });
                 ws.balances = w.showBalance === false ? {} : await provider.balances(w);
                 ws.cursor = cursor ?? ws.cursor;
+                if (verification) ws.verification = { ...verification, checkedAt: new Date(now).toISOString() };
                 ws.lastSuccessAt = new Date(now).toISOString();
                 ws.error = null;
             } catch (e) {
@@ -535,17 +584,27 @@ const run = async ({ firmsData, chains, state, providers = PROVIDERS, now = Date
 if (require.main === module) {
     (async () => {
         const read = (f, fallback) => (fs.existsSync(path.join(ROOT, f)) ? JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8')) : fallback);
+        // Local runs: PAYOUTS_ONLY="Carrot Funding,Propr" limits the firms; PAYOUTS_OUT_DIR keeps the repo files untouched.
+        const only = (process.env.PAYOUTS_ONLY ?? '').split(',').map((x) => x.trim()).filter(Boolean);
+        const outDir = process.env.PAYOUTS_OUT_DIR ? path.resolve(process.env.PAYOUTS_OUT_DIR) : ROOT;
+        if (only.length && outDir === ROOT) throw new Error('PAYOUTS_ONLY needs PAYOUTS_OUT_DIR (a partial run must not overwrite payouts.json)');
+        fs.mkdirSync(outDir, { recursive: true });
+        const readOut = (f, fallback) => (fs.existsSync(path.join(outDir, f)) ? JSON.parse(fs.readFileSync(path.join(outDir, f), 'utf8')) : fallback);
+        const firmsData = read('firms.json');
+        if (only.length) {
+            for (const k of ['propFirms', 'predictionMarketFirms', 'cryptoPropFirms']) firmsData[k] = (firmsData[k] ?? []).filter((f) => only.includes(f.name));
+        }
         const result = await run({
-            firmsData: read('firms.json'),
+            firmsData,
             chains: read('chains.json'),
-            state: read('payouts-state.json', { wallets: {} }),
+            state: readOut('payouts-state.json', { wallets: {} }),
             log: console.log,
             selfReports: Object.fromEntries(['hypernova.json', 'propr.json'].map((f) => [f, read(f, null)])),
             llama: (slug) => fetchLlama(slug)
         });
-        fs.writeFileSync(path.join(ROOT, 'payouts-state.json'), JSON.stringify(result.state) + '\n');
-        fs.writeFileSync(path.join(ROOT, 'payouts.json'), JSON.stringify(result.output, null, 2) + '\n');
-        console.log(`Wrote payouts.json and payouts-state.json (${result.attempted - result.failures}/${result.attempted} wallets ok)`);
+        fs.writeFileSync(path.join(outDir, 'payouts-state.json'), JSON.stringify(result.state) + '\n');
+        fs.writeFileSync(path.join(outDir, 'payouts.json'), JSON.stringify(result.output, null, 2) + '\n');
+        console.log(`Wrote ${path.join(outDir, 'payouts.json')} and payouts-state.json (${result.attempted - result.failures}/${result.attempted} wallets ok)`);
         if (result.attempted && result.failures === result.attempted) process.exit(1);
     })().catch((e) => { console.error(e.message); process.exit(1); });
 }

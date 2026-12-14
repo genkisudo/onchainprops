@@ -90,5 +90,36 @@
     "name": "Hyperliquid",
     "provider": "none",
     "note": "Exclusion-only addresses; nothing is fetched"
+  },
+  "hyperevm": {
+    "name": "HyperEVM",
+    "provider": "rpc",
+    "chainId": 999,
+    "rpcUrls": [
+      "https://rpc.hyperliquid.xyz/evm",
+      "https://hyperliquid-json-rpc.stakely.io",
+      "https://rpc.hypurrscan.io"
+    ],
+    "maxRange": 1000,
+    "bulkLogRpc": {
+      "url": "https://rpc.purroofgroup.com",
+      "maxRange": 100000
+    },
+    "marginBlocks": 7200,
+    "maxVerifyTxs": 400,
+    "explorerName": "HyperEVMScan",
+    "addressUrl": "https://hyperevmscan.io/address/{address}#tokentxns",
+    "txUrl": "https://hyperevmscan.io/tx/{hash}",
+    "tokens": {
+      "USDC": {
+        "address": "0xb88339CB7199b77E23DB6E890353E22632Ba630f",
+        "decimals": 6
+      },
+      "USDT0": {
+        "address": "0xB8CE59FC3717ada4C02eaDF9682A9e934F625ebb",
+        "decimals": 6
+      }
+    },
+    "note": "Public nodes cap eth_getLogs at 1000 blocks (~17 min) and rate-limit bursts; bulkLogRpc (3rd party, 100k-block windows) is used for discovery only and every transfer is re-verified by receipt on rpcUrls. Etherscan V2 free tier does not cover chain 999."
   }
 }

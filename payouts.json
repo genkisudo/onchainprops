@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T22:05:30.412Z",
+  "generatedAt": "2026-12-14T21:29:49.518Z",
   "firms": {
     "Hypernova": {
       "totals": {
@@ -556,6 +556,243 @@
           "lastSuccessAt": "2026-12-13T22:05:30.412Z",
           "error": null,
           "historyLimited": false
+        }
+      ]
+    },
+    "Carrot Funding": {
+      "totals": {
+        "paidOut": {
+          "24h": 0,
+          "7d": 2539.56,
+          "30d": 8416.54,
+          "lifetime": 107026.54
+        },
+        "payoutCount": {
+          "30d": 13,
+          "lifetime": 101
+        },
+        "uniqueRecipients": {
+          "30d": 7,
+          "lifetime": 30
+        },
+        "affiliatePaid": {
+          "30d": 0,
+          "lifetime": 0
+        },
+        "otherOut": {
+          "30d": 0,
+          "lifetime": 0
+        },
+        "reserves": 1204.78,
+        "lastPayout": "2026-12-11T15:27:15.000Z"
+      },
+      "wallets": [
+        {
+          "chain": "hyperevm",
+          "address": "0x4aabfcc667caf17275624044ca0d96fad11e2571",
+          "role": "payout",
+          "label": "Payout sender (seen in payout txs)",
+          "source": "inferred",
+          "sourceUrl": "https://carrotfunding.io/transparency/",
+          "evidence": "Sends the USDC payouts linked from carrotfunding.io/transparency on HyperEVM (e.g. 10,362.70 USDC in 0x7c7ccbae23379c40b61cb403fa49589b7c70332d4584c41b07fd69b977bb3786). The same EOA pays traders on Arbitrum. Not listed in Carrot's docs.",
+          "tokens": [
+            "USDC"
+          ],
+          "balances": {
+            "USDC": 916.84
+          },
+          "paidOut": {
+            "24h": 0,
+            "7d": 0,
+            "30d": 2775.04,
+            "lifetime": 36524.9
+          },
+          "payoutCount": {
+            "30d": 3,
+            "lifetime": 43
+          },
+          "uniqueRecipients": {
+            "30d": 3,
+            "lifetime": 18
+          },
+          "tokensPaid30d": [
+            "USDC"
+          ],
+          "medianPayout30d": 172.63,
+          "largestPayout30d": {
+            "amount": 2500,
+            "hash": "0x3f67a8cfef75c5eb6d671164202e8542fe3a6bde33435aac7d64f5f3de7312c7",
+            "date": "2026-12-01"
+          },
+          "affiliatePaid": {
+            "30d": 0,
+            "count30d": 0,
+            "lifetime": 0
+          },
+          "otherOut": {
+            "30d": 0,
+            "count30d": 0,
+            "lifetime": 0
+          },
+          "fundedIn30d": 0,
+          "internalOut30d": 0,
+          "firstActivity": "2026-09-25",
+          "lastPayout": "2026-12-01T14:20:09.000Z",
+          "spamDropped": 2,
+          "lastSuccessAt": "2026-12-14T21:29:49.518Z",
+          "error": null,
+          "verification": {
+            "method": "receipt-check",
+            "transactions": 62,
+            "verified": 62,
+            "rejected": 0,
+            "unverifiable": 0,
+            "status": "verified",
+            "checkedAt": "2026-12-14T21:29:49.518Z"
+          },
+          "historyLimited": false
+        },
+        {
+          "chain": "arbitrum",
+          "address": "0x4aabfcc667caf17275624044ca0d96fad11e2571",
+          "role": "payout",
+          "label": "Payout sender (seen in payout txs)",
+          "source": "inferred",
+          "sourceUrl": "https://carrotfunding.io/transparency/",
+          "evidence": "Same EOA as the HyperEVM payout sender. Direct USDC transfers on Arbitrum (ERC-20 transfer), including 2026-12-05, 2026-12-10 and 2026-12-11. Recipient 0x0fbb4f4a21836cde2d20f7679e3d81d825495ff9 is named on carrotfunding.io/transparency ($4,486.33 and $4,177.22). Not listed in Carrot's docs.",
+          "tokens": [
+            "USDC"
+          ],
+          "balances": {
+            "USDC": 287.62
+          },
+          "paidOut": {
+            "24h": 0,
+            "7d": 2539.56,
+            "30d": 5641.5,
+            "lifetime": 58292.74
+          },
+          "payoutCount": {
+            "30d": 10,
+            "lifetime": 44
+          },
+          "uniqueRecipients": {
+            "30d": 4,
+            "lifetime": 10
+          },
+          "tokensPaid30d": [
+            "USDC"
+          ],
+          "medianPayout30d": 508.84,
+          "largestPayout30d": {
+            "amount": 1738.85,
+            "hash": "0xd97aa7056e41f5c4670d9b4e45675a95c02cce2401a9b52ec41512245f8a3d43",
+            "date": "2026-12-10"
+          },
+          "affiliatePaid": {
+            "30d": 0,
+            "count30d": 0,
+            "lifetime": 0
+          },
+          "otherOut": {
+            "30d": 0,
+            "count30d": 0,
+            "lifetime": 0
+          },
+          "fundedIn30d": 5893.35,
+          "internalOut30d": 0,
+          "firstActivity": "2026-10-02",
+          "lastPayout": "2026-12-11T15:27:15.000Z",
+          "spamDropped": 159,
+          "lastSuccessAt": "2026-12-14T21:29:49.518Z",
+          "error": null,
+          "historyLimited": false
+        },
+        {
+          "chain": "hyperevm",
+          "address": "0x77f252b5a4c1192efe09fcd7f9934a39c62ec85e",
+          "role": "payout",
+          "label": "Payout executor EOA",
+          "source": "published",
+          "sourceUrl": "https://carrotfunding.io/docs/introduction/transparency-and-on-chain-proofs/",
+          "tokens": [
+            "USDC"
+          ],
+          "balances": {
+            "USDC": 0
+          },
+          "paidOut": {
+            "24h": 0,
+            "7d": 0,
+            "30d": 0,
+            "lifetime": 12208.9
+          },
+          "payoutCount": {
+            "30d": 0,
+            "lifetime": 14
+          },
+          "uniqueRecipients": {
+            "30d": 0,
+            "lifetime": 12
+          },
+          "tokensPaid30d": [],
+          "medianPayout30d": 0,
+          "largestPayout30d": null,
+          "affiliatePaid": {
+            "30d": 0,
+            "count30d": 0,
+            "lifetime": 0
+          },
+          "otherOut": {
+            "30d": 0,
+            "count30d": 0,
+            "lifetime": 0
+          },
+          "fundedIn30d": 0,
+          "internalOut30d": 0,
+          "firstActivity": "2026-08-26",
+          "lastPayout": "2026-09-23T17:40:47.000Z",
+          "spamDropped": 0,
+          "lastSuccessAt": "2026-12-14T21:29:49.518Z",
+          "error": null,
+          "verification": {
+            "method": "receipt-check",
+            "transactions": 21,
+            "verified": 21,
+            "rejected": 0,
+            "unverifiable": 0,
+            "status": "verified",
+            "checkedAt": "2026-12-14T21:29:49.518Z"
+          },
+          "historyLimited": false
+        },
+        {
+          "chain": "hyperevm",
+          "address": "0xb3dca456864678b906854b3d118369c021b0df66",
+          "role": "reserve",
+          "label": "Vault custody contract",
+          "source": "published",
+          "sourceUrl": "https://carrotfunding.io/docs/introduction/transparency-and-on-chain-proofs/",
+          "tokens": [
+            "USDC"
+          ],
+          "balances": {
+            "USDC": 0.32
+          },
+          "in30d": 0,
+          "out30d": 0,
+          "spamDropped": 2,
+          "lastSuccessAt": "2026-12-14T21:29:49.518Z",
+          "error": null,
+          "verification": {
+            "method": "receipt-check",
+            "transactions": 61,
+            "verified": 47,
+            "rejected": 0,
+            "unverifiable": 14,
+            "status": "partial",
+            "checkedAt": "2026-12-14T21:29:49.518Z"
+          }
         }
       ]
     }

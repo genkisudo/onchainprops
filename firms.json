@@ -304,10 +304,25 @@
       "payoutNote": "USDC, min 100, Arbitrum or HyperEVM",
       "payoutSource": "https://carrotfunding.io/rulebook/",
       "maxLeverage": "5x",
-      "payoutsVerified": "No",
-      "lastVerified": "2026-12-05",
-      "updated": "2026-12-05",
-      "pageHook": "the Verifiable Prop Firm, trading on Hyperliquid with an onchain HyperEVM vault, published payout tx hashes, and NFT challenges."
+      "payoutsVerified": "Yes",
+      "lastVerified": "2026-12-14",
+      "updated": "2026-12-14",
+      "pageHook": "the Verifiable Prop Firm, trading on Hyperliquid with an onchain HyperEVM vault, published payout tx hashes, and NFT challenges.",
+      "payoutWallets": [
+        { "chain": "hyperevm", "address": "0x4aabfcc667caf17275624044ca0d96fad11e2571", "role": "payout", "label": "Payout sender (seen in payout txs)", "source": "inferred", "sourceUrl": "https://carrotfunding.io/transparency/", "tokens": ["USDC"], "startBlock": 42000000, "evidence": "Sends the USDC payouts linked from carrotfunding.io/transparency on HyperEVM (e.g. 10,362.70 USDC in 0x7c7ccbae23379c40b61cb403fa49589b7c70332d4584c41b07fd69b977bb3786). The same EOA pays traders on Arbitrum. Not listed in Carrot's docs." },
+        { "chain": "arbitrum", "address": "0x4aabfcc667caf17275624044ca0d96fad11e2571", "role": "payout", "label": "Payout sender (seen in payout txs)", "source": "inferred", "sourceUrl": "https://carrotfunding.io/transparency/", "tokens": ["USDC"], "evidence": "Same EOA as the HyperEVM payout sender. Direct USDC transfers on Arbitrum (ERC-20 transfer), including 2026-12-05, 2026-12-10 and 2026-12-11. Recipient 0x0fbb4f4a21836cde2d20f7679e3d81d825495ff9 is named on carrotfunding.io/transparency ($4,486.33 and $4,177.22). Not listed in Carrot's docs." },
+        { "chain": "hyperevm", "address": "0x77f252b5a4c1192efe09fcd7f9934a39c62ec85e", "role": "payout", "label": "Payout executor EOA", "source": "published", "sourceUrl": "https://carrotfunding.io/docs/introduction/transparency-and-on-chain-proofs/", "tokens": ["USDC"], "startBlock": 42000000},
+        { "chain": "hyperevm", "address": "0xb3dca456864678b906854b3d118369c021b0df66", "role": "reserve", "label": "Vault custody contract", "source": "published", "sourceUrl": "https://carrotfunding.io/docs/introduction/transparency-and-on-chain-proofs/", "tokens": ["USDC"], "startBlock": 42000000},
+        { "chain": "hyperevm", "address": "0xada3df31614438ec8c96470148d52ce30a037071", "role": "internal", "label": "Payout approval multisig (2-of-4 Safe)", "source": "published", "sourceUrl": "https://carrotfunding.io/docs/introduction/transparency-and-on-chain-proofs/" },
+        { "chain": "hyperevm", "address": "0xe081b03dbaca5f0dacdd4c61e5bb665db1c2396d", "role": "internal", "label": "Vault integrations (guardrails)", "source": "published", "sourceUrl": "https://carrotfunding.io/docs/introduction/transparency-and-on-chain-proofs/" },
+        { "chain": "hyperevm", "address": "0x930739ab33e3a2b27a0b286cf15093bee21ef5cc", "role": "internal", "label": "Manual hedging EOA (cannot withdraw)", "source": "published", "sourceUrl": "https://carrotfunding.io/docs/introduction/transparency-and-on-chain-proofs/" },
+        { "chain": "hyperevm", "address": "0x8a862fd6c12f9ad34c9c2ff45ab2b6712e8cea27", "role": "internal", "label": "Felix (Morpho) USDC vault — yield venue, not a payout", "source": "published", "sourceUrl": "https://carrotfunding.io/docs/introduction/transparency-and-on-chain-proofs/" },
+        { "chain": "hyperevm", "address": "0x00a89d7a5a02160f20150ebea7a2b5e4879a1a8b", "role": "internal", "label": "HyperLend USDC pool — yield venue, not a payout", "source": "published", "sourceUrl": "https://carrotfunding.io/docs/introduction/transparency-and-on-chain-proofs/" },
+        { "chain": "hyperevm", "address": "0x744e4f26ee30213989216e1632d9be3547c4885b", "role": "internal", "label": "HyperLend USDC aToken — yield venue, not a payout", "source": "inferred", "evidence": "Vault USDC left this HyperLend aToken. Not a trader wallet." },
+        { "chain": "hyperevm", "address": "0x35e63ea3eb0fb7a3bc543c71fb66412e1f6b0e04", "role": "internal", "label": "Across Protocol Spoke Pool — bridge, not a payout", "source": "inferred", "evidence": "Vault USDC was deposited here. Bridge, not a trader." },
+        { "chain": "hyperevm", "address": "0x6b9e773128f453f5c2c60935ee2de2cbc5390a24", "role": "internal", "label": "Circle core deposit wallet — not a payout", "source": "inferred", "evidence": "Vault USDC was sent to Circle's HyperEVM deposit wallet. Not a trader." },
+        { "chain": "hyperevm", "address": "0x7890e0ff3d76f71a3d33b17fb5b3f3866512485b", "role": "internal", "label": "CarrotFunding vCFT token — not a payout", "source": "inferred", "evidence": "Carrot's own vCFT contract. Vault USDC sent here is not a trader payout." }
+      ]
     },
     {
       "name": "DojiFunded",
