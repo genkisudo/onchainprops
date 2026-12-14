@@ -68,6 +68,8 @@ Phase 0 is done (section 12). The status column reflects it.
 
 Full addresses for the shortened entries are in `payout-wallets.md`.
 
+Vanta's Hyperliquid vault (`0x5580ac4fc2d0b5e1792edf0b3ede4f97edca57b1`) is not a payout wallet. `vault.js` does not store or show a depositor count: Hyperliquid's follower list includes the leader and fully withdrawn followers.
+
 **Carrot (out of MVP).** On Arbitrum the executor works through Zodiac Roles on two Safes, `0xa628…368f` and `0xaed7…e0d8`. Those Safes only moved USDC between a few firm-side addresses (3 and 2 recipients) and have held 0 since 2026-09-23. The executor itself paid about $64.7K USDC (56 non-zero transfers, pass-through, including poisoning lookalikes) between 2025-03 and 2026-09-25, and nothing since. On HyperEVM, the published executor, multisig, vault and integrations hold $0.32 in total, with nonces of 22, 1, 1 and 1. There is no live payout flow to track, so Carrot shows no wallet data. Re-check when the HyperEVM vault is funded.
 
 **Propr spam.** Of the hot wallet's 1,537 outgoing USDC transfers in 30 days, 19 are zero-value (to 3 addresses) and 3 ($130K) go to the hedging wallet, which is already excluded. With the filter, the figures are 1,515 payouts to 368 wallets, $1,006,599.80. The current `payouts.js` counts the 19 spam transfers. The 13,776.68 largest payout is genuine (hot wallet → trader through the distributor).

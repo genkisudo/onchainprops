@@ -35,7 +35,7 @@ One wallet is not a firm's whole payout flow. Several firms also pay through Ris
 
 Notes:
 - Carrot's FAQ says payouts are verifiable on "Arbitrum or HyperEVM". The docs list only HyperEVM addresses.
-- Vanta also runs a Hyperliquid vault, `0x5580ac4fc2d0b5e1792edf0b3ede4f97edca57b1`. It is already on `firms/vanta-trading.html` and is not a payout wallet.
+- Vanta also runs a Hyperliquid vault, `0x5580ac4fc2d0b5e1792edf0b3ede4f97edca57b1`. It is already on `firms/vanta-trading.html` and is not a payout wallet. The page does not show a depositor count: Hyperliquid's follower list includes the leader and fully withdrawn followers.
 - Propr's cold reserve and Hyperliquid margin wallet are listed on its transparency dashboard (Reserve and Addresses tabs). That page renders in the browser and I could not read it, so those two addresses are missing.
 
 ## 2. Inferred from payout transactions (not published)
