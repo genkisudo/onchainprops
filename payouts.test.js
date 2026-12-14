@@ -136,9 +136,12 @@ test('Carrot Funding indexes the payout sender on HyperEVM and Arbitrum and excl
     const chains = new Set(payouts.map((w) => `${w.chain}:${w.address.toLowerCase()}`));
     assert.ok(chains.has('hyperevm:0x4aabfcc667caf17275624044ca0d96fad11e2571'));
     assert.ok(chains.has('arbitrum:0x4aabfcc667caf17275624044ca0d96fad11e2571'));
+    assert.ok(chains.has('arbitrum:0x77f252b5a4c1192efe09fcd7f9934a39c62ec85e'));
     const internal = new Set(carrot.payoutWallets.filter((w) => w.role === 'internal').map((w) => w.address.toLowerCase()));
     assert.ok(internal.has('0x8a862fd6c12f9ad34c9c2ff45ab2b6712e8cea27'));
     assert.ok(internal.has('0x00a89d7a5a02160f20150ebea7a2b5e4879a1a8b'));
+    assert.ok(internal.has('0xd47426c7801e406cf5418f981c97a8e571864dc3'));
+    assert.equal(classify(tx('0x77f252b5a4c1192efe09fcd7f9934a39c62ec85e', '0xd47426c7801e406cf5418f981c97a8e571864dc3', 2750.87, 1), '0x77f252b5a4c1192efe09fcd7f9934a39c62ec85e', ownedSets(carrot).owned, ownedSets(carrot).ownedShort), 'internalOut');
 });
 
 // -----------------------------------------

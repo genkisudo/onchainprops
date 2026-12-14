@@ -46,6 +46,9 @@ jobs:
         with:
           node-version: 22
 
+      - name: Fetch Carrot's public payout list
+        run: node carrot.js || echo "::warning::carrot.js failed; keeping existing snapshot"
+
       - name: Index payout wallets (HyperEVM RPC, Etherscan V2, Base RPC, Helius)
         env:
           ETHERSCAN_API_KEY: ${{ secrets.ETHERSCAN_API_KEY }}
@@ -59,7 +62,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          FEEDS="payouts.json payouts-state.json"
+          FEEDS="payouts.json payouts-state.json carrot.json"
           CHANGED=$(git diff --name-only -- $FEEDS)
           if [ -z "$CHANGED" ]; then echo "No feeds changed."; exit 0; fi
           # Skip runs that only moved a timestamp (generatedAt / lastSuccessAt / cursors) in payouts.json.

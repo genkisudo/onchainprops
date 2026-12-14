@@ -73,31 +73,34 @@ firm page, the cross-check warnings and `llms-full.txt`. Nothing is fetched in t
 
 ## GitHub Actions
 
-`.github/workflows/onchain-refresh.yml` runs every 6 hours and on demand. Default mode opens or updates one PR
-(`bot/onchain-refresh`); `commit` mode pushes to main like `refresh.yml`. Runs that only move timestamps are
-skipped. If adopted, remove the payouts step from `refresh.yml` (both write the same files).
+`.github/workflows/onchain-refresh.yml` runs every 6 hours and on demand. It fetches `carrot.json`, then
+indexes payout wallets. Default mode opens or updates one PR (`bot/onchain-refresh`). Runs that only move
+timestamps are skipped. `refresh.yml` does not index payouts.
 
 ## Carrot Funding (HyperEVM and Arbitrum)
 
-The same inferred sender, `0x4aab…2571`, is a `payout` wallet on both `hyperevm` and `arbitrum`. The published
-HyperEVM executor (`0x77f2…c85e`) and the vault custody contract are indexed too. The multisig, integrations,
-hedging EOA, Felix USDC vault (`0x8a86…ea27`), HyperLend USDC pool (`0x00a8…1a8b`) and its aToken
-(`0x744e…885b`) are `internal`, as are the Across Spoke Pool (`0x35e6…0e04`), Circle's HyperEVM deposit wallet
-(`0x6b9e…0a24`) and Carrot's vCFT token (`0x7890…485b`). Transfers to those addresses are not trader payouts.
+The inferred sender `0x4aab…2571` and the published executor `0x77f2…c85e` are `payout` wallets on both
+`hyperevm` and `arbitrum`. The vault custody contract is a reserve. The multisig, integrations, hedging EOA,
+Felix USDC vault (`0x8a86…ea27`), HyperLend USDC pool (`0x00a8…1a8b`) and its aToken (`0x744e…885b`) are
+`internal`, as are the Across Spoke Pool (`0x35e6…0e04`), Circle's HyperEVM deposit wallet (`0x6b9e…0a24`),
+Carrot's vCFT token (`0x7890…485b`), and the treasury-style EOA `0xd474…4dc3` (the 2026-09-23 USDC to that
+address is not a trader payout). 
 
-Arbitrum uses the existing Etherscan V2 provider (`ETHERSCAN_API_KEY`, the same secret as the other Arbitrum
-wallets). USDC is `0xaf88…5831` from `chains.json`. A transfer is one payout on one chain. The same trader
-address paid on both chains counts once as a recipient and twice as an amount. Moves between Carrot's own
-addresses are internal on either chain, because the owned set is the firm's addresses, not per chain.
+`carrot.js` reads `https://api.carrotfunding.io/transparency/payouts` (no key) into `carrot.json`. `payoutChecks`
+compares those daily totals with the on-chain payouts. The on-chain total also includes USDC that left the
+payout wallets and is not on Carrot's list.
+
+Arbitrum uses the existing Etherscan V2 provider (`ETHERSCAN_API_KEY`). USDC is `0xaf88…5831` from `chains.json`.
+A transfer is one payout on one chain. The same trader address paid on both chains counts once as a recipient
+and twice as an amount. Moves between Carrot's own addresses are internal on either chain.
 
 ## Known limits
 
 - Public RPC rate limits: the indexer retries and rotates nodes, but a very large first backfill can take a while.
-- On-chain transfers are a floor for firms that also pay off-chain. Carrot's own dashboard can disagree with the
-  indexed USDC total; the firm page says so.
-- The published Arbitrum executor (`0x77f2…c85e` on Arbitrum) is not a separate payout wallet. Payouts after it
-  went quiet are the inferred sender. Older Arbitrum history from that executor is not in this index.
-- Capital held on HyperCore (Hyperliquid's L1) is not read by this fetcher.
+- On-chain transfers out of a payout wallet count as payouts. Carrot's own list is a subset of that, so the
+  indexed lifetime is higher than the figure on Carrot's dashboard. The firm page says so.
+- Capital held on HyperCore (Hyperliquid's L1) is not read by this fetcher. Carrot's stated vault size is not
+  the USDC balance of the published custody contract.
 - `refresh.yml` runs `dune.js` and `watch.js` (Payout Watch) daily. The 6-hourly workflow shares its
   `daily-refresh` concurrency group, so they do not overlap. Payout Watch still runs only daily, on the
   payouts.json that is already on `main`.
