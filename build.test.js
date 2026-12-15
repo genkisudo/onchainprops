@@ -573,6 +573,35 @@ test('every visible affiliate firm has a publicUrl, so llms files list its plain
     assert.deepEqual(missing, [], 'add publicUrl (the firm homepage without the ref link) in firms.json');
 });
 
+test('llms-full lists only payout and reserve addresses as payout wallets and flags inferred senders', () => {
+    const llms = readTmp('llms-full.txt');
+    const walletLines = llms.split('\n').filter((l) => /^- (?:Published p|P)ayout wallets:/.test(l));
+    assert.ok(walletLines.length > 0, 'llms-full.txt has no payout wallet lines');
+    assert.deepEqual(walletLines.filter((l) => l.startsWith('- Published')), [], 'wallets are not all published by the firm');
+    const text = walletLines.join('\n');
+    const problems = [];
+    for (const f of visibleFirms()) {
+        for (const w of (f.payoutWallets ?? []).filter((x) => x.show !== false)) {
+            if (w.role === 'internal' && text.includes(w.address)) problems.push(`${f.name}: internal ${w.address} listed as a payout wallet`);
+            if (w.role !== 'internal' && w.source === 'inferred') {
+                const hit = walletLines.some((l) => l.includes(w.address) && l.includes('inferred'));
+                if (!hit) problems.push(`${f.name}: inferred ${w.address} is not flagged as inferred`);
+            }
+        }
+    }
+    assert.deepEqual(problems, []);
+});
+
+test('firm meta descriptions do not claim independent verification of payouts', () => {
+    const problems = [];
+    for (const f of htmlFiles().filter((file) => file.startsWith('firms/'))) {
+        const desc = /<meta name="description"\s+content="([^"]*)"/.exec(readTmp(f))?.[1] ?? '';
+        if (!desc) problems.push(`${f}: no meta description`);
+        else if (/independently verified/i.test(desc) && !/not yet independently verified/i.test(desc)) problems.push(f);
+    }
+    assert.deepEqual(problems, []);
+});
+
 test('llms.txt has the payout frequency column and one source per visible firm', () => {
     const llms = readTmp('llms.txt');
     const headers = llms.match(/\| Max Account \| Payout Frequency \|/g) ?? [];

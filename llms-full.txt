@@ -170,7 +170,8 @@ Last updated: 2026-12-01
 - Rules enforced onchain: Yes
 - Payouts verified onchain: Yes
 - Token: No
-- Published payout wallets: arbitrum USDC (payout) 0x920973eebffd3bf7da14dd9fb52bd3bea1664c67; arbitrum USDC (reserve) 0x43c5f0a81d538a527dbf35d27faa583ac7fada07; arbitrum USDC (internal) 0x429d8f223acb622e5e748f6a7bdf1235b2334fcb; arbitrum USDC (payout) 0x761483b729517b88c0f368935910a519dd00f201; arbitrum USDC (internal) 0x88ee7cb41813639cac63f2f3209502d75388a44c; arbitrum USDC (internal) 0x924e3ed4fc2130b103470270b403b2a4ac808240
+- Payout wallets: arbitrum USDC (payout; published by the firm) 0x920973eebffd3bf7da14dd9fb52bd3bea1664c67; arbitrum USDC (reserve; published by the firm) 0x43c5f0a81d538a527dbf35d27faa583ac7fada07; arbitrum USDC (payout; inferred from payout transactions, not published by the firm) 0x761483b729517b88c0f368935910a519dd00f201
+- Other addresses (internal, not payout wallets, not counted as trader payouts): arbitrum 0x429d8f223acb622e5e748f6a7bdf1235b2334fcb (TradingAccounts contract; published by the firm); arbitrum 0x88ee7cb41813639cac63f2f3209502d75388a44c (Payout reserve (per DefiLlama adapter); inferred from payout transactions, not published by the firm); arbitrum 0x924e3ed4fc2130b103470270b403b2a4ac808240 (Assessment treasury (per DefiLlama adapter); inferred from payout transactions, not published by the firm)
 - Last verified: 2026-12-08
 
 #### Vanta Trading
@@ -211,7 +212,8 @@ Last updated: 2026-12-01
 - Payouts verified onchain: Yes
 - Token: Planned
 - Discount: 30% off first purchase with code ONCHAINPROPS
-- Published payout wallets: ethereum USDC (payout) 0x6E810d5c33a4355cE1b4107F5722787bFD7AcF24; ethereum USDC (reserve) 0x0353f53BD55b8011BAD3dE1D939FF4D8335cbB1d; hyperliquid USDC (internal) 0x3b9e9c9f82eb1C321535FD2Bc48d8DB9E8E8c503
+- Payout wallets: ethereum USDC (payout; published by the firm) 0x6E810d5c33a4355cE1b4107F5722787bFD7AcF24; ethereum USDC (reserve; published by the firm) 0x0353f53BD55b8011BAD3dE1D939FF4D8335cbB1d
+- Other addresses (internal, not payout wallets, not counted as trader payouts): hyperliquid 0x3b9e9c9f82eb1C321535FD2Bc48d8DB9E8E8c503 (Hedging wallet; published by the firm)
 - Last verified: 2026-12-01
 
 #### Bungee Funded Perps
@@ -271,7 +273,8 @@ Last updated: 2026-12-01
 - Payout speed: Within 24h
 - Rules enforced onchain: No
 - Payouts verified onchain: Yes
-- Published payout wallets: hyperevm USDC (payout) 0x4aabfcc667caf17275624044ca0d96fad11e2571; arbitrum USDC (payout) 0x4aabfcc667caf17275624044ca0d96fad11e2571; hyperevm USDC (payout) 0x77f252b5a4c1192efe09fcd7f9934a39c62ec85e; arbitrum USDC (payout) 0x77f252b5a4c1192efe09fcd7f9934a39c62ec85e; hyperevm USDC (reserve) 0xb3dca456864678b906854b3d118369c021b0df66; hyperevm (internal) 0xada3df31614438ec8c96470148d52ce30a037071; hyperevm (internal) 0xe081b03dbaca5f0dacdd4c61e5bb665db1c2396d; hyperevm (internal) 0x930739ab33e3a2b27a0b286cf15093bee21ef5cc; hyperevm (internal) 0x8a862fd6c12f9ad34c9c2ff45ab2b6712e8cea27; hyperevm (internal) 0x00a89d7a5a02160f20150ebea7a2b5e4879a1a8b; hyperevm (internal) 0x744e4f26ee30213989216e1632d9be3547c4885b; hyperevm (internal) 0x35e63ea3eb0fb7a3bc543c71fb66412e1f6b0e04; hyperevm (internal) 0x6b9e773128f453f5c2c60935ee2de2cbc5390a24; hyperevm (internal) 0x7890e0ff3d76f71a3d33b17fb5b3f3866512485b; arbitrum (internal) 0xd47426c7801e406cf5418f981c97a8e571864dc3
+- Payout wallets: hyperevm USDC (payout; inferred from payout transactions, not published by the firm) 0x4aabfcc667caf17275624044ca0d96fad11e2571; arbitrum USDC (payout; inferred from payout transactions, not published by the firm) 0x4aabfcc667caf17275624044ca0d96fad11e2571; hyperevm USDC (payout; published by the firm) 0x77f252b5a4c1192efe09fcd7f9934a39c62ec85e; arbitrum USDC (payout; published by the firm) 0x77f252b5a4c1192efe09fcd7f9934a39c62ec85e; hyperevm USDC (reserve; published by the firm) 0xb3dca456864678b906854b3d118369c021b0df66
+- Other addresses (internal, not payout wallets, not counted as trader payouts): hyperevm 0xada3df31614438ec8c96470148d52ce30a037071 (Payout approval multisig (2-of-4 Safe); published by the firm); hyperevm 0xe081b03dbaca5f0dacdd4c61e5bb665db1c2396d (Vault integrations (guardrails); published by the firm); hyperevm 0x930739ab33e3a2b27a0b286cf15093bee21ef5cc (Manual hedging EOA (cannot withdraw); published by the firm); hyperevm 0x8a862fd6c12f9ad34c9c2ff45ab2b6712e8cea27 (Felix (Morpho) USDC vault — yield venue, not a payout; published by the firm); hyperevm 0x00a89d7a5a02160f20150ebea7a2b5e4879a1a8b (HyperLend USDC pool — yield venue, not a payout; published by the firm); hyperevm 0x744e4f26ee30213989216e1632d9be3547c4885b (HyperLend USDC aToken — yield venue, not a payout; inferred from payout transactions, not published by the firm); hyperevm 0x35e63ea3eb0fb7a3bc543c71fb66412e1f6b0e04 (Across Protocol Spoke Pool — bridge, not a payout; inferred from payout transactions, not published by the firm); hyperevm 0x6b9e773128f453f5c2c60935ee2de2cbc5390a24 (Circle core deposit wallet — not a payout; inferred from payout transactions, not published by the firm); hyperevm 0x7890e0ff3d76f71a3d33b17fb5b3f3866512485b (CarrotFunding vCFT token — not a payout; inferred from payout transactions, not published by the firm); arbitrum 0xd47426c7801e406cf5418f981c97a8e571864dc3 (Treasury-style EOA; inferred from payout transactions, not published by the firm)
 - Last verified: 2026-12-14
 
 #### Iceberg
@@ -292,7 +295,8 @@ Last updated: 2026-12-01
 - Rules enforced onchain: No
 - Payouts verified onchain: Yes
 - Token: Yes
-- Published payout wallets: arbitrum USDC (payout) 0x8c7b159c64afe387bc9dce19aa75c01ba75520e5; arbitrum USDC (internal) 0xcc3278659a5b221af51752d50b441d02f9da0d9b; arbitrum USDC (internal) 0x1851f8946E57Ad1Db9D87378ABAE939856c47354; arbitrum USDC (internal) 0x0249E679C50E2149Bb05F970E082fBe050Ab273C; arbitrum USDC (internal) 0x3C0f9570DfEd500a5938b61813ba39858Ef95140
+- Payout wallets: arbitrum USDC (payout; published by the firm) 0x8c7b159c64afe387bc9dce19aa75c01ba75520e5
+- Other addresses (internal, not payout wallets, not counted as trader payouts): arbitrum 0xcc3278659a5b221af51752d50b441d02f9da0d9b (Pool treasury (3-of-4 Safe); published by the firm); arbitrum 0x1851f8946E57Ad1Db9D87378ABAE939856c47354 (Pool depositor; published by the firm); arbitrum 0x0249E679C50E2149Bb05F970E082fBe050Ab273C (Team share; published by the firm); arbitrum 0x3C0f9570DfEd500a5938b61813ba39858Ef95140 (Infra budget; published by the firm)
 - Last verified: 2026-12-01
 
 #### Northbook
@@ -450,7 +454,7 @@ Last updated: 2026-12-01
 - Payouts verified onchain: Yes
 - Token: No
 - Discount: 5% off with code DED5IJB
-- Published payout wallets: solana USDT/USDC (payout) Gry8B7fxWo6qce15A1ULPM7bC8YSkWghNDWQgYMNPCsS
+- Payout wallets: solana USDT/USDC (payout; published by the firm) Gry8B7fxWo6qce15A1ULPM7bC8YSkWghNDWQgYMNPCsS
 - Last verified: 2026-11-04
 
 ---
