@@ -47,6 +47,7 @@ const payoutsState = fs.existsSync(path.join(ROOT, 'payouts-state.json')) ? JSON
 const chains = JSON.parse(read('chains.json'));
 const buyback = loadValidated('buyback.json', isValidBuyback);
 const vault = loadValidated('vault.json', isValidVault);
+const balance = loadValidated('balance.json', (d) => Number.isFinite(Number(d?.totalUsd)) && typeof d.updatedAt === 'string' && typeof d.address === 'string');
 const hypernova = loadValidated('hypernova.json', isValidHypernova);
 const dune = loadValidated('dune.json', isValidDune);
 const propr = loadValidated('propr.json', isValidPropr);
@@ -1307,7 +1308,7 @@ const firmChecksLine = (f) => {
     return `<p class="firm-payouts-check">Cross-checked over ${first.days} complete days (${fmtDate(first.from)} to ${fmtDate(first.to)}): matches ${parts.join(' and ')}.</p>`;
 };
 
-/** "Paid to traders onchain" lines from payouts.json, one per payout wallet, plus affiliates and the cross-check. */
+/** Compact label/value payout table from payouts.json. Several wallets become one comparison table. */
 const firmPayoutsBlock = (f) => {
     const wallets = firmPayoutWallets(f);
     if (!wallets.length) return '';
@@ -1316,18 +1317,54 @@ const firmPayoutsBlock = (f) => {
     const end = payouts.generatedAt.slice(0, 10);
     const start = new Date(Date.parse(payouts.generatedAt) - 30 * 86400e3).toISOString().slice(0, 10);
     const range = `${fmtDate(start).replace(/, \d{4}$/, '')} – ${fmtDate(end)}`;
-    const lines = wallets.map((w) => {
-        const largest = w.largestPayout30d
-            ? `, largest <a href="${chainUrl(w.chain, 'txUrl', w.largestPayout30d.hash)}" target="_blank" rel="noopener noreferrer">${fmtUsd(w.largestPayout30d.amount)}</a>`
-            : '';
-        const tokens = (w.tokensPaid30d?.length ? w.tokensPaid30d : w.tokens).join('/');
-        const inferred = w.source === 'inferred' ? ' (sender inferred from payout transactions; the firm does not publish this address)' : '';
-        return `<p class="firm-payouts">Paid to traders onchain, ${range} (rolling 30 days): <strong>${fmtUsd(w.paidOut['30d'])} ${escHtml(tokens)}</strong> to <strong>${w.uniqueRecipients['30d'].toLocaleString('en-US')} wallets</strong> in ${w.payoutCount['30d'].toLocaleString('en-US')} payouts (median ${fmtUsd(w.medianPayout30d)}${largest}) from <a href="${chainUrl(w.chain, 'addressUrl', w.address)}" target="_blank" rel="noopener noreferrer">${shortAddr(w.address)}</a> on ${escHtml(chains[w.chain]?.name ?? w.chain)}${inferred}. Updated <time datetime="${updated}">${fmtDate(updated)}</time>.</p>`;
-    });
+    const num = (n) => Number(n).toLocaleString('en-US');
+    const tokensOf = (w) => escHtml((w.tokensPaid30d?.length ? w.tokensPaid30d : w.tokens).join('/'));
+    const money = (w, n) => `${fmtUsd(n)} ${tokensOf(w)}`;
+    const walletLink = (w) => `<a href="${chainUrl(w.chain, 'addressUrl', w.address)}" target="_blank" rel="noopener noreferrer">${shortAddr(w.address)}</a>`;
+    const largest = (w) => w.largestPayout30d
+        ? `<a href="${chainUrl(w.chain, 'txUrl', w.largestPayout30d.hash)}" target="_blank" rel="noopener noreferrer">${fmtUsd(w.largestPayout30d.amount)}</a>`
+        : '—';
+    const chainName = (w) => escHtml(chains[w.chain]?.name ?? w.chain);
+    const metric = (label, cell) => [label, ...wallets.map(cell)];
+    const metrics = [
+        metric('Paid (30 days)', (w) => money(w, w.paidOut['30d'])),
+        metric('Lifetime', (w) => money(w, w.paidOut.lifetime)),
+        metric('Payouts (30 days)', (w) => num(w.payoutCount['30d'])),
+        metric('Payouts (lifetime)', (w) => num(w.payoutCount.lifetime)),
+        metric('Recipients (30 days)', (w) => num(w.uniqueRecipients['30d'])),
+        metric('Recipients (lifetime)', (w) => num(w.uniqueRecipients.lifetime)),
+        metric('Median (30 days)', (w) => fmtUsd(w.medianPayout30d)),
+        metric('Largest (30 days)', largest)
+    ];
+    const table = wallets.length === 1
+        ? `<table class="firm-stats-table">
+    <caption>Paid to traders · ${chainName(wallets[0])}</caption>
+    <tbody>
+${metrics.map(([label, value]) => `        <tr><th scope="row">${label}</th><td>${value}</td></tr>`).join('\n')}
+        <tr><th scope="row">Wallet</th><td>${walletLink(wallets[0])} on ${chainName(wallets[0])}</td></tr>
+    </tbody>
+</table>`
+        : `<div class="firm-stats-scroll">
+<table class="firm-stats-table firm-stats-table--compare">
+    <caption>Paid to traders, one column per wallet</caption>
+    <thead>
+        <tr>
+            <th scope="col"><span class="visually-hidden">Metric</span></th>
+${wallets.map((w) => `            <th scope="col">${walletLink(w)}<span class="firm-stats-sub">${chainName(w)}${w.source === 'inferred' ? ' · inferred sender' : ''}</span></th>`).join('\n')}
+        </tr>
+    </thead>
+    <tbody>
+${metrics.map((cells) => `        <tr><th scope="row">${cells[0]}</th>${cells.slice(1).map((v) => `<td>${v}</td>`).join('')}</tr>`).join('\n')}
+    </tbody>
+</table>
+</div>`;
+    const notes = [`<p class="firm-stats-note">Rolling 30 days, ${range}. Updated <time datetime="${updated}">${fmtDate(updated)}</time>.</p>`];
+    const inferred = wallets.filter((w) => w.source === 'inferred');
+    if (inferred.length) notes.push(`<p class="firm-stats-note">${inferred.map((w) => walletLink(w)).join(', ')} ${inferred.length === 1 ? 'is' : 'are'} inferred from payout transactions. ${escHtml(f.name)} does not publish ${inferred.length === 1 ? 'this address' : 'these addresses'}.</p>`);
     const aff = payouts.firms[f.name].totals?.affiliatePaid?.['30d'] ?? 0;
-    if (aff > 0 && f.name !== 'Hypernova') lines.push(`<p class="firm-payouts">Referral and affiliate commissions, ${range}: <strong>${fmtUsd(aff)}</strong> (not counted as trader payouts).</p>`);
-    if (f.name !== 'Hypernova') lines.push(firmChecksLine(f));
-    return '\n' + lines.join('\n');
+    if (aff > 0 && f.name !== 'Hypernova') notes.push(`<p class="firm-stats-note">Referral and affiliate commissions, ${range}: <strong>${fmtUsd(aff)}</strong>. Not counted as trader payouts.</p>`);
+    if (f.name !== 'Hypernova') notes.push(firmChecksLine(f));
+    return `\n<div class="firm-stats-tables">\n${table}\n${notes.join('\n')}\n</div>`;
 };
 
 const firmStatsBlock = (f, { button = false } = {}) => {
@@ -1381,36 +1418,40 @@ const discountCodesBlock = () => {
     return `<div class="table-container discount-table-wrap">\n<table class="prop-table discount-table" aria-label="Prop firm discount codes">\n    <thead><tr><th scope="col">Firm</th><th scope="col">Discount</th><th scope="col">Code</th><th scope="col"><span class="visually-hidden">Link</span></th></tr></thead>\n    <tbody>\n${rows}\n    </tbody>\n</table>\n</div>`;
 };
 
+const statRow = (label, value) => `<tr>\n    <th scope="row">${label}</th>\n    <td>${value}</td>\n</tr>`;
+const statSub = (html) => `<span class="firm-stats-sub">${html}</span>`;
+
+/** Reserve and buyback rows for the Vanta figures table. Ids stay so script.js can refresh the reserve. */
 const firmBuybackBlock = () => {
+    const rows = [];
+    const reserveAt = balance && !balance.invalid ? checkFeed(balance, 'Vanta reserve row', 'balance.json', 'updatedAt', 7, 'balance.js') : null;
+    if (reserveAt) {
+        const tao = Number(balance.totalTao).toLocaleString('en-US', { maximumFractionDigits: 2 });
+        const px = Number(balance.taoUsd).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        const at = `${fmtDate(reserveAt)}, ${balance.updatedAt.slice(11, 16)} UTC`;
+        rows.push(statRow('Reserve', `<span id="vanta-reserve-value">${fmtUsdExact(Number(balance.totalUsd))}</span> <span id="vanta-reserve-detail" class="firm-stats-sub">${tao} TAO at $${px} per TAO</span> ${statSub(`As of <time id="vanta-reserve-updated" datetime="${escAttr(balance.updatedAt)}">${at}</time> · <a href="https://taostats.io/account/${escAttr(balance.address)}" target="_blank" rel="noopener noreferrer">Taostats</a>`)}`));
+    }
     const updated = checkFeed(buyback, 'Vanta buyback section', 'buyback.json', 'updatedAt', 7, 'buyback.js');
-    if (!updated) return '';
-    return `<div class="firm-buyback">
-    <h3>Buybacks</h3>
-    <p>Vanta uses revenue to buy back its subnet alpha token.</p>
-    <div class="firm-meta"><span class="firm-meta-item">Lifetime buyback value: <strong>${fmtUsdExact(buyback.buybackValueUsd)}</strong></span></div>
-    <p class="firm-buyback-source">Last updated <time datetime="${escAttr(buyback.updatedAt)}">${fmtDate(updated)}</time>. Source: <a href="https://www.vantanetwork.io/tokenomics" target="_blank" rel="noopener noreferrer">vantanetwork.io</a>.</p>
-</div>`;
+    if (updated) {
+        rows.push(statRow('Lifetime buybacks', `${fmtUsdExact(buyback.buybackValueUsd)} ${statSub(`As of <time datetime="${escAttr(buyback.updatedAt)}">${fmtDate(updated)}</time> · <a href="https://www.vantanetwork.io/tokenomics" target="_blank" rel="noopener noreferrer">vantanetwork.io</a>`)}`));
+    }
+    return rows.join('\n');
 };
 
+/** Vault rows for the same Vanta figures table. */
 const firmVaultBlock = () => {
     const updated = checkFeed(vault, 'Vanta Hyperliquid vault section', 'vault.json', 'asOf', 7, 'vault.js');
     if (!updated) return '';
     const signed = (n) => (n === null ? 'n/a' : `${n < 0 ? '−' : '+'}${fmtUsdExact(Math.abs(n))}`);
     const link = `https://app.hyperliquid.xyz/vaults/${vault.vaultAddress}`;
+    const source = statSub(`As of <time datetime="${escAttr(vault.asOf)}">${fmtDate(updated)}</time> · <a href="${escAttr(link)}" target="_blank" rel="noopener noreferrer">${escHtml(vault.name)}</a> on Hyperliquid${vault.isClosed ? ' · closed to new deposits' : ''}`);
     const items = [
-        ['Vault value', fmtUsdExact(vault.accountValueUsd)],
+        ['Vault value', `${fmtUsdExact(vault.accountValueUsd)} ${source}`],
         ['PnL all time', signed(vault.pnlAllTimeUsd)],
         ['PnL 30 days', signed(vault.pnl30dUsd)],
         vault.leaderCommission !== null && ['Leader commission', `${Number((vault.leaderCommission * 100).toFixed(2))}%`]
     ].filter(Boolean);
-    return `<div class="firm-buyback">
-    <h3>Hyperliquid Vault</h3>
-    <p>Vanta runs the <a href="${escAttr(link)}" target="_blank" rel="noopener noreferrer">${escAttr(vault.name)}</a> on Hyperliquid. Anyone can check its balance and PnL onchain.${vault.isClosed ? ' The vault is closed to new deposits.' : ''}</p>
-    <div class="firm-meta">
-${items.map(([k, v]) => `        <span class="firm-meta-item">${k}: <strong>${v}</strong></span>`).join('\n')}
-    </div>
-    <p class="firm-buyback-source">Last updated <time datetime="${escAttr(vault.asOf)}">${fmtDate(updated)}</time>. Source: <a href="${escAttr(link)}" target="_blank" rel="noopener noreferrer">Hyperliquid</a>.</p>
-</div>`;
+    return items.map(([k, v]) => statRow(k, v)).join('\n');
 };
 
 const statsKit = (days) => {

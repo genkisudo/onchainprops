@@ -680,7 +680,7 @@ To check only the latest week, change "30 days" to "7 days."
 
 ## 3. Check Dune Dashboards
 
-Search [dune.com](https://dune.com) for the firm's name. Some of the top firms have dashboards that track payouts, volume and treasury flows over time.
+Our dashboards are on the [blockchain_explorators Dune profile](https://dune.com/blockchain_explorators). They track payouts, reserves and treasury flows for the firms we cover.
 
 ## 4. Check Onchain Props
 
