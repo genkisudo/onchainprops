@@ -917,9 +917,18 @@ const llmsFullTxt = () => {
         if (f.token) lines.push(`- Token: ${f.token}`);
         if (f.discount) lines.push(`- Discount: ${offerText(f)}`);
         const wallets = (f.payoutWallets ?? []).filter((w) => w.show !== false);
-        if (wallets.length) {
-            const walletText = (w) => [w.chain, w.tokens?.join('/'), w.role && `(${w.role})`, w.address].filter(Boolean).join(' ');
-            lines.push(`- Published payout wallets: ${wallets.map(walletText).join('; ')}`);
+        // Payout and reserve wallets are listed as payout wallets. Internal addresses (vaults, bridges, token contracts)
+        // are never payout wallets, so they get their own line. Inferred senders are not published by the firm: say so.
+        const walletOrigin = (w) => (w.source === 'inferred' ? 'inferred from payout transactions, not published by the firm' : 'published by the firm');
+        const payoutWalletList = wallets.filter((w) => w.role !== 'internal');
+        const otherWalletList = wallets.filter((w) => w.role === 'internal');
+        if (payoutWalletList.length) {
+            const walletText = (w) => [w.chain, w.tokens?.join('/'), w.role && `(${w.role}; ${walletOrigin(w)})`, w.address].filter(Boolean).join(' ');
+            lines.push(`- Payout wallets: ${payoutWalletList.map(walletText).join('; ')}`);
+        }
+        if (otherWalletList.length) {
+            const otherText = (w) => [w.chain, w.address, `(${w.label ?? 'internal'}; ${walletOrigin(w)})`].join(' ');
+            lines.push(`- Other addresses (internal, not payout wallets, not counted as trader payouts): ${otherWalletList.map(otherText).join('; ')}`);
         }
         if (f.lastVerified) lines.push(`- Last verified: ${f.lastVerified}`);
         return lines.join('\n');
@@ -1632,7 +1641,7 @@ const firmDescription = (f) => {
     const split = /tbc/i.test(f.split) ? 'Profit split TBC' : parseSplit(f.split) ? `${f.split} profit split` : f.split;
     const market = f.chain ? `trading on ${f.chainPhrase}` : `trading ${f.chainPhrase}`;
     const speed = /^(tbc|soon)$/i.test(f.payoutSpeed ?? 'TBC') ? '' : ` Payout speed: ${f.payoutSpeed}.`;
-    const verified = { Yes: ' Payouts independently verified.', No: ' Payouts not yet independently verified.', 'Work in progress': ' Payout verification in progress.' }[f.payoutsVerified] ?? '';
+    const verified = { Yes: ' Payouts verified onchain.', No: ' Payouts not yet independently verified.', 'Work in progress': ' Payout verification in progress.' }[f.payoutsVerified] ?? '';
     const maxAccount = /^up to/i.test(f.maxAccount) ? lcFirst(f.maxAccount) : f.maxAccount;
     let out = capAtWord(`${f.name} review: ${split}, max account ${maxAccount}.${verified}`, FIRM_DESC_MAX);
     const fits = (t) => out.length + t.length <= FIRM_DESC_MAX;
