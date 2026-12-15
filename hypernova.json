@@ -1,28 +1,6 @@
 {
-  "updatedAt": "2026-12-13T21:54:23.922Z",
+  "updatedAt": "2026-12-15T02:22:49.219Z",
   "days": [
-    {
-      "date": "2026-11-13",
-      "payoutUsd": 63496.7,
-      "payoutCount": 65,
-      "fundedAumUsd": 10972895.22,
-      "fundedTraders": 147,
-      "signups": 11928,
-      "paidUsers": 1686,
-      "fundedUsers": 534,
-      "revenueUsd": 74768
-    },
-    {
-      "date": "2026-11-14",
-      "payoutUsd": 71843.02,
-      "payoutCount": 53,
-      "fundedAumUsd": 8650870.41,
-      "fundedTraders": 134,
-      "signups": 12024,
-      "paidUsers": 1701,
-      "fundedUsers": 539,
-      "revenueUsd": 44506.75
-    },
     {
       "date": "2026-11-15",
       "payoutUsd": 27399.91,
@@ -330,21 +308,43 @@
       "paidUsers": 2174,
       "fundedUsers": 754,
       "revenueUsd": 24643.75
+    },
+    {
+      "date": "2026-12-13",
+      "payoutUsd": 26370.17,
+      "payoutCount": 21,
+      "fundedAumUsd": 9252154.65,
+      "fundedTraders": 147,
+      "signups": 15252,
+      "paidUsers": 2186,
+      "fundedUsers": 755,
+      "revenueUsd": 35400.5
+    },
+    {
+      "date": "2026-12-14",
+      "payoutUsd": 76795.1,
+      "payoutCount": 47,
+      "fundedAumUsd": 10240122.61,
+      "fundedTraders": 164,
+      "signups": 15303,
+      "paidUsers": 2196,
+      "fundedUsers": 764,
+      "revenueUsd": 53116.25
     }
   ],
   "lifetime": {
-    "payoutsUsd": 5069674.44,
-    "revenueUsd": 5202695.1,
-    "signups": 15170,
-    "paidUsers": 2174,
-    "fundedUsers": 754,
-    "payoutRecipients": 515
+    "payoutsUsd": 5172839.72,
+    "revenueUsd": 5291211.85,
+    "signups": 15303,
+    "paidUsers": 2196,
+    "fundedUsers": 764,
+    "payoutRecipients": 518
   },
   "passRatePct": 21,
   "topMarkets": [
     {
       "symbol": "BTC",
-      "sharePct": 32
+      "sharePct": 32.1
     },
     {
       "symbol": "ETH",
@@ -352,7 +352,7 @@
     },
     {
       "symbol": "XYZ100",
-      "sharePct": 15.3
+      "sharePct": 15.4
     },
     {
       "symbol": "GOLD",
@@ -360,7 +360,7 @@
     },
     {
       "symbol": "CL",
-      "sharePct": 9.3
+      "sharePct": 9.1
     }
   ]
 }
