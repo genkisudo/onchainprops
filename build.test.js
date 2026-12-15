@@ -628,6 +628,31 @@ test('discount codes render click-to-copy buttons without leaking Copy into llms
     }
 });
 
+test('payout stats render as a compact table, and broken Dune frames are links', () => {
+    const carrot = fs.readFileSync(path.join(ROOT, 'firms/carrot-funding.html'), 'utf8');
+    assert.match(carrot, /class="firm-stats-table firm-stats-table--compare"/);
+    assert.match(carrot, /Paid \(30 days\)/);
+    assert.match(carrot, /Recipients \(lifetime\)/);
+    assert.match(carrot, /Lifetime/);
+    assert.doesNotMatch(carrot, /dune\.com\/embeds\/7798961/);
+    assert.match(carrot, /href="https:\/\/dune\.com\/queries\/7798961"/);
+
+    const hypernova = fs.readFileSync(path.join(ROOT, 'firms/hypernova.html'), 'utf8');
+    assert.match(hypernova, /class="firm-stats-table"/);
+    assert.match(hypernova, /<th scope="row">Paid \(30 days\)<\/th>/);
+    assert.match(hypernova, /<th scope="row">Payouts \(30 days\)<\/th>/);
+    assert.match(hypernova, /<th scope="row">Recipients \(30 days\)<\/th>/);
+
+    const vanta = fs.readFileSync(path.join(ROOT, 'firms/vanta-trading.html'), 'utf8');
+    assert.match(vanta, /class="firm-stats-table"/);
+    assert.match(vanta, /href="https:\/\/dune\.com\/blockchain_explorators\/vanta-trading-payouts-reserve"/);
+    assert.doesNotMatch(vanta, /<iframe[^>]*dune\.com/);
+    assert.match(vanta, /id="vanta-reserve-value"/);
+
+    const doji = fs.readFileSync(path.join(ROOT, 'firms/dojifunded.html'), 'utf8');
+    assert.match(doji, /src="https:\/\/dune\.com\/embeds\/7798713\/11767720\?darkMode=true"/);
+});
+
 test('firm review pages render 3 alternative cards and a contextual newsletter signup', () => {
     const hiddenSlugs = new Set(allFirms().filter((f) => f.hidden).map(firmSlug));
     const problems = [];

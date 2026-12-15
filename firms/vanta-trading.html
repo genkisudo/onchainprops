@@ -230,37 +230,49 @@
                 </div>
                 <!-- GEN:END firm-stats -->
                 <div class="firm-detail-content">
-                    <h3>Reserve Wallet Balance</h3>
-                    <p>A Bittensor reserve wallet tracked by OnchainProps, valued in USD. Vanta does not list this wallet in its own <a href="https://www.vantatrading.io/verify.json" target="_blank" rel="noopener noreferrer">verification data</a>, so treat it as an independent observation, not a Vanta-confirmed figure. The figure comes from the public <a href="https://taostats.io/account/5EBzTWPQxHR1f4fYMTvz1ohtworfFJvYgd5YXZofiQrEmuYn" target="_blank" rel="noopener noreferrer">Taostats</a> API and is refreshed once a day.</p>
-                    <div style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-md);padding:1.25rem 1.5rem;margin-top:1rem;">
-                        <div style="font-size:0.8rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-secondary);">Reserve wallet tracked by OnchainProps</div>
-                        <div id="vanta-reserve-value" style="font-size:2rem;font-weight:700;color:var(--accent);margin:0.25rem 0;line-height:1.1;">Loading…</div>
-                        <div id="vanta-reserve-detail" style="font-size:0.85rem;color:var(--text-secondary);"></div>
-                        <div style="font-size:0.8rem;color:var(--text-secondary);">Last updated: <time id="vanta-reserve-updated">…</time> · Source: <a href="https://taostats.io/account/5EBzTWPQxHR1f4fYMTvz1ohtworfFJvYgd5YXZofiQrEmuYn" target="_blank" rel="noopener noreferrer">Taostats</a></div>
-                    </div>
-
+                    <section class="firm-figures" aria-labelledby="vanta-figures-heading">
+                        <h3 id="vanta-figures-heading">Onchain figures</h3>
+                        <p>Reserve, buybacks and the Hyperliquid vault, from public data. Vanta does not list this reserve wallet in its own <a href="https://www.vantatrading.io/verify.json" target="_blank" rel="noopener noreferrer">verification data</a>, so the reserve is an independent observation, not a Vanta-confirmed figure and not a payout guarantee.</p>
+                        <div class="firm-stats-tables">
+                        <table class="firm-stats-table">
+                            <tbody>
                     <!-- GEN:BEGIN firm-buyback -->
-                    <div class="firm-buyback">
-                        <h3>Buybacks</h3>
-                        <p>Vanta uses revenue to buy back its subnet alpha token.</p>
-                        <div class="firm-meta"><span class="firm-meta-item">Lifetime buyback value: <strong>$438,790</strong></span></div>
-                        <p class="firm-buyback-source">Last updated <time datetime="2026-12-15T02:21:54.570Z">Dec 15, 2026</time>. Source: <a href="https://www.vantanetwork.io/tokenomics" target="_blank" rel="noopener noreferrer">vantanetwork.io</a>.</p>
-                    </div>
+                    <tr>
+                        <th scope="row">Reserve</th>
+                        <td><span id="vanta-reserve-value">$62,563</span> <span id="vanta-reserve-detail" class="firm-stats-sub">439.47 TAO at $142.36 per TAO</span> <span class="firm-stats-sub">As of <time id="vanta-reserve-updated" datetime="2026-12-15T02:23:55.505Z">Dec 15, 2026, 02:23 UTC</time> · <a href="https://taostats.io/account/5EBzTWPQxHR1f4fYMTvz1ohtworfFJvYgd5YXZofiQrEmuYn" target="_blank" rel="noopener noreferrer">Taostats</a></span></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Lifetime buybacks</th>
+                        <td>$438,790 <span class="firm-stats-sub">As of <time datetime="2026-12-15T02:21:54.570Z">Dec 15, 2026</time> · <a href="https://www.vantanetwork.io/tokenomics" target="_blank" rel="noopener noreferrer">vantanetwork.io</a></span></td>
+                    </tr>
                     <!-- GEN:END firm-buyback -->
-
                     <!-- GEN:BEGIN firm-hl-vault -->
-                    <div class="firm-buyback">
-                        <h3>Hyperliquid Vault</h3>
-                        <p>Vanta runs the <a href="https://app.hyperliquid.xyz/vaults/0x5580ac4fc2d0b5e1792edf0b3ede4f97edca57b1" target="_blank" rel="noopener noreferrer">Vanta Net Exposure Vault</a> on Hyperliquid. Anyone can check its balance and PnL onchain.</p>
-                        <div class="firm-meta">
-                            <span class="firm-meta-item">Vault value: <strong>$84,866</strong></span>
-                            <span class="firm-meta-item">PnL all time: <strong>−$939</strong></span>
-                            <span class="firm-meta-item">PnL 30 days: <strong>−$939</strong></span>
-                            <span class="firm-meta-item">Leader commission: <strong>10%</strong></span>
-                        </div>
-                        <p class="firm-buyback-source">Last updated <time datetime="2026-12-15T02:24:10.159Z">Dec 15, 2026</time>. Source: <a href="https://app.hyperliquid.xyz/vaults/0x5580ac4fc2d0b5e1792edf0b3ede4f97edca57b1" target="_blank" rel="noopener noreferrer">Hyperliquid</a>.</p>
-                    </div>
+                    <tr>
+                        <th scope="row">Vault value</th>
+                        <td>$84,866 <span class="firm-stats-sub">As of <time datetime="2026-12-15T02:24:10.159Z">Dec 15, 2026</time> · <a href="https://app.hyperliquid.xyz/vaults/0x5580ac4fc2d0b5e1792edf0b3ede4f97edca57b1" target="_blank" rel="noopener noreferrer">Vanta Net Exposure Vault</a> on Hyperliquid</span></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">PnL all time</th>
+                        <td>−$939</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">PnL 30 days</th>
+                        <td>−$939</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Leader commission</th>
+                        <td>10%</td>
+                    </tr>
                     <!-- GEN:END firm-hl-vault -->
+                            </tbody>
+                        </table>
+                        </div>
+                    </section>
+                    <a class="dune-card" href="https://dune.com/blockchain_explorators/vanta-trading-payouts-reserve" target="_blank" rel="noopener noreferrer">
+                        <span class="dune-card-kicker">Dune dashboard</span>
+                        <strong>Vanta Trading payouts and reserve</strong>
+                        <span>Lifetime payouts, onchain payouts, recipients and the reserve. Dune does not allow a full dashboard inside a frame, so this opens the dashboard.</span>
+                    </a>
 
                     <div class="firm-buyback">
                         <h3>Public Treasury</h3>

@@ -60,9 +60,10 @@ test('committed vault data and the Vanta page do not show a depositor count', ()
     const html = fs.readFileSync('firms/vanta-trading.html', 'utf8');
     const block = html.match(/<!-- GEN:BEGIN firm-hl-vault -->([\s\S]*?)<!-- GEN:END firm-hl-vault -->/);
     assert.ok(block, 'missing firm-hl-vault block');
-    assert.match(block[1], /Vault value:/);
-    assert.match(block[1], /PnL all time:/);
-    assert.match(block[1], /Leader commission:/);
+    assert.match(block[1], /Vault value/);
+    assert.match(block[1], /PnL all time/);
+    assert.match(block[1], /Leader commission/);
+    assert.match(block[1], /<tr>/);
     assert.doesNotMatch(block[1], /Depositor/i);
 
     for (const file of ['llms.txt', 'llms-full.txt']) {
