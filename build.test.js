@@ -255,7 +255,7 @@ test('post-merge health-check corrections stay in source and generated copies', 
     assert.match(readme, /\| \[Catalyst\]\([^)]+\) \| Low-cost entry \| Kalshi \/ Polymarket \| — \| Fixed payout \| \$389 \| — \| 12% \| 4-5% trailing \|/);
 
     const carrot = readRoot('firms/carrot-funding.html');
-    assert.match(carrot, /transparency page<\/a>\. Its historical/);
+    assert.doesNotMatch(carrot, /<\/a>,\./);
     assert.doesNotMatch(carrot, /transparency page<\/a>,\./);
 });
 

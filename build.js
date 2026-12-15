@@ -1296,7 +1296,12 @@ const firmChecksLine = (f) => {
         if (!c.ok) firmPageWarnings.push(`${f.name}: onchain payouts differ from ${CHECK_NAMES[k](f)} by ${c.diffPct}% (${c.from}..${c.to}) — check payoutWallets`);
     }
     const ok = done.filter(([, c]) => c.ok);
-    if (!ok.length) return `<p class="firm-payouts-check">Not independently checked: ${escHtml(f.name)} publishes no daily payout figures we can compare against.</p>`;
+    if (!ok.length && !done.length) return `<p class="firm-payouts-check">Not independently checked: ${escHtml(f.name)} publishes no daily payout figures we can compare against.</p>`;
+    if (!ok.length) {
+        const [, first] = done[0];
+        const parts = done.map(([k, c]) => `${CHECK_NAMES[k](f)} (${fmtUsd(c.reported)} listed, ${fmtUsd(c.ours)} onchain, ${c.diffPct > 0 ? '+' : ''}${Number(c.diffPct).toFixed(1)}%)`);
+        return `<p class="firm-payouts-check">Cross-checked over ${first.days} complete days (${fmtDate(first.from)} to ${fmtDate(first.to)}): differs from ${parts.join(' and ')}.</p>`;
+    }
     const [, first] = ok[0];
     const parts = ok.map(([k, c]) => `${CHECK_NAMES[k](f)} within ${Math.abs(c.diffPct).toFixed(1)}%`);
     return `<p class="firm-payouts-check">Cross-checked over ${first.days} complete days (${fmtDate(first.from)} to ${fmtDate(first.to)}): matches ${parts.join(' and ')}.</p>`;
@@ -1336,8 +1341,8 @@ const firmStatsBlock = (f, { button = false } = {}) => {
         ['Country', /^tbc$/i.test(f.country ?? '') ? '' : f.country]
     ].filter(([, v]) => v);
     const items = pairs.map(([k, v]) => `    <span class="firm-meta-item">${k}: <strong>${escHtml(v)}</strong></span>`).join('\n');
-    const chain = firmPayoutWallets(f)[0]?.chain;
-    const source = chain ? `\n<p class="firm-verified">Data from ${chains[chain]?.explorerName ?? 'Etherscan'}</p>` : '';
+    const explorers = [...new Set(firmPayoutWallets(f).map((w) => chains[w.chain]?.explorerName).filter(Boolean))];
+    const source = explorers.length ? `\n<p class="firm-verified">Data from ${explorers.join(' and ')}</p>` : '';
     const ctaParts = [];
     if (button) ctaParts.push(ctaLink(f, 'top_cta'));
     if (f.discount) ctaParts.push(`<span class="firm-offer">Discount: ${offerHtml(f)} · <a href="../discount-codes">All codes</a></span>`);
@@ -1396,8 +1401,7 @@ const firmVaultBlock = () => {
         ['Vault value', fmtUsdExact(vault.accountValueUsd)],
         ['PnL all time', signed(vault.pnlAllTimeUsd)],
         ['PnL 30 days', signed(vault.pnl30dUsd)],
-        vault.leaderCommission !== null && ['Leader commission', `${Number((vault.leaderCommission * 100).toFixed(2))}%`],
-        ['Depositors', String(vault.depositors)]
+        vault.leaderCommission !== null && ['Leader commission', `${Number((vault.leaderCommission * 100).toFixed(2))}%`]
     ].filter(Boolean);
     return `<div class="firm-buyback">
     <h3>Hyperliquid Vault</h3>

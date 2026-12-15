@@ -13,7 +13,6 @@ const isValidVault = (d) => Boolean(
     /^0x[0-9a-f]{40}$/.test(d.vaultAddress) && typeof d.name === 'string' &&
     isFiniteNum(d.accountValueUsd) && d.accountValueUsd > 0 &&
     NUM_KEYS.every((k) => d[k] === null || isFiniteNum(d[k])) &&
-    Number.isInteger(d.depositors) && d.depositors >= 0 &&
     typeof d.isClosed === 'boolean' && isIso(d.asOf)
 );
 
@@ -27,6 +26,7 @@ const select = (raw) => {
     const [asOfMs, value] = last('allTime', 'accountValueHistory');
     if (!value) throw new Error('no account value');
     const round2 = (n) => (n === null ? null : Number(n.toFixed(2)));
+    // raw.followers includes the leader and fully withdrawn accounts, so it is not a depositor count.
     const out = {
         vaultAddress: VAULT,
         name: String(raw.name ?? 'Vanta Net Exposure Vault'),
@@ -38,7 +38,6 @@ const select = (raw) => {
         volumeAllTimeUsd: round2(num(port.allTime?.vlm)),
         leaderCommission: num(raw.leaderCommission),
         apr: num(raw.apr),
-        depositors: Array.isArray(raw.followers) ? raw.followers.length : 0,
         isClosed: Boolean(raw.isClosed),
         asOf: new Date(asOfMs).toISOString()
     };

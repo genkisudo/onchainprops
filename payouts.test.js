@@ -101,6 +101,49 @@ test('reserve wallets report in/out, not payouts; firm totals cover payout walle
     assert.equal(t.reserves, 1050);
 });
 
+test('two chains sum amounts once each and share the recipient set; firm-owned and yield venues are not payouts', () => {
+    const sender = '0x4aabfcc667caf17275624044ca0d96fad11e2571';
+    const felix = '0x8a862fd6c12f9ad34c9c2ff45ab2b6712e8cea27';
+    const firm2 = {
+        name: 'Carrot',
+        payoutWallets: [
+            { chain: 'hyperevm', address: sender, role: 'payout', tokens: ['USDC'] },
+            { chain: 'arbitrum', address: sender, role: 'payout', tokens: ['USDC'] },
+            { chain: 'hyperevm', address: felix, role: 'internal' }
+        ]
+    };
+    const owned = ownedSets(firm2);
+    assert.equal(classify(tx(sender, TRADER_A, 100, 1), sender, owned.owned, owned.ownedShort), 'payout');
+    assert.equal(classify(tx(sender, felix, 5000, 1), sender, owned.owned, owned.ownedShort), 'internalOut');
+    assert.equal(classify(tx(sender, sender, 10, 1), sender, owned.owned, owned.ownedShort), 'internalOut');
+    const hyper = applyRows(emptyState('h'), [tx(sender, TRADER_A, 100, 1), tx(sender, felix, 5000, 1)], sender, owned, NOW_TS);
+    const arb = applyRows(emptyState('a'), [tx(sender, TRADER_A, 40, 2), tx(sender, TRADER_B, 7, 3)], sender, owned, NOW_TS);
+    const summaries = [
+        walletSummary({ chain: 'hyperevm', address: sender, role: 'payout', tokens: ['USDC'] }, hyper, NOW_TS),
+        walletSummary({ chain: 'arbitrum', address: sender, role: 'payout', tokens: ['USDC'] }, arb, NOW_TS)
+    ];
+    const totals = firmTotals(summaries, [hyper, arb], NOW_TS);
+    assert.equal(totals.paidOut.lifetime, 147);
+    assert.equal(totals.payoutCount.lifetime, 3);
+    assert.equal(totals.uniqueRecipients.lifetime, 2);
+    assert.equal(summaries[0].internalOut30d, 5000);
+});
+
+test('Carrot Funding indexes the payout sender on HyperEVM and Arbitrum and excludes yield venues', () => {
+    const firms = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, 'firms.json'), 'utf8'));
+    const carrot = firms.propFirms.find((f) => f.name === 'Carrot Funding');
+    const payouts = carrot.payoutWallets.filter((w) => w.role === 'payout');
+    const chains = new Set(payouts.map((w) => `${w.chain}:${w.address.toLowerCase()}`));
+    assert.ok(chains.has('hyperevm:0x4aabfcc667caf17275624044ca0d96fad11e2571'));
+    assert.ok(chains.has('arbitrum:0x4aabfcc667caf17275624044ca0d96fad11e2571'));
+    assert.ok(chains.has('arbitrum:0x77f252b5a4c1192efe09fcd7f9934a39c62ec85e'));
+    const internal = new Set(carrot.payoutWallets.filter((w) => w.role === 'internal').map((w) => w.address.toLowerCase()));
+    assert.ok(internal.has('0x8a862fd6c12f9ad34c9c2ff45ab2b6712e8cea27'));
+    assert.ok(internal.has('0x00a89d7a5a02160f20150ebea7a2b5e4879a1a8b'));
+    assert.ok(internal.has('0xd47426c7801e406cf5418f981c97a8e571864dc3'));
+    assert.equal(classify(tx('0x77f252b5a4c1192efe09fcd7f9934a39c62ec85e', '0xd47426c7801e406cf5418f981c97a8e571864dc3', 2750.87, 1), '0x77f252b5a4c1192efe09fcd7f9934a39c62ec85e', ownedSets(carrot).owned, ownedSets(carrot).ownedShort), 'internalOut');
+});
+
 // -----------------------------------------
 // Providers against fixture responses
 // -----------------------------------------
@@ -151,6 +194,35 @@ test('rpc provider: two log queries per window, block timestamps, exact ids', as
     assert.equal(logQueries.length, 2, 'backfill capped to maxBackfillBlocks: one window (1500-2000) × from/to queries');
     assert.deepEqual(rows, [{ id: '0xcc:3', hash: '0xcc', ts: NOW_TS - 100, from: W, to: TRADER_A, amount: 172.14, token: 'USDC' }]);
     assert.deepEqual(await p.balances({ address: W, tokens: ['USDC'] }), { USDC: 172.14 });
+});
+
+test('rpc provider: bulk log node is discovery only, every transfer is receipt-checked on the canonical RPC', async () => {
+    const USDC = '0xb88339CB7199b77E23DB6E890353E22632Ba630f';
+    const chain = { rpcUrls: ['https://canon.test'], bulkLogRpc: { url: 'https://bulk.test', maxRange: 100000 }, maxRange: 1000, marginBlocks: 100, tokens: { USDC: { address: USDC, decimals: 6 } } };
+    const pad = (a) => '0x' + a.slice(2).padStart(64, '0');
+    const TOPIC = '0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef';
+    const mk = (hash, amount, idx = '0x0') => ({ address: USDC, blockNumber: '0x10', transactionHash: hash, logIndex: idx, topics: [TOPIC, pad(W), pad(TRADER_A)], data: '0x' + BigInt(amount).toString(16) });
+    const bulkLogs = [mk('0xgood', 5000000), mk('0xforged', 9000000000), mk('0xsystem', 1000000)];
+    const receipts = { '0xgood': { status: '0x1', logs: [mk('0xgood', 5000000)] }, '0xforged': { status: '0x1', logs: [mk('0xforged', 1)] } };
+    const bulkWindows = [];
+    const fetchImpl = async (url, init) => {
+        const { method, params } = JSON.parse(init.body);
+        if (method === 'eth_blockNumber') return json({ result: '0x7d0' });
+        if (method === 'eth_getLogs') {
+            assert.equal(url, 'https://bulk.test', 'discovery goes to the bulk node only');
+            bulkWindows.push(params[0]);
+            return json({ result: params[0].topics[1] !== null ? bulkLogs : [] });
+        }
+        assert.equal(url, 'https://canon.test');
+        if (method === 'eth_getTransactionReceipt') return json({ result: receipts[params[0]] ?? null });
+        if (method === 'eth_getBlockByNumber') return json({ result: { timestamp: '0x' + (NOW_TS - 100).toString(16) } });
+        throw new Error(method);
+    };
+    const p = rpcProvider(chain, { fetchImpl, delay: 0 });
+    const { rows, verification } = await p.fetchNew({ address: W, tokens: ['USDC'] }, null);
+    assert.equal(bulkWindows.length, 2, 'one 100k window covers the whole range, from/to queries');
+    assert.deepEqual(rows.map((r) => [r.hash, r.amount]), [['0xgood', 5]]);
+    assert.deepEqual({ ...verification }, { method: 'receipt-check', transactions: 3, verified: 1, rejected: 1, unverifiable: 1, status: 'rejected-some' });
 });
 
 test('helius provider: owner-level transfers of tracked mints, stops at the cursor margin', async () => {
