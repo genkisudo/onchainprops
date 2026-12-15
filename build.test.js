@@ -628,14 +628,14 @@ test('discount codes render click-to-copy buttons without leaking Copy into llms
     }
 });
 
-test('payout stats render as a compact table, and broken Dune frames are links', () => {
+test('payout stats render as a compact table', () => {
     const carrot = fs.readFileSync(path.join(ROOT, 'firms/carrot-funding.html'), 'utf8');
     assert.match(carrot, /class="firm-stats-table firm-stats-table--compare"/);
     assert.match(carrot, /Paid \(30 days\)/);
     assert.match(carrot, /Recipients \(lifetime\)/);
     assert.match(carrot, /Lifetime/);
-    assert.doesNotMatch(carrot, /dune\.com\/embeds\/7798961/);
-    assert.match(carrot, /href="https:\/\/dune\.com\/queries\/7798961"/);
+    assert.doesNotMatch(carrot, /dune\.com/);
+    assert.doesNotMatch(carrot, /<iframe/);
 
     const hypernova = fs.readFileSync(path.join(ROOT, 'firms/hypernova.html'), 'utf8');
     assert.match(hypernova, /class="firm-stats-table"/);
@@ -650,7 +650,39 @@ test('payout stats render as a compact table, and broken Dune frames are links',
     assert.match(vanta, /id="vanta-reserve-value"/);
 
     const doji = fs.readFileSync(path.join(ROOT, 'firms/dojifunded.html'), 'utf8');
-    assert.match(doji, /src="https:\/\/dune\.com\/embeds\/7798713\/11767720\?darkMode=true"/);
+    assert.doesNotMatch(doji, /dune\.com/);
+    assert.doesNotMatch(doji, /<iframe/);
+    assert.doesNotMatch(doji, /DojiFunded Total Payouts/);
+});
+
+// Embed and query URLs cannot be checked offline. Leave this empty unless the
+// URL is a visualization or query owned by blockchain_explorators.
+const ALLOWED_DUNE_EMBEDS = new Set();
+
+test('every dune.com URL is on the blockchain_explorators profile', () => {
+    const urlRe = /https?:\/\/(?:www\.)?dune\.com(?:\/[^\s"'<>)]*)?/gi;
+    const problems = [];
+    for (const rel of walk(ROOT)) {
+        if (!/\.(html|js|json|md|txt|xml|css|yml|yaml)$/.test(rel)) continue;
+        const text = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+        for (const raw of text.match(urlRe) ?? []) {
+            const url = raw.replace(/[.,;:]+$/, '');
+            let parsed;
+            try { parsed = new URL(url); } catch { problems.push(`${rel}: ${url}`); continue; }
+            const host = parsed.hostname.replace(/^www\./, '');
+            if (host !== 'dune.com') continue;
+            const pathName = parsed.pathname.replace(/\/$/, '') || '/';
+            if (/^\/(embeds|queries)(\/|$)/.test(parsed.pathname)) {
+                const key = `${parsed.protocol}//${host}${pathName}`;
+                if (!ALLOWED_DUNE_EMBEDS.has(key)) problems.push(`${rel}: ${url} is not on the embed allow-list`);
+                continue;
+            }
+            if (pathName !== '/blockchain_explorators' && !pathName.startsWith('/blockchain_explorators/')) {
+                problems.push(`${rel}: ${url} is not under /blockchain_explorators`);
+            }
+        }
+    }
+    assert.deepEqual(problems, []);
 });
 
 test('firm review pages render 3 alternative cards and a contextual newsletter signup', () => {
