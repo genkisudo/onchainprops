@@ -952,7 +952,7 @@ const llmsFullTxt = () => {
             `- Published: ${p.date}${p.updated !== p.date ? ` (Updated: ${p.updated})` : ''}`,
             `- TL;DR: ${p.tldr}`,
             '',
-            p.body
+            absoluteMdLinks(p.body)
         ].join('\n')).join('\n\n---\n\n')}`
         : '';
 
@@ -1158,6 +1158,16 @@ ${more.map((o) => `                    <a href="${o.slug}" class="article-card b
 </html>
 `;
 };
+
+// Blog bodies use links relative to /blog/ (../firms/x, sibling-post slugs). llms-full.txt sits at the site
+// root, so those links would resolve to the wrong place (bare slugs 404). Make them absolute, as the feed does.
+const absoluteMdLinks = (md) => md.replace(/\]\(([^)\s]+)((?:\s+"[^"]*")?)\)/g, (m, href, title) => {
+    if (/^[a-z][a-z0-9+.-]*:/i.test(href) || href.startsWith('#') || href.startsWith('//')) return m;
+    const abs = href.startsWith('../') ? `${SITE}/${href.slice(3)}`
+        : href.startsWith('/') ? `${SITE}${href}`
+        : `${SITE}/blog/${href}`;
+    return `](${abs}${title})`;
+});
 
 const rfc822 = (d) => new Date(`${d}T00:00:00Z`).toUTCString();
 const cdata = (s) => `<![CDATA[${s.replace(/]]>/g, ']]]]><![CDATA[>')}]]>`;

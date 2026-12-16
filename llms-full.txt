@@ -523,7 +523,7 @@ Details were checked on November 26, 2026.
 
 ## Quick verdict
 
-- **May suit you if:** you want to test ideas without writing code and you're interested in [Vanta Trading](what-is-vanta-trading).
+- **May suit you if:** you want to test ideas without writing code and you're interested in [Vanta Trading](https://onchainprops.xyz/blog/what-is-vanta-trading).
 - **Wait if:** you need to see live results or a list of supported exchanges first. Glitch's homepage names no exchanges.
 - **Price:** the beta is free by invitation. At launch, backtests start on the $39 Operator plan. The agent swarm and out-of-sample checks need the $79 Builder plan.
 - **Connection to know about:** Glitch and Vanta are linked. Taoshi announced Glitch as its subsidiary in 2024, and Vanta says it was built by the team behind Taoshi.
@@ -532,7 +532,7 @@ Details were checked on November 26, 2026.
 
 ## What is Glitch?
 
-Glitch is subscription software that uses AI agents to build, test and run trading strategies (see also our [Glitch tool page](../tools/glitch)). For now it's a free beta, with invites sent in waves.
+Glitch is subscription software that uses AI agents to build, test and run trading strategies (see also our [Glitch tool page](https://onchainprops.xyz/tools/glitch)). For now it's a free beta, with invites sent in waves.
 
 ## How does the Glitch AI strategy builder work?
 
@@ -578,7 +578,7 @@ Breaking either loss limit ends the account. The rules table applies the daily-r
 
 Vanta's standard route starts with a one-step Classic evaluation, followed by promotion to Grow and then Pro. Grow lasts at least 90 days and has a 6% return target. Instant Funded accounts have a separate Pro challenge.
 
-Glitch's homepage doesn't say where the Builder evaluation begins on this route. Before you subscribe, ask which stage you enter, what you need to pass, what reward split you get and what happens if you cancel Builder. For the full rule set, see [what is Vanta Trading](what-is-vanta-trading).
+Glitch's homepage doesn't say where the Builder evaluation begins on this route. Before you subscribe, ask which stage you enter, what you need to pass, what reward split you get and what happens if you cancel Builder. For the full rule set, see [what is Vanta Trading](https://onchainprops.xyz/blog/what-is-vanta-trading).
 
 ## Glitch vs. other AI trading tools
 
@@ -696,7 +696,7 @@ The team should actively reply to users' questions. An empty Discord is a red fl
 
 ## Use Common Sense, and Start Small
 
-Test the payout process with a small account before buying a larger evaluation. For a fuller verification routine, see [are onchain prop firms legit](are-onchain-prop-firms-legit), and compare firms in the [live table](https://onchainprops.xyz/#firms).
+Test the payout process with a small account before buying a larger evaluation. For a fuller verification routine, see [are onchain prop firms legit](https://onchainprops.xyz/blog/are-onchain-prop-firms-legit), and compare firms in the [live table](https://onchainprops.xyz/#firms).
 
 Not financial advice. Always do your own research.
 
@@ -1058,7 +1058,7 @@ The problem is structural: in most prop firms, the company that took your fee al
 2. **Check the treasury or reserve.** A visible onchain wallet or reserve shows whether there is money behind the promises. Compare its size to the payouts the firm advertises.
 3. **See where the rules live.** If payout eligibility is enforced by a smart contract, no one has to approve it by hand. If rules sit in the firm's database, you are trusting the firm to apply them fairly.
 4. **Know which dashboard you're reading.** Onchain dashboards read from smart contracts and blockchain transactions. Offchain dashboards pull from the firm's own database, so you are taking its word for it.
-5. **Check how the firm makes money.** Does it earn when you win, or when you fail? A firm that lives on evaluation fees and B-books its traders does not need you to succeed. See [how prop firms make money](how-do-prop-firms-make-money) for the A-book vs B-book breakdown.
+5. **Check how the firm makes money.** Does it earn when you win, or when you fail? A firm that lives on evaluation fees and B-books its traders does not need you to succeed. See [how prop firms make money](https://onchainprops.xyz/blog/how-do-prop-firms-make-money) for the A-book vs B-book breakdown.
 6. **Look at the team and the entity.** Check whether the founders are named, and where the company is registered. An anonymous team with no entity gives you nowhere to go if a payout is refused.
 
 No firm passes all six perfectly, and nothing guarantees safety. The goal is to know exactly what you are trusting before you pay.
@@ -1078,17 +1078,17 @@ Our [comparison table](https://onchainprops.xyz/#firms) marks each firm's payout
 
 | Firm | Payouts verified | Rules onchain |
 |------|------------------|---------------|
-| [Hypernova](../firms/hypernova) | Yes | Yes |
-| [Propr](../firms/propr) | Yes | No |
-| [DojiFunded](../firms/dojifunded) | Yes | No (evaluation data onchain) |
-| [Carrot Funding](../firms/carrot-funding) | Yes | No |
-| [Vanta Trading](../firms/vanta-trading) | Work in progress | No |
-| [Iceberg](../firms/iceberg) | No | No |
-| [Cashed](../firms/cashed) | No | No |
+| [Hypernova](https://onchainprops.xyz/firms/hypernova) | Yes | Yes |
+| [Propr](https://onchainprops.xyz/firms/propr) | Yes | No |
+| [DojiFunded](https://onchainprops.xyz/firms/dojifunded) | Yes | No (evaluation data onchain) |
+| [Carrot Funding](https://onchainprops.xyz/firms/carrot-funding) | Yes | No |
+| [Vanta Trading](https://onchainprops.xyz/firms/vanta-trading) | Work in progress | No |
+| [Iceberg](https://onchainprops.xyz/firms/iceberg) | No | No |
+| [Cashed](https://onchainprops.xyz/firms/cashed) | No | No |
 
 A "Yes" means we found payouts we could verify. It is not a safety guarantee, and a "No" does not mean a firm is a scam. It means we have not been able to verify its payouts yet, so you would be relying on trust. Statuses change, so check the live table before you buy.
 
-[Hypernova](../firms/hypernova) is currently the furthest along on this checklist: payout eligibility lives in smart contracts, and traders are paid from an onchain reserve with no manual approval. For a firm that is still building its verification, read [what is Vanta Trading](what-is-vanta-trading) to see which parts of its pitch you can check today and which you can't.
+[Hypernova](https://onchainprops.xyz/firms/hypernova) is currently the furthest along on this checklist: payout eligibility lives in smart contracts, and traders are paid from an onchain reserve with no manual approval. For a firm that is still building its verification, read [what is Vanta Trading](https://onchainprops.xyz/blog/what-is-vanta-trading) to see which parts of its pitch you can check today and which you can't.
 
 ## A Simple Pre-Purchase Routine
 
@@ -1313,7 +1313,7 @@ Prop firms typically combine a few income sources:
 - **Evaluation fees.** You pay upfront for a challenge, and the firm keeps the fee pass or fail. For many legacy firms, it's the main revenue source.
 - **Profit split.** Once you're funded, you keep most of the profit and the firm keeps the rest. That share only exists if traders make money.
 - **Resets and add-ons.** Retrying a failed challenge usually costs another fee.
-- **Trader flow and signals.** A hedging firm can use trader activity as an input. [Propr](../firms/propr), for example, says each trader's signals feed into its hedging algorithm.
+- **Trader flow and signals.** A hedging firm can use trader activity as an input. [Propr](https://onchainprops.xyz/firms/propr), for example, says each trader's signals feed into its hedging algorithm.
 
 The mix matters. A firm that lives on evaluation fees has very different incentives from one that lives on funded traders' profits.
 
@@ -1345,7 +1345,7 @@ That isn't a scam by itself; it's how much of the industry works. The issue is d
 
 1. **Follow the incentives.** Ask how the firm makes money. Heavy reliance on evaluation fees plus B-booking is a red flag, even if payouts arrive.
 2. **Verify hedging onchain.** If a firm says it A-books, look for the hedges on a public venue like Hyperliquid.
-3. **Verify payouts onchain.** Payouts sent in stablecoins to wallets leave a public trail. [Hypernova](../firms/hypernova) goes further: payout eligibility lives in smart contracts, and traders are paid from an onchain reserve with no manual approval.
+3. **Verify payouts onchain.** Payouts sent in stablecoins to wallets leave a public trail. [Hypernova](https://onchainprops.xyz/firms/hypernova) goes further: payout eligibility lives in smart contracts, and traders are paid from an onchain reserve with no manual approval.
 4. **Check the treasury.** A visible onchain wallet or reserve shows whether there's money behind the promises.
 5. **Know which dashboard you're reading.** Onchain dashboards read from smart contracts and blockchain transactions. Offchain dashboards pull from the firm's own database, so you're taking its word for it.
 
@@ -1397,7 +1397,7 @@ The core idea is simple. Onchain prop trading means anyone can audit the code an
 
 Over the past few weeks I've been digging into how these onchain prop firms actually work under the hood. Approaches vary a lot. Some teams are shipping genuinely new infrastructure, while others have already shut down.
 
-In my view, [Hypernova](../firms/hypernova) and [Propr](../firms/propr) are the current market leaders among onchain prop firms. Elsewhere, a recent podcast with the [Vanta](../firms/vanta-trading) founder went viral on X, [Doji Funded](../firms/dojifunded) is recording every closed trade on the blockchain, and a number of new protocols are building quietly in stealth.
+In my view, [Hypernova](https://onchainprops.xyz/firms/hypernova) and [Propr](https://onchainprops.xyz/firms/propr) are the current market leaders among onchain prop firms. Elsewhere, a recent podcast with the [Vanta](https://onchainprops.xyz/firms/vanta-trading) founder went viral on X, [Doji Funded](https://onchainprops.xyz/firms/dojifunded) is recording every closed trade on the blockchain, and a number of new protocols are building quietly in stealth.
 
 ## Onchain vs Offchain: Not All Prop Firm Transparency Dashboards Are Equal
 
