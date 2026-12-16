@@ -1202,3 +1202,15 @@ tldr: Fixture only.
         fs.rmSync(dir, { recursive: true, force: true });
     }
 });
+
+test('llms-full.txt blog text uses absolute onchainprops links, so relative post links do not 404 from the site root', () => {
+    const llms = readTmp('llms-full.txt');
+    const relative = [...llms.matchAll(/\]\(([^)\s]+)\)/g)].map((m) => m[1])
+        .filter((h) => !/^[a-z][a-z0-9+.-]*:/i.test(h) && !h.startsWith('#'));
+    assert.deepEqual(relative, []);
+    // The rewrite must keep the links, not drop them: the three bare sibling-post slugs become /blog/<slug>.
+    for (const slug of ['what-is-vanta-trading', 'are-onchain-prop-firms-legit', 'how-do-prop-firms-make-money']) {
+        assert.ok(llms.includes(`](${SITE}/blog/${slug})`), `llms-full.txt missing absolute link to /blog/${slug}`);
+    }
+    assert.ok(llms.includes(`](${SITE}/firms/hypernova)`), 'llms-full.txt missing absolute ../firms link');
+});
