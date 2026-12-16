@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T02:19:58.949Z",
+  "updatedAt": "2026-12-16T17:13:35.134Z",
   "days": [
     {
       "date": "2026-11-16",
@@ -352,7 +352,7 @@
     },
     {
       "symbol": "XYZ100",
-      "sharePct": 15.6
+      "sharePct": 15.7
     },
     {
       "symbol": "GOLD",
@@ -360,7 +360,7 @@
     },
     {
       "symbol": "CL",
-      "sharePct": 9
+      "sharePct": 8.9
     }
   ]
 }
