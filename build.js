@@ -694,7 +694,7 @@ const indexSchemas = () => ({
         '@context': 'https://schema.org', '@type': 'CollectionPage',
         name: `Top Onchain Prop Trading Firms ${year}`,
         headline: `Prop Firm Comparison: Onchain Payouts, Profit Splits and Prices ${year}`,
-        description: `Onchain crypto, offchain crypto and prediction market prop firms compared in one table by onchain payouts (30 days), profit split, $100k price, payout speed, profit target and max drawdown. Includes ${joinNames(tableFirms.map(({ f }) => f.name))}.`,
+        description: `Onchain crypto, offchain crypto and prediction market prop firms compared in one table by profit split, $100k price, payout speed, profit target and max drawdown. Includes ${joinNames(tableFirms.map(({ f }) => f.name))}.`,
         url: SITE, datePublished: '2025-06-15', dateModified: siteContentDate,
         isPartOf: { '@id': WEBSITE_ID }, author: { '@id': ORG_ID }, publisher: { '@id': ORG_ID },
         about: { '@type': 'Thing', name: 'Onchain Prop Trading', description: 'Proprietary trading using decentralized, blockchain-based platforms' },
@@ -1241,7 +1241,7 @@ ${url(`${SITE}/compare.html`, 'weekly', '0.8', 'Compare Firms — long-form comp
 ${url(`${SITE}/tools/glitch`, 'monthly', '0.7', 'Glitch — trading tool review')}
 ${url(`${SITE}/ev-calculator.html`, 'monthly', '0.7', 'Prop Firm EV Calculator — expected value of a 1-step evaluation', laterOf(lastUpdated, EV_CALCULATOR_LASTMOD))}
 ${url(`${SITE}/discount-codes`, 'weekly', '0.7', 'Discount codes — current prop firm discount codes', laterOf(lastUpdated, DISCOUNT_CODES_LASTMOD))}
-${url(`${SITE}/blog.html`, 'weekly', '0.7', 'Blog — payout safety and onchain prop trading guides')}${postUrls}
+${url(`${SITE}/blog.html`, 'weekly', '0.7', 'Blog — payout safety and onchain prop trading guides', laterOf(lastUpdated, ...posts.flatMap((p) => [p.date, p.updated])))}${postUrls}
 ${url(`${SITE}/resources`, 'monthly', '0.6', 'Resources — tools & guides for onchain traders', laterOf(lastUpdated, RESOURCES_LASTMOD))}
 ${url(`${SITE}/about.html`, 'monthly', '0.5', 'About OnchainProps', ABOUT_LASTMOD)}
 ${url(`${SITE}/disclaimer.html`, 'yearly', '0.3', 'Disclaimer — independent aggregator and risk notice', DISCLAIMER_LASTMOD)}

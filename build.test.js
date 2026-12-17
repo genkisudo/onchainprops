@@ -211,6 +211,8 @@ test('sitemap dates for hand-edited pages are not older than their last edit', (
     assert.ok(lastmodOf(`${SITE}/ev-calculator.html`) >= '2026-12-09', 'ev-calculator.html lastmod predates the page');
     assert.ok(lastmodOf(`${SITE}/resources`) >= '2026-12-09', 'resources lastmod predates the Trading Tools move');
     assert.ok(lastmodOf(`${SITE}/compare.html`) >= '2026-12-13', 'compare.html lastmod predates the Catalyst badge edit');
+    const newestPost = [...readTmp('blog.html').matchAll(/"date(?:Published|Modified)": "(\d{4}-\d{2}-\d{2})"/g)].map((m) => m[1]).sort().pop();
+    assert.ok(lastmodOf(`${SITE}/blog.html`) >= newestPost, `blog.html lastmod predates its newest post (${newestPost})`);
 });
 
 test('post-merge health-check corrections stay in source and generated copies', () => {
@@ -854,6 +856,7 @@ test('homepage CollectionPage describes the one table and names every firm in it
     assert.ok(block, 'collection-schema block missing');
     const schema = JSON.parse(block[1]);
     assert.equal(/account size/i.test(schema.headline), false, 'headline still mentions the removed account size column');
+    assert.equal(/onchain payouts \(30 days\)|Paid \(30d\)/i.test(schema.description), false, 'description still mentions the removed Paid (30d) column');
     const d = firmsData();
     const names = [...d.propFirms, ...d.cryptoPropFirms, ...d.predictionMarketFirms].filter((f) => !f.hidden).map((f) => f.name);
     const missing = names.filter((n) => !schema.description.includes(n));
