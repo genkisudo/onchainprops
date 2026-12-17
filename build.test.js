@@ -1004,7 +1004,7 @@ test('a firm-link markdown table becomes one ItemList of firm pages', () => {
     assert.equal(lists.length, 1);
     const list = lists[0];
     assert.equal(list.name, 'Where Each Firm Stands on Payout Verification');
-    assert.equal(list.numberOfItems, 7);
+    assert.equal(list.numberOfItems, 6);
     assert.deepEqual(list.itemListElement.map((item) => ({
         position: item.position, name: item.name, url: item.url, description: item.description
     })), [
@@ -1013,8 +1013,7 @@ test('a firm-link markdown table becomes one ItemList of firm pages', () => {
         { position: 3, name: 'DojiFunded', url: `${SITE}/firms/dojifunded`, description: 'Payouts verified: Yes. Rules onchain: No (evaluation data onchain).' },
         { position: 4, name: 'Carrot Funding', url: `${SITE}/firms/carrot-funding`, description: 'Payouts verified: Yes. Rules onchain: No.' },
         { position: 5, name: 'Vanta Trading', url: `${SITE}/firms/vanta-trading`, description: 'Payouts verified: Work in progress. Rules onchain: No.' },
-        { position: 6, name: 'Iceberg', url: `${SITE}/firms/iceberg`, description: 'Payouts verified: No. Rules onchain: No.' },
-        { position: 7, name: 'Cashed', url: `${SITE}/firms/cashed`, description: 'Payouts verified: No. Rules onchain: No.' }
+        { position: 6, name: 'Cashed', url: `${SITE}/firms/cashed`, description: 'Payouts verified: No. Rules onchain: No.' }
     ]);
     for (const item of list.itemListElement) {
         assert.equal(item['@type'], 'ListItem');

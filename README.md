@@ -28,7 +28,7 @@ Individual firm reviews are linked from the firm names in the tables below.
 
 ## Firms covered
 
-The directory currently lists **16 firms** in one comparison table on [the homepage](https://onchainprops.xyz/#firms), with tabs for **All**, **Crypto (onchain)**, **Crypto (offchain)** and **Prediction markets**. The snapshot below mirrors that table, grouped by tab. Firm data comes from [`firms.json`](https://onchainprops.xyz/firms.json) (last updated **14 December 2026**). Paid (30d) figures other than Carrot Funding are as of **8 December 2026**; Carrot’s figure is as of **14 December 2026**. They refresh on the site when a payout-data pull request is merged. Terms change often, so check the live table and the firm’s review page before relying on a number.
+The directory currently lists **15 firms** in one comparison table on [the homepage](https://onchainprops.xyz/#firms), with tabs for **All**, **Crypto (onchain)**, **Crypto (offchain)** and **Prediction markets**. The snapshot below mirrors that table, grouped by tab. Firm data comes from [`firms.json`](https://onchainprops.xyz/firms.json) (last updated **14 December 2026**). Paid (30d) figures other than Carrot Funding are as of **8 December 2026**; Carrot’s figure is as of **14 December 2026**. They refresh on the site when a payout-data pull request is merged. Terms change often, so check the live table and the firm’s review page before relying on a number.
 
 How to read the columns (the same rules the site uses):
 
@@ -52,7 +52,6 @@ Firms whose trading runs on a blockchain venue, mostly Hyperliquid, with some on
 | [Bungee Funded Perps](https://onchainprops.xyz/firms/bungee-funded-perps) | Base traders | Base / Hyperliquid | — | 80% | $360 | Within 24h | 9% | 3-6% |
 | [Vest Capital](https://onchainprops.xyz/firms/vest-capital) | Multi-asset trading | Arbitrum / Base | — | Up to 95% | — | Within 24h | None | 2-8% |
 | [Carrot Funding](https://onchainprops.xyz/firms/carrot-funding) | Best price for $100k account | Hyperliquid | $8,417 | Up to 90% | $309 | Within 24h | 5% | 3-8% |
-| [Iceberg](https://onchainprops.xyz/firms/iceberg) | Instant funding | Hyperliquid | $78K | 80% | — | Scheduled | None | 6% |
 | [Northbook](https://onchainprops.xyz/firms/northbook) | Early access | Hyperliquid (prices only) | — | Up to 90% | $425 | Instant | 9% | 3-8% |
 | [o2 Turbo](https://onchainprops.xyz/firms/o2-turbo) | Keeping 100% | Fuel | — | 100% | — | Instant | 9% | 4-6% |
 | [FUNDED by FOXIFY](https://onchainprops.xyz/firms/funded-by-foxify) | Flash funding | Hyperliquid (soon) | — | Up to 90% | — | Instant | 15% | 10-20% |
@@ -77,7 +76,7 @@ Funded firms that trade prediction markets (Polymarket), alone or alongside perp
 | [Catalyst](https://onchainprops.xyz/firms/catalyst) | Low-cost entry | Kalshi / Polymarket | — | Fixed payout | $389 | — | 12% | 4-5% trailing |
 | [Cashed](https://onchainprops.xyz/firms/cashed) | Perps + prediction markets | Hyperliquid / Polymarket | — | Up to 90% | $466 | Within 24h | None | 3-8% |
 
-On the site, filter pills narrow the table to firms with **verified payouts** (currently Hypernova, Propr, Carrot Funding, Iceberg and HyroTrader), instant payouts, payouts within 24h, rules onchain, Hyperliquid, a $100k plan, or a discount. Current discount codes are on [the discount codes page](https://onchainprops.xyz/discount-codes.html). “Best for” labels are editorial picks, not rankings.
+On the site, filter pills narrow the table to firms with **verified payouts** (currently Hypernova, Propr, Carrot Funding and HyroTrader), instant payouts, payouts within 24h, rules onchain, Hyperliquid, a $100k plan, or a discount. Current discount codes are on [the discount codes page](https://onchainprops.xyz/discount-codes.html). “Best for” labels are editorial picks, not rankings.
 
 ## How reviews and payout verification work
 

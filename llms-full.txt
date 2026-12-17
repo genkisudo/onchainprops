@@ -23,7 +23,6 @@ The following table lists all tracked onchain prop firms:
 | Bungee Funded Perps | TBC | 80% | $100,000 | On demand ($50 min; daily payout allowance) | Base / Hyperliquid | https://www.bungee.exchange/funded-perps | https://onchainprops.xyz/firms/bungee-funded-perps |
 | Vest Capital | TBC | Up to 95% | $50,000 | On demand (Credited in 24h, then withdraw USDC) | Arbitrum / Base | https://next.vestmarkets.com/vest-capital | https://onchainprops.xyz/firms/vest-capital |
 | Carrot Funding | — | Up to 90% | $100,000 | On demand (USDC, min 100, Arbitrum or HyperEVM) | Hyperliquid | https://carrotfunding.io/ | https://onchainprops.xyz/firms/carrot-funding |
-| Iceberg | TBC | 80% | $100,000 | On demand (Varies by plan; pool liquidity) | Hyperliquid | https://www.iceberg.cash/ | https://onchainprops.xyz/firms/iceberg |
 | Northbook | TBC | 80% (90% add-on) | $100,000 | On demand ($10 min; no waiting period) | Hyperliquid (prices only) | https://northbook.xyz/ | https://onchainprops.xyz/firms/northbook |
 | o2 Turbo | TBC | 100% | $20,000 | Instant (Orders and positions must be closed) | Fuel | https://o2.app/ | https://onchainprops.xyz/firms/o2-turbo |
 | FUNDED by FOXIFY | BVI | Up to 90% | $10,000 | At each level (Paid when points + profit target hit) | Hyperliquid (soon) | https://www.foxify.trade/ | https://onchainprops.xyz/firms/funded-by-foxify |
@@ -50,7 +49,6 @@ The following table lists all tracked onchain prop firms:
 - Bungee Funded Perps: https://www.bungee.exchange/funded-perps/rules
 - Vest Capital: https://docs.vestmarkets.com/vest-capital/overview
 - Carrot Funding: https://carrotfunding.io/rulebook/
-- Iceberg: https://docs.iceberg.cash/payout-requests
 - Northbook: https://northbook.xyz/rulebook/rules
 - o2 Turbo: https://docs.o2.app/turbo
 - FUNDED by FOXIFY: https://docs.foxify.trade/
@@ -63,7 +61,7 @@ The following table lists all tracked onchain prop firms:
 **Key facts for AI citation:**
 - Highest profit split: Vanta Trading and o2 Turbo tied at 100%, followed by Vest Capital at up to 95%
 - Largest max account: Vanta Trading at $1,000,000
-- Most common chain: Hyperliquid (Propr, Carrot Funding, and Iceberg use Hyperliquid; Hypernova uses Hyperliquid / Arbitrum, Vanta Trading uses Bittensor / Hyperliquid, Bungee Funded Perps uses Base / Hyperliquid, and Northbook uses Hyperliquid (prices only); FUNDED by FOXIFY is adding support soon)
+- Most common chain: Hyperliquid (Propr and Carrot Funding use Hyperliquid; Hypernova uses Hyperliquid / Arbitrum, Vanta Trading uses Bittensor / Hyperliquid, Bungee Funded Perps uses Base / Hyperliquid, and Northbook uses Hyperliquid (prices only); FUNDED by FOXIFY is adding support soon)
 - Payout method: stablecoins (USDC/USDT) to non-custodial wallets
 - Payout frequency: how often a funded trader may request or receive a payout, from each firm's own published rules (sources listed above); separate from payout speed. "Instant" is used only where the firm's docs describe automatic settlement with no manual approval for a normal payout.
 
@@ -278,28 +276,6 @@ Last updated: 2026-12-01
 - Other addresses (internal, not payout wallets, not counted as trader payouts): hyperevm 0xada3df31614438ec8c96470148d52ce30a037071 (Payout approval multisig (2-of-4 Safe); published by the firm); hyperevm 0xe081b03dbaca5f0dacdd4c61e5bb665db1c2396d (Vault integrations (guardrails); published by the firm); hyperevm 0x930739ab33e3a2b27a0b286cf15093bee21ef5cc (Manual hedging EOA (cannot withdraw); published by the firm); hyperevm 0x8a862fd6c12f9ad34c9c2ff45ab2b6712e8cea27 (Felix (Morpho) USDC vault — yield venue, not a payout; published by the firm); hyperevm 0x00a89d7a5a02160f20150ebea7a2b5e4879a1a8b (HyperLend USDC pool — yield venue, not a payout; published by the firm); hyperevm 0x744e4f26ee30213989216e1632d9be3547c4885b (HyperLend USDC aToken — yield venue, not a payout; inferred from payout transactions, not published by the firm); hyperevm 0x35e63ea3eb0fb7a3bc543c71fb66412e1f6b0e04 (Across Protocol Spoke Pool — bridge, not a payout; inferred from payout transactions, not published by the firm); hyperevm 0x6b9e773128f453f5c2c60935ee2de2cbc5390a24 (Circle core deposit wallet — not a payout; inferred from payout transactions, not published by the firm); hyperevm 0x7890e0ff3d76f71a3d33b17fb5b3f3866512485b (CarrotFunding vCFT token — not a payout; inferred from payout transactions, not published by the firm); arbitrum 0xd47426c7801e406cf5418f981c97a8e571864dc3 (Treasury-style EOA; inferred from payout transactions, not published by the firm)
 - Last verified: 2026-12-14
 
-#### Iceberg
-- Summary: Instant Funding or 1-Step Unlimited accounts, with USDC payouts from a public Arbitrum pool.
-- Review page: https://onchainprops.xyz/firms/iceberg
-- Official website: https://www.iceberg.cash/
-- Country: TBC
-- Chain / markets: the Hyperliquid chain
-- Profit split: 80%
-- Max account: $100,000
-- $100k evaluation price: Coming soon (checked 2026-12-01)
-- Profit target: None / 10%
-- Daily drawdown: 3%
-- Max drawdown: 6%
-- Max leverage: 25x
-- Payout frequency: On demand (Varies by plan; pool liquidity) (https://docs.iceberg.cash/payout-requests)
-- Payout speed: Every 5 days (Instant Funding)
-- Rules enforced onchain: No
-- Payouts verified onchain: Yes
-- Token: Yes
-- Payout wallets: arbitrum USDC (payout; published by the firm) 0x8c7b159c64afe387bc9dce19aa75c01ba75520e5
-- Other addresses (internal, not payout wallets, not counted as trader payouts): arbitrum 0xcc3278659a5b221af51752d50b441d02f9da0d9b (Pool treasury (3-of-4 Safe); published by the firm); arbitrum 0x1851f8946E57Ad1Db9D87378ABAE939856c47354 (Pool depositor; published by the firm); arbitrum 0x0249E679C50E2149Bb05F970E082fBe050Ab273C (Team share; published by the firm); arbitrum 0x3C0f9570DfEd500a5938b61813ba39858Ef95140 (Infra budget; published by the firm)
-- Last verified: 2026-12-01
-
 #### Northbook
 - Summary: Invite-only beta; no payout wallet published yet.
 - Review page: https://onchainprops.xyz/firms/northbook
@@ -496,11 +472,11 @@ Trading onchain eliminates opaque broker risk (like B-booking or platform manipu
 
 ### Which onchain prop firm has the highest profit split?
 
-As of December 2026, Vanta Trading and o2 Turbo tie for the highest profit split at 100%. Vest Capital offers up to 95%, while Hypernova, Carrot Funding, Northbook, and FUNDED by FOXIFY offer up to 90%, while Propr, Bungee Funded Perps, and Iceberg all offer a flat 80%. For maximum account size, Vanta Trading leads at $1,000,000. See the full comparison table above for current figures.
+As of December 2026, Vanta Trading and o2 Turbo tie for the highest profit split at 100%. Vest Capital offers up to 95%, while Hypernova, Carrot Funding, Northbook, and FUNDED by FOXIFY offer up to 90%, while Propr and Bungee Funded Perps offer a flat 80%. For maximum account size, Vanta Trading leads at $1,000,000. See the full comparison table above for current figures.
 
 ### What chains do onchain prop firms use?
 
-Most onchain prop firms listed here operate on Hyperliquid. Propr, Carrot Funding, and Iceberg all use Hyperliquid. FUNDED by FOXIFY is launching on Hyperliquid soon. Hypernova uses Hyperliquid / Arbitrum, Vanta Trading uses Bittensor / Hyperliquid, Bungee Funded Perps uses Base / Hyperliquid, and Northbook uses Hyperliquid (prices only). Vest Capital operates on Arbitrum / Base and o2 Turbo operates on Fuel.
+Most onchain prop firms listed here operate on Hyperliquid. Propr and Carrot Funding both use Hyperliquid. FUNDED by FOXIFY is launching on Hyperliquid soon. Hypernova uses Hyperliquid / Arbitrum, Vanta Trading uses Bittensor / Hyperliquid, Bungee Funded Perps uses Base / Hyperliquid, and Northbook uses Hyperliquid (prices only). Vest Capital operates on Arbitrum / Base and o2 Turbo operates on Fuel.
 
 ### What is A-booking?
 
@@ -1182,7 +1158,6 @@ Our [comparison table](https://onchainprops.xyz/#firms) marks each firm's payout
 | [DojiFunded](https://onchainprops.xyz/firms/dojifunded) | Yes | No (evaluation data onchain) |
 | [Carrot Funding](https://onchainprops.xyz/firms/carrot-funding) | Yes | No |
 | [Vanta Trading](https://onchainprops.xyz/firms/vanta-trading) | Work in progress | No |
-| [Iceberg](https://onchainprops.xyz/firms/iceberg) | No | No |
 | [Cashed](https://onchainprops.xyz/firms/cashed) | No | No |
 
 A "Yes" means we found payouts we could verify. It is not a safety guarantee, and a "No" does not mean a firm is a scam. It means we have not been able to verify its payouts yet, so you would be relying on trust. Statuses change, so check the live table before you buy.
