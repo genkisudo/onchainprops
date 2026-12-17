@@ -4,7 +4,7 @@
   <!-- Main page — single-page app, all content lives here -->
   <url>
     <loc>https://onchainprops.xyz/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -19,21 +19,21 @@
   <!-- Hypernova — firm review & evaluation details -->
   <url>
     <loc>https://onchainprops.xyz/firms/hypernova</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <!-- Vanta Trading — firm review & evaluation details -->
   <url>
     <loc>https://onchainprops.xyz/firms/vanta-trading</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <!-- Propr — firm review & evaluation details -->
   <url>
     <loc>https://onchainprops.xyz/firms/propr</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -146,6 +146,13 @@
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
+  <!-- Best X Accounts for HFT, Market Making and Arbitrage (Especially Hyperliquid) -->
+  <url>
+    <loc>https://onchainprops.xyz/blog/best-x-accounts-hft-mm-arbitrage</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
   <!-- Glitch AI Trading Review: Can It Turn Your Idea Into a Tested Strategy? -->
   <url>
     <loc>https://onchainprops.xyz/blog/glitch-ai-trading-review</loc>
@@ -237,7 +244,7 @@
   <!-- Privacy policy -->
   <url>
     <loc>https://onchainprops.xyz/privacy.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>

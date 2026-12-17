@@ -3159,8 +3159,3 @@ footer {
     }
 }
 
-/* Paid (30d) cell for firms without tracked payout wallets */
-.cell-untracked {
-    font-size: 0.8rem;
-    white-space: nowrap;
-}

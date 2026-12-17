@@ -561,11 +561,11 @@ test('one firm table lists every visible firm with eight cells, one line per cel
         const [, attrs, cells] = rows[i];
         assert.ok(attrs.includes(`data-firm-name="${f.name}"`), `row ${i + 1} should be ${f.name}`);
         assert.ok(attrs.includes(`data-category="${category}"`), `${f.name} category`);
-        assert.equal((cells.match(/<td\b/g) ?? []).length, 8, f.name);
-        for (const label of ['Paid (30d)', 'Split', '$100k Price', 'Payout Speed', 'Profit Target', 'Max Drawdown']) {
+        assert.equal((cells.match(/<td\b/g) ?? []).length, 7, f.name);
+        for (const label of ['Split', '$100k Price', 'Payout Speed', 'Profit Target', 'Max Drawdown']) {
             assert.ok(cells.includes(`data-label="${label}"`), `${f.name}: missing ${label}`);
         }
-        for (const gone of ['Max Account', 'Daily Drawdown', 'Token', 'trust-chip', '<br']) {
+        for (const gone of ['Paid (30d)', 'Max Account', 'Daily Drawdown', 'Token', 'trust-chip', '<br']) {
             assert.equal(cells.includes(gone), false, `${f.name}: ${gone} should not be in the table`);
         }
         assert.equal((cells.match(/class="best-for"/g) ?? []).length, 1, `${f.name}: exactly one Best for label`);
@@ -578,18 +578,11 @@ test('one firm table lists every visible firm with eight cells, one line per cel
     }
 });
 
-test('firm table has a category tab per list and Paid (30d) only where payouts are onchain', () => {
+test('firm table has a category tab per list', () => {
     const index = readTmp('index.html');
     for (const [key, label] of [['all', 'All'], ['onchain', 'Crypto (onchain)'], ['offchain', 'Crypto (offchain)'], ['prediction', 'Prediction markets']]) {
         assert.ok(index.includes(`class="table-tab${key === 'all' ? ' is-active' : ''}" data-category="${key}"`), `missing ${key} tab`);
         assert.ok(index.includes(`>${label} <span`), `tab label ${label}`);
-    }
-    const payouts = JSON.parse(readTmp('payouts.json'));
-    for (const f of visibleFirms()) {
-        const row = new RegExp(`<tr[^>]*data-firm-name="${f.name}"[^>]*>`).exec(index)?.[0];
-        assert.ok(row, f.name);
-        const shown = (payouts.firms?.[f.name]?.wallets ?? []).some((w) => w.role === 'payout' && w.show !== false && w.payoutCount?.lifetime > 0 && w.lastSuccessAt);
-        assert.equal(/data-sort-paid="\d+"/.test(row), shown, `${f.name}: Paid (30d) ${shown ? 'missing' : 'should be —'}`);
     }
 });
 
