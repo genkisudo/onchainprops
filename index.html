@@ -56,17 +56,13 @@
     <!-- Content Security Policy
          Breakdown:
            default-src 'none'       — deny everything not explicitly listed
-           script-src 'self' agents.dante-ai.com
-                                    — script.js + Dante AI chat widget; JSON-LD (application/ld+json) blocks are exempt (data, not JS)
-           style-src 'self' 'unsafe-inline' fonts.googleapis.com agents.dante-ai.com
-                                    — style.css + Google Fonts CSS + Shadow DOM <style> in FaqAccordion + Dante widget.css
+           script-src 'self'        — script.js; JSON-LD (application/ld+json) blocks are exempt (data, not JS)
+           style-src 'self' 'unsafe-inline' fonts.googleapis.com
+                                    — style.css + Google Fonts CSS + inline styles
            font-src fonts.gstatic.com — Google Fonts woff2 files
-           img-src 'self' data: agents.dante-ai.com
-                                    — favicons, apple-touch-icon; data: for base64 images; Dante launcher icons
+           img-src 'self' data:     — favicons, apple-touch-icon; data: for base64 images
            manifest-src 'self'      — site.webmanifest
-           connect-src              — Kit newsletter signup + Amplitude API + Dante AI config/API
-           frame-src agents.dante-ai.com
-                                    — Dante AI chat panel iframe
+           connect-src              — Kit newsletter signup + Amplitude API
            object-src 'none'        — no Flash/plugins
            base-uri 'self'          — prevent <base> tag injection hijacking relative URLs
            form-action              — Kit newsletter signup (no-JS fallback POST)
@@ -74,13 +70,12 @@
     -->
     <meta http-equiv="Content-Security-Policy" content="
         default-src 'none';
-        script-src 'self' https://agents.dante-ai.com;
-        style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://agents.dante-ai.com;
+        script-src 'self';
+        style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
         font-src https://fonts.gstatic.com;
-        img-src 'self' data: https://agents.dante-ai.com;
+        img-src 'self' data:;
         manifest-src 'self';
-        connect-src https://api.amplitude.com https://api2.amplitude.com https://analytics.eu.amplitude.com https://agents.dante-ai.com https://app.kit.com;
-        frame-src https://agents.dante-ai.com;
+        connect-src https://api.amplitude.com https://api2.amplitude.com https://analytics.eu.amplitude.com https://app.kit.com;
         object-src 'none';
         base-uri 'self';
         form-action https://app.kit.com;
@@ -175,11 +170,11 @@
       "@context": "https://schema.org",
       "@type": "CollectionPage",
       "name": "Top Onchain Prop Trading Firms 2026",
-      "headline": "Compare Top Onchain Prop Trading Firms by Profit Split & Account Size",
-      "description": "Complete comparison of the best onchain proprietary trading platforms. Includes Hypernova, Vanta Trading, Propr, Bungee Funded Perps, Vest Capital, Carrot Funding, Iceberg, Northbook, o2 Turbo, and FUNDED by FOXIFY.",
+      "headline": "Prop Firm Comparison: Onchain Payouts, Profit Splits and Prices 2026",
+      "description": "Onchain crypto, offchain crypto and prediction market prop firms compared in one table by onchain payouts (30 days), profit split, $100k price, payout speed, profit target and max drawdown. Includes Hypernova, Vanta Trading, Propr, Bungee Funded Perps, Vest Capital, Carrot Funding, Iceberg, Northbook, o2 Turbo, FUNDED by FOXIFY, Breakout, SizeProp, HyroTrader, Funding Predicts, and Catalyst.",
       "url": "https://onchainprops.xyz",
       "datePublished": "2025-06-15",
-      "dateModified": "2026-12-12",
+      "dateModified": "2026-12-17",
       "isPartOf": {
         "@id": "https://onchainprops.xyz/#website"
       },
@@ -420,8 +415,8 @@
                 <p class="subtitle">Trade stocks, crypto, forex, and prediction markets. We verify payouts onchain and compare
                     firms on rules, splits and price, so you know where you'll get paid before you buy.</p>
                 <div class="hero-actions">
-                    <a href="#firms" class="btn btn-primary btn-large">View Directory</a>
-                    <a href="#faq" class="btn btn-secondary btn-large">Learn More</a>
+                    <a href="#firms" class="btn btn-primary btn-large">Compare Firms</a>
+                    <a href="discount-codes" class="btn btn-secondary btn-large">Get Discount Codes</a>
                 </div>
             </div>
         </section>
@@ -447,13 +442,13 @@
             </div>
             <div class="table-toolbar" data-controls-for="firm-table">
                 <div class="table-filters" role="group" aria-label="Filter firms">
-                    <button type="button" class="table-filter" data-filter="verified" aria-pressed="false">Verified payouts <span class="table-filter-count">4</span></button>
+                    <button type="button" class="table-filter" data-filter="verified" aria-pressed="false">Verified payouts <span class="table-filter-count">5</span></button>
                     <button type="button" class="table-filter" data-filter="instant" aria-pressed="false">Instant payout <span class="table-filter-count">4</span></button>
                     <button type="button" class="table-filter" data-filter="within-24h" aria-pressed="false">Paid within 24h <span class="table-filter-count">7</span></button>
                     <button type="button" class="table-filter" data-filter="rules-onchain" aria-pressed="false">Rules onchain <span class="table-filter-count">2</span></button>
                     <button type="button" class="table-filter" data-filter="hyperliquid" aria-pressed="false">Hyperliquid <span class="table-filter-count">8</span></button>
                     <button type="button" class="table-filter" data-filter="has-100k" aria-pressed="false">Has $100k <span class="table-filter-count">8</span></button>
-                    <button type="button" class="table-filter" data-filter="discount" aria-pressed="false">Discounts <span class="table-filter-count">7</span></button>
+                    <button type="button" class="table-filter" data-filter="discount" aria-pressed="false">Discounts <span class="table-filter-count">8</span></button>
                 </div>
                 <div class="table-toolbar-meta">
                     <span class="table-count" aria-live="polite">15 firms</span>
@@ -498,7 +493,7 @@
                             <td data-label="Payout Speed"><span class="payout-tier payout-tier--instant"><span class="payout-meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>Instant</span></td>
                             <td data-label="Profit Target"><span title="9-10%">9%</span></td>
                             <td data-label="Max Drawdown">3-8%</td>
-                            <td data-label="Firm"><div class="firm-row-actions"><a href="firms/hypernova" class="btn btn-secondary firm-view-btn" aria-label="View Hypernova review">Review</a><a href="https://hn.xyz/r/rcvmoy" class="btn firm-visit-btn" target="_blank" rel="sponsored noopener noreferrer" data-firm="Hypernova" data-placement="table_cta" aria-label="Visit Hypernova">Visit ↗</a></div></td>
+                            <td data-label="Firm"><div class="firm-row-actions"><a href="firms/hypernova" class="btn btn-secondary firm-view-btn" aria-label="View Hypernova review">Review</a><a href="https://hn.xyz/r/ONCHAINPROPS" class="btn firm-visit-btn" target="_blank" rel="sponsored noopener noreferrer" data-firm="Hypernova" data-placement="table_cta" aria-label="Visit Hypernova">Visit ↗</a></div></td>
                         </tr>
                         <tr data-firm-name="Vanta Trading" data-firm-rank="2" data-firm-url="firms/vanta-trading" data-category="onchain" data-sort-name="vanta trading" data-sort-split="100" data-sort-price="549" data-sort-speed="30604800" data-sort-target="10" data-sort-max-dd="5" data-filters="hyperliquid has-100k discount">
                             <td><div class="firm-name-line"><a href="firms/vanta-trading" class="firm-name firm-name-link">Vanta Trading</a><span class="discount-pill" title="5% extra off with code ONCHAINPROPS">5% extra off</span></div><div class="best-for">Best for large accounts</div><div class="firm-sub">Bittensor / Hyperliquid</div></td>
@@ -536,7 +531,7 @@
                             <td data-label="Max Drawdown">2-8%</td>
                             <td data-label="Firm"><div class="firm-row-actions"><a href="firms/vest-capital" class="btn btn-secondary firm-view-btn" aria-label="View Vest Capital review">Review</a><a href="https://next.vestmarkets.com/r/6ionchainprops" class="btn firm-visit-btn" target="_blank" rel="sponsored noopener noreferrer" data-firm="Vest Capital" data-placement="table_cta" aria-label="Visit Vest Capital">Visit ↗</a></div></td>
                         </tr>
-                        <tr data-firm-name="Carrot Funding" data-firm-rank="6" data-firm-url="firms/carrot-funding" data-category="onchain" data-sort-name="carrot funding" data-sort-split="90" data-sort-price="309" data-sort-speed="20086400" data-sort-target="5" data-sort-max-dd="8" data-filters="within-24h hyperliquid has-100k">
+                        <tr data-firm-name="Carrot Funding" data-firm-rank="6" data-firm-url="firms/carrot-funding" data-category="onchain" data-sort-name="carrot funding" data-sort-split="90" data-sort-price="309" data-sort-speed="20086400" data-sort-target="5" data-sort-max-dd="8" data-filters="verified within-24h hyperliquid has-100k">
                             <td><div class="firm-name-line"><a href="firms/carrot-funding" class="firm-name firm-name-link">Carrot Funding</a></div><div class="best-for">Best price for $100k account</div><div class="firm-sub">Hyperliquid</div></td>
                             <td class="val-highlight" data-label="Split">Up to 90%</td>
                             <td data-label="$100k Price"><span title="From $309">$309</span></td>
@@ -617,14 +612,14 @@
                             <td data-label="Max Drawdown">3.7-5%</td>
                             <td data-label="Firm"><div class="firm-row-actions"><a href="firms/funding-predicts" class="btn btn-secondary firm-view-btn" aria-label="View Funding Predicts review">Review</a><a href="https://fundingpredicts.com/purchase?ref=ONCHAINPROPS" class="btn firm-visit-btn" target="_blank" rel="sponsored noopener noreferrer" data-firm="Funding Predicts" data-placement="table_cta" data-copy-code="ONCHAINPROPS" aria-label="Visit Funding Predicts">Visit ↗</a></div></td>
                         </tr>
-                        <tr data-firm-name="Catalyst" data-firm-rank="15" data-firm-url="firms/catalyst" data-category="prediction" data-sort-name="catalyst" data-sort-split="" data-sort-price="389" data-sort-speed="" data-sort-target="12" data-sort-max-dd="5" data-filters="has-100k">
-                            <td><div class="firm-name-line"><a href="firms/catalyst" class="firm-name firm-name-link">Catalyst</a></div><div class="best-for">Best for low-cost entry</div><div class="firm-sub">Kalshi / Polymarket</div></td>
+                        <tr data-firm-name="Catalyst" data-firm-rank="15" data-firm-url="firms/catalyst" data-category="prediction" data-sort-name="catalyst" data-sort-split="" data-sort-price="389" data-sort-speed="" data-sort-target="12" data-sort-max-dd="5" data-filters="has-100k discount">
+                            <td><div class="firm-name-line"><a href="firms/catalyst" class="firm-name firm-name-link">Catalyst</a><span class="discount-pill" title="25% off with code ONCHAINPROPS">25% off</span></div><div class="best-for">Best for low-cost entry</div><div class="firm-sub">Kalshi / Polymarket</div></td>
                             <td class="val-highlight" data-label="Split">Fixed payout</td>
                             <td data-label="$100k Price">$389</td>
                             <td data-label="Payout Speed"><span class="cell-empty" title="Payout speed not published">—</span></td>
                             <td data-label="Profit Target"><span title="12-15%">12%</span></td>
                             <td data-label="Max Drawdown">4-5% trailing</td>
-                            <td data-label="Firm"><div class="firm-row-actions"><a href="firms/catalyst" class="btn btn-secondary firm-view-btn" aria-label="View Catalyst review">Review</a><a href="https://www.tradecatalyst.com/" class="btn firm-visit-btn" target="_blank" rel="noopener noreferrer" data-firm="Catalyst" data-placement="table_cta" aria-label="Visit Catalyst">Visit ↗</a></div></td>
+                            <td data-label="Firm"><div class="firm-row-actions"><a href="firms/catalyst" class="btn btn-secondary firm-view-btn" aria-label="View Catalyst review">Review</a><a href="https://tradecatalyst.com/?ref=ONCHAINPROPS" class="btn firm-visit-btn" target="_blank" rel="sponsored noopener noreferrer" data-firm="Catalyst" data-placement="table_cta" data-copy-code="ONCHAINPROPS" aria-label="Visit Catalyst">Visit ↗</a></div></td>
                         </tr>
                         <!-- GEN:END table-firms -->
                     </tbody>
@@ -935,19 +930,6 @@
     <!-- Scripts -->
     <script src="script.js"></script>
 
-    <!-- Dante AI Chatbot Widget — floating chat bubble trained on the FAQ.
-         data-widget-key is a public, client-side embed key (it ships to every
-         visitor by design), not a secret. Lock usage to this domain in the
-         Dante dashboard (Allowed Domains → onchainprops.xyz) to prevent the key
-         being reused on other sites against the free-tier message quota.
-         Loads only from https://agents.dante-ai.com (see CSP above). -->
-    <script
-        src="https://agents.dante-ai.com/embed.js"
-        data-agent-id="9faaaeb8-0c93-4420-b124-c3b492f51d07"
-        data-widget-key="wk_GOp-URDnnABK7UgHX5qRMCF-DZjKTnTO"
-        crossorigin="anonymous"
-        async>
-    </script>
 </body>
 
 </html>

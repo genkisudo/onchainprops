@@ -4,7 +4,7 @@
   <!-- Main page — single-page app, all content lives here -->
   <url>
     <loc>https://onchainprops.xyz/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -12,28 +12,28 @@
   <!-- Compare Firms — long-form comparison article -->
   <url>
     <loc>https://onchainprops.xyz/compare.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <!-- Hypernova — firm review & evaluation details -->
   <url>
     <loc>https://onchainprops.xyz/firms/hypernova</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <!-- Vanta Trading — firm review & evaluation details -->
   <url>
     <loc>https://onchainprops.xyz/firms/vanta-trading</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <!-- Propr — firm review & evaluation details -->
   <url>
     <loc>https://onchainprops.xyz/firms/propr</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -54,7 +54,7 @@
   <!-- Carrot Funding — firm review & evaluation details -->
   <url>
     <loc>https://onchainprops.xyz/firms/carrot-funding</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -75,7 +75,7 @@
   <!-- o2 Turbo — firm review & evaluation details -->
   <url>
     <loc>https://onchainprops.xyz/firms/o2-turbo</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -89,14 +89,14 @@
   <!-- Funding Predicts — firm review & evaluation details -->
   <url>
     <loc>https://onchainprops.xyz/firms/funding-predicts</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <!-- Catalyst — firm review & evaluation details -->
   <url>
     <loc>https://onchainprops.xyz/firms/catalyst</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -133,7 +133,7 @@
   <!-- Prop Firm EV Calculator — expected value of a 1-step evaluation -->
   <url>
     <loc>https://onchainprops.xyz/ev-calculator.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -152,6 +152,13 @@
     <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <!-- Best X Accounts for HFT, Market Making and Arbitrage (Especially Hyperliquid) -->
+  <url>
+    <loc>https://onchainprops.xyz/blog/best-x-accounts-hft-mm-arbitrage</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <!-- Glitch AI Trading Review: Can It Turn Your Idea Into a Tested Strategy? -->
   <url>
@@ -220,7 +227,7 @@
   <!-- Resources — tools & guides for onchain traders -->
   <url>
     <loc>https://onchainprops.xyz/resources</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -244,7 +251,7 @@
   <!-- Privacy policy -->
   <url>
     <loc>https://onchainprops.xyz/privacy.html</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>

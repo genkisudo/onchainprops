@@ -47,6 +47,7 @@ const payoutsState = fs.existsSync(path.join(ROOT, 'payouts-state.json')) ? JSON
 const chains = JSON.parse(read('chains.json'));
 const buyback = loadValidated('buyback.json', isValidBuyback);
 const vault = loadValidated('vault.json', isValidVault);
+const balance = loadValidated('balance.json', (d) => Number.isFinite(Number(d?.totalUsd)) && typeof d.updatedAt === 'string' && typeof d.address === 'string');
 const hypernova = loadValidated('hypernova.json', isValidHypernova);
 const dune = loadValidated('dune.json', isValidDune);
 const propr = loadValidated('propr.json', isValidPropr);
@@ -276,6 +277,13 @@ const resolvedFaqs = faqs.map((item) => ({
     question: item.question,
     paragraphs: item.dynamic === 'highest-split' ? highestSplitAnswer() : item.dynamic === 'chains' ? chainsAnswer() : item.answerHtml
 }));
+
+/** Plain-text answer of a homepage FAQ (faq.json), so llms.txt reuses the visible wording. */
+const faqPlain = (question) => {
+    const item = resolvedFaqs.find((q) => q.question === question);
+    if (!item) throw new Error(`faq.json has no question "${question}"`);
+    return item.paragraphs.map(stripTags).join(' ');
+};
 
 // Blog markdown parser & loader
 const mdInline = (raw) => escHtml(raw)
@@ -685,8 +693,8 @@ const indexSchemas = () => ({
     'collection-schema': {
         '@context': 'https://schema.org', '@type': 'CollectionPage',
         name: `Top Onchain Prop Trading Firms ${year}`,
-        headline: 'Compare Top Onchain Prop Trading Firms by Profit Split & Account Size',
-        description: `Complete comparison of the best onchain proprietary trading platforms. Includes ${joinNames(propFirms.map((f) => f.name))}.`,
+        headline: `Prop Firm Comparison: Onchain Payouts, Profit Splits and Prices ${year}`,
+        description: `Onchain crypto, offchain crypto and prediction market prop firms compared in one table by onchain payouts (30 days), profit split, $100k price, payout speed, profit target and max drawdown. Includes ${joinNames(tableFirms.map(({ f }) => f.name))}.`,
         url: SITE, datePublished: '2025-06-15', dateModified: siteContentDate,
         isPartOf: { '@id': WEBSITE_ID }, author: { '@id': ORG_ID }, publisher: { '@id': ORG_ID },
         about: { '@type': 'Thing', name: 'Onchain Prop Trading', description: 'Proprietary trading using decentralized, blockchain-based platforms' },
@@ -810,16 +818,17 @@ Current discount codes for listed firms (full list: ${SITE}/discount-codes):
 ${discountFirms().map((f) => `- ${f.name}: ${offerText(f)}`).join('\n')}
 ` : ''}
 ## What is an Onchain Prop Firm?
-An onchain prop trading firm provides capital to traders in cryptocurrency. Traders must pass an evaluation phase — demonstrating consistent profitability within drawdown rules — then receive a funded account. Profits are split between the trader and the firm, with the trader's share paid directly to their non-custodial crypto wallet via stablecoins. This differs from traditional prop firms in that execution is transparent, on-chain, and verifiable by smart contract.
+${faqPlain('What is an onchain prop firm?')}
 
 ## Trading Tools
 - [Glitch](${SITE}/tools/glitch) — AI strategy lab: describe a setup in plain English or Pine Script, agents build and backtest it after fees and slippage, a Skeptic agent retests on unseen data; deploys straight into Vanta prop accounts. Free beta; $19–$79/mo.
+- [Prop Firm EV Calculator](${SITE}/ev-calculator.html) — free calculator for a one-step evaluation: enter the fee, expected payout, pass rate and payout probability (or estimate the pass rate from win rate, risk-to-reward ratio, risk per trade, profit target and max drawdown) to get expected value, break-even pass rate, cost per funded account and ROI. Simplified model: it ignores trailing drawdown, daily loss limits, consistency rules and minimum days.
 
 ${postsSec}## Content Sections
 - **Onchain Prop Firms** — Directory of funded prop trading platforms, split comparisons, account sizes
 - **Guides to third-party onchain data tools** — articles that mention tools such as Nansen, Dune, or Arkham. Those products are not Onchain Props, and this site is not an analytics terminal.
-- **Hyperliquid** — L1 perpetuals guide: 100,000+ TPS, sub-100ms latency, $8B+ daily volume Q1 2026
-- **AI Agents & Prediction Markets** — LLM trading bots, Polymarket strategies, autonomous agents
+- **Hyperliquid** — [What Is Hyperliquid?](${SITE}/blog/what-is-hyperliquid): HyperCore order books, HyperEVM and HIPs, based on Hyperliquid's official docs
+- **Prediction Markets & AI Tools** — [Polymarket prop firms compared](${SITE}/blog/polymarket-prop-firms) and the [Glitch AI strategy builder review](${SITE}/blog/glitch-ai-trading-review)
 - **Learning Resources** — Comprehensive guides on crypto, DeFi, and onchain trading fundamentals
 - **FAQ** — Common questions about onchain prop trading, crypto payouts, and risk
 
@@ -892,9 +901,18 @@ const llmsFullTxt = () => {
         if (f.token) lines.push(`- Token: ${f.token}`);
         if (f.discount) lines.push(`- Discount: ${offerText(f)}`);
         const wallets = (f.payoutWallets ?? []).filter((w) => w.show !== false);
-        if (wallets.length) {
-            const walletText = (w) => [w.chain, w.tokens?.join('/'), w.role && `(${w.role})`, w.address].filter(Boolean).join(' ');
-            lines.push(`- Published payout wallets: ${wallets.map(walletText).join('; ')}`);
+        // Payout and reserve wallets are listed as payout wallets. Internal addresses (vaults, bridges, token contracts)
+        // are never payout wallets, so they get their own line. Inferred senders are not published by the firm: say so.
+        const walletOrigin = (w) => (w.source === 'inferred' ? 'inferred from payout transactions, not published by the firm' : 'published by the firm');
+        const payoutWalletList = wallets.filter((w) => w.role !== 'internal');
+        const otherWalletList = wallets.filter((w) => w.role === 'internal');
+        if (payoutWalletList.length) {
+            const walletText = (w) => [w.chain, w.tokens?.join('/'), w.role && `(${w.role}; ${walletOrigin(w)})`, w.address].filter(Boolean).join(' ');
+            lines.push(`- Payout wallets: ${payoutWalletList.map(walletText).join('; ')}`);
+        }
+        if (otherWalletList.length) {
+            const otherText = (w) => [w.chain, w.address, `(${w.label ?? 'internal'}; ${walletOrigin(w)})`].join(' ');
+            lines.push(`- Other addresses (internal, not payout wallets, not counted as trader payouts): ${otherWalletList.map(otherText).join('; ')}`);
         }
         if (f.lastVerified) lines.push(`- Last verified: ${f.lastVerified}`);
         return lines.join('\n');
@@ -918,7 +936,7 @@ const llmsFullTxt = () => {
             `- Published: ${p.date}${p.updated !== p.date ? ` (Updated: ${p.updated})` : ''}`,
             `- TL;DR: ${p.tldr}`,
             '',
-            p.body
+            absoluteMdLinks(p.body)
         ].join('\n')).join('\n\n---\n\n')}`
         : '';
 
@@ -1056,7 +1074,7 @@ const postPage = (p) => {
     <meta name="twitter:title" content="${escAttr(title)}">
     <meta name="twitter:description" content="${escAttr(p.description)}">
     <meta name="twitter:image" content="${SITE}/og-image.png">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://agents.dante-ai.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://agents.dante-ai.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://agents.dante-ai.com; manifest-src 'self'; connect-src https://api.amplitude.com https://api2.amplitude.com https://analytics.eu.amplitude.com https://agents.dante-ai.com https://app.kit.com; frame-src https://agents.dante-ai.com; object-src 'none'; base-uri 'self'; form-action https://app.kit.com; upgrade-insecure-requests;">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; manifest-src 'self'; connect-src https://api.amplitude.com https://api2.amplitude.com https://analytics.eu.amplitude.com https://app.kit.com; object-src 'none'; base-uri 'self'; form-action https://app.kit.com; upgrade-insecure-requests;">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="theme-color" content="#14161b">
     <link rel="icon" type="image/x-icon" href="../favicon.ico">
@@ -1120,11 +1138,20 @@ ${more.map((o) => `                    <a href="${o.slug}" class="article-card b
         <div class="footer-bottom"><div class="container"><p>&copy; ${year} ${BRAND}. From trenches with ❤️</p>${footerDisclaimerBlock('../')}</div></div>
     </footer>
     <script src="../script.js"></script>
-    <script src="https://agents.dante-ai.com/embed.js" data-agent-id="9faaaeb8-0c93-4420-b124-c3b492f51d07" data-widget-key="wk_GOp-URDnnABK7UgHX5qRMCF-DZjKTnTO" crossorigin="anonymous" async></script>
 </body>
 </html>
 `;
 };
+
+// Blog bodies use links relative to /blog/ (../firms/x, sibling-post slugs). llms-full.txt sits at the site
+// root, so those links would resolve to the wrong place (bare slugs 404). Make them absolute, as the feed does.
+const absoluteMdLinks = (md) => md.replace(/\]\(([^)\s]+)((?:\s+"[^"]*")?)\)/g, (m, href, title) => {
+    if (/^[a-z][a-z0-9+.-]*:/i.test(href) || href.startsWith('#') || href.startsWith('//')) return m;
+    const abs = href.startsWith('../') ? `${SITE}/${href.slice(3)}`
+        : href.startsWith('/') ? `${SITE}${href}`
+        : `${SITE}/blog/${href}`;
+    return `](${abs}${title})`;
+});
 
 const rfc822 = (d) => new Date(`${d}T00:00:00Z`).toUTCString();
 const cdata = (s) => `<![CDATA[${s.replace(/]]>/g, ']]]]><![CDATA[>')}]]>`;
@@ -1190,8 +1217,10 @@ const ABOUT_LASTMOD = '2026-12-05';
 const DISCLAIMER_LASTMOD = '2026-12-05';
 // Hand-written pages that also carry GEN blocks: last real edit (prose, CTAs or rows),
 // or lastUpdated if that is later. Bump the constant when you edit the page by hand.
-const COMPARE_LASTMOD = '2026-12-08';
+const COMPARE_LASTMOD = '2026-12-13';
 const DISCOUNT_CODES_LASTMOD = '2026-12-12';
+const RESOURCES_LASTMOD = '2026-12-09';
+const EV_CALCULATOR_LASTMOD = '2026-12-09';
 const laterOf = (...d) => d.filter(Boolean).sort().pop();
 
 const sitemapXml = () => {
@@ -1210,10 +1239,10 @@ const sitemapXml = () => {
 ${url(`${SITE}/`, 'weekly', '1.0', 'Main page — single-page app, all content lives here', siteContentDate)}
 ${url(`${SITE}/compare.html`, 'weekly', '0.8', 'Compare Firms — long-form comparison article', laterOf(lastUpdated, COMPARE_LASTMOD))}${firmUrls}
 ${url(`${SITE}/tools/glitch`, 'monthly', '0.7', 'Glitch — trading tool review')}
-${url(`${SITE}/ev-calculator.html`, 'monthly', '0.7', 'Prop Firm EV Calculator — expected value of a 1-step evaluation')}
+${url(`${SITE}/ev-calculator.html`, 'monthly', '0.7', 'Prop Firm EV Calculator — expected value of a 1-step evaluation', laterOf(lastUpdated, EV_CALCULATOR_LASTMOD))}
 ${url(`${SITE}/discount-codes`, 'weekly', '0.7', 'Discount codes — current prop firm discount codes', laterOf(lastUpdated, DISCOUNT_CODES_LASTMOD))}
 ${url(`${SITE}/blog.html`, 'weekly', '0.7', 'Blog — payout safety and onchain prop trading guides')}${postUrls}
-${url(`${SITE}/resources`, 'monthly', '0.6', 'Resources — tools & guides for onchain traders')}
+${url(`${SITE}/resources`, 'monthly', '0.6', 'Resources — tools & guides for onchain traders', laterOf(lastUpdated, RESOURCES_LASTMOD))}
 ${url(`${SITE}/about.html`, 'monthly', '0.5', 'About OnchainProps', ABOUT_LASTMOD)}
 ${url(`${SITE}/disclaimer.html`, 'yearly', '0.3', 'Disclaimer — independent aggregator and risk notice', DISCLAIMER_LASTMOD)}
 ${url(`${SITE}/privacy.html`, 'yearly', '0.3', 'Privacy policy', siteContentDate)}
@@ -1271,13 +1300,18 @@ const firmChecksLine = (f) => {
         if (!c.ok) firmPageWarnings.push(`${f.name}: onchain payouts differ from ${CHECK_NAMES[k](f)} by ${c.diffPct}% (${c.from}..${c.to}) — check payoutWallets`);
     }
     const ok = done.filter(([, c]) => c.ok);
-    if (!ok.length) return `<p class="firm-payouts-check">Not independently checked: ${escHtml(f.name)} publishes no daily payout figures we can compare against.</p>`;
+    if (!ok.length && !done.length) return `<p class="firm-payouts-check">Not independently checked: ${escHtml(f.name)} publishes no daily payout figures we can compare against.</p>`;
+    if (!ok.length) {
+        const [, first] = done[0];
+        const parts = done.map(([k, c]) => `${CHECK_NAMES[k](f)} (${fmtUsd(c.reported)} listed, ${fmtUsd(c.ours)} onchain, ${c.diffPct > 0 ? '+' : ''}${Number(c.diffPct).toFixed(1)}%)`);
+        return `<p class="firm-payouts-check">Cross-checked over ${first.days} complete days (${fmtDate(first.from)} to ${fmtDate(first.to)}): differs from ${parts.join(' and ')}.</p>`;
+    }
     const [, first] = ok[0];
     const parts = ok.map(([k, c]) => `${CHECK_NAMES[k](f)} within ${Math.abs(c.diffPct).toFixed(1)}%`);
     return `<p class="firm-payouts-check">Cross-checked over ${first.days} complete days (${fmtDate(first.from)} to ${fmtDate(first.to)}): matches ${parts.join(' and ')}.</p>`;
 };
 
-/** "Paid to traders onchain" lines from payouts.json, one per payout wallet, plus affiliates and the cross-check. */
+/** Compact label/value payout table from payouts.json. Several wallets become one comparison table. */
 const firmPayoutsBlock = (f) => {
     const wallets = firmPayoutWallets(f);
     if (!wallets.length) return '';
@@ -1286,18 +1320,54 @@ const firmPayoutsBlock = (f) => {
     const end = payouts.generatedAt.slice(0, 10);
     const start = new Date(Date.parse(payouts.generatedAt) - 30 * 86400e3).toISOString().slice(0, 10);
     const range = `${fmtDate(start).replace(/, \d{4}$/, '')} – ${fmtDate(end)}`;
-    const lines = wallets.map((w) => {
-        const largest = w.largestPayout30d
-            ? `, largest <a href="${chainUrl(w.chain, 'txUrl', w.largestPayout30d.hash)}" target="_blank" rel="noopener noreferrer">${fmtUsd(w.largestPayout30d.amount)}</a>`
-            : '';
-        const tokens = (w.tokensPaid30d?.length ? w.tokensPaid30d : w.tokens).join('/');
-        const inferred = w.source === 'inferred' ? ' (sender inferred from payout transactions; the firm does not publish this address)' : '';
-        return `<p class="firm-payouts">Paid to traders onchain, ${range} (rolling 30 days): <strong>${fmtUsd(w.paidOut['30d'])} ${escHtml(tokens)}</strong> to <strong>${w.uniqueRecipients['30d'].toLocaleString('en-US')} wallets</strong> in ${w.payoutCount['30d'].toLocaleString('en-US')} payouts (median ${fmtUsd(w.medianPayout30d)}${largest}) from <a href="${chainUrl(w.chain, 'addressUrl', w.address)}" target="_blank" rel="noopener noreferrer">${shortAddr(w.address)}</a> on ${escHtml(chains[w.chain]?.name ?? w.chain)}${inferred}. Updated <time datetime="${updated}">${fmtDate(updated)}</time>.</p>`;
-    });
+    const num = (n) => Number(n).toLocaleString('en-US');
+    const tokensOf = (w) => escHtml((w.tokensPaid30d?.length ? w.tokensPaid30d : w.tokens).join('/'));
+    const money = (w, n) => `${fmtUsd(n)} ${tokensOf(w)}`;
+    const walletLink = (w) => `<a href="${chainUrl(w.chain, 'addressUrl', w.address)}" target="_blank" rel="noopener noreferrer">${shortAddr(w.address)}</a>`;
+    const largest = (w) => w.largestPayout30d
+        ? `<a href="${chainUrl(w.chain, 'txUrl', w.largestPayout30d.hash)}" target="_blank" rel="noopener noreferrer">${fmtUsd(w.largestPayout30d.amount)}</a>`
+        : '—';
+    const chainName = (w) => escHtml(chains[w.chain]?.name ?? w.chain);
+    const metric = (label, cell) => [label, ...wallets.map(cell)];
+    const metrics = [
+        metric('Paid (30 days)', (w) => money(w, w.paidOut['30d'])),
+        metric('Lifetime', (w) => money(w, w.paidOut.lifetime)),
+        metric('Payouts (30 days)', (w) => num(w.payoutCount['30d'])),
+        metric('Payouts (lifetime)', (w) => num(w.payoutCount.lifetime)),
+        metric('Recipients (30 days)', (w) => num(w.uniqueRecipients['30d'])),
+        metric('Recipients (lifetime)', (w) => num(w.uniqueRecipients.lifetime)),
+        metric('Median (30 days)', (w) => fmtUsd(w.medianPayout30d)),
+        metric('Largest (30 days)', largest)
+    ];
+    const table = wallets.length === 1
+        ? `<table class="firm-stats-table">
+    <caption>Paid to traders · ${chainName(wallets[0])}</caption>
+    <tbody>
+${metrics.map(([label, value]) => `        <tr><th scope="row">${label}</th><td>${value}</td></tr>`).join('\n')}
+        <tr><th scope="row">Wallet</th><td>${walletLink(wallets[0])} on ${chainName(wallets[0])}</td></tr>
+    </tbody>
+</table>`
+        : `<div class="firm-stats-scroll">
+<table class="firm-stats-table firm-stats-table--compare">
+    <caption>Paid to traders, one column per wallet</caption>
+    <thead>
+        <tr>
+            <th scope="col"><span class="visually-hidden">Metric</span></th>
+${wallets.map((w) => `            <th scope="col">${walletLink(w)}<span class="firm-stats-sub">${chainName(w)}${w.source === 'inferred' ? ' · inferred sender' : ''}</span></th>`).join('\n')}
+        </tr>
+    </thead>
+    <tbody>
+${metrics.map((cells) => `        <tr><th scope="row">${cells[0]}</th>${cells.slice(1).map((v) => `<td>${v}</td>`).join('')}</tr>`).join('\n')}
+    </tbody>
+</table>
+</div>`;
+    const notes = [`<p class="firm-stats-note">Rolling 30 days, ${range}. Updated <time datetime="${updated}">${fmtDate(updated)}</time>.</p>`];
+    const inferred = wallets.filter((w) => w.source === 'inferred');
+    if (inferred.length) notes.push(`<p class="firm-stats-note">${inferred.map((w) => walletLink(w)).join(', ')} ${inferred.length === 1 ? 'is' : 'are'} inferred from payout transactions. ${escHtml(f.name)} does not publish ${inferred.length === 1 ? 'this address' : 'these addresses'}.</p>`);
     const aff = payouts.firms[f.name].totals?.affiliatePaid?.['30d'] ?? 0;
-    if (aff > 0 && f.name !== 'Hypernova') lines.push(`<p class="firm-payouts">Referral and affiliate commissions, ${range}: <strong>${fmtUsd(aff)}</strong> (not counted as trader payouts).</p>`);
-    if (f.name !== 'Hypernova') lines.push(firmChecksLine(f));
-    return '\n' + lines.join('\n');
+    if (aff > 0 && f.name !== 'Hypernova') notes.push(`<p class="firm-stats-note">Referral and affiliate commissions, ${range}: <strong>${fmtUsd(aff)}</strong>. Not counted as trader payouts.</p>`);
+    if (f.name !== 'Hypernova') notes.push(firmChecksLine(f));
+    return `\n<div class="firm-stats-tables">\n${table}\n${notes.join('\n')}\n</div>`;
 };
 
 const firmStatsBlock = (f, { button = false } = {}) => {
@@ -1311,8 +1381,8 @@ const firmStatsBlock = (f, { button = false } = {}) => {
         ['Country', /^tbc$/i.test(f.country ?? '') ? '' : f.country]
     ].filter(([, v]) => v);
     const items = pairs.map(([k, v]) => `    <span class="firm-meta-item">${k}: <strong>${escHtml(v)}</strong></span>`).join('\n');
-    const chain = firmPayoutWallets(f)[0]?.chain;
-    const source = chain ? `\n<p class="firm-verified">Data from ${chains[chain]?.explorerName ?? 'Etherscan'}</p>` : '';
+    const explorers = [...new Set(firmPayoutWallets(f).map((w) => chains[w.chain]?.explorerName).filter(Boolean))];
+    const source = explorers.length ? `\n<p class="firm-verified">Data from ${explorers.join(' and ')}</p>` : '';
     const ctaParts = [];
     if (button) ctaParts.push(ctaLink(f, 'top_cta'));
     if (f.discount) ctaParts.push(`<span class="firm-offer">Discount: ${offerHtml(f)} · <a href="../discount-codes">All codes</a></span>`);
@@ -1351,37 +1421,40 @@ const discountCodesBlock = () => {
     return `<div class="table-container discount-table-wrap">\n<table class="prop-table discount-table" aria-label="Prop firm discount codes">\n    <thead><tr><th scope="col">Firm</th><th scope="col">Discount</th><th scope="col">Code</th><th scope="col"><span class="visually-hidden">Link</span></th></tr></thead>\n    <tbody>\n${rows}\n    </tbody>\n</table>\n</div>`;
 };
 
+const statRow = (label, value) => `<tr>\n    <th scope="row">${label}</th>\n    <td>${value}</td>\n</tr>`;
+const statSub = (html) => `<span class="firm-stats-sub">${html}</span>`;
+
+/** Reserve and buyback rows for the Vanta figures table. Ids stay so script.js can refresh the reserve. */
 const firmBuybackBlock = () => {
+    const rows = [];
+    const reserveAt = balance && !balance.invalid ? checkFeed(balance, 'Vanta reserve row', 'balance.json', 'updatedAt', 7, 'balance.js') : null;
+    if (reserveAt) {
+        const tao = Number(balance.totalTao).toLocaleString('en-US', { maximumFractionDigits: 2 });
+        const px = Number(balance.taoUsd).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        const at = `${fmtDate(reserveAt)}, ${balance.updatedAt.slice(11, 16)} UTC`;
+        rows.push(statRow('Reserve', `<span id="vanta-reserve-value">${fmtUsdExact(Number(balance.totalUsd))}</span> <span id="vanta-reserve-detail" class="firm-stats-sub">${tao} TAO at $${px} per TAO</span> ${statSub(`As of <time id="vanta-reserve-updated" datetime="${escAttr(balance.updatedAt)}">${at}</time> · <a href="https://taostats.io/account/${escAttr(balance.address)}" target="_blank" rel="noopener noreferrer">Taostats</a>`)}`));
+    }
     const updated = checkFeed(buyback, 'Vanta buyback section', 'buyback.json', 'updatedAt', 7, 'buyback.js');
-    if (!updated) return '';
-    return `<div class="firm-buyback">
-    <h3>Buybacks</h3>
-    <p>Vanta uses revenue to buy back its subnet alpha token.</p>
-    <div class="firm-meta"><span class="firm-meta-item">Lifetime buyback value: <strong>${fmtUsdExact(buyback.buybackValueUsd)}</strong></span></div>
-    <p class="firm-buyback-source">Last updated <time datetime="${escAttr(buyback.updatedAt)}">${fmtDate(updated)}</time>. Source: <a href="https://www.vantanetwork.io/tokenomics" target="_blank" rel="noopener noreferrer">vantanetwork.io</a>.</p>
-</div>`;
+    if (updated) {
+        rows.push(statRow('Lifetime buybacks', `${fmtUsdExact(buyback.buybackValueUsd)} ${statSub(`As of <time datetime="${escAttr(buyback.updatedAt)}">${fmtDate(updated)}</time> · <a href="https://www.vantanetwork.io/tokenomics" target="_blank" rel="noopener noreferrer">vantanetwork.io</a>`)}`));
+    }
+    return rows.join('\n');
 };
 
+/** Vault rows for the same Vanta figures table. */
 const firmVaultBlock = () => {
     const updated = checkFeed(vault, 'Vanta Hyperliquid vault section', 'vault.json', 'asOf', 7, 'vault.js');
     if (!updated) return '';
     const signed = (n) => (n === null ? 'n/a' : `${n < 0 ? '−' : '+'}${fmtUsdExact(Math.abs(n))}`);
     const link = `https://app.hyperliquid.xyz/vaults/${vault.vaultAddress}`;
+    const source = statSub(`As of <time datetime="${escAttr(vault.asOf)}">${fmtDate(updated)}</time> · <a href="${escAttr(link)}" target="_blank" rel="noopener noreferrer">${escHtml(vault.name)}</a> on Hyperliquid${vault.isClosed ? ' · closed to new deposits' : ''}`);
     const items = [
-        ['Vault value', fmtUsdExact(vault.accountValueUsd)],
+        ['Vault value', `${fmtUsdExact(vault.accountValueUsd)} ${source}`],
         ['PnL all time', signed(vault.pnlAllTimeUsd)],
         ['PnL 30 days', signed(vault.pnl30dUsd)],
-        vault.leaderCommission !== null && ['Leader commission', `${Number((vault.leaderCommission * 100).toFixed(2))}%`],
-        ['Depositors', String(vault.depositors)]
+        vault.leaderCommission !== null && ['Leader commission', `${Number((vault.leaderCommission * 100).toFixed(2))}%`]
     ].filter(Boolean);
-    return `<div class="firm-buyback">
-    <h3>Hyperliquid Vault</h3>
-    <p>Vanta runs the <a href="${escAttr(link)}" target="_blank" rel="noopener noreferrer">${escAttr(vault.name)}</a> on Hyperliquid. Anyone can check its balance and PnL onchain.${vault.isClosed ? ' The vault is closed to new deposits.' : ''}</p>
-    <div class="firm-meta">
-${items.map(([k, v]) => `        <span class="firm-meta-item">${k}: <strong>${v}</strong></span>`).join('\n')}
-    </div>
-    <p class="firm-buyback-source">Last updated <time datetime="${escAttr(vault.asOf)}">${fmtDate(updated)}</time>. Source: <a href="${escAttr(link)}" target="_blank" rel="noopener noreferrer">Hyperliquid</a>.</p>
-</div>`;
+    return items.map(([k, v]) => statRow(k, v)).join('\n');
 };
 
 const statsKit = (days) => {
@@ -1562,7 +1635,7 @@ const firmDescription = (f) => {
     const split = /tbc/i.test(f.split) ? 'Profit split TBC' : parseSplit(f.split) ? `${f.split} profit split` : f.split;
     const market = f.chain ? `trading on ${f.chainPhrase}` : `trading ${f.chainPhrase}`;
     const speed = /^(tbc|soon)$/i.test(f.payoutSpeed ?? 'TBC') ? '' : ` Payout speed: ${f.payoutSpeed}.`;
-    const verified = { Yes: ' Payouts independently verified.', No: ' Payouts not yet independently verified.', 'Work in progress': ' Payout verification in progress.' }[f.payoutsVerified] ?? '';
+    const verified = { Yes: ' Payouts verified onchain.', No: ' Payouts not yet independently verified.', 'Work in progress': ' Payout verification in progress.' }[f.payoutsVerified] ?? '';
     const maxAccount = /^up to/i.test(f.maxAccount) ? lcFirst(f.maxAccount) : f.maxAccount;
     let out = capAtWord(`${f.name} review: ${split}, max account ${maxAccount}.${verified}`, FIRM_DESC_MAX);
     const fits = (t) => out.length + t.length <= FIRM_DESC_MAX;

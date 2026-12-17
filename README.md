@@ -28,7 +28,7 @@ Individual firm reviews are linked from the firm names in the tables below.
 
 ## Firms covered
 
-The directory currently lists **16 firms** in one comparison table on [the homepage](https://onchainprops.xyz/#firms), with tabs for **All**, **Crypto (onchain)**, **Crypto (offchain)** and **Prediction markets**. The snapshot below mirrors that table, grouped by tab. Firm data comes from [`firms.json`](https://onchainprops.xyz/firms.json) (last updated **1 December 2026**); the Paid (30d) figures are as of **8 December 2026** and refresh daily on the site. Terms change often, so check the live table and the firm’s review page before relying on a number.
+The directory currently lists **16 firms** in one comparison table on [the homepage](https://onchainprops.xyz/#firms), with tabs for **All**, **Crypto (onchain)**, **Crypto (offchain)** and **Prediction markets**. The snapshot below mirrors that table, grouped by tab. Firm data comes from [`firms.json`](https://onchainprops.xyz/firms.json) (last updated **14 December 2026**). Paid (30d) figures other than Carrot Funding are as of **8 December 2026**; Carrot’s figure is as of **14 December 2026**. They refresh on the site when a payout-data pull request is merged. Terms change often, so check the live table and the firm’s review page before relying on a number.
 
 How to read the columns (the same rules the site uses):
 
@@ -51,7 +51,7 @@ Firms whose trading runs on a blockchain venue, mostly Hyperliquid, with some on
 | [Propr](https://onchainprops.xyz/firms/propr) | API trading | Hyperliquid | $1.11M | 80% | $450 | Within 24h | 9% | 3-8% |
 | [Bungee Funded Perps](https://onchainprops.xyz/firms/bungee-funded-perps) | Base traders | Base / Hyperliquid | — | 80% | $360 | Within 24h | 9% | 3-6% |
 | [Vest Capital](https://onchainprops.xyz/firms/vest-capital) | Multi-asset trading | Arbitrum / Base | — | Up to 95% | — | Within 24h | None | 2-8% |
-| [Carrot Funding](https://onchainprops.xyz/firms/carrot-funding) | Best price for $100k account | Hyperliquid | — | Up to 90% | $309 | Within 24h | 5% | 3-8% |
+| [Carrot Funding](https://onchainprops.xyz/firms/carrot-funding) | Best price for $100k account | Hyperliquid | $8,417 | Up to 90% | $309 | Within 24h | 5% | 3-8% |
 | [Iceberg](https://onchainprops.xyz/firms/iceberg) | Instant funding | Hyperliquid | $78K | 80% | — | Scheduled | None | 6% |
 | [Northbook](https://onchainprops.xyz/firms/northbook) | Early access | Hyperliquid (prices only) | — | Up to 90% | $425 | Instant | 9% | 3-8% |
 | [o2 Turbo](https://onchainprops.xyz/firms/o2-turbo) | Keeping 100% | Fuel | — | 100% | — | Instant | 9% | 4-6% |
@@ -73,11 +73,11 @@ Funded firms that trade prediction markets (Polymarket), alone or alongside perp
 
 | Firm | Best for | Chain | Paid (30d) | Split | $100k price | Payout speed | Profit target | Max drawdown |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [Funding Predicts](https://onchainprops.xyz/firms/funding-predicts) | Polymarket traders | Polymarket | — | Up to 90% | — | Scheduled | — | — |
-| [Catalyst](https://onchainprops.xyz/firms/catalyst) | Low-cost entry | Polymarket | — | Fixed payout | — | — | 12% | 4-5% trailing |
+| [Funding Predicts](https://onchainprops.xyz/firms/funding-predicts) | Polymarket traders | Polymarket | — | Up to 90% | $359 | Scheduled | 6% | 3.7-5% |
+| [Catalyst](https://onchainprops.xyz/firms/catalyst) | Low-cost entry | Kalshi / Polymarket | — | Fixed payout | $389 | — | 12% | 4-5% trailing |
 | [Cashed](https://onchainprops.xyz/firms/cashed) | Perps + prediction markets | Hyperliquid / Polymarket | — | Up to 90% | $466 | Within 24h | None | 3-8% |
 
-On the site, filter pills narrow the table to firms with **verified payouts** (currently Hypernova, Propr, Iceberg and HyroTrader), instant payouts, payouts within 24h, rules onchain, Hyperliquid, a $100k plan, or a discount. Current discount codes are on [the discount codes page](https://onchainprops.xyz/discount-codes.html). “Best for” labels are editorial picks, not rankings.
+On the site, filter pills narrow the table to firms with **verified payouts** (currently Hypernova, Propr, Carrot Funding, Iceberg and HyroTrader), instant payouts, payouts within 24h, rules onchain, Hyperliquid, a $100k plan, or a discount. Current discount codes are on [the discount codes page](https://onchainprops.xyz/discount-codes.html). “Best for” labels are editorial picks, not rankings.
 
 ## How reviews and payout verification work
 
@@ -135,6 +135,12 @@ node build.js
 ```
 
 A GitHub Actions workflow runs the same script on every push to `main` and commits the result if files changed. Generated regions are marked `GEN:BEGIN` / `GEN:END`. Edit `firms.json`, `faq.json`, or `posts/`, then run the build. The steps for a firm, a post, or a fix are in [CONTRIBUTING.md](CONTRIBUTING.md).
+
+**On-chain payout numbers.** `payouts.js` reads each firm's `payoutWallets` in `firms.json` and writes `payouts.json` (what the site shows) plus `payouts-state.json` (cursors, so the next run is incremental). Ethereum and Arbitrum use Etherscan V2 (`ETHERSCAN_API_KEY`, free tier). Base and HyperEVM use public RPCs; HyperEVM re-checks every transfer against a canonical node before counting it. Solana uses Helius (`HELIUS_API_KEY`). No paid API and no server at runtime: the site only reads the committed JSON.
+
+Carrot Funding is indexed on both HyperEVM and Arbitrum. The payout sender `0x4aab…2571` and the payout executor `0x77f2…c85e` are counted on each chain. Transfers between Carrot's own wallets, including its treasury address, and deposits into Felix, HyperLend, Across or Circle, are not trader payouts. `carrot.js` reads Carrot's public payout list (no API key) into `carrot.json`, and the indexer compares those days with the on-chain totals. Details are in [onchain-fetcher.md](onchain-fetcher.md).
+
+`.github/workflows/onchain-refresh.yml` runs that indexer every 6 hours and on demand. The default opens or updates one pull request (`bot/onchain-refresh`) instead of pushing to `main`, so a person reviews the new JSON before GitHub Pages redeploys. A run that only moves timestamps does not open a PR. The daily `refresh.yml` workflow fetches the other stats feeds and does not index payouts.
 
 **Run locally:**
 

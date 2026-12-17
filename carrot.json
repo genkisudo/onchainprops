@@ -1,0 +1,131 @@
+{
+  "updatedAt": "2026-12-14T22:27:17.046Z",
+  "source": "https://api.carrotfunding.io/transparency/payouts",
+  "listed": {
+    "payoutUsd": 110683.96,
+    "count": 88,
+    "recipients": 29
+  },
+  "days": [
+    {
+      "date": "2026-11-14",
+      "payoutUsd": 0
+    },
+    {
+      "date": "2026-11-15",
+      "payoutUsd": 0
+    },
+    {
+      "date": "2026-11-16",
+      "payoutUsd": 0
+    },
+    {
+      "date": "2026-11-17",
+      "payoutUsd": 0
+    },
+    {
+      "date": "2026-11-18",
+      "payoutUsd": 0
+    },
+    {
+      "date": "2026-11-19",
+      "payoutUsd": 0
+    },
+    {
+      "date": "2026-11-20",
+      "payoutUsd": 1234.17
+    },
+    {
+      "date": "2026-11-21",
+      "payoutUsd": 540.56
+    },
+    {
+      "date": "2026-11-22",
+      "payoutUsd": 178.24
+    },
+    {
+      "date": "2026-11-23",
+      "payoutUsd": 0
+    },
+    {
+      "date": "2026-11-24",
+      "payoutUsd": 0
+    },
+    {
+      "date": "2026-11-25",
+      "payoutUsd": 0
+    },
+    {
+      "date": "2026-11-26",
+      "payoutUsd": 0
+    },
+    {
+      "date": "2026-11-27",
+      "payoutUsd": 0
+    },
+    {
+      "date": "2026-11-28",
+      "payoutUsd": 0
+    },
+    {
+      "date": "2026-11-29",
+      "payoutUsd": 0
+    },
+    {
+      "date": "2026-11-30",
+      "payoutUsd": 0
+    },
+    {
+      "date": "2026-12-01",
+      "payoutUsd": 709.08
+    },
+    {
+      "date": "2026-12-02",
+      "payoutUsd": 0
+    },
+    {
+      "date": "2026-12-03",
+      "payoutUsd": 0
+    },
+    {
+      "date": "2026-12-04",
+      "payoutUsd": 0
+    },
+    {
+      "date": "2026-12-05",
+      "payoutUsd": 477.11
+    },
+    {
+      "date": "2026-12-06",
+      "payoutUsd": 0
+    },
+    {
+      "date": "2026-12-07",
+      "payoutUsd": 0
+    },
+    {
+      "date": "2026-12-08",
+      "payoutUsd": 0
+    },
+    {
+      "date": "2026-12-09",
+      "payoutUsd": 0
+    },
+    {
+      "date": "2026-12-10",
+      "payoutUsd": 1738.85
+    },
+    {
+      "date": "2026-12-11",
+      "payoutUsd": 800.71
+    },
+    {
+      "date": "2026-12-12",
+      "payoutUsd": 0
+    },
+    {
+      "date": "2026-12-13",
+      "payoutUsd": 0
+    }
+  ]
+}

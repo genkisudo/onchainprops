@@ -6,8 +6,53 @@
   <atom:link href="https://onchainprops.xyz/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Payout safety, profit-split breakdowns, and guides for onchain and Hyperliquid prop trading firms.</description>
   <language>en</language>
-  <lastBuildDate>Thu, 03 Dec 2026 00:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Thu, 17 Dec 2026 00:00:00 GMT</lastBuildDate>
   <image><url>https://onchainprops.xyz/og-image.png</url><title>OnchainProps Blog</title><link>https://onchainprops.xyz/blog.html</link></image>
+  <item>
+    <title>Best X Accounts for HFT, Market Making and Arbitrage (Especially Hyperliquid)</title>
+    <link>https://onchainprops.xyz/blog/best-x-accounts-hft-mm-arbitrage</link>
+    <guid isPermaLink="true">https://onchainprops.xyz/blog/best-x-accounts-hft-mm-arbitrage</guid>
+    <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+    <dc:creator>OnchainProps</dc:creator>
+    <category>Guides</category>
+    <description>Curated X accounts sharing practical HFT, market making, latency and funding/basis arbitrage for crypto perps. Built for Hyperliquid and onchain prop traders.</description>
+    <content:encoded><![CDATA[<p>Most of the prop firms we track run on Hyperliquid. That means the skills that actually matter — understanding flow, latency, adverse selection, funding, and when to cross the spread — are the same ones professional market makers and HFT desks talk about.</p>
+<p>Yesterday @cryppimagic (perpdexlist) crowdsourced and then published a solid list of accounts worth following for exactly this. No ranking, just useful people posting real experience. Here’s the list, expanded with why each one is relevant if you’re trading Hyperliquid or taking prop firm challenges.</p>
+<h2 id="why-these-skills-matter-for-onchain-prop-traders">Why These Skills Matter for Onchain Prop Traders</h2>
+<p>On Hyperliquid the order book is enforced onchain. That removes a lot of the CEX matching-engine games Jeff Yan warned about years ago. It also means latency, queue position, funding, and who is taking the other side become more visible and more important.</p>
+<p>Whether you’re trying to pass a Hypernova or Propr evaluation, building your own edge, or just want to understand why some traders get consistently paid, the accounts below are currently among the better public sources.</p>
+<p>We already covered Jeff Yan’s own 2023 threads in <a href="https://onchainprops.xyz/blog/hyperliquid-trading-tips-jeff-yan">Hyperliquid Trading Tips: 11 Rules From Founder Jeff Yan</a>. Start there if you haven’t.</p>
+<h2 id="accounts-worth-following">Accounts Worth Following</h2>
+<p><strong>@chameleon_jeff</strong> (Jeff Yan) Hyperliquid founder. Before the HYPE TGE he wrote long, high-signal threads on why to use Rust for HFT, starting in Python, latency, and how professional crypto trading actually works. Still the highest-signal source on the list.</p>
+<p><strong>@LumaoDoggie</strong> Posts concrete optimization tricks. Has shared non-obvious ways to shave tens of milliseconds on Hyperliquid.</p>
+<p><strong>@0xLUKE777crypt</strong> Running a full series on getting into market making. Good structured starting point if you’re new to the topic.</p>
+<p><strong>@Tristan0x</strong> From the Bullet perp DEX team. Grew a market-making book from 10k to 16k and is documenting how to market-make on Bullet. Practical, numbers-first style.</p>
+<p><strong>@PlanemoTrading</strong> Runs a TreadFi-style SaaS focused on statistical arbitrage. Occasionally posts real arb results (recently showed ~1k profit in a week on 10k).</p>
+<p><strong>@0xpsyche1</strong> Useful comparisons of latency across different hosting providers — practical if you’re colocating or choosing cloud for Hyperliquid nodes.</p>
+<p><strong>@annanay</strong> Ex-HFT at major firms, now founder at QFEX. Shares ideas and did a nearly hour-long podcast intro to market making that’s worth the time if you’re starting out.</p>
+<p><strong>@0xevolve</strong> Heavy on Rust and low-level HFT infrastructure. Posts on configuration and performance details.</p>
+<p><strong>@supermomonga</strong> Japanese trader posting about self-improving software via ML. Different angle on automation.</p>
+<p><strong>@yourQuantGuy</strong> Strong Chinese account focused on arbitrage. Covers funding, price differences, and occasional interesting options arb situations.</p>
+<p><strong>@UST_mean</strong> Relatively newer to HFT but posts a lot of practical experience (Rust vs Python for latency, etc.).</p>
+<p><strong>@Boywus</strong> Detailed posts on HFT, market making, adverse selection, latency and lead-lag arb. Recently broke down Anthropic pre-IPO spreads across markets.</p>
+<p><strong>@ApriloneHS</strong> Shares actual numbers from his own arb trading (e.g. Arcus &lt;&gt; Lighter funding arb results).</p>
+<p><strong>@StepOneAi</strong> Massive series on high-frequency infrastructure. One of the denser public resources currently available.</p>
+<p><strong>@0xDC_MA</strong> and <strong>@JXiaoLoong</strong> Both Chinese accounts focused more on manual / semi-manual arbitrage. They post a lot of real trades and setups. Useful for seeing how people actually size and manage these trades.</p>
+<p><strong>@cryppimagic</strong> (perpdexlist) Focuses on basis and funding arbitrage across perp DEXs. Built a large analytics hub specifically to surface arb setups.</p>
+<h2 id="how-to-use-this-list">How to Use This List</h2>
+<ol><li>Start with Jeff Yan’s older threads (linked in our existing post) and the market-making series from @0xLUKE777crypt.</li><li>Follow 4–5 accounts that match what you’re trying to learn (latency, funding arb, pure MM, etc.).</li><li>When you see a setup or technique, try to map it to Hyperliquid’s public data or to the rules of the prop firm you’re evaluating. Many of these ideas become more verifiable onchain.</li></ol>
+<p>No ranking is implied. People drop useful threads and then go quiet; others post consistently. The value is in the archive of specific, experience-based posts rather than hot takes.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="are-these-accounts-useful-if-i-only-trade-prop-firm-challenges">Are these accounts useful if I only trade prop firm challenges?</h3>
+<p>Yes. Understanding adverse selection, funding, latency and who is on the other side of your trade helps you avoid the worst challenges and size more intelligently even on simulated accounts. Several of the firms we track (Propr especially) hedge publicly on Hyperliquid, so the same microstructure applies.</p>
+<h3 id="should-i-try-to-do-pure-hft-on-a-prop-firm-account">Should I try to do pure HFT on a prop firm account?</h3>
+<p>Usually no. Most prop firm evaluations have daily loss limits, consistency rules and simulated fills. The accounts above are more useful for understanding the market you’re trading into than for running colocation-level strategies inside a challenge.</p>
+<h3 id="where-else-can-i-learn-this">Where else can I learn this?</h3>
+<p>Jeff Yan’s 2023 threads remain some of the highest-signal public writing. Hyperliquid’s own docs and the node/latency posts from the team are also required reading once you get past the basics.</p>
+<hr>
+<p>Want to see which onchain prop firms actually make their hedging and payouts checkable? Compare them on <a href="https://onchainprops.xyz/">onchainprops.xyz</a> and follow <a href="https://x.com/onchain_props" target="_blank" rel="noopener noreferrer">@onchain_props</a>.</p>
+<p><em>List originally compiled and shared by @cryppimagic. Accounts and focus areas change — verify current activity yourself.</em></p>]]></content:encoded>
+  </item>
   <item>
     <title>Glitch AI Trading Review: Can It Turn Your Idea Into a Tested Strategy?</title>
     <link>https://onchainprops.xyz/blog/glitch-ai-trading-review</link>
@@ -87,7 +132,7 @@
 <blockquote><p>Compile all X posts from the last 30 days about [firm name and X handle] and its payouts. Include posts mentioning payout delays, denials, account bans, rule changes, or successful payouts.</p></blockquote>
 <p>To check only the latest week, change "30 days" to "7 days."</p>
 <h2 id="3-check-dune-dashboards">3. Check Dune Dashboards</h2>
-<p>Search <a href="https://dune.com" target="_blank" rel="noopener noreferrer">dune.com</a> for the firm's name. Some of the top firms have dashboards that track payouts, volume and treasury flows over time.</p>
+<p>Our dashboards are on the <a href="https://dune.com/blockchain_explorators" target="_blank" rel="noopener noreferrer">blockchain_explorators Dune profile</a>. They track payouts, reserves and treasury flows for the firms we cover.</p>
 <h2 id="4-check-onchain-props">4. Check Onchain Props</h2>
 <p>This is what we do. <a href="https://onchainprops.xyz/">Onchain Props</a> tracks onchain prop firms and checks the payout data for you. The <a href="https://onchainprops.xyz/#firms">comparison table</a> shows whether each firm's payouts are verified, whether its rules live onchain and how fast it pays. Firm pages with payout data link to the real transfers on Etherscan or the chain explorer, so you can confirm them yourself. Follow <a href="https://x.com/onchain_props" target="_blank" rel="noopener noreferrer">@onchain_props</a> for updates.</p>
 <h2 id="5-check-their-discord">5. Check Their Discord</h2>
@@ -483,7 +528,7 @@
 <p>One more thing. Every firm below runs <strong>simulated</strong> accounts. Your trades never touch Polymarket. If that surprises you, read <a href="https://onchainprops.xyz/blog/how-do-prop-firms-make-money">how prop firms make money</a> first.</p>
 <h2 id="the-polymarket-prop-firms-live-right-now">The Polymarket Prop Firms Live Right Now</h2>
 <h3 id="funding-predicts">Funding Predicts</h3>
-<ul><li><strong>Evaluation:</strong> single phase. $10K–$150K Standard accounts for $85–$535. 6% target, trailing end-of-day drawdown, daily loss limit, 35% consistency rule, 5 minimum trading days, 10–90¢ entry band. 30 days, extendable to 45 (<a href="https://fundingpredicts.com/" target="_blank" rel="noopener noreferrer">pricing</a>, <a href="https://fundingpredicts.com/faq" target="_blank" rel="noopener noreferrer">FAQ</a>).</li><li><strong>Payouts:</strong> KYC is required before your first payout. Standard accounts: up to 90% split, paid weekly through Rise, with a 7-day wait before the first payout and a $100,000 lifetime cap per trader. Elite Challenge accounts ($5K–$100K): 80% split, paid on demand after 3 qualifying profit days, with a per-request cap and no lifetime cap. Its FAQ says crypto payouts are "temporarily under maintenance" (<a href="https://fundingpredicts.com/faq" target="_blank" rel="noopener noreferrer">FAQ</a>).</li><li><strong>Onchain:</strong> payout wallet not disclosed. Backed by MyFundedFutures. The site states accounts are simulated and not connected to Polymarket.</li></ul>
+<ul><li><strong>Evaluation:</strong> single phase. $10K–$150K Standard accounts for $85–$535. 6% target, trailing end-of-day drawdown, daily loss limit, 35% consistency rule, no minimum trading days, entries at or below 85¢. 30 days, extendable to 45 (<a href="https://fundingpredicts.com/" target="_blank" rel="noopener noreferrer">pricing</a>, <a href="https://fundingpredicts.com/faq" target="_blank" rel="noopener noreferrer">FAQ</a>).</li><li><strong>Payouts:</strong> KYC is required before your first payout. Standard accounts: up to 90% split, paid weekly through Rise, with 5 trading days per 7-day cycle and a $100,000 lifetime cap per trader. Elite accounts ($10K–$100K): 80% split, paid on demand after 3 qualifying profit days, with a per-request cap and no lifetime cap. Its FAQ says crypto payouts are "temporarily under maintenance" (<a href="https://fundingpredicts.com/faq" target="_blank" rel="noopener noreferrer">FAQ</a>).</li><li><strong>Onchain:</strong> payout wallet not disclosed. Backed by MyFundedFutures. The site states accounts are simulated and not connected to Polymarket.</li></ul>
 <p>Our review: <a href="https://onchainprops.xyz/firms/funding-predicts">Funding Predicts</a> · <a href="https://fundingpredicts.com/purchase?ref=ONCHAINPROPS" target="_blank" rel="sponsored noopener noreferrer">Get a challenge</a></p>
 <h3 id="polyfundr">PolyFundr</h3>
 <ul><li><strong>Evaluation:</strong> $5K–$50K for $49–$500. 30% target. 10% daily and 20% total drawdown. 5% max risk per trade. No time limit. No KYC (<a href="https://support.polyfundr.com/challenges/overview" target="_blank" rel="noopener noreferrer">tiers</a>).</li><li><strong>Payouts:</strong> 80% split, 90% with an upgrade. USDC on Polygon to any EVM wallet. First payout unlocks at 2% profit. 7-day cooldown. The cap ladder starts at 5% of the account and tops out at $5,000 per payout (<a href="https://support.polyfundr.com/faq/payouts" target="_blank" rel="noopener noreferrer">payouts</a>).</li><li><strong>Onchain:</strong> each payout is a Polygon USDC transfer you can see on an explorer. Firm treasury/payout wallet: not disclosed.</li></ul>

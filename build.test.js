@@ -204,6 +204,68 @@ test('about and disclaimer sitemap dates stay on the page edit, not the data ref
     }
 });
 
+test('sitemap dates for hand-edited pages are not older than their last edit', () => {
+    const sitemap = readTmp('sitemap.xml');
+    const lastmodOf = (loc) => new RegExp(`<loc>${loc.replace(/[.]/g, '\\.')}</loc>\\s*<lastmod>([^<]+)</lastmod>`).exec(sitemap)?.[1];
+    // Floors, not exact dates: bump the constants in build.js when you edit these pages by hand.
+    assert.ok(lastmodOf(`${SITE}/ev-calculator.html`) >= '2026-12-09', 'ev-calculator.html lastmod predates the page');
+    assert.ok(lastmodOf(`${SITE}/resources`) >= '2026-12-09', 'resources lastmod predates the Trading Tools move');
+    assert.ok(lastmodOf(`${SITE}/compare.html`) >= '2026-12-13', 'compare.html lastmod predates the Catalyst badge edit');
+});
+
+test('post-merge health-check corrections stay in source and generated copies', () => {
+    const readRoot = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
+    const catalyst = /<!-- Firm card: Catalyst -->[\s\S]*?<!-- GEN:BEGIN compare-cta-catalyst -->/.exec(readRoot('compare.html'))?.[0] ?? '';
+    assert.match(catalyst, /Fixed payout up to \$6K/);
+    assert.match(catalyst, />Max \$100,000</);
+    assert.match(catalyst, />Kalshi \/ Polymarket</);
+    assert.doesNotMatch(catalyst, /\$3K|Max \$50,000/);
+
+    const privacy = readRoot('privacy.html');
+    assert.equal((privacy.match(/chat widget/gi) ?? []).length, 0);
+    assert.match(privacy, /<h2>Email<\/h2>/);
+    assert.doesNotMatch(privacy, /Email and chat/);
+    assert.match(privacy, /Amplitude analytics and an optional newsletter email/);
+
+    const firms = JSON.parse(readRoot('firms.json'));
+    assert.equal(firms.lastUpdated, '2026-12-01');
+    for (const name of ['Funding Predicts', 'Catalyst']) {
+        const firm = firms.predictionMarketFirms.find((f) => f.name === name);
+        assert.equal(firm.updated, '2026-12-12', name);
+    }
+
+    const section = /### Funding Predicts\n([\s\S]*?)\n### PolyFundr/.exec(readRoot('posts/polymarket-prop-firms.md'))?.[1] ?? '';
+    assert.match(section, /no minimum trading days/);
+    assert.match(section, /5 trading days per 7-day cycle/);
+    assert.match(section, /entries at or below 85¢/);
+    assert.match(section, /Elite accounts \(\$10K–\$100K\)/);
+    assert.match(section, /\$10K–\$150K Standard/);
+    assert.doesNotMatch(section, /5 minimum trading days|7-day wait|\$5K–\$100K|10–90¢/);
+
+    for (const f of ['blog/polymarket-prop-firms.html', 'llms-full.txt']) {
+        const text = readRoot(f);
+        assert.match(text, /no minimum trading days/);
+        assert.match(text, /5 trading days per 7-day cycle/);
+        assert.match(text, /entries at or below 85¢|at or below 85¢/);
+        assert.doesNotMatch(text, /5 minimum trading days|7-day wait before the first payout|Elite Challenge accounts \(\$5K–\$100K\)|10–90¢ entry band/);
+    }
+
+    const readme = readRoot('README.md');
+    assert.match(readme, /\| \[Funding Predicts\]\([^)]+\) \| Polymarket traders \| Polymarket \| — \| Up to 90% \| \$359 \| Scheduled \| 6% \| 3\.7-5% \|/);
+    assert.match(readme, /\| \[Catalyst\]\([^)]+\) \| Low-cost entry \| Kalshi \/ Polymarket \| — \| Fixed payout \| \$389 \| — \| 12% \| 4-5% trailing \|/);
+
+    const carrot = readRoot('firms/carrot-funding.html');
+    assert.doesNotMatch(carrot, /<\/a>,\./);
+    assert.doesNotMatch(carrot, /transparency page<\/a>,\./);
+});
+
+test('llms files list the EV calculator under Trading Tools', () => {
+    for (const f of ['llms.txt', 'llms-full.txt']) {
+        const tools = /## Trading Tools\n([\s\S]*?)\n\n/.exec(readTmp(f))?.[1] ?? '';
+        assert.ok(tools.includes(`[Prop Firm EV Calculator](${SITE}/ev-calculator.html)`), `${f}: EV calculator missing from Trading Tools`);
+    }
+});
+
 test('sitemap URLs point to files that exist', () => {
     const locs = [...readTmp('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
     assert.ok(locs.length > 0, 'sitemap.xml has no <loc> entries');
@@ -550,6 +612,35 @@ test('every visible affiliate firm has a publicUrl, so llms files list its plain
     assert.deepEqual(missing, [], 'add publicUrl (the firm homepage without the ref link) in firms.json');
 });
 
+test('llms-full lists only payout and reserve addresses as payout wallets and flags inferred senders', () => {
+    const llms = readTmp('llms-full.txt');
+    const walletLines = llms.split('\n').filter((l) => /^- (?:Published p|P)ayout wallets:/.test(l));
+    assert.ok(walletLines.length > 0, 'llms-full.txt has no payout wallet lines');
+    assert.deepEqual(walletLines.filter((l) => l.startsWith('- Published')), [], 'wallets are not all published by the firm');
+    const text = walletLines.join('\n');
+    const problems = [];
+    for (const f of visibleFirms()) {
+        for (const w of (f.payoutWallets ?? []).filter((x) => x.show !== false)) {
+            if (w.role === 'internal' && text.includes(w.address)) problems.push(`${f.name}: internal ${w.address} listed as a payout wallet`);
+            if (w.role !== 'internal' && w.source === 'inferred') {
+                const hit = walletLines.some((l) => l.includes(w.address) && l.includes('inferred'));
+                if (!hit) problems.push(`${f.name}: inferred ${w.address} is not flagged as inferred`);
+            }
+        }
+    }
+    assert.deepEqual(problems, []);
+});
+
+test('firm meta descriptions do not claim independent verification of payouts', () => {
+    const problems = [];
+    for (const f of htmlFiles().filter((file) => file.startsWith('firms/'))) {
+        const desc = /<meta name="description"\s+content="([^"]*)"/.exec(readTmp(f))?.[1] ?? '';
+        if (!desc) problems.push(`${f}: no meta description`);
+        else if (/independently verified/i.test(desc) && !/not yet independently verified/i.test(desc)) problems.push(f);
+    }
+    assert.deepEqual(problems, []);
+});
+
 test('llms.txt has the payout frequency column and one source per visible firm', () => {
     const llms = readTmp('llms.txt');
     const headers = llms.match(/\| Max Account \| Payout Frequency \|/g) ?? [];
@@ -559,6 +650,21 @@ test('llms.txt has the payout frequency column and one source per visible firm',
         if (!llms.includes(`- ${f.name}: ${f.payoutSource}`)) problems.push(f.name);
     }
     assert.deepEqual(problems, []);
+});
+
+test('llms Content Sections link only to built pages and carry no unsourced throughput or volume figures', () => {
+    for (const file of ['llms.txt', 'llms-full.txt']) {
+        const llms = readTmp(file);
+        const start = llms.indexOf('## Content Sections');
+        assert.ok(start >= 0, `${file}: Content Sections missing`);
+        const end = llms.indexOf('\n## ', start + 1);
+        const section = llms.slice(start, end === -1 ? undefined : end);
+        assert.doesNotMatch(section, /\bTPS\b|daily volume|latency/i, `${file}: Content Sections quote an unsourced performance figure`);
+        const missing = [...section.matchAll(/\]\((https:\/\/onchainprops\.xyz\/[^)#]*)\)/g)]
+            .map((m) => m[1].replace(`${SITE}/`, ''))
+            .filter((p) => !fs.existsSync(path.join(tmp, p.endsWith('.html') ? p : `${p}.html`)));
+        assert.deepEqual(missing, [], `${file}: Content Sections link to pages that do not exist`);
+    }
 });
 
 test('the firm table has sorting controls, valid sort attributes, and Visit CTAs', () => {
@@ -588,6 +694,63 @@ test('discount codes render click-to-copy buttons without leaking Copy into llms
         assert.ok(llms.includes(`${f.discount} with code ${f.discountCode}`), `${f.name}: llms.txt missing clean discount text`);
         assert.equal(llms.includes(`${f.discountCode}Copy`), false, `${f.name}: Copy label leaked into llms.txt`);
     }
+});
+
+test('payout stats render as a compact table', () => {
+    const carrot = fs.readFileSync(path.join(ROOT, 'firms/carrot-funding.html'), 'utf8');
+    assert.match(carrot, /class="firm-stats-table firm-stats-table--compare"/);
+    assert.match(carrot, /Paid \(30 days\)/);
+    assert.match(carrot, /Recipients \(lifetime\)/);
+    assert.match(carrot, /Lifetime/);
+    assert.doesNotMatch(carrot, /dune\.com/);
+    assert.doesNotMatch(carrot, /<iframe/);
+
+    const hypernova = fs.readFileSync(path.join(ROOT, 'firms/hypernova.html'), 'utf8');
+    assert.match(hypernova, /class="firm-stats-table"/);
+    assert.match(hypernova, /<th scope="row">Paid \(30 days\)<\/th>/);
+    assert.match(hypernova, /<th scope="row">Payouts \(30 days\)<\/th>/);
+    assert.match(hypernova, /<th scope="row">Recipients \(30 days\)<\/th>/);
+
+    const vanta = fs.readFileSync(path.join(ROOT, 'firms/vanta-trading.html'), 'utf8');
+    assert.match(vanta, /class="firm-stats-table"/);
+    assert.match(vanta, /href="https:\/\/dune\.com\/blockchain_explorators\/vanta-trading-payouts-reserve"/);
+    assert.doesNotMatch(vanta, /<iframe[^>]*dune\.com/);
+    assert.match(vanta, /id="vanta-reserve-value"/);
+
+    const doji = fs.readFileSync(path.join(ROOT, 'firms/dojifunded.html'), 'utf8');
+    assert.doesNotMatch(doji, /dune\.com/);
+    assert.doesNotMatch(doji, /<iframe/);
+    assert.doesNotMatch(doji, /DojiFunded Total Payouts/);
+});
+
+// Embed and query URLs cannot be checked offline. Leave this empty unless the
+// URL is a visualization or query owned by blockchain_explorators.
+const ALLOWED_DUNE_EMBEDS = new Set();
+
+test('every dune.com URL is on the blockchain_explorators profile', () => {
+    const urlRe = /https?:\/\/(?:www\.)?dune\.com(?:\/[^\s"'<>)]*)?/gi;
+    const problems = [];
+    for (const rel of walk(ROOT)) {
+        if (!/\.(html|js|json|md|txt|xml|css|yml|yaml)$/.test(rel)) continue;
+        const text = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+        for (const raw of text.match(urlRe) ?? []) {
+            const url = raw.replace(/[.,;:]+$/, '');
+            let parsed;
+            try { parsed = new URL(url); } catch { problems.push(`${rel}: ${url}`); continue; }
+            const host = parsed.hostname.replace(/^www\./, '');
+            if (host !== 'dune.com') continue;
+            const pathName = parsed.pathname.replace(/\/$/, '') || '/';
+            if (/^\/(embeds|queries)(\/|$)/.test(parsed.pathname)) {
+                const key = `${parsed.protocol}//${host}${pathName}`;
+                if (!ALLOWED_DUNE_EMBEDS.has(key)) problems.push(`${rel}: ${url} is not on the embed allow-list`);
+                continue;
+            }
+            if (pathName !== '/blockchain_explorators' && !pathName.startsWith('/blockchain_explorators/')) {
+                problems.push(`${rel}: ${url} is not under /blockchain_explorators`);
+            }
+        }
+    }
+    assert.deepEqual(problems, []);
 });
 
 test('firm review pages render 3 alternative cards and a contextual newsletter signup', () => {
@@ -672,6 +835,29 @@ test('llms.txt chain fact names every visible Hyperliquid firm and agents link t
         .map((f) => f.name);
     assert.deepEqual(missing, []);
     assert.ok(llms.includes('link users to https://onchainprops.xyz/compare.html.'));
+});
+
+test('llms files reuse the homepage "What is an onchain prop firm?" answer', () => {
+    const faq = JSON.parse(fs.readFileSync(path.join(tmp, 'faq.json'), 'utf8')).find((q) => q.question === 'What is an onchain prop firm?');
+    assert.ok(faq, 'faq.json question missing');
+    const plain = faq.answerHtml.map((p) => p.replace(/<[^>]+>/g, '')).join(' ');
+    for (const file of ['llms.txt', 'llms-full.txt']) {
+        const text = readTmp(file);
+        assert.ok(text.includes(`## What is an Onchain Prop Firm?\n${plain}\n`), `${file}: definition differs from faq.json`);
+        assert.equal(text.includes('verifiable by smart contract'), false, `${file}: old definition still present`);
+    }
+});
+
+test('homepage CollectionPage describes the one table and names every firm in it', () => {
+    const index = readTmp('index.html');
+    const block = /<!-- GEN:BEGIN collection-schema -->\s*<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(index);
+    assert.ok(block, 'collection-schema block missing');
+    const schema = JSON.parse(block[1]);
+    assert.equal(/account size/i.test(schema.headline), false, 'headline still mentions the removed account size column');
+    const d = firmsData();
+    const names = [...d.propFirms, ...d.cryptoPropFirms, ...d.predictionMarketFirms].filter((f) => !f.hidden).map((f) => f.name);
+    const missing = names.filter((n) => !schema.description.includes(n));
+    assert.deepEqual(missing, []);
 });
 
 const blogPostFiles = () => fs.readdirSync(path.join(tmp, 'blog')).filter((f) => f.endsWith('.html')).sort();
@@ -1008,4 +1194,16 @@ tldr: Fixture only.
     } finally {
         fs.rmSync(dir, { recursive: true, force: true });
     }
+});
+
+test('llms-full.txt blog text uses absolute onchainprops links, so relative post links do not 404 from the site root', () => {
+    const llms = readTmp('llms-full.txt');
+    const relative = [...llms.matchAll(/\]\(([^)\s]+)\)/g)].map((m) => m[1])
+        .filter((h) => !/^[a-z][a-z0-9+.-]*:/i.test(h) && !h.startsWith('#'));
+    assert.deepEqual(relative, []);
+    // The rewrite must keep the links, not drop them: the three bare sibling-post slugs become /blog/<slug>.
+    for (const slug of ['what-is-vanta-trading', 'are-onchain-prop-firms-legit', 'how-do-prop-firms-make-money']) {
+        assert.ok(llms.includes(`](${SITE}/blog/${slug})`), `llms-full.txt missing absolute link to /blog/${slug}`);
+    }
+    assert.ok(llms.includes(`](${SITE}/firms/hypernova)`), 'llms-full.txt missing absolute ../firms link');
 });
