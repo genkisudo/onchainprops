@@ -538,23 +538,11 @@ const TABLE_FILTERS = [
     { key: 'discount', label: 'Discounts', match: (f) => Boolean(f.discount) }
 ];
 
-/** Trader payouts over the rolling 30 days from the firm's shown payout wallets, or null without onchain data. */
-const paid30d = (f) => {
-    const wallets = firmPayoutWallets(f);
-    return wallets.length ? wallets.reduce((sum, w) => sum + (w.paidOut['30d'] ?? 0), 0) : null;
-};
-
 // One line, one format per column. Cells that shorten the firms.json text keep it in a tooltip.
 const NO_DATA = '<span class="cell-empty" aria-label="No data">—</span>';
 const cellWithTitle = (text, full) => (full && full !== text
     ? `<span title="${escAttr(full)}">${escHtml(text)}</span>`
     : escHtml(text));
-const paidCell = (f) => {
-    const n = paid30d(f);
-    return n === null
-        ? '<span class="cell-empty cell-untracked" title="We don\'t track this firm\'s payout wallets yet, so its payouts aren\'t verified onchain">Not tracked</span>'
-        : `<span title="Paid to traders onchain over the last 30 days, from the firm's payout wallets">${fmtUsd(n)}</span>`;
-};
 const splitCell = (f) => {
     const sp = parseSplit(f.split ?? '');
     if (!sp) return f.split ? escHtml(f.split) : NO_DATA;
@@ -578,12 +566,10 @@ const firmSortDataAttrs = (f, category) => {
     const tier = payoutTier(f), speed = tier ? PAYOUT_TIERS[tier].rank * 1e7 + payoutSpeedInfo(f).secs : null;
     const target = parseProfitTargetSort(f.profitTarget);
     const maxDd = parseDrawdownSort(f.maxDrawdown);
-    const paid = paid30d(f);
     const num = (n) => (n !== null && n !== undefined ? String(n) : '');
     const attrs = [
         ['data-category', category],
         ['data-sort-name', f.name.toLowerCase()],
-        ['data-sort-paid', num(paid === null ? null : Math.round(paid))],
         ['data-sort-split', num(split?.max)],
         ['data-sort-price', num(price)],
         ['data-sort-speed', num(speed)],
@@ -613,7 +599,6 @@ const tableControls = (tableId) => {
         : '';
     const sortOptions = [
         ['default', 'Default order'],
-        ['paid:desc', 'Paid (30d): Highest'],
         ['split:desc', 'Split: High to low'],
         ['price:asc', '$100k Price: Low to high'],
         ['speed:asc', 'Payout Speed: Fastest'],
@@ -642,7 +627,6 @@ const firmTableRows = () => tableFirms.map(({ f, category }, i) => {
     const visitBtn = ctaLink(f, 'table_cta', 'btn firm-visit-btn', 'Visit ↗');
     return `<tr data-firm-name="${escAttr(f.name)}" data-firm-rank="${i + 1}" data-firm-url="${url}" ${firmSortDataAttrs(f, category)}>
     <td><div class="firm-name-line"><a href="${url}" class="firm-name firm-name-link">${escHtml(f.name)}</a>${discountPill(f)}</div>${bestForLine(f)}${f.chain ? `<div class="firm-sub">${escHtml(f.chain)}</div>` : ''}</td>
-    <td class="val-highlight" data-label="Paid (30d)">${paidCell(f)}</td>
     <td class="val-highlight" data-label="Split">${splitCell(f)}</td>
     <td data-label="$100k Price">${priceCell(f)}</td>
     <td data-label="Payout Speed">${payoutSpeedCell(f)}</td>
