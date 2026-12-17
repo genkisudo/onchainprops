@@ -17,7 +17,7 @@
     <category>Guides</category>
     <description>Curated X accounts sharing practical HFT, market making, latency and funding/basis arbitrage for crypto perps. Built for Hyperliquid and onchain prop traders.</description>
     <content:encoded><![CDATA[<p>Most of the prop firms we track run on Hyperliquid. That means the skills that actually matter — understanding flow, latency, adverse selection, funding, and when to cross the spread — are the same ones professional market makers and HFT desks talk about.</p>
-<p>Yesterday @cryppimagic (perpdexlist) crowdsourced and then published a solid list of accounts worth following for exactly this. No ranking, just useful people posting real experience. Here’s the list, expanded with why each one is relevant if you’re trading Hyperliquid or taking prop firm challenges.</p>
+<p>Recently, @cryppimagic (perpdexlist) crowdsourced and then published a solid list of accounts worth following for exactly this. No ranking, just useful people posting real experience. Here’s the list, expanded with why each one is relevant if you’re trading Hyperliquid or taking prop firm challenges.</p>
 <h2 id="why-these-skills-matter-for-onchain-prop-traders">Why These Skills Matter for Onchain Prop Traders</h2>
 <p>On Hyperliquid the order book is enforced onchain. That removes a lot of the CEX matching-engine games Jeff Yan warned about years ago. It also means latency, queue position, funding, and who is taking the other side become more visible and more important.</p>
 <p>Whether you’re trying to pass a Hypernova or Propr evaluation, building your own edge, or just want to understand why some traders get consistently paid, the accounts below are currently among the better public sources.</p>
