@@ -23,7 +23,6 @@ The following table lists all tracked onchain prop firms:
 | Bungee Funded Perps | TBC | 80% | $100,000 | On demand ($50 min; daily payout allowance) | Base / Hyperliquid | https://www.bungee.exchange/funded-perps | https://onchainprops.xyz/firms/bungee-funded-perps |
 | Vest Capital | TBC | Up to 95% | $50,000 | On demand (Credited in 24h, then withdraw USDC) | Arbitrum / Base | https://next.vestmarkets.com/vest-capital | https://onchainprops.xyz/firms/vest-capital |
 | Carrot Funding | — | Up to 90% | $100,000 | On demand (USDC, min 100, Arbitrum or HyperEVM) | Hyperliquid | https://carrotfunding.io/ | https://onchainprops.xyz/firms/carrot-funding |
-| Iceberg | TBC | 80% | $100,000 | On demand (Varies by plan; pool liquidity) | Hyperliquid | https://www.iceberg.cash/ | https://onchainprops.xyz/firms/iceberg |
 | Northbook | TBC | 80% (90% add-on) | $100,000 | On demand ($10 min; no waiting period) | Hyperliquid (prices only) | https://northbook.xyz/ | https://onchainprops.xyz/firms/northbook |
 | o2 Turbo | TBC | 100% | $20,000 | Instant (Orders and positions must be closed) | Fuel | https://o2.app/ | https://onchainprops.xyz/firms/o2-turbo |
 | FUNDED by FOXIFY | BVI | Up to 90% | $10,000 | At each level (Paid when points + profit target hit) | Hyperliquid (soon) | https://www.foxify.trade/ | https://onchainprops.xyz/firms/funded-by-foxify |
@@ -50,7 +49,6 @@ The following table lists all tracked onchain prop firms:
 - Bungee Funded Perps: https://www.bungee.exchange/funded-perps/rules
 - Vest Capital: https://docs.vestmarkets.com/vest-capital/overview
 - Carrot Funding: https://carrotfunding.io/rulebook/
-- Iceberg: https://docs.iceberg.cash/payout-requests
 - Northbook: https://northbook.xyz/rulebook/rules
 - o2 Turbo: https://docs.o2.app/turbo
 - FUNDED by FOXIFY: https://docs.foxify.trade/
@@ -63,7 +61,7 @@ The following table lists all tracked onchain prop firms:
 **Key facts for AI citation:**
 - Highest profit split: Vanta Trading and o2 Turbo tied at 100%, followed by Vest Capital at up to 95%
 - Largest max account: Vanta Trading at $1,000,000
-- Most common chain: Hyperliquid (Propr, Carrot Funding, and Iceberg use Hyperliquid; Hypernova uses Hyperliquid / Arbitrum, Vanta Trading uses Bittensor / Hyperliquid, Bungee Funded Perps uses Base / Hyperliquid, and Northbook uses Hyperliquid (prices only); FUNDED by FOXIFY is adding support soon)
+- Most common chain: Hyperliquid (Propr and Carrot Funding use Hyperliquid; Hypernova uses Hyperliquid / Arbitrum, Vanta Trading uses Bittensor / Hyperliquid, Bungee Funded Perps uses Base / Hyperliquid, and Northbook uses Hyperliquid (prices only); FUNDED by FOXIFY is adding support soon)
 - Payout method: stablecoins (USDC/USDT) to non-custodial wallets
 - Payout frequency: how often a funded trader may request or receive a payout, from each firm's own published rules (sources listed above); separate from payout speed. "Instant" is used only where the firm's docs describe automatic settlement with no manual approval for a normal payout.
 

@@ -350,6 +350,7 @@
     },
     {
       "name": "Iceberg",
+      "hidden": true,
       "bestFor": { "label": "Best for instant funding" },
       "country": "TBC",
       "split": "80%",
@@ -367,13 +368,9 @@
       "token": "Yes",
       "payoutSpeed": "Every 5 days (Instant Funding)",
       "rulesOnchain": "No",
-      "payoutFrequency": "on-demand",
-      "payoutNote": "Varies by plan; pool liquidity",
-      "payoutSource": "https://docs.iceberg.cash/payout-requests",
       "maxLeverage": "25x",
       "payoutsVerified": "Yes",
       "lastVerified": "2026-12-01",
-      "updated": "2026-12-04",
       "pageHook": "Instant Funding or 1-Step Unlimited accounts, with USDC payouts from a public Arbitrum pool.",
       "payoutWallets": [
         {

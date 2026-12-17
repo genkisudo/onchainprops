@@ -265,7 +265,7 @@ const chainsAnswer = () => {
     });
     const sentences = [
         'Most onchain prop firms listed here operate on <strong>Hyperliquid</strong>.',
-        `${joinNames(hlLive.map((f) => f.name))} all use Hyperliquid.`
+        `${joinNames(hlLive.map((f) => f.name))} ${hlLive.length === 2 ? 'both' : 'all'} use Hyperliquid.`
     ];
     if (soonPhrases.length) sentences.push(joinNames(soonPhrases) + '.');
     if (hlMixed.length) sentences.push(joinNames(hlMixed.map((f) => `${f.name} uses ${f.chain}`)) + '.');
