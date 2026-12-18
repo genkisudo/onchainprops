@@ -1,14 +1,14 @@
 {
   "vaultAddress": "0x5580ac4fc2d0b5e1792edf0b3ede4f97edca57b1",
   "name": "Vanta Net Exposure Vault",
-  "accountValueUsd": 84886.67,
-  "pnlAllTimeUsd": -823.31,
-  "pnl30dUsd": -823.31,
-  "pnl7dUsd": -1232.68,
-  "pnl24hUsd": 110.03,
+  "accountValueUsd": 84861.14,
+  "pnlAllTimeUsd": -848.84,
+  "pnl30dUsd": -848.84,
+  "pnl7dUsd": 88.47,
+  "pnl24hUsd": -25.19,
   "volumeAllTimeUsd": 121969.87,
   "leaderCommission": 0.1,
-  "apr": -0.00955157408258179,
+  "apr": -0.009847711999966587,
   "isClosed": false,
-  "asOf": "2026-12-17T13:36:18.935Z"
+  "asOf": "2026-12-18T13:09:33.562Z"
 }
