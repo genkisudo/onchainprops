@@ -9,7 +9,7 @@ tldr: A practical list of X accounts that regularly share real HFT, market-makin
 
 Most of the prop firms we track run on Hyperliquid. That means the skills that actually matter — understanding flow, latency, adverse selection, funding, and when to cross the spread — are the same ones professional market makers and HFT desks talk about.
 
-Yesterday @cryppimagic (perpdexlist) crowdsourced and then published a solid list of accounts worth following for exactly this. No ranking, just useful people posting real experience. Here’s the list, expanded with why each one is relevant if you’re trading Hyperliquid or taking prop firm challenges.
+Recently, @cryppimagic (perpdexlist) crowdsourced and then published a solid list of accounts worth following for exactly this. No ranking, just useful people posting real experience. Here’s the list, expanded with why each one is relevant if you’re trading Hyperliquid or taking prop firm challenges.
 
 ## Why These Skills Matter for Onchain Prop Traders
 
