@@ -210,7 +210,7 @@ test('sitemap dates for hand-edited pages are not older than their last edit', (
     // Floors, not exact dates: bump the constants in build.js when you edit these pages by hand.
     assert.ok(lastmodOf(`${SITE}/ev-calculator.html`) >= '2026-12-09', 'ev-calculator.html lastmod predates the page');
     assert.ok(lastmodOf(`${SITE}/resources`) >= '2026-12-09', 'resources lastmod predates the Trading Tools move');
-    assert.ok(lastmodOf(`${SITE}/compare.html`) >= '2026-12-13', 'compare.html lastmod predates the Catalyst badge edit');
+    assert.ok(lastmodOf(`${SITE}/compare.html`) >= '2026-12-17', 'compare.html lastmod predates the 2026-12-17 Iceberg removal');
 });
 
 test('post-merge health-check corrections stay in source and generated copies', () => {
