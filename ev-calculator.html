@@ -58,16 +58,14 @@
     }
     </script>
 
+    <link rel="stylesheet" href="style.css">
+
     <style>
+        /* Page-specific tokens & layout (shared Slate Calm palette and reset come from style.css). */
         :root {
-            --bg-primary: #14161b;
-            --bg-elev: #191c22;
-            --bg-elev-2: #1e222a;
             --bg-input: #121419;
             --border-color: rgba(255, 255, 255, 0.08);
             --border-strong: rgba(255, 255, 255, 0.14);
-            --accent: #67d2b4;
-            --accent-soft: rgba(103, 210, 180, 0.12);
             --accent-line: rgba(103, 210, 180, 0.32);
             --positive: #67d2b4;
             --positive-soft: rgba(103, 210, 180, 0.10);
@@ -76,9 +74,6 @@
             --negative-soft: rgba(248, 113, 113, 0.10);
             --negative-line: rgba(248, 113, 113, 0.28);
             --warning: #fbbf24;
-            --text-primary: #e9ebef;
-            --text-secondary: #9aa1ad;
-            --text-faint: #6b7280;
             --radius-sm: 8px;
             --radius-md: 12px;
             --radius-lg: 16px;
@@ -86,34 +81,15 @@
             --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
         }
 
-        *,
-        *::before,
-        *::after {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        html {
-            background: var(--bg-primary);
-            color: var(--text-primary);
-            font-family: var(--font-sans);
-            line-height: 1.55;
-            -webkit-font-smoothing: antialiased;
-        }
-
         body {
             min-height: 100vh;
             display: flex;
             flex-direction: column;
+            font-family: var(--font-sans);
+            line-height: 1.55;
             background:
                 radial-gradient(900px 420px at 50% -140px, rgba(103, 210, 180, 0.08), transparent 70%),
                 var(--bg-primary);
-        }
-
-        a {
-            color: var(--accent);
-            text-decoration: none;
         }
 
         a:hover {
@@ -159,6 +135,7 @@
         .back-link {
             font-size: 0.875rem;
             color: var(--text-secondary);
+            margin-bottom: 0;
             transition: color 0.15s ease;
         }
 
@@ -201,6 +178,7 @@
         }
 
         h1 {
+            font-family: var(--font-sans);
             font-size: clamp(1.65rem, 4vw, 2.05rem);
             font-weight: 700;
             letter-spacing: -0.03em;
@@ -661,6 +639,8 @@
 
         .footer-links a {
             color: var(--text-secondary);
+            font-size: inherit;
+            font-weight: 400;
         }
 
         .footer-links a:hover {
