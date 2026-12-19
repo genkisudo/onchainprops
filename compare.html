@@ -78,8 +78,6 @@
             --bg-primary:   #14161b;
             --bg-elev:      #191c22;
             --bg-elev-2:    #1e222a;
-            --bg-card:      #191c22;
-            --bg-card-hover:#1e222a;
 
             --border-color: rgba(255,255,255,0.07);
             --border-strong:rgba(255,255,255,0.12);
@@ -98,7 +96,6 @@
             --radius-lg:   18px;
             --radius-pill: 9999px;
 
-            --shadow-soft: 0 12px 40px rgba(0,0,0,0.28);
             --transition:  all 0.22s cubic-bezier(0.4,0,0.2,1);
             --nav-height:  73px;
             --maxw:        1120px;
@@ -159,16 +156,6 @@
         }
         .btn-primary:hover {
             background-color: #7adcc1;
-            transform: translateY(-1px);
-            opacity: 1;
-        }
-        .btn-secondary {
-            background: var(--bg-elev-2);
-            border-color: var(--border-color);
-            color: var(--text-primary);
-        }
-        .btn-secondary:hover {
-            border-color: var(--border-strong);
             transform: translateY(-1px);
             opacity: 1;
         }
@@ -518,20 +505,6 @@
             font-size: 1rem;
         }
         .ca-body blockquote strong { color: var(--text-primary); font-style: normal; }
-
-        /* Inline highlight pill */
-        .ca-tag {
-            display: inline-flex;
-            align-items: center;
-            padding: 0.2rem 0.6rem;
-            background: var(--accent-soft);
-            color: var(--accent);
-            border: 1px solid var(--accent-line);
-            border-radius: var(--radius-pill);
-            font-size: 0.82rem;
-            font-weight: 600;
-            font-style: normal;
-        }
 
         /* Firm card inside article */
         .ca-firm-card {

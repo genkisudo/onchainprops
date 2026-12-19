@@ -80,7 +80,6 @@ const CATEGORIES = { general: 'General', 'payout-safety': 'Payout Safety', guide
 const VERIFIED_LABEL = { Yes: 'Yes', No: 'Not yet', 'Work in progress': 'In progress' };
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const PAYOUT_FREQUENCY = { instant: 'Instant', 'on-demand': 'On demand', daily: 'Daily', weekly: 'Weekly', biweekly: 'Every 2 weeks', monthly: 'Monthly', milestone: 'At each level', 'one-time': 'One-time on pass', unknown: 'TBC' };
-const PAYOUT_FREQUENCY_RANK = { instant: 1, 'on-demand': 2, daily: 3, weekly: 4, biweekly: 5, monthly: 6, milestone: 7, 'one-time': 8, unknown: 99 };
 // Payout speed (request to wallet), shown in the main table. Sub-minute settlement reads as "Instant".
 const payoutSpeedInfo = (f) => {
     const raw = String(f.payoutSpeed ?? '').trim();
@@ -110,7 +109,6 @@ const payoutSpeedCell = (f) => {
     const bars = [1, 2, 3].map((n) => `<i${n <= t.bars ? ' class="on"' : ''}></i>`).join('');
     return `<span class="payout-tier payout-tier--${key}"><span class="payout-meter" aria-hidden="true">${bars}</span>${t.label}</span>`;
 };
-const TOKEN_RANK = { yes: 1, planned: 2, no: 3 };
 
 // Helpers
 const [year, monthIdx] = lastUpdated.split('-').map(Number);
@@ -142,7 +140,6 @@ const parseDrawdownSort = (s) => {
     return nums.length ? Math.max(...nums) : null;
 };
 const parsePrice100k = (s) => (/^(no\b|coming soon|tbc|n\/a)/i.test(String(s ?? '').trim()) ? null : parseMoney(s));
-const parseTokenSort = (s) => TOKEN_RANK[String(s ?? '').trim().toLowerCase()] ?? null;
 const fmtMoney = (n) => '$' + n.toLocaleString('en-US');
 const fmtUsd = (n) => n >= 1e6 ? `$${(n / 1e6).toFixed(2)}M` : n >= 1e4 ? `$${Math.round(n / 1e3)}K` : `$${Math.round(n).toLocaleString('en-US')}`;
 const fmtUsdExact = (n) => Number(n).toLocaleString('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: Number(n) >= 100 ? 0 : 2, maximumFractionDigits: Number(n) >= 100 ? 0 : 2 });
