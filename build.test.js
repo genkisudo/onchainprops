@@ -13,8 +13,8 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const vm = require('node:vm');
 const { execFileSync } = require('child_process');
+const { PAYOUT_FREQUENCY } = require('./_lib/config');
 
 const ROOT = __dirname;
 const SITE = 'https://onchainprops.xyz';
@@ -449,13 +449,8 @@ test('build drops a firm-webpage block once the firm is no longer eligible', () 
     }
 });
 
-/** The label map in build.js. No ranks. */
-const payoutFrequencyMap = () => {
-    const src = fs.readFileSync(path.join(ROOT, 'build.js'), 'utf8');
-    const m = src.match(/const PAYOUT_FREQUENCY = (\{[\s\S]*?\});/);
-    assert.ok(m, 'PAYOUT_FREQUENCY map not found in build.js');
-    return vm.runInNewContext(`(${m[1]})`);
-};
+/** The label map in _lib/config.js. No ranks. */
+const payoutFrequencyMap = () => PAYOUT_FREQUENCY;
 
 const visibleFirms = () => allFirms().filter((f) => !f.hidden);
 const firmPublicUrl = (f) => f.publicUrl ?? f.website;
