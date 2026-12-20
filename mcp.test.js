@@ -132,3 +132,13 @@ test('worker speaks Streamable HTTP over the published JSON', async () => {
         global.fetch = realFetch;
     }
 });
+
+test('no tool returns payout cross-checks for any firm', () => {
+    const outputs = [call('list_firms'), call('get_payout_stats')];
+    for (const f of visible) {
+        outputs.push(call('get_firm', { firm: f.name }), call('get_payout_stats', { firm: f.name }));
+    }
+    outputs.push(call('compare_firms', { firms: visible.slice(0, 6).map((f) => f.name) }));
+    const text = JSON.stringify(outputs);
+    assert.ok(!/crossCheck|selfReport|defillama|diffPct/i.test(text), 'cross-checks stay off the MCP until the methodology is published');
+});
