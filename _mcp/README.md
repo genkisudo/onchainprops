@@ -20,10 +20,10 @@ Hidden firms and internal fields (`priceCheckedAt`, `lastVerified`, `payoutCheck
 ```bash
 cd _mcp
 npx wrangler login
-npx wrangler deploy
+npx wrangler deploy worker.mjs --name onchainprops-mcp --compatibility-date 2026-12-01 --route 'onchainprops.xyz/mcp*'
 ```
 
-`wrangler.toml` routes `onchainprops.xyz/mcp` to this worker. That route is more specific than the security-header worker's `onchainprops.xyz/*`, so the two don't conflict.
+(`wrangler.toml` is gitignored in this repo, so the settings are passed as flags.) The `onchainprops.xyz/mcp*` route is more specific than the security-header worker's `onchainprops.xyz/*`, so Cloudflare sends `/mcp` requests here and the two don't conflict.
 
 Check that it works:
 
