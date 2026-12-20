@@ -2,41 +2,41 @@
   {
     "question": "What is Onchain Props?",
     "answerHtml": [
-      "Onchain Props (onchainprops.xyz) is an independent comparison directory for onchain crypto prop firms. It compares evaluations, profit splits and payout rules. It is not a prop firm and not an analytics or whale-tracking tool."
+      "Onchain Props (onchainprops.xyz) is an independent prop firm directory and onchain analytics platform for crypto prop firms. It compares evaluations, profit splits, payout rules, and live onchain flows. It is not a prop firm and not a general whale-tracking terminal."
     ]
   },
   {
     "question": "What is an onchain prop firm?",
     "answerHtml": [
       "An onchain prop firm funds traders who prove their skill. You pay for an evaluation, trade a simulated account, and if you hit the target within the risk rules, you get a funded account and keep a share of the profits.",
-      "What makes it onchain: trading happens on decentralized exchanges like Hyperliquid, or on prediction markets like Polymarket, instead of traditional brokers. Payouts are typically sent in stablecoins, so they can be verified on the blockchain."
+      "What makes it onchain: trading is priced from or settled on decentralized exchanges like Hyperliquid, or prediction markets like Polymarket, and payouts are typically sent in stablecoins — leaving public onchain data that anyone can inspect with onchain analytics."
     ]
   },
   {
-    "question": "Are onchain prop firm payouts safe?",
+    "question": "What can onchain analytics tell you about a prop firm?",
     "answerHtml": [
-      "Payout safety is the number one concern for funded traders — and it's where onchain firms have a structural advantage over traditional prop firms. Because payouts settle on a public blockchain, <strong>every outgoing payout is permanently visible on a block explorer</strong>. You don't have to trust screenshots or testimonials: you can look up the firm's payout wallet and verify for yourself that real traders are being paid, how often, and in what amounts.",
-      "Some firms go further and make their <strong>revenue transparent onchain</strong> as well, and publish their <strong>treasury address</strong> so anyone can confirm they hold enough funds to cover future payouts. A firm with a visible payout history, transparent revenue, and a funded treasury gives you verifiable evidence — not promises — that it is able and willing to pay."
+      "Payout reliability is the number one concern for funded traders — and onchain analytics let anyone inspect what a firm actually publishes on a public blockchain instead of relying on screenshots or testimonials. Where a firm discloses its payout wallets or smart contracts, you can inspect <strong>outflow volume, payout frequency, unique recipient wallets, and reserve balances</strong>.",
+      "Honest limits matter too: trading on eval accounts is mostly simulated, and wallet outflows alone are similar to CEX withdrawals — we can observe funds leaving a wallet, not who controls the receiving addresses. Unless deposits and accounts are connected to payouts onchain, onchain analytics provide a strong public signal, not absolute proof."
     ]
   },
   {
-    "question": "How can I verify a firm actually pays traders?",
+    "question": "How can I use onchain analytics to inspect a prop firm's payouts?",
     "answerHtml": [
-      "Before paying an evaluation fee, do this onchain due diligence: find the firm's payout wallet address (firms usually share it, or you can trace it from a known trader payout) and <strong>check its outgoing transfer history on a block explorer</strong> — regular stablecoin transfers to many distinct wallets are a strong signal of genuine payouts. If the firm publishes a treasury address, confirm its balance comfortably exceeds outstanding trader obligations.",
-      "Complement the onchain evidence with the usual checks: smart contract audit status, community feedback on Discord or X, and whether the team is publicly known. Most onchain prop firms are not regulated like traditional brokers, so due diligence is on you. Start with a smaller account size to test the payout process end-to-end before committing to a larger evaluation."
+      "Before paying an evaluation fee, check the firm's onchain analytics: find its published payout wallet address and <strong>inspect its outgoing transfer history on a block explorer</strong> — regular stablecoin transfers to many distinct wallets are a strong public signal. If the firm publishes a reserve or treasury address, look at its balance and inflows/outflows over time.",
+      "Complement onchain analytics with standard due diligence: smart contract audit status, community feedback on Discord or X, and whether the team is publicly known. Most crypto prop firms are not regulated like traditional brokers, so start with a smaller account size to test the payout process end-to-end before committing to a larger evaluation."
     ]
   },
   {
     "question": "How do crypto payouts work?",
     "answerHtml": [
-      "Most onchain prop firms pay directly to your non-custodial wallet via stablecoins (like USDC or USDT) on networks such as Arbitrum, Optimism, or Solana — offering fast, transparent settlement without traditional bank delays, and a public onchain record you can verify yourself.",
-      "A minority of firms pay differently: Vanta Trading, for example, pays rewards in <strong>USD or stablecoins</strong>: stablecoin payouts (USDC on Base) have public transaction hashes, but USD <strong>bank transfers via Stripe</strong> cannot be verified onchain. Always check a firm's payout method before signing up if self-custody settlement matters to you."
+      "Most onchain prop firms pay directly to your non-custodial wallet via stablecoins (like USDC or USDT) on networks such as Arbitrum, Optimism, or Solana — offering fast settlement without traditional bank delays and public transfer data that can be tracked via onchain analytics.",
+      "A minority of firms pay differently: Vanta Trading, for example, pays rewards in <strong>USD or stablecoins</strong>: stablecoin payouts (USDC on Base) leave public transaction hashes, while USD <strong>bank transfers via Stripe</strong> are offchain. Always check a firm's payout method before signing up if self-custody settlement matters to you."
     ]
   },
   {
-    "question": "Why trade onchain compared to traditional prop firms?",
+    "question": "Why trade with onchain prop firms compared to traditional prop firms?",
     "answerHtml": [
-      "Trading onchain eliminates opaque broker risk (like B-booking or platform manipulation), offers 24/7 global markets, ensures transparent execution verified by smart contracts, and provides immediate self-custody of your split payouts. Firms with \"Rules Verified Onchain\" enforce evaluation criteria through smart contracts rather than opaque backend systems, reducing the risk of rule manipulation or payout disputes."
+      "Most evaluation accounts are still simulated, even at onchain prop firms. The real difference is inspectability: 24/7 crypto and prediction markets, self-custody stablecoin payouts, and — for firms that publish wallets or smart contracts — public onchain analytics covering payout flows, reserves, and onchain rule enforcement instead of opaque screenshots."
     ]
   },
   {

@@ -49,7 +49,7 @@ const BEST_FOR_CHECKS = {
 };
 
 const TABLE_FILTERS = [
-    { key: 'verified', label: 'Verified payouts', match: (f) => f.payoutsVerified === 'Yes' },
+    { key: 'verified', label: 'Onchain analytics', match: (f) => f.payoutsVerified === 'Yes' },
     { key: 'instant', label: 'Instant payout', match: (f) => payoutTier(f) === 'instant' },
     { key: 'within-24h', label: 'Paid within 24h', match: (f) => payoutTier(f) === 'day' },
     { key: 'rules-onchain', label: 'Rules onchain', match: (f) => f.rulesOnchain === 'Yes' },

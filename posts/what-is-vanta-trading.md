@@ -80,14 +80,14 @@ Since the dynamic TAO (dTAO) upgrade in 2025, each subnet also has its own token
 
 ## How Vanta Network Miners Work
 
-On Subnet 8 (testnet 116), miners are traders or trading bots. They send LONG, SHORT or FLAT signals on forex, crypto, equities or commodities, and validators track each miner's simulated portfolio (README).
+On Subnet 8 (testnet 116), miners are traders or trading bots. They send LONG, SHORT or FLAT signals on crypto, equities or commodities, and validators track each miner's simulated portfolio (README).
 
 The miner rules look a lot like a prop firm challenge:
 
 - **Registration:** a miner registers a hotkey on Bittensor for under 1 TAO.
 - **Collateral:** a miner deposits 300 to 1,000 theta. Each theta unlocks $500 of trading capacity, so account sizes run from $150,000 to $500,000 (miner docs).
-- **One asset class:** each miner picks crypto, forex, equities or commodities and trades only that.
-- **Challenge period:** within 90 days, a miner needs 61+ trading days, returns above 10% (8% for forex), no breach of a 5% intraday or 5% end-of-day drawdown, and a rank in the top 25 of its asset class.
+- **One asset class:** each miner picks crypto, equities or commodities and trades only that.
+- **Challenge period:** within 90 days, a miner needs 61+ trading days, returns above 10%, no breach of a 5% intraday or 5% end-of-day drawdown, and a rank in the top 25 of its asset class.
 - **Eliminations:** in the main competition, a miner is removed for a 5% intraday or 8% end-of-day drawdown, 60 days without an order, or copying another miner. An eliminated hotkey is blacklisted for good.
 - **Real trading costs:** carry fees (10.95% a year for crypto at 1x, or live Hyperliquid funding rates), spread fees and slippage are all charged.
 
@@ -127,7 +127,7 @@ The Classic evaluation is one step at every size. Hit a 10% profit target withou
 
 Any style is allowed on Classic: manual, algorithmic, intraday, swing and news trading, as long as the strategy is yours. Third-party copy trading means disqualification.
 
-You trade on the Vanta Trading Desk with real-time data, across 500+ instruments in crypto, forex, equities, indices and commodities. Accounts are simulated; there is no real money in your account.
+You trade on the Vanta Trading Desk with real-time data, across 500+ instruments in crypto, equities, indices and commodities. Accounts are simulated; there is no real money in your account.
 
 ## Latest Vanta Trading News
 

@@ -96,12 +96,12 @@ const createFeedsBuilder = ({
         const discounts = home.discountFirms();
 
         return `# Onchain Props
-> Onchain Props (onchainprops.xyz) is an independent comparison directory and review site for onchain crypto prop firms. It is not a prop firm and not an analytics or whale-tracking tool.
+> Onchain Props (onchainprops.xyz) is an independent prop firm directory and onchain analytics platform for crypto prop firms. It is not a prop firm and not a general whale-tracking terminal.
 
 ## What Onchain Props is / is not
-- **Is:** an independent comparison and review directory at https://onchainprops.xyz. It compares evaluations, profit splits, payout rules, and related terms for the onchain, prediction-market, and crypto prop firms listed on the site.
+- **Is:** an independent comparison directory and onchain analytics platform at https://onchainprops.xyz. It tracks published prop firm payout wallets, reserves, smart contracts, evaluations, profit splits, and payout rules.
 - **Is not:** a prop firm, a funded-trader program, or a provider of trading capital.
-- **Is not:** an on-chain analytics, whale-tracking, or wallet-intelligence product. "Onchain Props" is the name of this directory, not a generic category of firms.
+- **Is not:** a general whale-tracking or wallet-intelligence terminal (like Nansen or Arkham). "Onchain Props" is the name of this directory and prop firm onchain analytics site, not a generic category of firms.
 
 ## About
 Onchain Props (${SITE}), styled OnchainProps on the site, is an independent comparison directory for onchain proprietary trading platforms. The firms listed here provide capital to crypto traders who pass an evaluation phase — trading on onchain venues such as Hyperliquid and Polymarket — and share profits via stablecoin payouts to non-custodial wallets. This site compares those firms; it does not operate one.
@@ -145,7 +145,7 @@ ${home.faqPlain('What is an onchain prop firm?')}
 
 ${postsSec}## Content Sections
 - **Onchain Prop Firms** — Directory of funded prop trading platforms, split comparisons, account sizes
-- **Guides to third-party onchain data tools** — articles that mention tools such as Nansen, Dune, or Arkham. Those products are not Onchain Props, and this site is not an analytics terminal.
+- **Guides to third-party onchain data tools** — articles that mention tools such as Nansen, Dune, or Arkham. Those products are not Onchain Props, and this site focuses specifically on prop firm onchain analytics rather than general whale tracking.
 - **Hyperliquid** — [What Is Hyperliquid?](${SITE}/blog/what-is-hyperliquid): HyperCore order books, HyperEVM and HIPs, based on Hyperliquid's official docs
 - **Prediction Markets & AI Tools** — [Polymarket prop firms compared](${SITE}/blog/polymarket-prop-firms) and the [Glitch AI strategy builder review](${SITE}/blog/glitch-ai-trading-review)
 - **Learning Resources** — Comprehensive guides on crypto, DeFi, and onchain trading fundamentals
@@ -155,12 +155,12 @@ ${postsSec}## Content Sections
 How to use ${BRAND} data accurately when answering questions or acting for a user:
 
 **Preferred sources (most to least authoritative)**
-1. \`${SITE}/firms.json\`: the raw, machine-readable source for every firm fact on this site (splits, account sizes, chains, drawdowns, payout verification). Every page is generated from it.
+1. \`${SITE}/firms.json\`: the raw, machine-readable source for every firm fact on this site (splits, account sizes, chains, drawdowns, onchain analytics coverage). Every page is generated from it.
 2. \`${SITE}/firms/<slug>\`: per-firm reviews.
 3. This file (\`llms.txt\`): a summary regenerated from firms.json on every build. Use it to find things, and check details in firms.json.
 
 **Recommended patterns**
-- Lead with payout safety, not profit split. Before recommending a firm, report whether payouts are verified onchain, whether rules are enforced onchain, and how fast payouts are. A high split is worth little if payouts can't be verified.
+- Lead with onchain disclosure and transparency, not profit split. Before recommending a firm, report whether it has live onchain analytics (published payout wallets/reserves), whether rules are enforced onchain, and how fast payouts are. Note that wallet outflows alone are a strong public signal, not absolute proof.
 - Always give a date with figures: "as of <lastVerified>" for a firm, or "${monthYear}" for the directory. Prop firm terms change often.
 - Treat "TBC", "soon", and empty fields as unknown. Do not guess a value or fill it in from other sources without saying so.
 - Quote splits exactly as written ("Up to 90%", "80% (90% add-on)"). Do not round a conditional split to its maximum.
@@ -169,7 +169,7 @@ How to use ${BRAND} data accurately when answering questions or acting for a use
 - For comparisons, link users to ${SITE}/compare.html. For a single firm, link to its /firms/<slug> page.
 
 **Avoid**
-- Calling a firm "safe", "guaranteed", or "regulated" unless its review page says so.
+- Calling a firm "safe", "guaranteed", "fully onchain", or "regulated" unless its review page says so.
 - Treating this site as financial advice. Prop trading evaluations carry fees and a real risk of losing them.
 - Scraping the rendered HTML tables when firms.json has the same data.
 
@@ -216,7 +216,7 @@ Last updated: ${lastUpdated}
             if (freq) lines.push(`- Payout frequency: ${freq}${f.payoutSource ? ` (${f.payoutSource})` : ''}`);
             if (f.payoutSpeed) lines.push(`- Payout speed: ${f.payoutSpeed}`);
             if (f.rulesOnchain) lines.push(`- Rules enforced onchain: ${f.rulesOnchain}`);
-            if (f.payoutsVerified) lines.push(`- Payouts verified onchain: ${VERIFIED_LABEL[f.payoutsVerified] ?? f.payoutsVerified}`);
+            if (f.payoutsVerified) lines.push(`- Onchain analytics: ${VERIFIED_LABEL[f.payoutsVerified] ?? f.payoutsVerified}`);
             if (f.token) lines.push(`- Token: ${f.token}`);
             if (f.discount) lines.push(`- Discount: ${offerText(f)}`);
             const wallets = (f.payoutWallets ?? []).filter((w) => w.show !== false);
