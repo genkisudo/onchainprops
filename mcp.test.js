@@ -85,6 +85,7 @@ test('get_firm finds firms by name or slug and leaves internal fields out', () =
     assert.equal(typeof hn.onchainPayouts.traderPayoutsUsd['30d'], 'number');
     const text = JSON.stringify(hn);
     for (const k of ['priceCheckedAt', 'lastVerified', 'payoutChecks', 'selector', 'hidden', 'pageHook']) assert.ok(!text.includes(`"${k}"`), k);
+    for (const f of visible) assert.equal(call('get_firm', { firm: f.name }).structuredContent.websiteIsAffiliateLink === true, f.isAffiliate === true, f.name);
 });
 
 test('get_firm refuses hidden and unknown firms with a helpful error', () => {

@@ -1,9 +1,10 @@
 /**
  * @file _mcp/server.mjs
- * Onchain Props MCP server core: tools over the published firms.json and payouts.json.
+ * Onchain Props MCP server core: tools over the site's published JSON (firms.json, payouts.json,
+ * recent-payouts.json, and Vanta's vault.json / buyback.json / balance.json).
  *
- * Pure and transport-free: `handleRpc(message, data)` takes one JSON-RPC message and the two
- * parsed JSON files, and returns the JSON-RPC response (or null for notifications).
+ * Pure and transport-free: `handleRpc(message, data, hooks)` takes one JSON-RPC message and the
+ * parsed files, and returns the JSON-RPC response (or null for notifications).
  * `worker.mjs` wraps it in MCP's Streamable HTTP transport for Cloudflare Workers.
  */
 import helpers from '../_lib/helpers.js';
@@ -60,7 +61,8 @@ const profile = ({ f, category }, firms) => {
         discount: f.discount,
         discountCode: f.discountCode,
         website: f.website,
-        websiteIsAffiliateLink: f.isAffiliate === true && f.website !== publicUrl(f) ? true : undefined,
+        // Same rule as relFor() in _lib/helpers.js: an affiliate firm's website link is sponsored.
+        websiteIsAffiliateLink: f.isAffiliate === true ? true : undefined,
         officialSite: publicUrl(f),
         reviewUrl: `${SITE}/firms/${slug}`,
         asOf: f.updated ?? firms.lastUpdated
