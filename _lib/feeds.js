@@ -141,7 +141,7 @@ ${home.faqPlain('What is an onchain prop firm?')}
 
 ## Trading Tools
 - [Glitch](${SITE}/tools/glitch) — AI strategy lab: describe a setup in plain English or Pine Script, agents build and backtest it after fees and slippage, a Skeptic agent retests on unseen data; deploys straight into Vanta prop accounts. Free beta; $19–$79/mo.
-- [Prop Firm EV Calculator](${SITE}/ev-calculator.html) — free calculator for a one-step evaluation: enter the fee, expected payout, pass rate and payout probability (or estimate the pass rate from win rate, risk-to-reward ratio, risk per trade, profit target and max drawdown) to get expected value, break-even pass rate, cost per funded account and ROI. Simplified model: it ignores trailing drawdown, daily loss limits, consistency rules and minimum days.
+- [Prop Firm EV Calculator](${SITE}/ev-calculator.html) — free calculator for a one-step evaluation: enter the fee, expected payout, pass rate and payout probability (or estimate the pass rate from win rate, risk-to-reward ratio, risk per trade, profit target and max drawdown) to get expected value, break-even pass rate, cost per funded account and ROI. Simplified model: it supports static or per-trade trailing drawdown and ignores daily loss limits, consistency rules and minimum days.
 
 ${postsSec}## Content Sections
 - **Onchain Prop Firms** — Directory of funded prop trading platforms, split comparisons, account sizes
