@@ -614,10 +614,11 @@
       "profitTarget": "9-12%",
       "dailyDrawdown": "3%",
       "maxDrawdown": "3-6%",
-      "website": "https://www.breakoutprop.com/",
+      "website": "https://portal.breakoutprop.com/buy-evaluation?ref=C808658",
+      "publicUrl": "https://www.breakoutprop.com/",
       "chain": "",
       "chainPhrase": "simulated crypto perpetuals plus select commodities and indices (Kraken-owned)",
-      "isAffiliate": false,
+      "isAffiliate": true,
       "token": "No",
       "payoutSpeed": "12-24h",
       "rulesOnchain": "No",
@@ -626,9 +627,11 @@
       "payoutSource": "https://www.breakoutprop.com/",
       "maxLeverage": "40x",
       "payoutsVerified": "No",
-      "lastVerified": "2026-11-17",
+      "lastVerified": "2026-12-20",
       "updated": "2026-12-01",
-      "pageHook": "Kraken-owned crypto firm with static drawdowns."
+      "pageHook": "Kraken-owned crypto firm with static drawdowns.",
+      "discountCode": "C808658",
+      "discount": "5% off"
     },
     {
       "name": "SizeProp",
