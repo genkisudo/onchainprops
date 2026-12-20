@@ -74,8 +74,6 @@ const payoutStats = (name, payouts) => {
     const p = payouts?.firms?.[name];
     if (!p?.totals) return null;
     const t = p.totals;
-    const checks = p.checks ?? {};
-    const check = (c, label) => c ? `${label}: ${c.ok ? 'matches' : 'differs'} (${c.diffPct}% off, ${c.from} to ${c.to})` : null;
     return omitEmpty({
         asOf: payouts.generatedAt,
         traderPayoutsUsd: t.paidOut,
@@ -86,7 +84,6 @@ const payoutStats = (name, payouts) => {
         lastPayout: t.lastPayout,
         wallets: (p.wallets ?? []).filter((w) => w.show !== false && w.role !== 'internal')
             .map((w) => omitEmpty({ chain: w.chain, address: w.address, role: w.role, label: w.label, source: w.source, sourceUrl: w.sourceUrl })),
-        crossChecks: [check(checks.selfReport, "Firm's own stats"), check(checks.defillama, 'DefiLlama')].filter(Boolean),
         note: 'Indexed from the firm\'s payout wallets. Headline figures are trader payouts only. Reserves are hot-wallet balances, not a solvency claim.'
     });
 };
@@ -158,7 +155,7 @@ export const TOOLS = [
     {
         name: 'get_payout_stats',
         title: 'Onchain payout stats',
-        description: 'Trader payouts indexed from a firm\'s published payout wallets (24h, 7d, 30d, lifetime), payout count, unique traders paid, reserves, wallet addresses, and cross-checks against the firm\'s own stats and DefiLlama. Without a firm, a summary of every indexed firm.',
+        description: 'Trader payouts indexed from a firm\'s published payout wallets (24h, 7d, 30d, lifetime), payout count, unique traders paid, reserves and wallet addresses. Without a firm, a summary of every indexed firm.',
         inputSchema: {
             type: 'object',
             properties: { firm: { type: 'string', description: 'Firm name or slug. Omit for all indexed firms.' } },

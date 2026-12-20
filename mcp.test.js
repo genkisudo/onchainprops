@@ -102,6 +102,9 @@ test('compare_firms and get_payout_stats', () => {
     assert.equal(one.firm, 'Propr');
     assert.ok(one.wallets.length > 0);
     assert.ok(one.wallets.every((w) => w.role !== 'internal'));
+    for (const r of [one, call('get_firm', { firm: 'hypernova' }).structuredContent]) {
+        assert.ok(!/crossCheck|selfReport|defillama/i.test(JSON.stringify(r)), 'cross-checks stay off the MCP until the methodology is published');
+    }
 });
 
 test('worker speaks Streamable HTTP over the published JSON', async () => {

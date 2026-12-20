@@ -11,9 +11,9 @@ It reads the published `https://onchainprops.xyz/firms.json` and `/payouts.json`
 | `list_firms` | Every visible firm. Optional filters: `category` (`onchain` / `prediction-markets` / `offchain`), `chain`, `payout` (`instant` / `within-24h`), `verifiedPayoutsOnly`, `sortBy` (`split` / `account` / `price100k` / `payoutSpeed`) |
 | `get_firm` | One firm's full public profile by name or slug, plus onchain payout stats when indexed |
 | `compare_firms` | 2 to 6 firms side by side |
-| `get_payout_stats` | Indexed trader payouts (24h / 7d / 30d / lifetime), unique traders paid, reserves, wallets, cross-checks; with no firm, a summary of all indexed firms |
+| `get_payout_stats` | Indexed trader payouts (24h / 7d / 30d / lifetime), unique traders paid, reserves, wallets; with no firm, a summary of all indexed firms |
 
-Hidden firms and internal fields (`priceCheckedAt`, `lastVerified`, `payoutChecks`, wallet `rules`, `internal` wallets) are never returned.
+Hidden firms and internal fields (`priceCheckedAt`, `lastVerified`, `payoutChecks` and their cross-check results, wallet `rules`, `internal` wallets) are never returned.
 
 ## Deploy
 
