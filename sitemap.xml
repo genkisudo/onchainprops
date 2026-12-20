@@ -146,6 +146,13 @@
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
+  <!-- How the Math of Prop Firm Evaluations Actually Works (Even With No Edge) -->
+  <url>
+    <loc>https://onchainprops.xyz/blog/prop-firm-evaluation-math-no-edge</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
   <!-- Best X Accounts for HFT, Market Making and Arbitrage (Especially Hyperliquid) -->
   <url>
     <loc>https://onchainprops.xyz/blog/best-x-accounts-hft-mm-arbitrage</loc>
