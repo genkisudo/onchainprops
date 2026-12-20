@@ -11,8 +11,8 @@ const WEBSITE_ID = `${SITE}/#website`;
 const BLOG_ID = `${SITE}/blog.html#blog`;
 const SCHEMA_NAME = 'Onchain Props';
 const SCHEMA_ALTERNATE_NAMES = ['OnchainProps', 'onchainprops.xyz'];
-const SCHEMA_DESCRIPTION = 'Onchain Props (onchainprops.xyz) is an independent comparison directory and review site for onchain crypto prop firms. It is not a prop firm and not an analytics tool.';
-const DIRECTORY_DESCRIPTION = 'Onchain Props is an independent comparison directory for onchain crypto prop firms, not a prop firm. Compare evaluations, profit splits and payout rules.';
+const SCHEMA_DESCRIPTION = 'Onchain Props (onchainprops.xyz) is an independent prop firm directory and onchain analytics platform for crypto prop firms. It is not a prop firm and not a general whale-tracking terminal.';
+const DIRECTORY_DESCRIPTION = 'Onchain Props is an independent prop firm directory and onchain analytics platform. Compare evaluations, profit splits, payout rules, and live onchain flows.';
 if (DIRECTORY_DESCRIPTION.length > 160) throw new Error(`Directory description is ${DIRECTORY_DESCRIPTION.length} characters (max 160)`);
 const TWITTER_SITE = '@onchain_props';
 const SAME_AS = [
@@ -27,7 +27,7 @@ const KIT_ACTION = `https://app.kit.com/forms/${KIT_FORM_ID}/subscriptions`;
 const FIRM_DESC_MAX = 160;
 const DAILY_PANEL_FIRMS = new Set(['Hypernova', 'Propr', 'Vanta Trading']);
 const CATEGORIES = { general: 'General', 'payout-safety': 'Payout Safety', guides: 'Guides', reviews: 'Firm Reviews' };
-const VERIFIED_LABEL = { Yes: 'Yes', No: 'Not yet', 'Work in progress': 'In progress' };
+const VERIFIED_LABEL = { Yes: 'Live', No: 'None yet', 'Work in progress': 'In progress' };
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const PAYOUT_FREQUENCY = { instant: 'Instant', 'on-demand': 'On demand', daily: 'Daily', weekly: 'Weekly', biweekly: 'Every 2 weeks', monthly: 'Monthly', milestone: 'At each level', 'one-time': 'One-time on pass', unknown: 'TBC' };
 
@@ -40,11 +40,11 @@ const PAYOUT_TIERS = {
 
 // Hand-written pages. lastmod is the last significant edit of the page itself.
 // siteContentDate tracks firm, payout, and post data and must not be used here.
-const ABOUT_LASTMOD = '2026-12-05';
+const ABOUT_LASTMOD = '2026-12-20';
 const DISCLAIMER_LASTMOD = '2026-12-05';
 // Hand-written pages that also carry GEN blocks: last real edit (prose, CTAs or rows),
 // or lastUpdated if that is later. Bump the constant when you edit the page by hand.
-const COMPARE_LASTMOD = '2026-12-13';
+const COMPARE_LASTMOD = '2026-12-20';
 const DISCOUNT_CODES_LASTMOD = '2026-12-12';
 const RESOURCES_LASTMOD = '2026-12-09';
 const EV_CALCULATOR_LASTMOD = '2026-12-09';

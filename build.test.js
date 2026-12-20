@@ -195,7 +195,7 @@ test('about and disclaimer sitemap dates stay on the page edit, not the data ref
         runBuild(dir);
         const lastmod = lastmodOf(fs.readFileSync(path.join(dir, 'sitemap.xml'), 'utf8'));
         assert.equal(lastmod.get(`${SITE}/`), '2099-01-01');
-        assert.equal(lastmod.get(`${SITE}/about.html`), '2026-12-05');
+        assert.equal(lastmod.get(`${SITE}/about.html`), '2026-12-20');
         assert.equal(lastmod.get(`${SITE}/disclaimer.html`), '2026-12-05');
         assert.equal(lastmod.get(`${SITE}/compare.html`), '2099-01-01');
         assert.equal(lastmod.get(`${SITE}/discount-codes`), '2099-01-01');
@@ -631,7 +631,7 @@ test('firm meta descriptions do not claim independent verification of payouts', 
     for (const f of htmlFiles().filter((file) => file.startsWith('firms/'))) {
         const desc = /<meta name="description"\s+content="([^"]*)"/.exec(readTmp(f))?.[1] ?? '';
         if (!desc) problems.push(`${f}: no meta description`);
-        else if (/independently verified/i.test(desc) && !/not yet independently verified/i.test(desc)) problems.push(f);
+        else if (/payouts verified/i.test(desc) || (/independently verified/i.test(desc) && !/not yet independently verified/i.test(desc))) problems.push(f);
     }
     assert.deepEqual(problems, []);
 });
