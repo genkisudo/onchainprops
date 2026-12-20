@@ -237,7 +237,7 @@ Last updated: 2026-12-01
 - Last verified: 2026-11-27
 
 #### Vest Capital
-- Summary: funded accounts on the Vest Markets perp exchange across crypto, stocks, indices, FX and commodities, with 1-Step evaluations, instant funding and a static drawdown.
+- Summary: funded accounts on the Vest Markets perp exchange across crypto, stocks, indices, and commodities, with 1-Step evaluations, instant funding and a static drawdown.
 - Review page: https://onchainprops.xyz/firms/vest-capital
 - Official website: https://next.vestmarkets.com/vest-capital
 - Country: TBC

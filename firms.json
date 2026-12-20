@@ -274,7 +274,7 @@
       "payoutsVerified": "No",
       "lastVerified": "2026-12-01",
       "updated": "2026-12-08",
-      "pageHook": "funded accounts on the Vest Markets perp exchange across crypto, stocks, indices, FX and commodities, with 1-Step evaluations, instant funding and a static drawdown.",
+      "pageHook": "funded accounts on the Vest Markets perp exchange across crypto, stocks, indices, and commodities, with 1-Step evaluations, instant funding and a static drawdown.",
       "price100k": "No $100k",
       "priceCheckedAt": "2026-12-01",
       "payoutFrequency": "on-demand",
@@ -341,7 +341,7 @@
       "token": "No",
       "payoutSpeed": "TBC",
       "rulesOnchain": "No",
-      "payoutsVerified": "Yes",
+      "payoutsVerified": "No",
       "lastVerified": "2026-08-27",
       "pageHook": "Multi-asset onchain firm with Instant, 1-Step and 2-Step plans.",
       "discount": "10% off"
