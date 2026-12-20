@@ -1,0 +1,818 @@
+{
+  "asOf": "2026-12-14T22:32:40.697Z",
+  "note": "Latest trader payouts indexed from each firm's published payout wallets (last 31 days kept). Affiliate, internal and spam transfers are excluded.",
+  "firms": {
+    "Hypernova": {
+      "slug": "hypernova",
+      "payouts": [
+        {
+          "time": "2026-12-13T19:24:16.000Z",
+          "amount": 21.82,
+          "token": "USDC",
+          "chain": "arbitrum",
+          "to": "0x955df4ba91a32b74e94f5c20f05170bbce065f74",
+          "tx": "0x8a818b689ee01bd1437f8fba352a5b062630580cf8dda8cc438568e3cabaf503",
+          "txUrl": "https://arbiscan.io/tx/0x8a818b689ee01bd1437f8fba352a5b062630580cf8dda8cc438568e3cabaf503"
+        },
+        {
+          "time": "2026-12-13T17:17:21.000Z",
+          "amount": 11.48,
+          "token": "USDC",
+          "chain": "arbitrum",
+          "to": "0x1c0f06768184db0b049d4da21de2b0392d409c10",
+          "tx": "0x9e523a041caa4acff4a040d29a8e402761e04251a6a5a3e7c6b2444487135f51",
+          "txUrl": "https://arbiscan.io/tx/0x9e523a041caa4acff4a040d29a8e402761e04251a6a5a3e7c6b2444487135f51"
+        },
+        {
+          "time": "2026-12-13T17:15:27.000Z",
+          "amount": 480,
+          "token": "USDC",
+          "chain": "arbitrum",
+          "to": "0x5c42b474ff7b18f7d596fa23b45cff9c89ae20fc",
+          "tx": "0xc5abdebb5d86571258d2ecf68b658e882f5a5abd8661f47c3e009d854a4c1178",
+          "txUrl": "https://arbiscan.io/tx/0xc5abdebb5d86571258d2ecf68b658e882f5a5abd8661f47c3e009d854a4c1178"
+        },
+        {
+          "time": "2026-12-13T11:50:27.000Z",
+          "amount": 7.16,
+          "token": "USDC",
+          "chain": "arbitrum",
+          "to": "0x1c0f06768184db0b049d4da21de2b0392d409c10",
+          "tx": "0x4ab0dedac9dfbd634203d26cf42c1a97c616d2c212ec0e81e36b9b1c1ec31647",
+          "txUrl": "https://arbiscan.io/tx/0x4ab0dedac9dfbd634203d26cf42c1a97c616d2c212ec0e81e36b9b1c1ec31647"
+        },
+        {
+          "time": "2026-12-13T11:11:55.000Z",
+          "amount": 166.43,
+          "token": "USDC",
+          "chain": "arbitrum",
+          "to": "0x85f63f3c37136ae63de4b810d9342a3eca869a15",
+          "tx": "0x7c842170e935000f0a356e1971a0e14ef7c662e31e8d29c1b2b7328b6b9f62a9",
+          "txUrl": "https://arbiscan.io/tx/0x7c842170e935000f0a356e1971a0e14ef7c662e31e8d29c1b2b7328b6b9f62a9"
+        },
+        {
+          "time": "2026-12-13T11:00:24.000Z",
+          "amount": 2298.91,
+          "token": "USDC",
+          "chain": "arbitrum",
+          "to": "0x1a37acba17fa8cf13a5ba6ca978e2f3ed2fadf2e",
+          "tx": "0x9f580f09d7222a9f4dbe94738d336d154280f050cabd3ac0dec462c8456d057a",
+          "txUrl": "https://arbiscan.io/tx/0x9f580f09d7222a9f4dbe94738d336d154280f050cabd3ac0dec462c8456d057a"
+        },
+        {
+          "time": "2026-12-13T10:55:32.000Z",
+          "amount": 99.34,
+          "token": "USDC",
+          "chain": "arbitrum",
+          "to": "0x4728aa89029c6068c97dca796c356089f94983e5",
+          "tx": "0x5296b7496c0d3fdbfd55cfa53b923b55dffb714320dc9bbc9a4462a1f509098a",
+          "txUrl": "https://arbiscan.io/tx/0x5296b7496c0d3fdbfd55cfa53b923b55dffb714320dc9bbc9a4462a1f509098a"
+        },
+        {
+          "time": "2026-12-13T10:40:35.000Z",
+          "amount": 2417.25,
+          "token": "USDC",
+          "chain": "arbitrum",
+          "to": "0x2fa55b83da3ce000d8b9687889d4c9dfaeb45635",
+          "tx": "0x1c3b476dd7cd961f83e4c017c29603f428a3551307776e2c67251de1268aa3b1",
+          "txUrl": "https://arbiscan.io/tx/0x1c3b476dd7cd961f83e4c017c29603f428a3551307776e2c67251de1268aa3b1"
+        },
+        {
+          "time": "2026-12-13T10:24:50.000Z",
+          "amount": 23.63,
+          "token": "USDC",
+          "chain": "arbitrum",
+          "to": "0x955df4ba91a32b74e94f5c20f05170bbce065f74",
+          "tx": "0x7d9bbc65bfbe535d017e52a9c5c7b502999f5293f9034ed5c635634fa7bc067d",
+          "txUrl": "https://arbiscan.io/tx/0x7d9bbc65bfbe535d017e52a9c5c7b502999f5293f9034ed5c635634fa7bc067d"
+        },
+        {
+          "time": "2026-12-13T09:13:22.000Z",
+          "amount": 25.67,
+          "token": "USDC",
+          "chain": "arbitrum",
+          "to": "0x955df4ba91a32b74e94f5c20f05170bbce065f74",
+          "tx": "0xf35b90475930a8ee96117ac26dbe2e897877e199d735a53204986a62f9ca426c",
+          "txUrl": "https://arbiscan.io/tx/0xf35b90475930a8ee96117ac26dbe2e897877e199d735a53204986a62f9ca426c"
+        },
+        {
+          "time": "2026-12-13T09:05:12.000Z",
+          "amount": 33.76,
+          "token": "USDC",
+          "chain": "arbitrum",
+          "to": "0x4728aa89029c6068c97dca796c356089f94983e5",
+          "tx": "0xedd561f1986a9d3bdf3169278753f8e32675ceaa910b7efd0e94f8e371f24e05",
+          "txUrl": "https://arbiscan.io/tx/0xedd561f1986a9d3bdf3169278753f8e32675ceaa910b7efd0e94f8e371f24e05"
+        },
+        {
+          "time": "2026-12-13T06:49:57.000Z",
+          "amount": 104.73,
+          "token": "USDC",
+          "chain": "arbitrum",
+          "to": "0xc2b5e480d6e717ebb4ca546b134b103cc6bc65ff",
+          "tx": "0xfb3a35815a747807b6453f462ca3f5ad3cd400c63191cdde809aa4bfbed6ad16",
+          "txUrl": "https://arbiscan.io/tx/0xfb3a35815a747807b6453f462ca3f5ad3cd400c63191cdde809aa4bfbed6ad16"
+        },
+        {
+          "time": "2026-12-13T06:19:07.000Z",
+          "amount": 2614.73,
+          "token": "USDC",
+          "chain": "arbitrum",
+          "to": "0x2fa55b83da3ce000d8b9687889d4c9dfaeb45635",
+          "tx": "0x3645b817fb2203ee8436bcfd5fe31345dcf46908b426021ea7bac029649acfd1",
+          "txUrl": "https://arbiscan.io/tx/0x3645b817fb2203ee8436bcfd5fe31345dcf46908b426021ea7bac029649acfd1"
+        },
+        {
+          "time": "2026-12-13T05:57:35.000Z",
+          "amount": 4691.2,
+          "token": "USDC",
+          "chain": "arbitrum",
+          "to": "0xfc823ac32523b5e953e12fed10eda483176d5092",
+          "tx": "0xbbc6bd2dd530c84d371fbdd36072efd77832ec199cb6b527a51dafb48ff6b38f",
+          "txUrl": "https://arbiscan.io/tx/0xbbc6bd2dd530c84d371fbdd36072efd77832ec199cb6b527a51dafb48ff6b38f"
+        },
+        {
+          "time": "2026-12-13T05:22:12.000Z",
+          "amount": 43.73,
+          "token": "USDC",
+          "chain": "arbitrum",
+          "to": "0x53243cab0e006db1932048521b1724ef3564d692",
+          "tx": "0x92267863ff1f9c3239120889db2e8a367ce8dcadcb3f9938662150f232e845f3",
+          "txUrl": "https://arbiscan.io/tx/0x92267863ff1f9c3239120889db2e8a367ce8dcadcb3f9938662150f232e845f3"
+        },
+        {
+          "time": "2026-12-13T05:03:02.000Z",
+          "amount": 6116.26,
+          "token": "USDC",
+          "chain": "arbitrum",
+          "to": "0x1b3020d4002d6cdec1f7839bf70cdcf752ef0f68",
+          "tx": "0xe02d6c7df00b6bae7fd32742131171d67165cdb84ec1f8ac826a53ad1864cfcd",
+          "txUrl": "https://arbiscan.io/tx/0xe02d6c7df00b6bae7fd32742131171d67165cdb84ec1f8ac826a53ad1864cfcd"
+        },
+        {
+          "time": "2026-12-13T00:18:42.000Z",
+          "amount": 1402.78,
+          "token": "USDC",
+          "chain": "arbitrum",
+          "to": "0x11b01827277ab6f44640cd02894fbb1995bd4478",
+          "tx": "0x1c3e9e1b5e7b201ead97b94fc6f32c43ba1724f09dd71d5695938faf89196cf5",
+          "txUrl": "https://arbiscan.io/tx/0x1c3e9e1b5e7b201ead97b94fc6f32c43ba1724f09dd71d5695938faf89196cf5"
+        },
+        {
+          "time": "2026-12-13T00:16:52.000Z",
+          "amount": 5701.09,
+          "token": "USDC",
+          "chain": "arbitrum",
+          "to": "0x1a37acba17fa8cf13a5ba6ca978e2f3ed2fadf2e",
+          "tx": "0x595b505456959638f1ccfc1a4f45e71ce446cc08ca7b564f73dabb94a84b3f29",
+          "txUrl": "https://arbiscan.io/tx/0x595b505456959638f1ccfc1a4f45e71ce446cc08ca7b564f73dabb94a84b3f29"
+        },
+        {
+          "time": "2026-12-12T23:43:39.000Z",
+          "amount": 40.77,
+          "token": "USDC",
+          "chain": "arbitrum",
+          "to": "0x4728aa89029c6068c97dca796c356089f94983e5",
+          "tx": "0x4d0bab2a53cbcbc4ed1153a6acc445b2dbcc94c2522b889f843374b3d7c567d2",
+          "txUrl": "https://arbiscan.io/tx/0x4d0bab2a53cbcbc4ed1153a6acc445b2dbcc94c2522b889f843374b3d7c567d2"
+        },
+        {
+          "time": "2026-12-12T23:11:15.000Z",
+          "amount": 1092.99,
+          "token": "USDC",
+          "chain": "arbitrum",
+          "to": "0x11b01827277ab6f44640cd02894fbb1995bd4478",
+          "tx": "0x60c5c605b0f0a32a0d9739657e6c664c2544baa8aff1f3f78aed87487d13ba97",
+          "txUrl": "https://arbiscan.io/tx/0x60c5c605b0f0a32a0d9739657e6c664c2544baa8aff1f3f78aed87487d13ba97"
+        },
+        {
+          "time": "2026-12-12T22:26:45.000Z",
+          "amount": 97.44,
+          "token": "USDC",
+          "chain": "arbitrum",
+          "to": "0x5398db6c143101ae3903ef53083749260cccdc9b",
+          "tx": "0x77144effe741cdcf0f4db48a821201cb7481e07cb13eff8dc8c9105285f3ec7c",
+          "txUrl": "https://arbiscan.io/tx/0x77144effe741cdcf0f4db48a821201cb7481e07cb13eff8dc8c9105285f3ec7c"
+        },
+        {
+          "time": "2026-12-12T16:44:17.000Z",
+          "amount": 195.04,
+          "token": "USDC",
+          "chain": "arbitrum",
+          "to": "0x9b12068f982a4a69440d106457ccf595f78803e8",
+          "tx": "0x3148dc33b65752e5c603bb96b8dcd89a75cf14b17f74d91de3959c4a14670060",
+          "txUrl": "https://arbiscan.io/tx/0x3148dc33b65752e5c603bb96b8dcd89a75cf14b17f74d91de3959c4a14670060"
+        },
+        {
+          "time": "2026-12-12T16:41:42.000Z",
+          "amount": 1240.49,
+          "token": "USDC",
+          "chain": "arbitrum",
+          "to": "0x69378e5c22f4a09ece40a50a282af56d3e03bfc7",
+          "tx": "0xaa520c9d537d35d148717e3c99d2780b6176ee76299700c9b81b112f643f7a36",
+          "txUrl": "https://arbiscan.io/tx/0xaa520c9d537d35d148717e3c99d2780b6176ee76299700c9b81b112f643f7a36"
+        },
+        {
+          "time": "2026-12-12T16:41:30.000Z",
+          "amount": 2156.23,
+          "token": "USDC",
+          "chain": "arbitrum",
+          "to": "0x69378e5c22f4a09ece40a50a282af56d3e03bfc7",
+          "tx": "0x1474f585ee18296ae365332c0aaffc03a60be8b0c2a1c2150d2118966e58f968",
+          "txUrl": "https://arbiscan.io/tx/0x1474f585ee18296ae365332c0aaffc03a60be8b0c2a1c2150d2118966e58f968"
+        },
+        {
+          "time": "2026-12-12T15:23:24.000Z",
+          "amount": 5.85,
+          "token": "USDC",
+          "chain": "arbitrum",
+          "to": "0x53243cab0e006db1932048521b1724ef3564d692",
+          "tx": "0x81b3d39f89ac894adf4f705ba3d517a811737c7bf37091c3e880ce4f67273489",
+          "txUrl": "https://arbiscan.io/tx/0x81b3d39f89ac894adf4f705ba3d517a811737c7bf37091c3e880ce4f67273489"
+        }
+      ]
+    },
+    "Propr": {
+      "slug": "propr",
+      "payouts": [
+        {
+          "time": "2026-12-13T14:43:35.000Z",
+          "amount": 42.81,
+          "token": "USDC",
+          "chain": "ethereum",
+          "to": "0x07819c7048d30375abd0ecaf43ae4fea21843f58",
+          "tx": "0xffc86631342df2e4203c2da231b10290ebe20a6c39171e25ec3ec34cea292ee3",
+          "txUrl": "https://etherscan.io/tx/0xffc86631342df2e4203c2da231b10290ebe20a6c39171e25ec3ec34cea292ee3"
+        },
+        {
+          "time": "2026-12-13T13:53:59.000Z",
+          "amount": 209.55,
+          "token": "USDC",
+          "chain": "ethereum",
+          "to": "0xff03e4519e9775f0d5388ecb0bd2a8cd36d9a457",
+          "tx": "0x9616caae5b663c19fc32a6fab3244c08c90218e9c2c51dd7074ca46fb8f26b5b",
+          "txUrl": "https://etherscan.io/tx/0x9616caae5b663c19fc32a6fab3244c08c90218e9c2c51dd7074ca46fb8f26b5b"
+        },
+        {
+          "time": "2026-12-13T13:53:23.000Z",
+          "amount": 84.68,
+          "token": "USDC",
+          "chain": "ethereum",
+          "to": "0x07819c7048d30375abd0ecaf43ae4fea21843f58",
+          "tx": "0xdb6e958dbf04e3e190ccca669bf11bb252df6b2ee882033ab3793bda33b46b84",
+          "txUrl": "https://etherscan.io/tx/0xdb6e958dbf04e3e190ccca669bf11bb252df6b2ee882033ab3793bda33b46b84"
+        },
+        {
+          "time": "2026-12-13T12:08:47.000Z",
+          "amount": 558.3,
+          "token": "USDC",
+          "chain": "ethereum",
+          "to": "0x5b219ee1d03a76a1be1d477bafbca2aa5e96f3b8",
+          "tx": "0xbf67f054bc7d26fd377ba3f7acb114de2d4ece55245b6e8fd7cf8892d9bb9764",
+          "txUrl": "https://etherscan.io/tx/0xbf67f054bc7d26fd377ba3f7acb114de2d4ece55245b6e8fd7cf8892d9bb9764"
+        },
+        {
+          "time": "2026-12-13T12:00:35.000Z",
+          "amount": 1736.99,
+          "token": "USDC",
+          "chain": "ethereum",
+          "to": "0x589e48c7bb2d94f0a7fa8cb7b027bf933464901d",
+          "tx": "0x44267becb09620c126324413c9697f2439f2eeeaef180c9a4846ed1179bff6f2",
+          "txUrl": "https://etherscan.io/tx/0x44267becb09620c126324413c9697f2439f2eeeaef180c9a4846ed1179bff6f2"
+        },
+        {
+          "time": "2026-12-13T08:54:35.000Z",
+          "amount": 2385.09,
+          "token": "USDC",
+          "chain": "ethereum",
+          "to": "0x64bbe8da8bcf1408aab866854c7a578669ef2f5a",
+          "tx": "0x4460fc55fbf8d8cd099a1eb9b9dc77ebfec4d917c50e4904e6bcfee8923c3f3e",
+          "txUrl": "https://etherscan.io/tx/0x4460fc55fbf8d8cd099a1eb9b9dc77ebfec4d917c50e4904e6bcfee8923c3f3e"
+        },
+        {
+          "time": "2026-12-13T08:54:23.000Z",
+          "amount": 3215.4,
+          "token": "USDC",
+          "chain": "ethereum",
+          "to": "0x7eaab24681315027f11394f983b2f8768b53e6e2",
+          "tx": "0xa26fb6a22585e79aa0c3cad7c363e818c0b178f88dfd9c20b707177d5f89e2a2",
+          "txUrl": "https://etherscan.io/tx/0xa26fb6a22585e79aa0c3cad7c363e818c0b178f88dfd9c20b707177d5f89e2a2"
+        },
+        {
+          "time": "2026-12-13T08:32:23.000Z",
+          "amount": 66.87,
+          "token": "USDC",
+          "chain": "ethereum",
+          "to": "0x07819c7048d30375abd0ecaf43ae4fea21843f58",
+          "tx": "0xb56f49a660670e7bad62c5dcd8a41b80fa2b4c655cbac8cc5386d5e980cabfb6",
+          "txUrl": "https://etherscan.io/tx/0xb56f49a660670e7bad62c5dcd8a41b80fa2b4c655cbac8cc5386d5e980cabfb6"
+        },
+        {
+          "time": "2026-12-13T08:22:47.000Z",
+          "amount": 277.73,
+          "token": "USDC",
+          "chain": "ethereum",
+          "to": "0x1f9cf8867995253cc8baba75aa77978987298cf0",
+          "tx": "0xd29ea32dd4908418792a3d1bb195c224273d5b48c182a17a289ea927a094b1a5",
+          "txUrl": "https://etherscan.io/tx/0xd29ea32dd4908418792a3d1bb195c224273d5b48c182a17a289ea927a094b1a5"
+        },
+        {
+          "time": "2026-12-13T08:22:35.000Z",
+          "amount": 103.54,
+          "token": "USDC",
+          "chain": "ethereum",
+          "to": "0x263a80b5b6dbd9730bb0c6970fca9f59565332a3",
+          "tx": "0x406f157283bfc92a55d9c0942fd6c8f45a8bbf6cad61602c945d27e64d8e4e1c",
+          "txUrl": "https://etherscan.io/tx/0x406f157283bfc92a55d9c0942fd6c8f45a8bbf6cad61602c945d27e64d8e4e1c"
+        },
+        {
+          "time": "2026-12-13T08:21:59.000Z",
+          "amount": 42.09,
+          "token": "USDC",
+          "chain": "ethereum",
+          "to": "0xf3e9d1b85e068d3d7d2960aa11b9eb1e83d9b427",
+          "tx": "0x643ed8848e60a5284ce5d7b2fa2d92be88bbdcbd530fdedc39a95875bc49d3e3",
+          "txUrl": "https://etherscan.io/tx/0x643ed8848e60a5284ce5d7b2fa2d92be88bbdcbd530fdedc39a95875bc49d3e3"
+        },
+        {
+          "time": "2026-12-13T08:21:59.000Z",
+          "amount": 82.84,
+          "token": "USDC",
+          "chain": "ethereum",
+          "to": "0xe9ff1d790ea7ebce97672eb28a1497615dc68276",
+          "tx": "0xbbc6ba42084896aaeb53278033bd1e203aa8709959df4952a358a593809d3dfe",
+          "txUrl": "https://etherscan.io/tx/0xbbc6ba42084896aaeb53278033bd1e203aa8709959df4952a358a593809d3dfe"
+        },
+        {
+          "time": "2026-12-13T08:21:11.000Z",
+          "amount": 28.7,
+          "token": "USDC",
+          "chain": "ethereum",
+          "to": "0x288eb10ae66beb5a84b1a132081d296e52e91673",
+          "tx": "0xde7e3100a6fbbe9c2177376ce83441e8272deadcc57546a9148a7d05dc615ce3",
+          "txUrl": "https://etherscan.io/tx/0xde7e3100a6fbbe9c2177376ce83441e8272deadcc57546a9148a7d05dc615ce3"
+        },
+        {
+          "time": "2026-12-13T08:20:47.000Z",
+          "amount": 425.51,
+          "token": "USDC",
+          "chain": "ethereum",
+          "to": "0xd442a4cae9129a6845fc6e7c304c9da656f91a03",
+          "tx": "0x3683d520d692e7d2ed891f19718e003fda788f4d0e2788194ba552c465b1dc4d",
+          "txUrl": "https://etherscan.io/tx/0x3683d520d692e7d2ed891f19718e003fda788f4d0e2788194ba552c465b1dc4d"
+        },
+        {
+          "time": "2026-12-13T07:24:47.000Z",
+          "amount": 141.99,
+          "token": "USDC",
+          "chain": "ethereum",
+          "to": "0xff03e4519e9775f0d5388ecb0bd2a8cd36d9a457",
+          "tx": "0x2305ef936897c56ca15d97ed64d5ffa43afe1760e24c4a963564f8c1baf52099",
+          "txUrl": "https://etherscan.io/tx/0x2305ef936897c56ca15d97ed64d5ffa43afe1760e24c4a963564f8c1baf52099"
+        },
+        {
+          "time": "2026-12-13T05:44:47.000Z",
+          "amount": 140.56,
+          "token": "USDC",
+          "chain": "ethereum",
+          "to": "0x3ce638be3f2c37aae653c331883602193f443dce",
+          "tx": "0xada87b166292651e2918d858cba2577d42bc406c5682c685836df09761bae132",
+          "txUrl": "https://etherscan.io/tx/0xada87b166292651e2918d858cba2577d42bc406c5682c685836df09761bae132"
+        },
+        {
+          "time": "2026-12-13T05:43:59.000Z",
+          "amount": 279.86,
+          "token": "USDC",
+          "chain": "ethereum",
+          "to": "0x7fc36df059ef88da066cd5c55a566ead76a4d9ca",
+          "tx": "0x424f05cb96be6c804da236a3b2b818943b6fb8f72374c4008f2b2779de8df29c",
+          "txUrl": "https://etherscan.io/tx/0x424f05cb96be6c804da236a3b2b818943b6fb8f72374c4008f2b2779de8df29c"
+        },
+        {
+          "time": "2026-12-13T05:43:11.000Z",
+          "amount": 31.09,
+          "token": "USDC",
+          "chain": "ethereum",
+          "to": "0x2248cb7789473a5595f2d7cd427947c607205cc3",
+          "tx": "0xc0f43db890b83ba56260402e15fd6a9c55f29ca34653152b8eb8adf4b7eb6bd6",
+          "txUrl": "https://etherscan.io/tx/0xc0f43db890b83ba56260402e15fd6a9c55f29ca34653152b8eb8adf4b7eb6bd6"
+        },
+        {
+          "time": "2026-12-13T05:42:11.000Z",
+          "amount": 226.75,
+          "token": "USDC",
+          "chain": "ethereum",
+          "to": "0xeddc191557985b8cd305aa345374fe6ee1ed5832",
+          "tx": "0xef85c686e84806b331b4190cdc6f16464ea00113c400c73caab599942aec0610",
+          "txUrl": "https://etherscan.io/tx/0xef85c686e84806b331b4190cdc6f16464ea00113c400c73caab599942aec0610"
+        },
+        {
+          "time": "2026-12-13T05:40:23.000Z",
+          "amount": 1071.76,
+          "token": "USDC",
+          "chain": "ethereum",
+          "to": "0xce2204d9182636aa109424d0c1cba055e51e5696",
+          "tx": "0x0434c65bbdb63ef690dd32224762706ccab2af547639b88fa4fd99a5253eb789",
+          "txUrl": "https://etherscan.io/tx/0x0434c65bbdb63ef690dd32224762706ccab2af547639b88fa4fd99a5253eb789"
+        },
+        {
+          "time": "2026-12-13T05:33:35.000Z",
+          "amount": 431.91,
+          "token": "USDC",
+          "chain": "ethereum",
+          "to": "0x3723b2e88685ba71ca6317b8147ba960ca277e6b",
+          "tx": "0x8f455cf674a1c109f52af1f032edc09ea01f0d0b7901ae60ef76272b89216fbb",
+          "txUrl": "https://etherscan.io/tx/0x8f455cf674a1c109f52af1f032edc09ea01f0d0b7901ae60ef76272b89216fbb"
+        },
+        {
+          "time": "2026-12-12T11:14:23.000Z",
+          "amount": 263.94,
+          "token": "USDC",
+          "chain": "ethereum",
+          "to": "0x655c1b6fff7135b21782f5c5214e407c000e7c35",
+          "tx": "0xc330cf8867ee46aecf6c3d7ea2fda81617b8893ea5b601a6de9f139c06515bc8",
+          "txUrl": "https://etherscan.io/tx/0xc330cf8867ee46aecf6c3d7ea2fda81617b8893ea5b601a6de9f139c06515bc8"
+        },
+        {
+          "time": "2026-12-12T11:13:35.000Z",
+          "amount": 89.12,
+          "token": "USDC",
+          "chain": "ethereum",
+          "to": "0x2fe7858793e2b18c74768e91030cbf18fded7155",
+          "tx": "0xd693527e33027218fcce59b4534c7da31e0ba8b1b18c059693cf364df077b138",
+          "txUrl": "https://etherscan.io/tx/0xd693527e33027218fcce59b4534c7da31e0ba8b1b18c059693cf364df077b138"
+        },
+        {
+          "time": "2026-12-12T11:08:59.000Z",
+          "amount": 25.47,
+          "token": "USDC",
+          "chain": "ethereum",
+          "to": "0xa7d30b3747622976d35d4b31676fd992b6f3e8e8",
+          "tx": "0x6497650728e7b970a65ad02dab4276c8910f3521688a406b74b3bf588bfda6ac",
+          "txUrl": "https://etherscan.io/tx/0x6497650728e7b970a65ad02dab4276c8910f3521688a406b74b3bf588bfda6ac"
+        },
+        {
+          "time": "2026-12-12T11:08:35.000Z",
+          "amount": 461.88,
+          "token": "USDC",
+          "chain": "ethereum",
+          "to": "0x663b9118ed225fb9296892d55b9af1d962bf3a26",
+          "tx": "0xd08980c3f9b348b574c38bd318ec03471461b2b27d6c4f6dbb6f929cd7209113",
+          "txUrl": "https://etherscan.io/tx/0xd08980c3f9b348b574c38bd318ec03471461b2b27d6c4f6dbb6f929cd7209113"
+        }
+      ]
+    },
+    "Carrot Funding": {
+      "slug": "carrot-funding",
+      "payouts": [
+        {
+          "time": "2026-12-11T15:27:15.000Z",
+          "amount": 800.71,
+          "token": "USDC",
+          "chain": "arbitrum",
+          "to": "0x05d3c19e492f2d302efb3414b2438ce11a13d1e8",
+          "tx": "0xd271cf0943f77458c49c7112f205feede0c61c4ebbe9c0f360e6a6276a13ee63",
+          "txUrl": "https://arbiscan.io/tx/0xd271cf0943f77458c49c7112f205feede0c61c4ebbe9c0f360e6a6276a13ee63"
+        },
+        {
+          "time": "2026-12-10T15:14:35.000Z",
+          "amount": 1738.85,
+          "token": "USDC",
+          "chain": "arbitrum",
+          "to": "0x05d3c19e492f2d302efb3414b2438ce11a13d1e8",
+          "tx": "0xd97aa7056e41f5c4670d9b4e45675a95c02cce2401a9b52ec41512245f8a3d43",
+          "txUrl": "https://arbiscan.io/tx/0xd97aa7056e41f5c4670d9b4e45675a95c02cce2401a9b52ec41512245f8a3d43"
+        },
+        {
+          "time": "2026-12-05T16:57:20.000Z",
+          "amount": 477.11,
+          "token": "USDC",
+          "chain": "arbitrum",
+          "to": "0xcd4dcd0391f6cd54c1fb03dde973472138f5351c",
+          "tx": "0x021ef9afe793196cb5c5fe6c9080e971ba9ced5d0bebeb9a598cc785c19d008d",
+          "txUrl": "https://arbiscan.io/tx/0x021ef9afe793196cb5c5fe6c9080e971ba9ced5d0bebeb9a598cc785c19d008d"
+        },
+        {
+          "time": "2026-12-01T14:20:09.000Z",
+          "amount": 102.41,
+          "token": "USDC",
+          "chain": "hyperevm",
+          "to": "0xd10208265ec49b0f4f1522502689bed0a62e9fe7",
+          "tx": "0x31e4c0694a412bdddfcd477da71b07df966746b2a158c53904dcbebcfcd696e3",
+          "txUrl": "https://hyperevmscan.io/tx/0x31e4c0694a412bdddfcd477da71b07df966746b2a158c53904dcbebcfcd696e3"
+        },
+        {
+          "time": "2026-12-01T14:19:52.000Z",
+          "amount": 113.3,
+          "token": "USDC",
+          "chain": "arbitrum",
+          "to": "0xcd4dcd0391f6cd54c1fb03dde973472138f5351c",
+          "tx": "0x1fd399d6d2c042ea3d9cab7b5b95061b1eaa05000976e8f24ea2f13899d6dd86",
+          "txUrl": "https://arbiscan.io/tx/0x1fd399d6d2c042ea3d9cab7b5b95061b1eaa05000976e8f24ea2f13899d6dd86"
+        },
+        {
+          "time": "2026-12-01T14:19:49.000Z",
+          "amount": 595.77,
+          "token": "USDC",
+          "chain": "arbitrum",
+          "to": "0x05d3c19e492f2d302efb3414b2438ce11a13d1e8",
+          "tx": "0x51bffdde9597343f2b05c91508e423156bc4ddc90215e8ffa6a59b3dc8c09e28",
+          "txUrl": "https://arbiscan.io/tx/0x51bffdde9597343f2b05c91508e423156bc4ddc90215e8ffa6a59b3dc8c09e28"
+        },
+        {
+          "time": "2026-12-01T14:17:26.000Z",
+          "amount": 2500,
+          "token": "USDC",
+          "chain": "hyperevm",
+          "to": "0x50cfe7c1938db66a1a6d2e86d36f39fbef3d5c4a",
+          "tx": "0x3f67a8cfef75c5eb6d671164202e8542fe3a6bde33435aac7d64f5f3de7312c7",
+          "txUrl": "https://hyperevmscan.io/tx/0x3f67a8cfef75c5eb6d671164202e8542fe3a6bde33435aac7d64f5f3de7312c7"
+        },
+        {
+          "time": "2026-11-22T11:01:59.000Z",
+          "amount": 133.68,
+          "token": "USDC",
+          "chain": "arbitrum",
+          "to": "0x671263f6a2c8d4a80cf946bfa6283366c4868d5a",
+          "tx": "0xb46aa64d5416f8571b9a191e6b0ceb3ddfea7a841a6a8cab470d5b8740da59ec",
+          "txUrl": "https://arbiscan.io/tx/0xb46aa64d5416f8571b9a191e6b0ceb3ddfea7a841a6a8cab470d5b8740da59ec"
+        },
+        {
+          "time": "2026-11-21T12:42:17.000Z",
+          "amount": 540.56,
+          "token": "USDC",
+          "chain": "arbitrum",
+          "to": "0x05d3c19e492f2d302efb3414b2438ce11a13d1e8",
+          "tx": "0x0fade58b4b17a6b77fa3bae425b9953a1ddb9f58c8054edc4937bfb156d0e1ef",
+          "txUrl": "https://arbiscan.io/tx/0x0fade58b4b17a6b77fa3bae425b9953a1ddb9f58c8054edc4937bfb156d0e1ef"
+        },
+        {
+          "time": "2026-11-20T15:52:35.000Z",
+          "amount": 97.95,
+          "token": "USDC",
+          "chain": "arbitrum",
+          "to": "0x671263f6a2c8d4a80cf946bfa6283366c4868d5a",
+          "tx": "0x8112b68e1152309e8c52bee27658fa31e85808391404d83e4f36f2a2c0100bdf",
+          "txUrl": "https://arbiscan.io/tx/0x8112b68e1152309e8c52bee27658fa31e85808391404d83e4f36f2a2c0100bdf"
+        },
+        {
+          "time": "2026-11-20T11:34:55.000Z",
+          "amount": 360,
+          "token": "USDC",
+          "chain": "arbitrum",
+          "to": "0xe81fe887c6b0fee7cb4e060eb61a7917b09c295d",
+          "tx": "0x4726464c5887e78519c9581d52a1d48bf09a9a05c3e019e4a38fb1f35da70f1a",
+          "txUrl": "https://arbiscan.io/tx/0x4726464c5887e78519c9581d52a1d48bf09a9a05c3e019e4a38fb1f35da70f1a"
+        },
+        {
+          "time": "2026-11-20T11:34:50.000Z",
+          "amount": 783.57,
+          "token": "USDC",
+          "chain": "arbitrum",
+          "to": "0xcd4dcd0391f6cd54c1fb03dde973472138f5351c",
+          "tx": "0x0b8245fa69ac1c365c702027e6be8ad52bfe97474138f901836fecc22f6b767e",
+          "txUrl": "https://arbiscan.io/tx/0x0b8245fa69ac1c365c702027e6be8ad52bfe97474138f901836fecc22f6b767e"
+        },
+        {
+          "time": "2026-11-17T11:42:34.000Z",
+          "amount": 172.63,
+          "token": "USDC",
+          "chain": "hyperevm",
+          "to": "0x409bdb740a4c74377b0f45a9c40647ef7b243a59",
+          "tx": "0xbc7db250859debf7fd3ef486990af418d4178d69eb608573b15c0ad6bab938f6",
+          "txUrl": "https://hyperevmscan.io/tx/0xbc7db250859debf7fd3ef486990af418d4178d69eb608573b15c0ad6bab938f6"
+        }
+      ]
+    },
+    "HyroTrader": {
+      "slug": "hyrotrader",
+      "payouts": [
+        {
+          "time": "2026-12-13T17:34:15.000Z",
+          "amount": 507,
+          "token": "USDT",
+          "chain": "solana",
+          "to": "8XdtAMtSb57YsfVsp6WVe6GCfNfxY373sEGPtbCP2dN8",
+          "tx": "3YjQogGz8VusTF3Mm9S42RS3apaMMvjJZDpiwPWrTvMFme1uoAguZ228E2Cvwd3gsRrzjwT3Z7PZvmNzy9x9zUGK",
+          "txUrl": "https://solscan.io/tx/3YjQogGz8VusTF3Mm9S42RS3apaMMvjJZDpiwPWrTvMFme1uoAguZ228E2Cvwd3gsRrzjwT3Z7PZvmNzy9x9zUGK"
+        },
+        {
+          "time": "2026-12-13T17:33:10.000Z",
+          "amount": 2359.31,
+          "token": "USDT",
+          "chain": "solana",
+          "to": "B92V6C1wXGQCkZKEQYKqYKCGYasSJAYibsxo7eE4Rv7N",
+          "tx": "5jKNZ253JnYQSrb17RzMQFkUeSMWyHsm69ESZD7tirXBEjUWm82VXJuLTvm1S3ZBG2FVVPxcFmex2Z37DABYx4RY",
+          "txUrl": "https://solscan.io/tx/5jKNZ253JnYQSrb17RzMQFkUeSMWyHsm69ESZD7tirXBEjUWm82VXJuLTvm1S3ZBG2FVVPxcFmex2Z37DABYx4RY"
+        },
+        {
+          "time": "2026-12-13T17:32:35.000Z",
+          "amount": 1514.6,
+          "token": "USDT",
+          "chain": "solana",
+          "to": "3i7eHLedfxTH9Ku6xEDvKTVPEdpBzqexzJGFfV8SxFtP",
+          "tx": "3aMpeLMnCcdifVsyM1ydN9RZk1xTWMnVWPoXw5AUs8bdgbRto9X9nqknVtc2R7qCWgFTNXmc6gh4sR7LVpP4FhoS",
+          "txUrl": "https://solscan.io/tx/3aMpeLMnCcdifVsyM1ydN9RZk1xTWMnVWPoXw5AUs8bdgbRto9X9nqknVtc2R7qCWgFTNXmc6gh4sR7LVpP4FhoS"
+        },
+        {
+          "time": "2026-12-13T17:31:23.000Z",
+          "amount": 1122,
+          "token": "USDT",
+          "chain": "solana",
+          "to": "GbBhjJNrhku7MP1qh1XAJDbRUGszPbBNiucyuKPxYdqN",
+          "tx": "2ByxCQ31LqmAz718gDT3ZccKpt5hUwmNwRvLbd7Zc5LHs1RmQ436hgD7JwevTdUwQu5YTeTGAuHdwHJYpH2sGGFn",
+          "txUrl": "https://solscan.io/tx/2ByxCQ31LqmAz718gDT3ZccKpt5hUwmNwRvLbd7Zc5LHs1RmQ436hgD7JwevTdUwQu5YTeTGAuHdwHJYpH2sGGFn"
+        },
+        {
+          "time": "2026-12-13T17:31:01.000Z",
+          "amount": 1897,
+          "token": "USDT",
+          "chain": "solana",
+          "to": "8NwTHMn3eyJmgo6krvjeMiUAaYmWxA749JXc4jK7uioK",
+          "tx": "2fJG87PPJNnNWJeu4CvwZpUXiHHwcF3oUagKZnWJs3qUeTAwAyS1Z9GyHmt6dLgo7CJnKYDY6J8GQK7AN9ArTMDy",
+          "txUrl": "https://solscan.io/tx/2fJG87PPJNnNWJeu4CvwZpUXiHHwcF3oUagKZnWJs3qUeTAwAyS1Z9GyHmt6dLgo7CJnKYDY6J8GQK7AN9ArTMDy"
+        },
+        {
+          "time": "2026-12-13T17:30:44.000Z",
+          "amount": 1411.37,
+          "token": "USDT",
+          "chain": "solana",
+          "to": "3cySVW222BHBhEo9eH2EQmqFecQ1V99JBpnaq6pRxLJL",
+          "tx": "5cs1UJvqc4kPCuEQZgNHLQ4WQCWgyZ8L3eLDpCe9mfDpNTvpdPumaSkLcF8mHMKP8BNPN79kPwx7FnWFfJkR3f8p",
+          "txUrl": "https://solscan.io/tx/5cs1UJvqc4kPCuEQZgNHLQ4WQCWgyZ8L3eLDpCe9mfDpNTvpdPumaSkLcF8mHMKP8BNPN79kPwx7FnWFfJkR3f8p"
+        },
+        {
+          "time": "2026-12-13T17:28:21.000Z",
+          "amount": 40.99,
+          "token": "USDT",
+          "chain": "solana",
+          "to": "HAbqxizbvD9afRLN7gL7uwm99srbUAHdLaKguvaN3FWU",
+          "tx": "2eLyAs48pYy1BgKiDH3c4Xh6kpDZP9hjpbC7aHmwRgMtFAFreWkwhtJcs1Sukdzi6HjBAWNAo9AKH33HnnmW6RkE",
+          "txUrl": "https://solscan.io/tx/2eLyAs48pYy1BgKiDH3c4Xh6kpDZP9hjpbC7aHmwRgMtFAFreWkwhtJcs1Sukdzi6HjBAWNAo9AKH33HnnmW6RkE"
+        },
+        {
+          "time": "2026-12-13T17:25:47.000Z",
+          "amount": 110.87,
+          "token": "USDT",
+          "chain": "solana",
+          "to": "C9LCu8KFJ8ynMTuhug1bUbMdfjuFUEFEPoh3U8vCyqXo",
+          "tx": "2tJ61UqejuRu8WsG3ML9uwTByXEfEHj5qp8vQjofttSqTRKaotZPBJq9Vamu42rHeQcbEEexdruRYoLEUk8R1MTt",
+          "txUrl": "https://solscan.io/tx/2tJ61UqejuRu8WsG3ML9uwTByXEfEHj5qp8vQjofttSqTRKaotZPBJq9Vamu42rHeQcbEEexdruRYoLEUk8R1MTt"
+        },
+        {
+          "time": "2026-12-13T17:24:52.000Z",
+          "amount": 32.59,
+          "token": "USDT",
+          "chain": "solana",
+          "to": "whgRyCpBs5FaTfYhjFaHphcMYcsRiib3LZiu1irqeYb",
+          "tx": "4aSndzeLNUBTkM9zjK1eFJBiNjT16irurFdKdt6BwFWoRuVoX1FaDs8rwHUtnJByn9Q5BmXSqNfukcxno6Srihv9",
+          "txUrl": "https://solscan.io/tx/4aSndzeLNUBTkM9zjK1eFJBiNjT16irurFdKdt6BwFWoRuVoX1FaDs8rwHUtnJByn9Q5BmXSqNfukcxno6Srihv9"
+        },
+        {
+          "time": "2026-12-12T15:16:49.000Z",
+          "amount": 878.35,
+          "token": "USDT",
+          "chain": "solana",
+          "to": "5J5bey6yVdnF7XRNi62BD2RsGiRutU9G4SMTcBqZusnC",
+          "tx": "KBZS7YkkJZJEi6Rpj74rg9WAUxcJCFxhtNSQZPjLkVEu8gumyXz2PWoiHM9R9LZP2G2BbhibzFQ2DrNzZLpDfBx",
+          "txUrl": "https://solscan.io/tx/KBZS7YkkJZJEi6Rpj74rg9WAUxcJCFxhtNSQZPjLkVEu8gumyXz2PWoiHM9R9LZP2G2BbhibzFQ2DrNzZLpDfBx"
+        },
+        {
+          "time": "2026-12-12T15:16:07.000Z",
+          "amount": 1181.15,
+          "token": "USDT",
+          "chain": "solana",
+          "to": "BuTJhayUoXiw3JEHeDtbLdiA8bvY3DZ4fcc7gWmyvjoQ",
+          "tx": "3JXywB5vDD9uQ99QWbFbXaGoHP3EAsvdFrasC5ibyvnm3XQrYAMXHoP19UQBw5iXWJ2M19YRTvZQ8oW6QmgfBMG2",
+          "txUrl": "https://solscan.io/tx/3JXywB5vDD9uQ99QWbFbXaGoHP3EAsvdFrasC5ibyvnm3XQrYAMXHoP19UQBw5iXWJ2M19YRTvZQ8oW6QmgfBMG2"
+        },
+        {
+          "time": "2026-12-12T15:14:08.000Z",
+          "amount": 71,
+          "token": "USDT",
+          "chain": "solana",
+          "to": "CjXxZ7x2EU5LAb7wXKEQVwbHCcAG1z51ichSgUfDHqev",
+          "tx": "x3JLHPAqTjjWkKGH3hBrhd1TcyNsaXNJKwTMkoPmfLveXgFRY3iaiDFoWpbGRGFhpVb68XCJ144BF6ftruA3E5g",
+          "txUrl": "https://solscan.io/tx/x3JLHPAqTjjWkKGH3hBrhd1TcyNsaXNJKwTMkoPmfLveXgFRY3iaiDFoWpbGRGFhpVb68XCJ144BF6ftruA3E5g"
+        },
+        {
+          "time": "2026-12-12T15:09:54.000Z",
+          "amount": 2539.72,
+          "token": "USDC",
+          "chain": "solana",
+          "to": "CgvqFsUPUZYXf9fwhRadP6BTLSQsJ3sYBNc8Z8VXKZo5",
+          "tx": "KRoyNE5UQk4vyD2iWXAoLhyS2vdBe6uybPToY53zzKA4dLtX76YLxmTUCfbqfFu1Q6J2uhF6kRkKTALme7yuT4D",
+          "txUrl": "https://solscan.io/tx/KRoyNE5UQk4vyD2iWXAoLhyS2vdBe6uybPToY53zzKA4dLtX76YLxmTUCfbqfFu1Q6J2uhF6kRkKTALme7yuT4D"
+        },
+        {
+          "time": "2026-12-12T15:09:21.000Z",
+          "amount": 2500,
+          "token": "USDT",
+          "chain": "solana",
+          "to": "ARu4n5mFdZogZAravu7CcizaojWnS6oqka37gdLT5SZn",
+          "tx": "5vojFsWKXECpbMRZfpiTRfB6E7qEqvgkFaovMQ3FpeLKNVLpJZfVFyKDPcyFLgtkoRNVnnReVL3QLbBcbER29QZ4",
+          "txUrl": "https://solscan.io/tx/5vojFsWKXECpbMRZfpiTRfB6E7qEqvgkFaovMQ3FpeLKNVLpJZfVFyKDPcyFLgtkoRNVnnReVL3QLbBcbER29QZ4"
+        },
+        {
+          "time": "2026-12-12T15:04:53.000Z",
+          "amount": 61.28,
+          "token": "USDT",
+          "chain": "solana",
+          "to": "HAbqxizbvD9afRLN7gL7uwm99srbUAHdLaKguvaN3FWU",
+          "tx": "J1QGAdvVP7oL5sN8JQCBbmz5i1fmeWQ4CRxheFPSWuaAehPU8eqJKe6izCwGeHyeVYdvRj2r8QhKZMJUNrpNGFf",
+          "txUrl": "https://solscan.io/tx/J1QGAdvVP7oL5sN8JQCBbmz5i1fmeWQ4CRxheFPSWuaAehPU8eqJKe6izCwGeHyeVYdvRj2r8QhKZMJUNrpNGFf"
+        },
+        {
+          "time": "2026-12-12T15:03:05.000Z",
+          "amount": 257.58,
+          "token": "USDC",
+          "chain": "solana",
+          "to": "5jcvAzSMRbkznFCvDFnMPf4cwcbMCRtYAJVV5C4AmKvM",
+          "tx": "3H3kQFSXrnwfvfsZUdXBMNX1mazaTyi1EJNb8dakaFwUwXZRtvjT7K3kZ9gAygkJ53RD8p3BTLAxtHDLkGw2SmNd",
+          "txUrl": "https://solscan.io/tx/3H3kQFSXrnwfvfsZUdXBMNX1mazaTyi1EJNb8dakaFwUwXZRtvjT7K3kZ9gAygkJ53RD8p3BTLAxtHDLkGw2SmNd"
+        },
+        {
+          "time": "2026-12-12T15:02:10.000Z",
+          "amount": 138.02,
+          "token": "USDC",
+          "chain": "solana",
+          "to": "DbjVyWm9cTMpB3XFrVwEzdWA1G2s8DHa9cCyjCub8VXB",
+          "tx": "4qyEEhhGzPeQ2YZuKV2GKsgdXs96B2QaWFN5JXtKgXyLpAf2FiTVeQzBoe5yv2AX2JER24igtSGkW4AZSWELuWN9",
+          "txUrl": "https://solscan.io/tx/4qyEEhhGzPeQ2YZuKV2GKsgdXs96B2QaWFN5JXtKgXyLpAf2FiTVeQzBoe5yv2AX2JER24igtSGkW4AZSWELuWN9"
+        },
+        {
+          "time": "2026-12-12T15:01:29.000Z",
+          "amount": 400,
+          "token": "USDT",
+          "chain": "solana",
+          "to": "BmyLBvw6SocTKRmkPAiHAtZSym95CT9GzJAhwRfmk9VZ",
+          "tx": "5JFqjcgnmrscHNi4Bz93hPVsQBFd2zDaj2fCSfHFnQdA6UM7DNgxNDZjzvzi3LjXvSc4MXaHnyWkj98BkQyRFvWK",
+          "txUrl": "https://solscan.io/tx/5JFqjcgnmrscHNi4Bz93hPVsQBFd2zDaj2fCSfHFnQdA6UM7DNgxNDZjzvzi3LjXvSc4MXaHnyWkj98BkQyRFvWK"
+        },
+        {
+          "time": "2026-12-12T14:41:09.000Z",
+          "amount": 63.26,
+          "token": "USDT",
+          "chain": "solana",
+          "to": "G5WJTgZ2hww7YVGYtkDggVqgTSFKXJ2fpKbe83anSzh8",
+          "tx": "34KGhYQfqMQ2CvXry2duDcATVB4LReCVbQEJJy2TrBNgSKdtNnfFZDBooHv7QnRrMV63Xvw6zvrEM8LHvu4D2qm6",
+          "txUrl": "https://solscan.io/tx/34KGhYQfqMQ2CvXry2duDcATVB4LReCVbQEJJy2TrBNgSKdtNnfFZDBooHv7QnRrMV63Xvw6zvrEM8LHvu4D2qm6"
+        },
+        {
+          "time": "2026-12-12T14:40:53.000Z",
+          "amount": 284,
+          "token": "USDT",
+          "chain": "solana",
+          "to": "G5WJTgZ2hww7YVGYtkDggVqgTSFKXJ2fpKbe83anSzh8",
+          "tx": "2hkfSr2gtRKjbuhDDhT9tPiKAgNptvcbb2uoey5vQjEhgueSsLLMfzsvDPCM3bdQoVCrSbtX2i72m3eG1h8ULJxd",
+          "txUrl": "https://solscan.io/tx/2hkfSr2gtRKjbuhDDhT9tPiKAgNptvcbb2uoey5vQjEhgueSsLLMfzsvDPCM3bdQoVCrSbtX2i72m3eG1h8ULJxd"
+        },
+        {
+          "time": "2026-12-12T14:40:05.000Z",
+          "amount": 71.37,
+          "token": "USDT",
+          "chain": "solana",
+          "to": "2K5FHBGm7zCFz4UPWzMBqZEU9UDLwGV654UgQduiubVW",
+          "tx": "eVjkjYfZJeUF4ptqJahqwkDJEaFWyNfr9xPoZprAJj6LGe6m1eTaSZMvKoAQtQ8CjoSUpdEZ7njqi4MBRvDEGgk",
+          "txUrl": "https://solscan.io/tx/eVjkjYfZJeUF4ptqJahqwkDJEaFWyNfr9xPoZprAJj6LGe6m1eTaSZMvKoAQtQ8CjoSUpdEZ7njqi4MBRvDEGgk"
+        },
+        {
+          "time": "2026-12-12T14:39:42.000Z",
+          "amount": 62.1,
+          "token": "USDT",
+          "chain": "solana",
+          "to": "2K5FHBGm7zCFz4UPWzMBqZEU9UDLwGV654UgQduiubVW",
+          "tx": "DFoYworZ5cUSDBi4jbtq24pJo1DigK6M6BML4w72xLXxF2KVcyX2tgrqvE16jkzqN1SESYERTyFS1G441pYGGfe",
+          "txUrl": "https://solscan.io/tx/DFoYworZ5cUSDBi4jbtq24pJo1DigK6M6BML4w72xLXxF2KVcyX2tgrqvE16jkzqN1SESYERTyFS1G441pYGGfe"
+        },
+        {
+          "time": "2026-12-12T14:38:40.000Z",
+          "amount": 350.09,
+          "token": "USDC",
+          "chain": "solana",
+          "to": "DR44PTtRX2vPqGGxWNr71ghrcHZZBH6rPPzdQKJz8Rm1",
+          "tx": "5JvCVuV275Wqz969AhZC3e7F4ZBRqX74wV7kbhzUgTihjHdW1Jr7w9cB1CxLq6kp7HqzttnBZC6Qgb3rtz7QY1Yx",
+          "txUrl": "https://solscan.io/tx/5JvCVuV275Wqz969AhZC3e7F4ZBRqX74wV7kbhzUgTihjHdW1Jr7w9cB1CxLq6kp7HqzttnBZC6Qgb3rtz7QY1Yx"
+        },
+        {
+          "time": "2026-12-11T21:36:55.000Z",
+          "amount": 46.19,
+          "token": "USDT",
+          "chain": "solana",
+          "to": "ExWxd5jCFTXcWSwtPxTQUQrAeuKLqSyRRXoR2j5djVD6",
+          "tx": "3HW5Y7smyEnWHDFjKYaxGnAYZLmuJBT7ZtGZuC7FuS9tYGtaeGEmLaphSaDAAwQTjmb6ASwyYZU3MF7R2XnSL5u2",
+          "txUrl": "https://solscan.io/tx/3HW5Y7smyEnWHDFjKYaxGnAYZLmuJBT7ZtGZuC7FuS9tYGtaeGEmLaphSaDAAwQTjmb6ASwyYZU3MF7R2XnSL5u2"
+        },
+        {
+          "time": "2026-12-11T21:34:34.000Z",
+          "amount": 112.04,
+          "token": "USDT",
+          "chain": "solana",
+          "to": "HeAEUEWzZrzzAnKPoT6zZFzazv2qjZjoQbEcf2fVMWFj",
+          "tx": "3a7urtmPKwVuxmSPKcsTa9NAnNdPZfoErBt6Xfoa2pYufPgbnfNGuKzwpJei2YrkAFbyZ7chUYCfcJtuNqkwuKja",
+          "txUrl": "https://solscan.io/tx/3a7urtmPKwVuxmSPKcsTa9NAnNdPZfoErBt6Xfoa2pYufPgbnfNGuKzwpJei2YrkAFbyZ7chUYCfcJtuNqkwuKja"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.genkisudo/onchainprops",
+  "title": "Onchain Props",
+  "description": "Compare onchain crypto prop firms: splits, prices, payout speed and verified onchain payouts.",
+  "version": "1.1.0",
+  "websiteUrl": "https://onchainprops.xyz",
+  "repository": {
+    "url": "https://github.com/genkisudo/onchainprops",
+    "source": "github",
+    "id": "1186144697",
+    "subfolder": "_mcp"
+  },
+  "icons": [
+    { "src": "https://onchainprops.xyz/icon-192.png", "mimeType": "image/png", "sizes": ["192x192"] }
+  ],
+  "remotes": [
+    { "type": "streamable-http", "url": "https://onchainprops.xyz/mcp" }
+  ]
+}

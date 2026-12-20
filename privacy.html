@@ -89,11 +89,14 @@
                 <h1>Privacy Policy</h1>
             </header>
             <div class="article-body">
-                <p>Onchain Props (onchainprops.xyz) is a static site. It has no accounts and no server of its own. The HTML does not set cookies. Data leaves the browser only through the scripts below, and only as those scripts are written.</p>
+                <p>Onchain Props (onchainprops.xyz) is a static site. It has no accounts. Apart from the MCP server below, it has no server of its own. The HTML does not set cookies. Data leaves the browser only through the scripts below, and only as those scripts are written.</p>
 
                 <h2>Analytics</h2>
                 <p>After the page has rendered, <code>script.js</code> loads Amplitude Analytics from <code>amplitude.min.js</code>. That file is the Amplitude browser SDK without session replay. The init call leaves Amplitude's other autocapture on, so Amplitude records page views, sessions, attribution and clicks. The same script also sends events for firm-list views, firm-card views, firm clicks, clicks on links to firm websites, FAQ opens and closes, resource-link opens, blog filters, newsletter signups and page errors.</p>
                 <p>The site does not set an identity-storage option, so Amplitude uses its default and stores a device identifier in a cookie. That cookie is how Amplitude recognizes the same browser on a later visit.</p>
+
+                <h2>MCP server</h2>
+                <p>AI assistants can read the firm data through the Onchain Props MCP server at <code>onchainprops.xyz/mcp</code>. Each request sends Amplitude an event naming the tool used, the firms and filters asked for, how many results came back, and the assistant app (from its user agent). It does not send your IP address, account or other personal data, and it sets no cookies.</p>
 
                 <h2>Email</h2>
                 <p>The newsletter form posts the email address you submit to Kit at app.kit.com. Nothing is sent unless you submit the form.</p>

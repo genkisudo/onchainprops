@@ -37,6 +37,7 @@ const { loadPosts, blogCards, blogPosting, postPage, feedXml } = require('./_lib
 const { createHomeBuilder } = require('./_lib/home');
 const { createFeedsBuilder } = require('./_lib/feeds');
 const { createPanelsBuilder } = require('./_lib/panels');
+const { recentPayoutsJson } = require('./_lib/api');
 
 const ROOT = __dirname;
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
@@ -165,6 +166,8 @@ write('llms.txt', feeds.llmsTxt());
 write('llms-full.txt', feeds.llmsFullTxt());
 write('sitemap.xml', feeds.sitemapXml());
 write('feed.xml', feedXml(posts, lastUpdated));
+const recentPayouts = recentPayoutsJson({ visibleFirms, payouts, payoutsState, chains });
+if (recentPayouts) write('recent-payouts.json', `${JSON.stringify(recentPayouts, null, 2)}\n`);
 const firmPageCount = panels.buildFirmPages();
 
 let compareHtml = read('compare.html');

@@ -11,15 +11,17 @@ const path = require('path');
 
 const firms = JSON.parse(fs.readFileSync(path.join(__dirname, 'firms.json'), 'utf8'));
 const payouts = JSON.parse(fs.readFileSync(path.join(__dirname, 'payouts.json'), 'utf8'));
-const data = { firms, payouts };
+const recentPayouts = JSON.parse(fs.readFileSync(path.join(__dirname, 'recent-payouts.json'), 'utf8'));
+const data = { firms, payouts, recentPayouts };
 const allFirms = [...firms.propFirms, ...firms.predictionMarketFirms, ...firms.cryptoPropFirms];
 const visible = allFirms.filter((f) => !f.hidden);
 const hidden = allFirms.filter((f) => f.hidden);
+const unconfirmed = visible.filter((f) => (f.payoutWallets ?? []).some((w) => w.role === 'payout' && w.show === false));
 
-let handleRpc, worker;
+let handleRpc, worker, clientLabel, SERVER_INFO;
 before(async () => {
-    ({ handleRpc } = await import('./_mcp/server.mjs'));
-    worker = (await import('./_mcp/worker.mjs')).default;
+    ({ handleRpc, SERVER_INFO } = await import('./_mcp/server.mjs'));
+    ({ default: worker, clientLabel } = await import('./_mcp/worker.mjs'));
 });
 
 let nextId = 1;
@@ -45,9 +47,9 @@ test('notifications get no response; unknown methods and tools are errors', () =
     assert.equal(handleRpc({ id: 1, method: 'ping' }, data).error.code, -32600);
 });
 
-test('tools/list exposes the four read-only tools', () => {
+test('tools/list exposes the read-only tools', () => {
     const { tools } = handleRpc({ jsonrpc: '2.0', id: 1, method: 'tools/list' }, data).result;
-    assert.deepEqual(tools.map((t) => t.name), ['list_firms', 'get_firm', 'compare_firms', 'get_payout_stats']);
+    assert.deepEqual(tools.map((t) => t.name), ['list_firms', 'get_firm', 'compare_firms', 'get_payout_stats', 'get_recent_payouts']);
     for (const t of tools) assert.equal(t.inputSchema.type, 'object');
 });
 
@@ -109,9 +111,11 @@ test('compare_firms and get_payout_stats', () => {
 
 test('worker speaks Streamable HTTP over the published JSON', async () => {
     const realFetch = global.fetch;
+    const files = { 'firms.json': firms, 'payouts.json': payouts, 'recent-payouts.json': recentPayouts };
     global.fetch = async (url) => {
-        const file = new URL(url).pathname.slice(1);
-        return new Response(JSON.stringify(data[file.replace('.json', '')]), { status: 200 });
+        const u = new URL(url);
+        if (u.hostname === 'api2.amplitude.com') return new Response('{}', { status: 200 });
+        return new Response(JSON.stringify(files[u.pathname.slice(1)]), { status: 200 });
     };
     try {
         const post = (body) => worker.fetch(new Request('https://onchainprops.xyz/mcp', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream' }, body: JSON.stringify(body) }));
@@ -124,7 +128,7 @@ test('worker speaks Streamable HTTP over the published JSON', async () => {
         const batch = await (await post([{ jsonrpc: '2.0', id: 3, method: 'ping' }, { jsonrpc: '2.0', id: 4, method: 'tools/list' }])).json();
         assert.equal(batch.length, 2);
         const info = await worker.fetch(new Request('https://onchainprops.xyz/mcp'));
-        assert.equal((await info.json()).tools.length, 4);
+        assert.equal((await info.json()).tools.length, 5);
         assert.equal((await worker.fetch(new Request('https://onchainprops.xyz/mcp', { headers: { Accept: 'text/event-stream' } }))).status, 405);
         const bad = await worker.fetch(new Request('https://onchainprops.xyz/mcp', { method: 'POST', body: '{' }));
         assert.equal(bad.status, 400);
@@ -141,4 +145,102 @@ test('no tool returns payout cross-checks for any firm', () => {
     outputs.push(call('compare_firms', { firms: visible.slice(0, 6).map((f) => f.name) }));
     const text = JSON.stringify(outputs);
     assert.ok(!/crossCheck|selfReport|defillama|diffPct/i.test(text), 'cross-checks stay off the MCP until the methodology is published');
+});
+
+test('recent-payouts.json is the latest trader payouts of shown wallets, with explorer links', () => {
+    const { recentPayoutsJson, RECENT_PAYOUTS_PER_FIRM } = require('./_lib/api');
+    const chains = JSON.parse(fs.readFileSync(path.join(__dirname, 'chains.json'), 'utf8'));
+    const state = JSON.parse(fs.readFileSync(path.join(__dirname, 'payouts-state.json'), 'utf8'));
+    assert.deepEqual(recentPayoutsJson({ visibleFirms: visible, payouts, payoutsState: state, chains }), recentPayouts);
+    const visibleNames = new Set(visible.map((f) => f.name));
+    for (const [name, { payouts: items }] of Object.entries(recentPayouts.firms)) {
+        assert.ok(visibleNames.has(name), `${name} is hidden`);
+        assert.ok(!unconfirmed.some((f) => f.name === name), `${name} has an unconfirmed payout wallet`);
+        assert.ok(items.length > 0 && items.length <= RECENT_PAYOUTS_PER_FIRM);
+        for (const p of items) {
+            assert.ok(p.amount > 0, name);
+            assert.ok(!p.tx.includes(':'), `${name}: tx ${p.tx} is not a bare hash`);
+            if (p.txUrl) assert.ok(p.txUrl.endsWith(`/tx/${p.tx}`), p.txUrl);
+        }
+        assert.deepEqual(items.map((p) => p.time), [...items.map((p) => p.time)].sort().reverse(), `${name}: newest first`);
+    }
+});
+
+test('get_recent_payouts filters by firm, limit and minimum amount', () => {
+    const all = call('get_recent_payouts').structuredContent;
+    assert.equal(all.count, Math.min(10, Object.values(recentPayouts.firms).reduce((n, f) => n + f.payouts.length, 0)));
+    const name = Object.keys(recentPayouts.firms)[0];
+    const one = call('get_recent_payouts', { firm: name, limit: 3 }).structuredContent;
+    assert.equal(one.firm, name);
+    assert.equal(one.payouts.length, 3);
+    assert.ok(one.payouts.every((p) => p.firm === name));
+    for (const p of call('get_recent_payouts', { minAmount: 1000, limit: 25 }).structuredContent.payouts) assert.ok(p.amount >= 1000);
+    assert.equal(call('get_recent_payouts', { limit: 999 }).structuredContent.payouts.length <= 25, true);
+    const missing = handleRpc({ jsonrpc: '2.0', id: 9, method: 'tools/call', params: { name: 'get_recent_payouts', arguments: {} } }, { firms, payouts, recentPayouts: null }).result;
+    assert.equal(missing.isError, true);
+    assert.match(missing.content[0].text, /unavailable/);
+});
+
+test('firms with an unconfirmed payout wallet get no payout figures, as on the site', () => {
+    for (const f of unconfirmed) {
+        assert.equal(call('get_recent_payouts', { firm: f.name }).isError, true, f.name);
+        assert.equal(typeof call('get_firm', { firm: f.name }).structuredContent.onchainPayouts, 'string', f.name);
+        assert.ok(!('traderPayoutsUsd' in call('get_payout_stats', { firm: f.name }).structuredContent), f.name);
+        assert.ok(!call('get_payout_stats').structuredContent.firms.some((x) => x.firm === f.name), f.name);
+    }
+});
+
+test('tool calls reach the usage hook without personal data', () => {
+    const seen = [];
+    handleRpc({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'compare_firms', arguments: { firms: ['hypernova', 'propr'] } } }, data, { onToolCall: (x) => seen.push(x) });
+    handleRpc({ jsonrpc: '2.0', id: 2, method: 'tools/call', params: { name: 'list_firms', arguments: { payout: 'instant' } } }, data, { onToolCall: (x) => seen.push(x) });
+    handleRpc({ jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'get_firm', arguments: { firm: 'nope' } } }, data, { onToolCall: (x) => seen.push(x) });
+    assert.deepEqual(seen[0].firms, ['Hypernova', 'Propr']);
+    assert.deepEqual(seen[1].filters, { payout: 'instant' });
+    assert.equal(seen[1].resultCount, call('list_firms', { payout: 'instant' }).structuredContent.count);
+    assert.equal(seen[2].isError, true);
+    assert.equal(clientLabel('Claude-User'), 'claude');
+    assert.equal(clientLabel('openai-mcp/1.0'), 'chatgpt');
+    assert.equal(clientLabel(''), 'unknown');
+});
+
+test('worker sends one Amplitude batch per request, and none when MCP_ANALYTICS=off', async () => {
+    const realFetch = global.fetch;
+    const files = { 'firms.json': firms, 'payouts.json': payouts, 'recent-payouts.json': recentPayouts };
+    const sent = [];
+    global.fetch = async (url, init) => {
+        const u = new URL(url);
+        if (u.hostname === 'api2.amplitude.com') { sent.push(JSON.parse(init.body)); return new Response('{}'); }
+        return new Response(JSON.stringify(files[u.pathname.slice(1)]));
+    };
+    const req = () => new Request('https://onchainprops.xyz/mcp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'User-Agent': 'Claude-User' },
+        body: JSON.stringify([
+            { jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-06-18', clientInfo: { name: 'claude-ai', version: '1.0' } } },
+            { jsonrpc: '2.0', id: 2, method: 'tools/call', params: { name: 'get_firm', arguments: { firm: 'propr' } } }
+        ])
+    });
+    try {
+        await worker.fetch(req(), {});
+        assert.equal(sent.length, 1);
+        assert.deepEqual(sent[0].events.map((e) => e.event_type), ['MCP Client Connected', 'MCP Tool Called']);
+        const called = sent[0].events[1];
+        assert.equal(called.device_id, 'mcp-claude');
+        assert.equal(called.event_properties.tool, 'get_firm');
+        assert.deepEqual(called.event_properties.firms, ['Propr']);
+        assert.ok(!('ip' in called) && !('user_id' in called));
+        await worker.fetch(req(), { MCP_ANALYTICS: 'off' });
+        assert.equal(sent.length, 1);
+    } finally {
+        global.fetch = realFetch;
+    }
+});
+
+test('server.json is a valid registry entry that matches the server', () => {
+    const entry = JSON.parse(fs.readFileSync(path.join(__dirname, '_mcp', 'server.json'), 'utf8'));
+    assert.match(entry.name, /^[a-zA-Z0-9.-]+\/[a-zA-Z0-9._-]+$/);
+    assert.ok(entry.description.length <= 100);
+    assert.equal(entry.version, SERVER_INFO.version, 'bump _mcp/server.json and SERVER_INFO.version together');
+    assert.deepEqual(entry.remotes, [{ type: 'streamable-http', url: 'https://onchainprops.xyz/mcp' }]);
 });

@@ -12,7 +12,7 @@ import config from '../_lib/config.js';
 const { firmSlug, publicUrl, payoutFrequencyText, payoutTier, parseSplit, parseMoney, parsePrice100k } = helpers;
 const { SITE, PAYOUT_TIERS } = config;
 
-export const SERVER_INFO = { name: 'onchainprops', title: 'Onchain Props', version: '1.0.0' };
+export const SERVER_INFO = { name: 'onchainprops', title: 'Onchain Props', version: '1.1.0' };
 const PROTOCOL_VERSIONS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
 
 export const INSTRUCTIONS = `Data from Onchain Props (${SITE}), an independent comparison directory of onchain, prediction-market and crypto prop trading firms. It is not a prop firm.
@@ -69,10 +69,16 @@ const profile = ({ f, category }, firms) => {
 
 const omitEmpty = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== null && v !== ''));
 
+/**
+ * A firm with any unconfirmed payout wallet (show: false) has its figures kept off the site,
+ * and its totals include that wallet, so the MCP leaves them out too.
+ */
+const hasUnconfirmedWallet = (p) => (p.wallets ?? []).some((w) => w.role === 'payout' && w.show === false);
+
 /** Onchain payout totals indexed by Onchain Props, or null when the firm has none. */
 const payoutStats = (name, payouts) => {
     const p = payouts?.firms?.[name];
-    if (!p?.totals) return null;
+    if (!p?.totals || hasUnconfirmedWallet(p)) return null;
     const t = p.totals;
     return omitEmpty({
         asOf: payouts.generatedAt,
@@ -162,12 +168,27 @@ export const TOOLS = [
             additionalProperties: false
         },
         annotations: { readOnlyHint: true, openWorldHint: false }
+    },
+    {
+        name: 'get_recent_payouts',
+        title: 'Recent onchain payouts',
+        description: 'The latest trader payouts from a firm\'s published payout wallets, newest first: amount, token, chain, recipient wallet, time, and a block explorer link to each transaction so anyone can verify it. Without a firm, the latest payouts across all indexed firms.',
+        inputSchema: {
+            type: 'object',
+            properties: {
+                firm: { type: 'string', description: 'Firm name or slug. Omit for all indexed firms.' },
+                limit: { type: 'integer', minimum: 1, maximum: 25, description: 'How many payouts to return (default 10, max 25).' },
+                minAmount: { type: 'number', minimum: 0, description: 'Only payouts of at least this many USD (stablecoin units).' }
+            },
+            additionalProperties: false
+        },
+        annotations: { readOnlyHint: true, openWorldHint: false }
     }
 ];
 
 class ToolError extends Error {}
 
-const callTool = (name, args, { firms, payouts }) => {
+const callTool = (name, args, { firms, payouts, recentPayouts }) => {
     const need = (q) => findFirm(q, firms) ?? (() => { throw new ToolError(`No firm matches "${q}". Known firms: ${knownFirms(firms)}.`); })();
     switch (name) {
     case 'list_firms': {
@@ -192,7 +213,7 @@ const callTool = (name, args, { firms, payouts }) => {
     }
     case 'get_firm': {
         const r = need(args.firm);
-        return { ...profile(r, firms), onchainPayouts: payoutStats(r.f.name, payouts) ?? 'Not indexed by Onchain Props' };
+        return { ...profile(r, firms), onchainPayouts: payoutStats(r.f.name, payouts) ?? 'No confirmed onchain payout data yet' };
     }
     case 'compare_firms': {
         if (!Array.isArray(args.firms) || args.firms.length < 2) throw new ToolError('Give at least 2 firms to compare.');
@@ -200,7 +221,7 @@ const callTool = (name, args, { firms, payouts }) => {
         return {
             firms: rows.map((r) => {
                 const s = payoutStats(r.f.name, payouts);
-                return { ...profile(r, firms), onchainPayouts30dUsd: s?.traderPayoutsUsd?.['30d'] ?? 'Not indexed' };
+                return { ...profile(r, firms), onchainPayouts30dUsd: s?.traderPayoutsUsd?.['30d'] ?? 'No confirmed onchain payout data' };
             }),
             compareUrl: `${SITE}/compare.html`
         };
@@ -208,12 +229,12 @@ const callTool = (name, args, { firms, payouts }) => {
     case 'get_payout_stats': {
         if (args.firm) {
             const r = need(args.firm);
-            return { firm: r.f.name, reviewUrl: `${SITE}/firms/${firmSlug(r.f)}`, ...(payoutStats(r.f.name, payouts) ?? { note: `Onchain Props does not index ${r.f.name}'s payout wallets.` }) };
+            return { firm: r.f.name, reviewUrl: `${SITE}/firms/${firmSlug(r.f)}`, ...(payoutStats(r.f.name, payouts) ?? { note: `Onchain Props has no confirmed onchain payout data for ${r.f.name} yet.` }) };
         }
         const visible = new Set(visibleFirms(firms).map(({ f }) => f.name));
         return {
             asOf: payouts?.generatedAt,
-            firms: Object.entries(payouts?.firms ?? {}).filter(([n]) => visible.has(n)).map(([n, p]) => omitEmpty({
+            firms: Object.entries(payouts?.firms ?? {}).filter(([n, p]) => visible.has(n) && !hasUnconfirmedWallet(p)).map(([n, p]) => omitEmpty({
                 firm: n,
                 traderPayouts30dUsd: p.totals?.paidOut?.['30d'],
                 traderPayoutsLifetimeUsd: p.totals?.paidOut?.lifetime,
@@ -222,9 +243,52 @@ const callTool = (name, args, { firms, payouts }) => {
             }))
         };
     }
+    case 'get_recent_payouts': {
+        const limit = Math.min(Math.max(Math.trunc(Number(args.limit ?? 10)) || 10, 1), 25);
+        const min = Number(args.minAmount ?? 0) || 0;
+        if (!recentPayouts?.firms) throw new ToolError(`Recent payouts are unavailable right now. Totals are in get_payout_stats, and each firm's review page links its payout wallets: ${SITE}/compare.html`);
+        const indexed = recentPayouts.firms;
+        let names;
+        if (args.firm) {
+            const r = need(args.firm);
+            if (!indexed[r.f.name]) throw new ToolError(`Onchain Props has no indexed payouts for ${r.f.name}. Firms with payout data: ${Object.keys(indexed).join(', ') || 'none'}.`);
+            names = [r.f.name];
+        } else {
+            const visible = new Set(visibleFirms(firms).map(({ f }) => f.name));
+            names = Object.keys(indexed).filter((n) => visible.has(n));
+        }
+        const items = names
+            .flatMap((n) => indexed[n].payouts.map((p) => ({ firm: n, ...p })))
+            .filter((p) => p.amount >= min)
+            .sort((a, b) => b.time.localeCompare(a.time))
+            .slice(0, limit);
+        return {
+            ...(args.firm ? { firm: names[0] } : {}),
+            asOf: recentPayouts?.asOf,
+            count: items.length,
+            payouts: items,
+            note: 'Trader payouts only, from the last 31 days of indexed transfers. Verify any payout with its txUrl.'
+        };
+    }
     default:
         return undefined;
     }
+};
+
+/** What a tool call was about, for usage analytics: the tool, filters, firms named and result size. */
+const callSummary = (name, args, out, isError) => {
+    const firmsNamed = [out?.name, out?.firm, ...(Array.isArray(out?.firms) && name === 'compare_firms' ? out.firms.map((f) => f.name) : [])].filter(Boolean);
+    const filters = Object.fromEntries(Object.entries(args ?? {})
+        .filter(([k, v]) => !['firm', 'firms'].includes(k) && ['string', 'number', 'boolean'].includes(typeof v))
+        .map(([k, v]) => [k, typeof v === 'string' ? v.slice(0, 60) : v]));
+    return {
+        tool: name,
+        firms: firmsNamed,
+        query: [args?.firm, ...(Array.isArray(args?.firms) ? args.firms : [])].filter((v) => typeof v === 'string').map((v) => v.slice(0, 60)),
+        filters,
+        resultCount: out?.count ?? (Array.isArray(out?.firms) ? out.firms.length : undefined),
+        isError
+    };
 };
 
 const result = (id, r) => ({ jsonrpc: '2.0', id, result: r });
@@ -233,16 +297,18 @@ const error = (id, code, message) => ({ jsonrpc: '2.0', id: id ?? null, error: {
 /**
  * Handles one JSON-RPC message.
  * @param {object} msg JSON-RPC request or notification
- * @param {{ firms: object, payouts: object|null }} data parsed firms.json and payouts.json
+ * @param {{ firms: object, payouts: object|null, recentPayouts?: object|null }} data parsed firms.json, payouts.json and recent-payouts.json
+ * @param {{ onToolCall?: (summary: object) => void, onInitialize?: (params: object) => void }} [hooks] usage callbacks
  * @returns {object|null} the response, or null for a notification
  */
-export const handleRpc = (msg, data) => {
+export const handleRpc = (msg, data, hooks = {}) => {
     if (!msg || msg.jsonrpc !== '2.0' || typeof msg.method !== 'string') return error(msg?.id, -32600, 'Invalid Request');
     const isNotification = !('id' in msg);
     if (isNotification) return null;
     const { id, method, params = {} } = msg;
     switch (method) {
     case 'initialize': {
+        hooks.onInitialize?.(params);
         const asked = params.protocolVersion;
         return result(id, {
             protocolVersion: PROTOCOL_VERSIONS.includes(asked) ? asked : PROTOCOL_VERSIONS[0],
@@ -259,9 +325,11 @@ export const handleRpc = (msg, data) => {
         if (!TOOLS.some((t) => t.name === params.name)) return error(id, -32602, `Unknown tool: ${params.name}`);
         try {
             const out = callTool(params.name, params.arguments ?? {}, data);
+            hooks.onToolCall?.(callSummary(params.name, params.arguments, out, false));
             return result(id, { content: [{ type: 'text', text: JSON.stringify(out, null, 2) }], structuredContent: out });
         } catch (e) {
             if (!(e instanceof ToolError)) throw e;
+            hooks.onToolCall?.(callSummary(params.name, params.arguments, null, true));
             return result(id, { content: [{ type: 'text', text: e.message }], isError: true });
         }
     }
