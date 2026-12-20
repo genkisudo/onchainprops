@@ -1253,6 +1253,28 @@ test('EV calculator missing or unknown dd query param stays on the static path',
     assert.match(html, /dd: 'static'/);
 });
 
+test('EV calculator simplification uses a closed details drawer instead of mode tabs', () => {
+    const html = fs.readFileSync(path.join(ROOT, 'ev-calculator.html'), 'utf8');
+    assert.equal(html.includes('id="btn-simple"'), false);
+    assert.equal(html.includes('id="btn-estimate"'), false);
+    assert.match(html, /<details id="estimate-panel"/);
+    assert.doesNotMatch(html, /<details id="estimate-panel"[^>]*\sopen[\s>]/);
+    assert.match(html, /<summary>/);
+
+    const detailsEnd = html.indexOf('</details>');
+    const assumptions = html.indexOf('id="assumptions-box"');
+    assert.ok(detailsEnd >= 0, 'estimate panel is missing </details>');
+    assert.ok(assumptions > detailsEnd, '#assumptions-box must appear after </details>');
+
+    const loadFn = /function loadFromQueryParams\(\) \{[\s\S]*?\n            \}/.exec(html)?.[0] ?? '';
+    assert.match(loadFn, /params\.get\('mode'\) === 'estimate'/);
+    assert.match(loadFn, /\.open = true/);
+
+    const toggleHandler = /addEventListener\('toggle', function \(\) \{[\s\S]*?\n            \}\);/.exec(html)?.[0] ?? '';
+    assert.ok(toggleHandler, 'estimate panel is missing a toggle handler');
+    assert.doesNotMatch(toggleHandler, /savedSimplePassRate/);
+});
+
 test('llms-full.txt blog text uses absolute onchainprops links, so relative post links do not 404 from the site root', () => {
     const llms = readTmp('llms-full.txt');
     const relative = [...llms.matchAll(/\]\(([^)\s]+)\)/g)].map((m) => m[1])

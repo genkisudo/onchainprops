@@ -201,15 +201,6 @@
             gap: 20px;
         }
 
-        /* Mode Toggle */
-        .mode-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
         .mode-label {
             font-size: 0.82rem;
             font-weight: 600;
@@ -253,7 +244,8 @@
         }
 
         .segmented button:focus-visible,
-        .copy-btn:focus-visible {
+        .copy-btn:focus-visible,
+        .estimate-panel > summary:focus-visible {
             outline: 2px solid var(--accent);
             outline-offset: 2px;
         }
@@ -351,40 +343,60 @@
         }
 
         input[type="number"][readonly] {
-            background: rgba(103, 210, 180, 0.05);
-            border-color: var(--accent-line);
-            color: var(--accent);
+            background: rgba(255, 255, 255, 0.03);
+            border-color: var(--border-color);
+            color: var(--text-secondary);
             cursor: default;
+        }
+
+        .pass-rate-approx {
+            position: absolute;
+            left: 12px;
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+            font-weight: 600;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .pass-rate-approx[hidden] {
+            display: none;
+        }
+
+        input[type="number"].has-approx {
+            padding-left: 28px;
         }
 
         .estimate-panel {
             background: var(--bg-elev-2);
             border: 1px solid var(--border-color);
             border-radius: var(--radius-md);
-            padding: 18px;
+            padding: 0 18px;
+        }
+
+        .estimate-panel > summary {
+            min-height: 44px;
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--text-primary);
+            cursor: pointer;
+            padding: 10px 0;
+            line-height: 1.4;
+        }
+
+        .estimate-panel-body {
             display: flex;
             flex-direction: column;
             gap: 14px;
-        }
-
-        .estimate-panel[hidden] {
-            display: none;
+            padding: 0 0 18px;
         }
 
         .estimate-header {
             display: flex;
             align-items: center;
-            justify-content: space-between;
+            justify-content: flex-end;
             gap: 10px;
             flex-wrap: wrap;
-        }
-
-        .estimate-title {
-            font-size: 0.82rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--accent);
         }
 
         .estimate-badge {
@@ -737,87 +749,6 @@
         </div>
 
         <section class="card" aria-label="Calculator inputs">
-            <div class="mode-row">
-                <span class="mode-label">Pass Rate Input</span>
-                <div class="segmented" role="group" aria-label="Calculator mode">
-                    <button type="button" id="btn-simple" aria-pressed="true">Enter pass rate</button>
-                    <button type="button" id="btn-estimate" aria-pressed="false">Estimate mode</button>
-                </div>
-            </div>
-
-            <div id="estimate-panel" class="estimate-panel" hidden>
-                <div class="estimate-header">
-                    <span class="estimate-title">Pass Rate Estimator</span>
-                    <span class="estimate-badge">Edge / trade: <strong id="edge-per-trade">0.00R</strong></span>
-                </div>
-
-                <div class="dd-row">
-                    <span class="mode-label" id="dd-type-label">Drawdown type</span>
-                    <div class="segmented" role="group" aria-labelledby="dd-type-label">
-                        <button type="button" id="btn-dd-static" aria-pressed="true">Static</button>
-                        <button type="button" id="btn-dd-trailing" aria-pressed="false">Trailing</button>
-                    </div>
-                    <span class="dd-hint" id="dd-type-hint">Static (drawdown stays below the starting balance)</span>
-                </div>
-
-                <div class="estimate-grid">
-                    <div class="field">
-                        <div class="field-head">
-                            <label for="win-rate">Win rate</label>
-                            <span class="field-hint">0 – 100%</span>
-                        </div>
-                        <div class="input-wrap">
-                            <input id="win-rate" class="has-suffix" type="number" inputmode="decimal" min="0" max="100" step="any" value="40" placeholder="40">
-                            <span class="affix affix-suffix" aria-hidden="true">%</span>
-                        </div>
-                    </div>
-
-                    <div class="field">
-                        <div class="field-head">
-                            <label for="rr-ratio">Risk-to-Reward ratio</label>
-                            <span class="field-hint">Reward per 1R risked (e.g. 1.5)</span>
-                        </div>
-                        <div class="input-wrap">
-                            <input id="rr-ratio" class="has-suffix" type="number" inputmode="decimal" min="0" step="any" value="1.5" placeholder="1.5">
-                            <span class="affix affix-suffix" aria-hidden="true">R</span>
-                        </div>
-                    </div>
-
-                    <div class="field">
-                        <div class="field-head">
-                            <label for="risk-pct">Risk per trade (% of max drawdown)</label>
-                            <span class="field-hint">50% = two straight losses from your start hit the drawdown</span>
-                        </div>
-                        <div class="input-wrap">
-                            <input id="risk-pct" class="has-suffix" type="number" inputmode="decimal" min="0.1" max="100" step="any" value="50" placeholder="50">
-                            <span class="affix affix-suffix" aria-hidden="true">%</span>
-                        </div>
-                    </div>
-
-                    <div class="field">
-                        <div class="field-head">
-                            <label for="profit-target">Profit target (1-step rule)</label>
-                            <span class="field-hint">% of account size</span>
-                        </div>
-                        <div class="input-wrap">
-                            <input id="profit-target" class="has-suffix" type="number" inputmode="decimal" min="0.1" step="any" value="6" placeholder="6">
-                            <span class="affix affix-suffix" aria-hidden="true">%</span>
-                        </div>
-                    </div>
-
-                    <div class="field">
-                        <div class="field-head">
-                            <label for="max-drawdown">Max drawdown (1-step rule)</label>
-                            <span class="field-hint">% of account size</span>
-                        </div>
-                        <div class="input-wrap">
-                            <input id="max-drawdown" class="has-suffix" type="number" inputmode="decimal" min="0.1" step="any" value="4" placeholder="4">
-                            <span class="affix affix-suffix" aria-hidden="true">%</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
             <div class="fields">
                 <div class="field">
                     <div class="field-head">
@@ -825,10 +756,86 @@
                         <span class="field-hint" id="pass-rate-hint">Chance of passing the 1-step eval</span>
                     </div>
                     <div class="input-wrap">
-                        <input id="pass-rate" class="has-suffix" type="number" inputmode="decimal" min="0" max="100" step="any" value="25" placeholder="25">
+                        <span class="pass-rate-approx" id="pass-rate-approx" hidden aria-hidden="true">≈</span>
+                        <input id="pass-rate" class="has-suffix" type="number" inputmode="decimal" min="0" max="100" step="any" value="25" placeholder="25" aria-describedby="pass-rate-hint">
                         <span class="affix affix-suffix" aria-hidden="true">%</span>
                     </div>
                 </div>
+
+                <details id="estimate-panel" class="estimate-panel">
+                    <summary>Don't know your pass rate? Estimate it from win rate, R:R and drawdown</summary>
+                    <div class="estimate-panel-body">
+                        <div class="estimate-header">
+                            <span class="estimate-badge">Edge / trade: <strong id="edge-per-trade">0.00R</strong></span>
+                        </div>
+
+                        <div class="estimate-grid">
+                            <div class="field">
+                                <div class="field-head">
+                                    <label for="win-rate">Win rate</label>
+                                    <span class="field-hint">0 – 100%</span>
+                                </div>
+                                <div class="input-wrap">
+                                    <input id="win-rate" class="has-suffix" type="number" inputmode="decimal" min="0" max="100" step="any" value="40" placeholder="40">
+                                    <span class="affix affix-suffix" aria-hidden="true">%</span>
+                                </div>
+                            </div>
+
+                            <div class="field">
+                                <div class="field-head">
+                                    <label for="rr-ratio">Risk-to-Reward ratio</label>
+                                    <span class="field-hint">Reward per 1R risked (e.g. 1.5)</span>
+                                </div>
+                                <div class="input-wrap">
+                                    <input id="rr-ratio" class="has-suffix" type="number" inputmode="decimal" min="0" step="any" value="1.5" placeholder="1.5">
+                                    <span class="affix affix-suffix" aria-hidden="true">R</span>
+                                </div>
+                            </div>
+
+                            <div class="field">
+                                <div class="field-head">
+                                    <label for="risk-pct">Risk per trade (% of max drawdown)</label>
+                                    <span class="field-hint">50% = two straight losses from your start hit the drawdown</span>
+                                </div>
+                                <div class="input-wrap">
+                                    <input id="risk-pct" class="has-suffix" type="number" inputmode="decimal" min="0.1" max="100" step="any" value="50" placeholder="50">
+                                    <span class="affix affix-suffix" aria-hidden="true">%</span>
+                                </div>
+                            </div>
+
+                            <div class="field">
+                                <div class="field-head">
+                                    <label for="profit-target">Profit target (1-step rule)</label>
+                                    <span class="field-hint">% of account size</span>
+                                </div>
+                                <div class="input-wrap">
+                                    <input id="profit-target" class="has-suffix" type="number" inputmode="decimal" min="0.1" step="any" value="6" placeholder="6">
+                                    <span class="affix affix-suffix" aria-hidden="true">%</span>
+                                </div>
+                            </div>
+
+                            <div class="field">
+                                <div class="field-head">
+                                    <label for="max-drawdown">Max drawdown (1-step rule)</label>
+                                    <span class="field-hint">% of account size</span>
+                                </div>
+                                <div class="input-wrap">
+                                    <input id="max-drawdown" class="has-suffix" type="number" inputmode="decimal" min="0.1" step="any" value="4" placeholder="4">
+                                    <span class="affix affix-suffix" aria-hidden="true">%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="dd-row">
+                            <span class="mode-label" id="dd-type-label">Drawdown type</span>
+                            <div class="segmented" role="group" aria-labelledby="dd-type-label">
+                                <button type="button" id="btn-dd-static" aria-pressed="true">Static</button>
+                                <button type="button" id="btn-dd-trailing" aria-pressed="false">Trailing</button>
+                            </div>
+                            <span class="dd-hint" id="dd-type-hint">Static (drawdown stays below the starting balance)</span>
+                        </div>
+                    </div>
+                </details>
 
                 <div class="field">
                     <div class="field-head">
@@ -951,7 +958,6 @@
             'use strict';
 
             const DEFAULTS = {
-                mode: 'simple',
                 fee: 500,
                 payout: 4000,
                 passRate: 25,
@@ -967,10 +973,11 @@
             const TRAILING_LABEL = 'Trailing (follows your peak balance after each trade, stops at the starting balance)';
             const STATIC_LABEL = 'Static (drawdown stays below the starting balance)';
             const ASSUMPTIONS_BASE = 'Assumes fixed risk per trade, independent trades, no fees or slippage, and no daily-loss, consistency or minimum-day rules. Those rules usually lower the real pass rate.';
+            const HINT_OPEN = 'Set by the estimator below — close it to type your own';
+            const HINT_KEPT = 'Estimated from the panel below; edit it freely';
+            const HINT_DEFAULT = 'Chance of passing the 1-step eval';
 
             const els = {
-                btnSimple: document.getElementById('btn-simple'),
-                btnEstimate: document.getElementById('btn-estimate'),
                 btnDdStatic: document.getElementById('btn-dd-static'),
                 btnDdTrailing: document.getElementById('btn-dd-trailing'),
                 ddTypeHint: document.getElementById('dd-type-hint'),
@@ -981,6 +988,7 @@
                 passRate: document.getElementById('pass-rate'),
                 passRateLabel: document.getElementById('pass-rate-label'),
                 passRateHint: document.getElementById('pass-rate-hint'),
+                passRateApprox: document.getElementById('pass-rate-approx'),
                 payoutProb: document.getElementById('payout-prob'),
                 winRate: document.getElementById('win-rate'),
                 rr: document.getElementById('rr-ratio'),
@@ -1001,10 +1009,10 @@
                 assumptionsBox: document.getElementById('assumptions-box')
             };
 
-            let mode = DEFAULTS.mode;
+            const panel = els.estimatePanel;
             let drawdownType = DEFAULTS.dd;
-            let savedSimplePassRate = String(DEFAULTS.passRate);
             let lastApprox = false;
+            let keptEstimate = false;
 
             function parseNum(input) {
                 const raw = input.value.trim();
@@ -1342,18 +1350,6 @@
             }
             // EV-SOLVER-END
 
-            function setMode(nextMode) {
-                if (nextMode === mode) return;
-                if (nextMode === 'estimate') {
-                    savedSimplePassRate = els.passRate.value;
-                } else {
-                    els.passRate.value = savedSimplePassRate;
-                }
-                mode = nextMode;
-                syncModeUI();
-                calculate();
-            }
-
             function setDrawdownType(nextType) {
                 drawdownType = nextType === 'trailing' ? 'trailing' : 'static';
                 syncDrawdownUI();
@@ -1366,19 +1362,23 @@
                 els.btnDdTrailing.setAttribute('aria-pressed', String(trailing));
                 els.ddTypeHint.textContent = trailing ? TRAILING_LABEL : STATIC_LABEL;
                 els.assumptionsBox.innerHTML = '<strong>Assumptions:</strong> ' + ASSUMPTIONS_BASE +
-                    (trailing && mode === 'estimate' ? ' ' + TRAILING_LABEL + '.' : '');
+                    (trailing && panel.open ? ' ' + TRAILING_LABEL + '.' : '');
             }
 
-            function syncModeUI() {
-                const isEstimate = mode === 'estimate';
-                els.btnSimple.setAttribute('aria-pressed', String(!isEstimate));
-                els.btnEstimate.setAttribute('aria-pressed', String(isEstimate));
-                els.estimatePanel.hidden = !isEstimate;
-                els.passRate.readOnly = isEstimate;
-                els.passRateLabel.textContent = isEstimate ? 'Estimated pass rate' : 'Pass rate';
-                els.passRateHint.textContent = isEstimate
-                    ? (lastApprox ? 'Approximate (≈) from the inputs above' : 'Estimated from the inputs above')
-                    : 'Chance of passing the 1-step eval';
+            function syncPanelUI() {
+                const open = panel.open;
+                els.passRate.readOnly = open;
+                els.passRate.setAttribute('aria-describedby', 'pass-rate-hint');
+                if (open) {
+                    keptEstimate = true;
+                    els.passRateHint.textContent = HINT_OPEN;
+                    els.passRateApprox.hidden = !lastApprox;
+                    els.passRate.classList.toggle('has-approx', lastApprox);
+                } else {
+                    els.passRateHint.textContent = keptEstimate ? HINT_KEPT : HINT_DEFAULT;
+                    els.passRateApprox.hidden = true;
+                    els.passRate.classList.remove('has-approx');
+                }
                 syncDrawdownUI();
             }
 
@@ -1404,7 +1404,7 @@
                 let passRateDec = null;
                 lastApprox = false;
 
-                if (mode === 'estimate') {
+                if (panel.open) {
                     const est = estimatePassRate(
                         parseNum(els.winRate),
                         parseNum(els.rr),
@@ -1432,9 +1432,9 @@
                         passRateDec = Math.round(est.prob * 10000) / 10000;
                         els.passRate.value = (passRateDec * 100).toFixed(2);
                     }
-                    els.passRateHint.textContent = lastApprox
-                        ? 'Approximate (≈) from the inputs above'
-                        : 'Estimated from the inputs above';
+                    els.passRateHint.textContent = HINT_OPEN;
+                    els.passRateApprox.hidden = !lastApprox;
+                    els.passRate.classList.toggle('has-approx', lastApprox);
                 } else {
                     const passRaw = parseNum(els.passRate);
                     passRateDec = passRaw === null ? null : clamp(passRaw, 0, 100) / 100;
@@ -1489,7 +1489,7 @@
                         ' − Fee ' + formatCurrency(fee, false);
                 }
 
-                renderLiveFormula(passRateDec, payoutProbDec, payout, fee, ev, lastApprox && mode === 'estimate');
+                renderLiveFormula(passRateDec, payoutProbDec, payout, fee, ev, lastApprox && panel.open);
 
                 els.outCombined.textContent = combined === null ? '—' : formatPercent(combined, false);
 
@@ -1540,25 +1540,23 @@
                     }
                 }
 
-                savedSimplePassRate = els.passRate.value;
-
                 if (params.get('mode') === 'estimate') {
-                    mode = 'estimate';
+                    panel.open = true;
                 }
                 // Missing or unknown dd stays static so existing share links keep the static model.
                 drawdownType = params.get('dd') === 'trailing' ? 'trailing' : 'static';
-                syncModeUI();
+                syncPanelUI();
             }
 
             function buildShareUrl() {
                 const url = new URL(window.location.href);
                 const p = url.searchParams;
-                p.set('mode', mode);
+                p.set('mode', panel.open ? 'estimate' : 'simple');
                 if (els.fee.value !== '') p.set('fee', els.fee.value); else p.delete('fee');
                 if (els.payout.value !== '') p.set('payout', els.payout.value); else p.delete('payout');
                 if (els.payoutProb.value !== '') p.set('payoutProb', els.payoutProb.value); else p.delete('payoutProb');
 
-                if (mode === 'estimate') {
+                if (panel.open) {
                     p.delete('passRate');
                     if (els.winRate.value !== '') p.set('winRate', els.winRate.value);
                     if (els.rr.value !== '') p.set('rr', els.rr.value);
@@ -1589,15 +1587,18 @@
                 els.riskPct.value = String(DEFAULTS.riskPct);
                 els.target.value = String(DEFAULTS.target);
                 els.drawdown.value = String(DEFAULTS.drawdown);
-                savedSimplePassRate = String(DEFAULTS.passRate);
-                mode = DEFAULTS.mode;
+                keptEstimate = false;
+                lastApprox = false;
+                panel.open = false;
                 drawdownType = DEFAULTS.dd;
-                syncModeUI();
+                syncPanelUI();
                 calculate();
             }
 
-            els.btnSimple.addEventListener('click', function () { setMode('simple'); });
-            els.btnEstimate.addEventListener('click', function () { setMode('estimate'); });
+            panel.addEventListener('toggle', function () {
+                syncPanelUI();
+                calculate();
+            });
             els.btnDdStatic.addEventListener('click', function () { setDrawdownType('static'); });
             els.btnDdTrailing.addEventListener('click', function () { setDrawdownType('trailing'); });
 
