@@ -13,6 +13,7 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
+const vm = require('node:vm');
 const { execFileSync } = require('child_process');
 const { PAYOUT_FREQUENCY } = require('./_lib/config');
 
@@ -195,7 +196,7 @@ test('about and disclaimer sitemap dates stay on the page edit, not the data ref
         runBuild(dir);
         const lastmod = lastmodOf(fs.readFileSync(path.join(dir, 'sitemap.xml'), 'utf8'));
         assert.equal(lastmod.get(`${SITE}/`), '2099-01-01');
-        assert.equal(lastmod.get(`${SITE}/about.html`), '2026-12-05');
+        assert.equal(lastmod.get(`${SITE}/about.html`), '2026-12-20');
         assert.equal(lastmod.get(`${SITE}/disclaimer.html`), '2026-12-05');
         assert.equal(lastmod.get(`${SITE}/compare.html`), '2099-01-01');
         assert.equal(lastmod.get(`${SITE}/discount-codes`), '2099-01-01');
@@ -208,7 +209,7 @@ test('sitemap dates for hand-edited pages are not older than their last edit', (
     const sitemap = readTmp('sitemap.xml');
     const lastmodOf = (loc) => new RegExp(`<loc>${loc.replace(/[.]/g, '\\.')}</loc>\\s*<lastmod>([^<]+)</lastmod>`).exec(sitemap)?.[1];
     // Floors, not exact dates: bump the constants in build.js when you edit these pages by hand.
-    assert.ok(lastmodOf(`${SITE}/ev-calculator.html`) >= '2026-12-09', 'ev-calculator.html lastmod predates the page');
+    assert.ok(lastmodOf(`${SITE}/ev-calculator.html`) >= '2026-12-20', 'ev-calculator.html lastmod predates the page');
     assert.ok(lastmodOf(`${SITE}/resources`) >= '2026-12-09', 'resources lastmod predates the Trading Tools move');
     assert.ok(lastmodOf(`${SITE}/compare.html`) >= '2026-12-17', 'compare.html lastmod predates the 2026-12-17 Iceberg removal');
 });
@@ -631,7 +632,7 @@ test('firm meta descriptions do not claim independent verification of payouts', 
     for (const f of htmlFiles().filter((file) => file.startsWith('firms/'))) {
         const desc = /<meta name="description"\s+content="([^"]*)"/.exec(readTmp(f))?.[1] ?? '';
         if (!desc) problems.push(`${f}: no meta description`);
-        else if (/independently verified/i.test(desc) && !/not yet independently verified/i.test(desc)) problems.push(f);
+        else if (/payouts verified/i.test(desc) || (/independently verified/i.test(desc) && !/not yet independently verified/i.test(desc))) problems.push(f);
     }
     assert.deepEqual(problems, []);
 });
@@ -1188,6 +1189,68 @@ tldr: Fixture only.
     } finally {
         fs.rmSync(dir, { recursive: true, force: true });
     }
+});
+
+/** Extract the EV calculator solver block and evaluate it in a fresh VM context. */
+const loadEvSolver = () => {
+    const html = fs.readFileSync(path.join(ROOT, 'ev-calculator.html'), 'utf8');
+    const block = /\/\/ EV-SOLVER-BEGIN\n([\s\S]*?)\/\/ EV-SOLVER-END/.exec(html)?.[1];
+    assert.ok(block, 'ev-calculator.html is missing the EV-SOLVER block');
+    const context = { Math, Number, Date };
+    vm.runInNewContext(`${block}\nthis.estimatePassRate = estimatePassRate;`, context);
+    assert.equal(typeof context.estimatePassRate, 'function');
+    return context.estimatePassRate;
+};
+
+test('EV calculator exact static solver matches the review table', () => {
+    const estimatePassRate = loadEvSolver();
+    const near = (got, expected, label) => {
+        assert.equal(got.approx, false, `${label} should be exact`);
+        assert.ok(Math.abs(got.prob - expected) <= 1e-3, `${label}: ${got.prob} vs ${expected}`);
+    };
+    near(estimatePassRate(40, 1.5, 50, 6, 4), 0.3935, 'static 40/1.5/50/6/4');
+    near(estimatePassRate(50, 1, 50, 10, 6), 0.3333, 'static 50/1/50/10/6');
+    near(estimatePassRate(40, 1.33, 25, 6, 4), 0.2644, 'static 40/1.33/25/6/4');
+});
+
+test('EV calculator trailing solver matches the review table', () => {
+    const estimatePassRate = loadEvSolver();
+    const near = (got, expected, label) => {
+        assert.equal(got.approx, false, `${label} should be exact`);
+        assert.ok(Math.abs(got.prob - expected) <= 1e-3, `${label}: ${got.prob} vs ${expected}`);
+    };
+    near(estimatePassRate(40, 1.5, 50, 6, 4, 'trailing'), 0.2942, 'trailing 40/1.5/50/6/4');
+    near(estimatePassRate(50, 1, 50, 10, 6, 'trailing'), 0.2222, 'trailing 50/1/50/10/6');
+});
+
+test('EV calculator solver guards win-rate bounds and non-positive barriers', () => {
+    const estimatePassRate = loadEvSolver();
+    assert.equal(estimatePassRate(0, 1.5, 50, 6, 4).prob, 0);
+    assert.equal(estimatePassRate(100, 1.5, 50, 6, 4).prob, 1);
+    assert.equal(estimatePassRate(40, 1.5, 0, 6, 4).prob, null);
+    assert.equal(estimatePassRate(40, 1.5, 50, 0, 4).prob, null);
+    assert.equal(estimatePassRate(40, 1.5, 50, 6, 0).prob, null);
+    assert.equal(estimatePassRate(40, 1.5, -1, 6, 4).prob, null);
+    assert.equal(estimatePassRate(null, 1.5, 50, 6, 4).prob, null);
+});
+
+test('EV calculator trailing cap returns quickly and flags approximate', () => {
+    const estimatePassRate = loadEvSolver();
+    const t0 = Date.now();
+    const got = estimatePassRate(40, 1.5, 1, 10, 6, 'trailing');
+    const ms = Date.now() - t0;
+    assert.ok(ms <= 200, `trailing cap path took ${ms} ms`);
+    assert.equal(got.approx, true);
+    assert.equal(typeof got.prob, 'number');
+    assert.ok(got.prob >= 0 && got.prob <= 1);
+});
+
+test('EV calculator missing or unknown dd query param stays on the static path', () => {
+    const html = fs.readFileSync(path.join(ROOT, 'ev-calculator.html'), 'utf8');
+    const loadFn = /function loadFromQueryParams\(\) \{[\s\S]*?\n            \}/.exec(html)?.[0] ?? '';
+    assert.match(loadFn, /params\.get\('dd'\) === 'trailing' \? 'trailing' : 'static'/);
+    assert.match(html, /drawdownType = DEFAULTS\.dd/);
+    assert.match(html, /dd: 'static'/);
 });
 
 test('llms-full.txt blog text uses absolute onchainprops links, so relative post links do not 404 from the site root', () => {

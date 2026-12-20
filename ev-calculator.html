@@ -397,6 +397,34 @@
             color: var(--text-primary);
         }
 
+        .estimate-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .dd-row {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .dd-hint {
+            font-size: 0.78rem;
+            color: var(--text-faint);
+        }
+
+        .ev-formula-live {
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            color: var(--accent);
+            background: rgba(103, 210, 180, 0.06);
+            border: 1px solid var(--accent-line);
+            border-radius: 6px;
+            padding: 8px 10px;
+            font-variant-numeric: tabular-nums;
+        }
+
         /* Results */
         .ev-hero {
             border-radius: var(--radius-md);
@@ -665,6 +693,30 @@
             .metric-val {
                 text-align: left;
             }
+
+            .estimate-grid {
+                display: grid;
+                grid-template-columns: 1fr;
+            }
+
+            .segmented {
+                width: 100%;
+            }
+
+            .segmented button {
+                width: 100%;
+                min-height: 44px;
+            }
+
+            input[type="number"] {
+                font-size: 16px;
+            }
+
+            .formula-code,
+            .ev-formula-live,
+            .metric-formula {
+                overflow-wrap: anywhere;
+            }
         }
     </style>
 </head>
@@ -688,47 +740,34 @@
             <div class="mode-row">
                 <span class="mode-label">Pass Rate Input</span>
                 <div class="segmented" role="group" aria-label="Calculator mode">
-                    <button type="button" id="btn-simple" aria-pressed="true">Simple mode</button>
+                    <button type="button" id="btn-simple" aria-pressed="true">Enter pass rate</button>
                     <button type="button" id="btn-estimate" aria-pressed="false">Estimate mode</button>
                 </div>
             </div>
 
-            <div class="fields">
-                <div class="field">
-                    <div class="field-head">
-                        <label for="eval-fee">Evaluation fee</label>
-                        <span class="field-hint">Upfront challenge cost</span>
-                    </div>
-                    <div class="input-wrap">
-                        <span class="affix affix-prefix" aria-hidden="true">$</span>
-                        <input id="eval-fee" class="has-prefix" type="number" inputmode="decimal" min="0" step="any" value="500" placeholder="500">
-                    </div>
+            <div id="estimate-panel" class="estimate-panel" hidden>
+                <div class="estimate-header">
+                    <span class="estimate-title">Pass Rate Estimator</span>
+                    <span class="estimate-badge">Edge / trade: <strong id="edge-per-trade">0.00R</strong></span>
                 </div>
 
-                <div class="field">
-                    <div class="field-head">
-                        <label for="expected-payout">Expected payout if successful</label>
-                        <span class="field-hint">Your net take-home after split</span>
+                <div class="dd-row">
+                    <span class="mode-label" id="dd-type-label">Drawdown type</span>
+                    <div class="segmented" role="group" aria-labelledby="dd-type-label">
+                        <button type="button" id="btn-dd-static" aria-pressed="true">Static</button>
+                        <button type="button" id="btn-dd-trailing" aria-pressed="false">Trailing</button>
                     </div>
-                    <div class="input-wrap">
-                        <span class="affix affix-prefix" aria-hidden="true">$</span>
-                        <input id="expected-payout" class="has-prefix" type="number" inputmode="decimal" min="0" step="any" value="4000" placeholder="4000">
-                    </div>
+                    <span class="dd-hint" id="dd-type-hint">Static (drawdown stays below the starting balance)</span>
                 </div>
 
-                <div id="estimate-panel" class="estimate-panel" hidden>
-                    <div class="estimate-header">
-                        <span class="estimate-title">Pass Rate Estimator</span>
-                        <span class="estimate-badge">Edge / trade: <strong id="edge-per-trade">+0.13R</strong></span>
-                    </div>
-
+                <div class="estimate-grid">
                     <div class="field">
                         <div class="field-head">
                             <label for="win-rate">Win rate</label>
                             <span class="field-hint">0 – 100%</span>
                         </div>
                         <div class="input-wrap">
-                            <input id="win-rate" class="has-suffix" type="number" inputmode="decimal" min="0" max="100" step="any" value="45" placeholder="45">
+                            <input id="win-rate" class="has-suffix" type="number" inputmode="decimal" min="0" max="100" step="any" value="40" placeholder="40">
                             <span class="affix affix-suffix" aria-hidden="true">%</span>
                         </div>
                     </div>
@@ -747,10 +786,10 @@
                     <div class="field">
                         <div class="field-head">
                             <label for="risk-pct">Risk per trade (% of max drawdown)</label>
-                            <span class="field-hint">e.g. 10% = 10 losses to fail</span>
+                            <span class="field-hint">50% = two straight losses from your start hit the drawdown</span>
                         </div>
                         <div class="input-wrap">
-                            <input id="risk-pct" class="has-suffix" type="number" inputmode="decimal" min="0.1" max="100" step="any" value="10" placeholder="10">
+                            <input id="risk-pct" class="has-suffix" type="number" inputmode="decimal" min="0.1" max="100" step="any" value="50" placeholder="50">
                             <span class="affix affix-suffix" aria-hidden="true">%</span>
                         </div>
                     </div>
@@ -761,7 +800,7 @@
                             <span class="field-hint">% of account size</span>
                         </div>
                         <div class="input-wrap">
-                            <input id="profit-target" class="has-suffix" type="number" inputmode="decimal" min="0.1" step="any" value="10" placeholder="10">
+                            <input id="profit-target" class="has-suffix" type="number" inputmode="decimal" min="0.1" step="any" value="6" placeholder="6">
                             <span class="affix affix-suffix" aria-hidden="true">%</span>
                         </div>
                     </div>
@@ -772,12 +811,14 @@
                             <span class="field-hint">% of account size</span>
                         </div>
                         <div class="input-wrap">
-                            <input id="max-drawdown" class="has-suffix" type="number" inputmode="decimal" min="0.1" step="any" value="6" placeholder="6">
+                            <input id="max-drawdown" class="has-suffix" type="number" inputmode="decimal" min="0.1" step="any" value="4" placeholder="4">
                             <span class="affix affix-suffix" aria-hidden="true">%</span>
                         </div>
                     </div>
                 </div>
+            </div>
 
+            <div class="fields">
                 <div class="field">
                     <div class="field-head">
                         <label for="pass-rate" id="pass-rate-label">Pass rate</label>
@@ -792,11 +833,33 @@
                 <div class="field">
                     <div class="field-head">
                         <label for="payout-prob">Payout probability given pass</label>
-                        <span class="field-hint">Chance of reaching payout once funded</span>
+                        <span class="field-hint">Chance a funded account reaches at least one payout (consistency, min days)</span>
                     </div>
                     <div class="input-wrap">
                         <input id="payout-prob" class="has-suffix" type="number" inputmode="decimal" min="0" max="100" step="any" value="60" placeholder="60">
                         <span class="affix affix-suffix" aria-hidden="true">%</span>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <div class="field-head">
+                        <label for="expected-payout">Expected total payout after passing</label>
+                        <span class="field-hint">Your net take-home after split</span>
+                    </div>
+                    <div class="input-wrap">
+                        <span class="affix affix-prefix" aria-hidden="true">$</span>
+                        <input id="expected-payout" class="has-prefix" type="number" inputmode="decimal" min="0" step="any" value="4000" placeholder="4000">
+                    </div>
+                </div>
+
+                <div class="field">
+                    <div class="field-head">
+                        <label for="eval-fee">Evaluation fee</label>
+                        <span class="field-hint">Upfront challenge cost</span>
+                    </div>
+                    <div class="input-wrap">
+                        <span class="affix affix-prefix" aria-hidden="true">$</span>
+                        <input id="eval-fee" class="has-prefix" type="number" inputmode="decimal" min="0" step="any" value="500" placeholder="500">
                     </div>
                 </div>
             </div>
@@ -811,6 +874,7 @@
                 <div id="out-ev" class="ev-value">$0.00</div>
                 <div id="out-ev-sub" class="ev-sub">Expected net profit or loss per evaluation attempt</div>
             </div>
+            <div id="ev-formula-live" class="ev-formula-live">—</div>
 
             <div class="metrics">
                 <div class="metric-row">
@@ -862,10 +926,8 @@
             </div>
         </section>
 
-        <aside class="disclaimer-box" aria-label="Assumptions and disclaimer">
-            <strong>Assumptions &amp; Disclaimer:</strong> This uses a simplified formula. Real EV depends on
-            path-dependent rules (trailing drawdown, daily loss limits, consistency, minimum days). This is an
-            approximation.
+        <aside class="disclaimer-box" aria-label="Assumptions and disclaimer" id="assumptions-box">
+            <strong>Assumptions:</strong> Assumes fixed risk per trade, independent trades, no fees or slippage, and no daily-loss, consistency or minimum-day rules. Those rules usually lower the real pass rate.
         </aside>
     </main>
 
@@ -894,16 +956,24 @@
                 payout: 4000,
                 passRate: 25,
                 payoutProb: 60,
-                winRate: 45,
+                winRate: 40,
                 rr: 1.5,
-                riskPct: 10,
-                target: 10,
-                drawdown: 6
+                riskPct: 50,
+                target: 6,
+                drawdown: 4,
+                dd: 'static'
             };
+
+            const TRAILING_LABEL = 'Trailing (follows your peak balance after each trade, stops at the starting balance)';
+            const STATIC_LABEL = 'Static (drawdown stays below the starting balance)';
+            const ASSUMPTIONS_BASE = 'Assumes fixed risk per trade, independent trades, no fees or slippage, and no daily-loss, consistency or minimum-day rules. Those rules usually lower the real pass rate.';
 
             const els = {
                 btnSimple: document.getElementById('btn-simple'),
                 btnEstimate: document.getElementById('btn-estimate'),
+                btnDdStatic: document.getElementById('btn-dd-static'),
+                btnDdTrailing: document.getElementById('btn-dd-trailing'),
+                ddTypeHint: document.getElementById('dd-type-hint'),
                 estimatePanel: document.getElementById('estimate-panel'),
                 edgePerTrade: document.getElementById('edge-per-trade'),
                 fee: document.getElementById('eval-fee'),
@@ -921,26 +991,26 @@
                 evVerdict: document.getElementById('ev-verdict'),
                 outEv: document.getElementById('out-ev'),
                 outEvSub: document.getElementById('out-ev-sub'),
+                evFormulaLive: document.getElementById('ev-formula-live'),
                 outCombined: document.getElementById('out-combined'),
                 outBreakeven: document.getElementById('out-breakeven'),
                 outCostFunded: document.getElementById('out-cost-funded'),
                 outRoi: document.getElementById('out-roi'),
                 copyLinkBtn: document.getElementById('copy-link-btn'),
-                resetBtn: document.getElementById('reset-btn')
+                resetBtn: document.getElementById('reset-btn'),
+                assumptionsBox: document.getElementById('assumptions-box')
             };
 
             let mode = DEFAULTS.mode;
+            let drawdownType = DEFAULTS.dd;
             let savedSimplePassRate = String(DEFAULTS.passRate);
+            let lastApprox = false;
 
             function parseNum(input) {
                 const raw = input.value.trim();
                 if (raw === '') return null;
                 const n = Number(raw);
                 return Number.isFinite(n) ? n : null;
-            }
-
-            function clamp(val, min, max) {
-                return Math.min(Math.max(val, min), max);
             }
 
             function formatCurrency(val, signed) {
@@ -954,6 +1024,15 @@
                     if (val < 0) return '-$' + formatted;
                     return '$0.00';
                 }
+                return (val < 0 ? '-$' : '$') + formatted;
+            }
+
+            function formatMoneyPlain(val) {
+                const abs = Math.abs(val);
+                const formatted = abs.toLocaleString('en-US', {
+                    minimumFractionDigits: Number.isInteger(abs) ? 0 : 2,
+                    maximumFractionDigits: 2
+                });
                 return (val < 0 ? '-$' : '$') + formatted;
             }
 
@@ -971,48 +1050,41 @@
                 return (pct < 0 ? '-' : '') + formatted + '%';
             }
 
-            /**
-             * Closed-form drift-diffusion hitting probability approximation
-             * for a 1-step evaluation (no Monte Carlo simulation).
-             */
-            function estimatePassRate(winRatePct, rr, riskPctOfDD, targetPct, drawdownPct) {
-                if (
-                    winRatePct === null || rr === null || riskPctOfDD === null ||
-                    targetPct === null || drawdownPct === null
-                ) {
-                    return { prob: null, edge: null };
-                }
+            function formatPctInput(decimalVal) {
+                return (decimalVal * 100).toLocaleString('en-US', {
+                    minimumFractionDigits: 0,
+                    maximumFractionDigits: 2
+                }) + '%';
+            }
 
-                const p = clamp(winRatePct / 100, 0, 1);
-                const r = Math.max(rr, 0);
-                const risk = Math.max(riskPctOfDD, 0);
-                const target = Math.max(targetPct, 0);
-                const dd = Math.max(drawdownPct, 0);
+            // EV-SOLVER-BEGIN
+            function clamp(val, min, max) {
+                return Math.min(Math.max(val, min), max);
+            }
 
-                const edge = p * r - (1 - p);
+            function rrToRational(rr) {
+                if (!(rr > 0) || !Number.isFinite(rr)) return null;
+                for (let b = 1; b <= 100; b++) {
+                    const scaled = rr * b;
+                    const a = Math.round(scaled);
+                    if (a > 0 && Math.abs(scaled - a) <= 1e-8 * Math.max(1, Math.abs(scaled))) {
+                        return { a: a, b: b };
+                    }
+                }
+                return null;
+            }
 
-                if (risk <= 0 || target <= 0 || dd <= 0) {
-                    return { prob: null, edge };
-                }
-                if (p === 0 || r === 0) {
-                    return { prob: 0, edge };
-                }
-                if (p === 1) {
-                    return { prob: 1, edge };
-                }
-
+            function diffusionPassRate(p, r, risk, target, dd) {
                 const lossesToFail = 100 / risk;
                 const winsToPass = lossesToFail * (target / dd);
                 const variance = p * (1 - p) * Math.pow(r + 1, 2);
-
+                const edge = p * r - (1 - p);
                 if (variance <= 0) {
-                    return { prob: edge > 0 ? 1 : 0, edge };
+                    return edge > 0 ? 1 : 0;
                 }
-
                 if (Math.abs(edge) < 1e-9) {
-                    return { prob: clamp(lossesToFail / (winsToPass + lossesToFail), 0, 1), edge };
+                    return clamp(lossesToFail / (winsToPass + lossesToFail), 0, 1);
                 }
-
                 const theta = (2 * edge) / variance;
                 let prob;
                 if (theta > 0) {
@@ -1026,9 +1098,249 @@
                     const den = 1 - eTotal;
                     prob = den === 0 ? 0 : (eA - eTotal) / den;
                 }
-
-                return { prob: clamp(prob, 0, 1), edge };
+                return clamp(prob, 0, 1);
             }
+
+            function solveBanded(n, lower, upper, fillRow) {
+                const bw = lower + upper;
+                const A = new Array(n);
+                const rhs = new Float64Array(n);
+                for (let i = 0; i < n; i++) {
+                    A[i] = new Float64Array(2 * bw + 1);
+                    fillRow(i, A[i], rhs, bw);
+                }
+                for (let k = 0; k < n; k++) {
+                    const pivot = A[k][bw];
+                    if (Math.abs(pivot) < 1e-18) return null;
+                    const maxI = Math.min(n - 1, k + lower);
+                    for (let i = k + 1; i <= maxI; i++) {
+                        const factor = A[i][bw + (k - i)] / pivot;
+                        if (factor === 0) continue;
+                        A[i][bw + (k - i)] = 0;
+                        const maxJ = Math.min(n - 1, k + upper);
+                        for (let j = k + 1; j <= maxJ; j++) {
+                            A[i][bw + (j - i)] -= factor * A[k][bw + (j - k)];
+                        }
+                        rhs[i] -= factor * rhs[k];
+                    }
+                }
+                const x = new Float64Array(n);
+                for (let i = n - 1; i >= 0; i--) {
+                    let sum = rhs[i];
+                    const maxJ = Math.min(n - 1, i + upper);
+                    for (let j = i + 1; j <= maxJ; j++) sum -= A[i][bw + (j - i)] * x[j];
+                    x[i] = sum / A[i][bw];
+                }
+                return x;
+            }
+
+            function solveStaticExact(p, a, b, L, T) {
+                const n = L + T - 1;
+                if (n <= 0) return 0;
+                const solved = solveBanded(n, b, a, function (i, row, rhs, bw) {
+                    const pos = i - (L - 1);
+                    row[bw] = 1;
+                    const win = pos + a;
+                    const loss = pos - b;
+                    if (win >= T) rhs[i] += p;
+                    else row[bw + (win - pos)] -= p;
+                    if (loss > -L) row[bw + (loss - pos)] -= (1 - p);
+                });
+                if (!solved) return null;
+                return clamp(solved[L - 1], 0, 1);
+            }
+
+            function trailingLayout(L, T) {
+                let count = 0;
+                const peaks = new Array(L + 1);
+                for (let peak = 0; peak <= L; peak++) {
+                    const floor = Math.min(peak - L, 0);
+                    const lo = floor + 1;
+                    const hi = T - 1;
+                    const width = Math.max(0, hi - lo + 1);
+                    peaks[peak] = { peak: peak, floor: floor, lo: lo, hi: hi, width: width, offset: count };
+                    count += width;
+                }
+                return { count: count, peaks: peaks };
+            }
+
+            function solveTrailingExact(p, a, b, L, T) {
+                const layout = trailingLayout(L, T);
+                if (layout.count > 20000) return { prob: null, capped: true };
+                const peaks = layout.peaks;
+                const n = layout.count;
+                const val = new Float64Array(n);
+                const lock = L;
+                let updates = 0;
+                const t0 = Date.now();
+
+                function indexOf(peak, bal) {
+                    const info = peaks[peak];
+                    if (!info || bal < info.lo || bal > info.hi) return -1;
+                    return info.offset + (bal - info.lo);
+                }
+
+                for (let peak = lock; peak >= 0; peak--) {
+                    if (Date.now() - t0 > 50 || updates > 2000000) return { prob: null, capped: true };
+                    const info = peaks[peak];
+                    if (info.width <= 0) continue;
+                    const m = info.width;
+                    const bw = a + b;
+                    const A = new Array(m);
+                    const rhs = new Float64Array(m);
+                    for (let i = 0; i < m; i++) {
+                        A[i] = new Float64Array(2 * bw + 1);
+                        const bal = info.lo + i;
+                        A[i][bw] = 1;
+                        const steps = [{ d: a, pr: p }, { d: -b, pr: 1 - p }];
+                        for (let s = 0; s < 2; s++) {
+                            updates++;
+                            const nb = bal + steps[s].d;
+                            let np = Math.max(peak, nb);
+                            if (np > lock) np = lock;
+                            const floor = Math.min(np - L, 0);
+                            if (nb >= T) {
+                                rhs[i] += steps[s].pr;
+                            } else if (nb <= floor) {
+                                // fail
+                            } else if (np === peak) {
+                                const j = nb - info.lo;
+                                A[i][bw + (j - i)] -= steps[s].pr;
+                            } else {
+                                const idx = indexOf(np, nb);
+                                rhs[i] += steps[s].pr * (idx >= 0 ? val[idx] : 0);
+                            }
+                        }
+                    }
+                    for (let k = 0; k < m; k++) {
+                        const pivot = A[k][bw];
+                        if (Math.abs(pivot) < 1e-18) return { prob: null, capped: true };
+                        const maxI = Math.min(m - 1, k + bw);
+                        for (let i = k + 1; i <= maxI; i++) {
+                            const factor = A[i][bw + (k - i)] / pivot;
+                            if (factor === 0) continue;
+                            const maxJ = Math.min(m - 1, k + bw);
+                            for (let j = k; j <= maxJ; j++) {
+                                A[i][bw + (j - i)] -= factor * A[k][bw + (j - k)];
+                            }
+                            rhs[i] -= factor * rhs[k];
+                        }
+                    }
+                    const x = new Float64Array(m);
+                    for (let i = m - 1; i >= 0; i--) {
+                        let sum = rhs[i];
+                        const maxJ = Math.min(m - 1, i + bw);
+                        for (let j = i + 1; j <= maxJ; j++) sum -= A[i][bw + (j - i)] * x[j];
+                        x[i] = sum / A[i][bw];
+                    }
+                    for (let i = 0; i < m; i++) val[info.offset + i] = x[i];
+                }
+                const startIdx = indexOf(0, 0);
+                if (startIdx < 0) return { prob: null, capped: true };
+                return { prob: clamp(val[startIdx], 0, 1), capped: false };
+            }
+
+            function mulberry32(seed) {
+                let a = seed >>> 0;
+                return function () {
+                    a |= 0;
+                    a = a + 0x6D2B79F5 | 0;
+                    let t = Math.imul(a ^ a >>> 15, 1 | a);
+                    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+                    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+                };
+            }
+
+            function monteCarloTrailing(p, a, b, L, T, seed) {
+                const rand = mulberry32(seed);
+                const maxPaths = 20000;
+                const maxSteps = 5000;
+                const t0 = Date.now();
+                let passes = 0;
+                let done = 0;
+                for (let i = 0; i < maxPaths; i++) {
+                    if (Date.now() - t0 > 80) break;
+                    let bal = 0;
+                    let peak = 0;
+                    let passed = false;
+                    for (let s = 0; s < maxSteps; s++) {
+                        bal += rand() < p ? a : -b;
+                        if (bal > peak) peak = bal;
+                        if (peak > L) peak = L;
+                        const floor = Math.min(peak - L, 0);
+                        if (bal >= T) {
+                            passed = true;
+                            break;
+                        }
+                        if (bal <= floor) break;
+                    }
+                    done++;
+                    if (passed) passes++;
+                }
+                return done > 0 ? passes / done : 0;
+            }
+
+            /**
+             * Exact discrete pass-rate solver for a 1-step evaluation.
+             * Static uses a banded linear solve; trailing uses 2-D DP over (balance, peak).
+             * Falls back to the diffusion formula or seeded Monte Carlo and sets approx.
+             */
+            function estimatePassRate(winRatePct, rr, riskPctOfDD, targetPct, drawdownPct, ddType) {
+                if (
+                    winRatePct === null || rr === null || riskPctOfDD === null ||
+                    targetPct === null || drawdownPct === null
+                ) {
+                    return { prob: null, edge: null, approx: false };
+                }
+
+                const p = clamp(winRatePct / 100, 0, 1);
+                const r = Math.max(rr, 0);
+                const risk = Math.max(riskPctOfDD, 0);
+                const target = Math.max(targetPct, 0);
+                const dd = Math.max(drawdownPct, 0);
+                const trailing = ddType === 'trailing';
+
+                const edge = p * r - (1 - p);
+
+                if (risk <= 0 || target <= 0 || dd <= 0) {
+                    return { prob: null, edge: edge, approx: false };
+                }
+                if (p === 0 || r === 0) {
+                    return { prob: 0, edge: edge, approx: false };
+                }
+                if (p === 1) {
+                    return { prob: 1, edge: edge, approx: false };
+                }
+
+                const rat = rrToRational(r);
+                if (!rat) {
+                    return { prob: diffusionPassRate(p, r, risk, target, dd), edge: edge, approx: true };
+                }
+
+                const L = Math.ceil(100 / risk * rat.b - 1e-9);
+                const T = Math.ceil(100 / risk * target / dd * rat.b - 1e-9);
+
+                if (!trailing) {
+                    if (L + T > 4000) {
+                        return { prob: diffusionPassRate(p, r, risk, target, dd), edge: edge, approx: true };
+                    }
+                    const exact = solveStaticExact(p, rat.a, rat.b, L, T);
+                    if (exact === null) {
+                        return { prob: diffusionPassRate(p, r, risk, target, dd), edge: edge, approx: true };
+                    }
+                    return { prob: exact, edge: edge, approx: false };
+                }
+
+                const trail = solveTrailingExact(p, rat.a, rat.b, L, T);
+                if (!trail.capped && trail.prob !== null) {
+                    return { prob: trail.prob, edge: edge, approx: false };
+                }
+
+                const seed = ((Math.round(p * 1e6) * 73856093) ^ (rat.a * 19349663) ^ (rat.b * 83492791) ^ (L * 39916801) ^ (T * 479001599)) >>> 0;
+                const mc = monteCarloTrailing(p, rat.a, rat.b, L, T, seed || 1);
+                return { prob: clamp(mc, 0, 1), edge: edge, approx: true };
+            }
+            // EV-SOLVER-END
 
             function setMode(nextMode) {
                 if (nextMode === mode) return;
@@ -1042,6 +1354,21 @@
                 calculate();
             }
 
+            function setDrawdownType(nextType) {
+                drawdownType = nextType === 'trailing' ? 'trailing' : 'static';
+                syncDrawdownUI();
+                calculate();
+            }
+
+            function syncDrawdownUI() {
+                const trailing = drawdownType === 'trailing';
+                els.btnDdStatic.setAttribute('aria-pressed', String(!trailing));
+                els.btnDdTrailing.setAttribute('aria-pressed', String(trailing));
+                els.ddTypeHint.textContent = trailing ? TRAILING_LABEL : STATIC_LABEL;
+                els.assumptionsBox.innerHTML = '<strong>Assumptions:</strong> ' + ASSUMPTIONS_BASE +
+                    (trailing && mode === 'estimate' ? ' ' + TRAILING_LABEL + '.' : '');
+            }
+
             function syncModeUI() {
                 const isEstimate = mode === 'estimate';
                 els.btnSimple.setAttribute('aria-pressed', String(!isEstimate));
@@ -1050,8 +1377,23 @@
                 els.passRate.readOnly = isEstimate;
                 els.passRateLabel.textContent = isEstimate ? 'Estimated pass rate' : 'Pass rate';
                 els.passRateHint.textContent = isEstimate
-                    ? 'Roughly estimated from the inputs above'
+                    ? (lastApprox ? 'Approximate (≈) from the inputs above' : 'Estimated from the inputs above')
                     : 'Chance of passing the 1-step eval';
+                syncDrawdownUI();
+            }
+
+            function renderLiveFormula(passRateDec, payoutProbDec, payout, fee, ev, approx) {
+                if (passRateDec === null || payoutProbDec === null || payout === null || fee === null || ev === null) {
+                    els.evFormulaLive.textContent = '—';
+                    return;
+                }
+                const passTxt = (approx ? '≈' : '') + (passRateDec * 100).toFixed(2) + '%';
+                els.evFormulaLive.textContent =
+                    'EV = ' + passTxt +
+                    ' × ' + formatPctInput(payoutProbDec) +
+                    ' × ' + formatMoneyPlain(payout) +
+                    ' − ' + formatMoneyPlain(fee) +
+                    ' = ' + formatCurrency(ev, true);
             }
 
             function calculate() {
@@ -1060,6 +1402,7 @@
                 const payoutProbRaw = parseNum(els.payoutProb);
 
                 let passRateDec = null;
+                lastApprox = false;
 
                 if (mode === 'estimate') {
                     const est = estimatePassRate(
@@ -1067,8 +1410,10 @@
                         parseNum(els.rr),
                         parseNum(els.riskPct),
                         parseNum(els.target),
-                        parseNum(els.drawdown)
+                        parseNum(els.drawdown),
+                        drawdownType
                     );
+                    lastApprox = !!est.approx;
 
                     if (est.edge === null) {
                         els.edgePerTrade.textContent = '—';
@@ -1083,9 +1428,13 @@
                         els.passRate.value = '';
                         passRateDec = null;
                     } else {
-                        passRateDec = est.prob;
-                        els.passRate.value = (est.prob * 100).toFixed(2);
+                        // Match the displayed 2-decimal pass rate so the live formula adds up.
+                        passRateDec = Math.round(est.prob * 10000) / 10000;
+                        els.passRate.value = (passRateDec * 100).toFixed(2);
                     }
+                    els.passRateHint.textContent = lastApprox
+                        ? 'Approximate (≈) from the inputs above'
+                        : 'Estimated from the inputs above';
                 } else {
                     const passRaw = parseNum(els.passRate);
                     passRateDec = passRaw === null ? null : clamp(passRaw, 0, 100) / 100;
@@ -1095,17 +1444,14 @@
                 const payout = payoutRaw === null ? null : Math.max(payoutRaw, 0);
                 const payoutProbDec = payoutProbRaw === null ? null : clamp(payoutProbRaw, 0, 100) / 100;
 
-                // Combined success probability
                 const combined = (passRateDec !== null && payoutProbDec !== null)
                     ? passRateDec * payoutProbDec
                     : null;
 
-                // Primary EV formula: EV = (Pass Rate × Payout Prob × Expected Payout) - Fee
                 const ev = (combined !== null && payout !== null && fee !== null)
                     ? (combined * payout) - fee
                     : null;
 
-                // Break-even pass rate: Fee / (Payout Prob × Expected Payout)
                 const denomBreakeven = (payoutProbDec !== null && payout !== null)
                     ? payoutProbDec * payout
                     : 0;
@@ -1113,17 +1459,14 @@
                     ? fee / denomBreakeven
                     : null;
 
-                // Expected cost to get one funded account: Fee / Pass Rate
                 const costPerFunded = (fee !== null && passRateDec !== null && passRateDec > 0)
                     ? fee / passRateDec
                     : null;
 
-                // ROI per attempt: EV / Fee
                 const roi = (ev !== null && fee !== null && fee > 0)
                     ? ev / fee
                     : null;
 
-                // Render EV hero
                 els.evHero.classList.remove('is-positive', 'is-negative');
                 if (ev === null) {
                     els.outEv.textContent = '—';
@@ -1146,7 +1489,8 @@
                         ' − Fee ' + formatCurrency(fee, false);
                 }
 
-                // Render secondary outputs
+                renderLiveFormula(passRateDec, payoutProbDec, payout, fee, ev, lastApprox && mode === 'estimate');
+
                 els.outCombined.textContent = combined === null ? '—' : formatPercent(combined, false);
 
                 els.outBreakeven.classList.remove('is-warn');
@@ -1201,6 +1545,8 @@
                 if (params.get('mode') === 'estimate') {
                     mode = 'estimate';
                 }
+                // Missing or unknown dd stays static so existing share links keep the static model.
+                drawdownType = params.get('dd') === 'trailing' ? 'trailing' : 'static';
                 syncModeUI();
             }
 
@@ -1219,6 +1565,8 @@
                     if (els.riskPct.value !== '') p.set('riskPct', els.riskPct.value);
                     if (els.target.value !== '') p.set('target', els.target.value);
                     if (els.drawdown.value !== '') p.set('drawdown', els.drawdown.value);
+                    if (drawdownType === 'trailing') p.set('dd', 'trailing');
+                    else p.delete('dd');
                 } else {
                     if (els.passRate.value !== '') p.set('passRate', els.passRate.value); else p.delete('passRate');
                     p.delete('winRate');
@@ -1226,6 +1574,7 @@
                     p.delete('riskPct');
                     p.delete('target');
                     p.delete('drawdown');
+                    p.delete('dd');
                 }
                 return url.toString();
             }
@@ -1242,12 +1591,15 @@
                 els.drawdown.value = String(DEFAULTS.drawdown);
                 savedSimplePassRate = String(DEFAULTS.passRate);
                 mode = DEFAULTS.mode;
+                drawdownType = DEFAULTS.dd;
                 syncModeUI();
                 calculate();
             }
 
             els.btnSimple.addEventListener('click', function () { setMode('simple'); });
             els.btnEstimate.addEventListener('click', function () { setMode('estimate'); });
+            els.btnDdStatic.addEventListener('click', function () { setDrawdownType('static'); });
+            els.btnDdTrailing.addEventListener('click', function () { setDrawdownType('trailing'); });
 
             [
                 els.fee, els.payout, els.passRate, els.payoutProb,
@@ -1277,6 +1629,7 @@
             calculate();
         })();
     </script>
+
 </body>
 
 </html>

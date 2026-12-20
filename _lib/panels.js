@@ -77,7 +77,7 @@ const firmDescription = (f) => {
     const split = /tbc/i.test(f.split) ? 'Profit split TBC' : parseSplit(f.split) ? `${f.split} profit split` : f.split;
     const market = f.chain ? `trading on ${f.chainPhrase}` : `trading ${f.chainPhrase}`;
     const speed = /^(tbc|soon)$/i.test(f.payoutSpeed ?? 'TBC') ? '' : ` Payout speed: ${f.payoutSpeed}.`;
-    const verified = { Yes: ' Payouts verified onchain.', No: ' Payouts not yet independently verified.', 'Work in progress': ' Payout verification in progress.' }[f.payoutsVerified] ?? '';
+    const verified = { Yes: ' Live onchain analytics tracked.', No: ' No public onchain payout analytics yet.', 'Work in progress': ' Onchain analytics in progress.' }[f.payoutsVerified] ?? '';
     const maxAccount = /^up to/i.test(f.maxAccount) ? lcFirst(f.maxAccount) : f.maxAccount;
     let out = capAtWord(`${f.name} review: ${split}, max account ${maxAccount}.${verified}`, FIRM_DESC_MAX);
     const fits = (t) => out.length + t.length <= FIRM_DESC_MAX;
@@ -250,7 +250,10 @@ ${metrics.map((cells) => `        <tr><th scope="row">${cells[0]}</th>${cells.sl
     </tbody>
 </table>
 </div>`;
-        const notes = [`<p class="firm-stats-note">Rolling 30 days, ${range}. Updated <time datetime="${updated}">${fmtDate(updated)}</time>.</p>`];
+        const notes = [
+            `<p class="firm-stats-note">Rolling 30 days, ${range}. Updated <time datetime="${updated}">${fmtDate(updated)}</time>.</p>`,
+            `<p class="firm-stats-note">Onchain analytics track observable outflows from published wallets. Unless accounts and deposits are linked onchain, outflows are a public signal — not absolute proof of who controls the receiving wallets.</p>`
+        ];
         const inferred = wallets.filter((w) => w.source === 'inferred');
         if (inferred.length) notes.push(`<p class="firm-stats-note">${inferred.map((w) => walletLink(w)).join(', ')} ${inferred.length === 1 ? 'is' : 'are'} inferred from payout transactions. ${escHtml(f.name)} does not publish ${inferred.length === 1 ? 'this address' : 'these addresses'}.</p>`);
         const aff = payouts.firms[f.name].totals?.affiliatePaid?.['30d'] ?? 0;
@@ -261,7 +264,7 @@ ${metrics.map((cells) => `        <tr><th scope="row">${cells[0]}</th>${cells.sl
 
     const firmStatsBlock = (f, { button = false } = {}) => {
         const pairs = [
-            ['Payouts verified', VERIFIED_LABEL[f.payoutsVerified] ?? f.payoutsVerified ?? 'TBC'],
+            ['Onchain analytics', VERIFIED_LABEL[f.payoutsVerified] ?? f.payoutsVerified ?? 'TBC'],
             ['Rules onchain', f.rulesOnchain ?? 'TBC'],
             ['Payout speed', f.payoutSpeed],
             ['Payout frequency', payoutFrequencyText(f)],
@@ -271,7 +274,7 @@ ${metrics.map((cells) => `        <tr><th scope="row">${cells[0]}</th>${cells.sl
         ].filter(([, v]) => v);
         const items = pairs.map(([k, v]) => `    <span class="firm-meta-item">${k}: <strong>${escHtml(v)}</strong></span>`).join('\n');
         const explorers = [...new Set(firmPayoutWallets(f).map((w) => chains[w.chain]?.explorerName).filter(Boolean))];
-        const source = explorers.length ? `\n<p class="firm-verified">Data from ${explorers.join(' and ')}</p>` : '';
+        const source = explorers.length ? `\n<p class="firm-verified">Onchain analytics data from ${explorers.join(' and ')}</p>` : '';
         const ctaParts = [];
         if (button) ctaParts.push(ctaLink(f, 'top_cta'));
         if (f.discount) ctaParts.push(`<span class="firm-offer">Discount: ${offerHtml(f)} · <a href="../discount-codes">All codes</a></span>`);
@@ -479,7 +482,7 @@ ${rows}
                 <dl class="alt-stats">
                     <div><dt>Split</dt><dd>${escHtml(alt.split)}</dd></div>
                     <div><dt>Max account</dt><dd>${escHtml(alt.maxAccount)}</dd></div>
-                    <div><dt>Payouts verified</dt><dd>${escHtml(verified)}</dd></div>
+                    <div><dt>Onchain analytics</dt><dd>${escHtml(verified)}</dd></div>
                 </dl>
                 <span class="alt-cta">Read review <span aria-hidden="true">→</span></span>
             </a>`;

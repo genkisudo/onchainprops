@@ -4,7 +4,7 @@
   <!-- Main page — single-page app, all content lives here -->
   <url>
     <loc>https://onchainprops.xyz/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -12,28 +12,28 @@
   <!-- Compare Firms — long-form comparison article -->
   <url>
     <loc>https://onchainprops.xyz/compare.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <!-- Hypernova — firm review & evaluation details -->
   <url>
     <loc>https://onchainprops.xyz/firms/hypernova</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <!-- Vanta Trading — firm review & evaluation details -->
   <url>
     <loc>https://onchainprops.xyz/firms/vanta-trading</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <!-- Propr — firm review & evaluation details -->
   <url>
     <loc>https://onchainprops.xyz/firms/propr</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -126,7 +126,7 @@
   <!-- Prop Firm EV Calculator — expected value of a 1-step evaluation -->
   <url>
     <loc>https://onchainprops.xyz/ev-calculator.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -145,6 +145,13 @@
     <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <!-- How the Math of Prop Firm Evaluations Actually Works (Even With No Edge) -->
+  <url>
+    <loc>https://onchainprops.xyz/blog/prop-firm-evaluation-math-no-edge</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <!-- Best X Accounts for HFT, Market Making and Arbitrage (Especially Hyperliquid) -->
   <url>
@@ -228,7 +235,7 @@
   <!-- About OnchainProps -->
   <url>
     <loc>https://onchainprops.xyz/about.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -244,7 +251,7 @@
   <!-- Privacy policy -->
   <url>
     <loc>https://onchainprops.xyz/privacy.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>

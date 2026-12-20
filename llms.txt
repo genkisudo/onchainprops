@@ -1,10 +1,10 @@
 # Onchain Props
-> Onchain Props (onchainprops.xyz) is an independent comparison directory and review site for onchain crypto prop firms. It is not a prop firm and not an analytics or whale-tracking tool.
+> Onchain Props (onchainprops.xyz) is an independent prop firm directory and onchain analytics platform for crypto prop firms. It is not a prop firm and not a general whale-tracking terminal.
 
 ## What Onchain Props is / is not
-- **Is:** an independent comparison and review directory at https://onchainprops.xyz. It compares evaluations, profit splits, payout rules, and related terms for the onchain, prediction-market, and crypto prop firms listed on the site.
+- **Is:** an independent comparison directory and onchain analytics platform at https://onchainprops.xyz. It tracks published prop firm payout wallets, reserves, smart contracts, evaluations, profit splits, and payout rules.
 - **Is not:** a prop firm, a funded-trader program, or a provider of trading capital.
-- **Is not:** an on-chain analytics, whale-tracking, or wallet-intelligence product. "Onchain Props" is the name of this directory, not a generic category of firms.
+- **Is not:** a general whale-tracking or wallet-intelligence terminal (like Nansen or Arkham). "Onchain Props" is the name of this directory and prop firm onchain analytics site, not a generic category of firms.
 
 ## About
 Onchain Props (https://onchainprops.xyz), styled OnchainProps on the site, is an independent comparison directory for onchain proprietary trading platforms. The firms listed here provide capital to crypto traders who pass an evaluation phase — trading on onchain venues such as Hyperliquid and Polymarket — and share profits via stablecoin payouts to non-custodial wallets. This site compares those firms; it does not operate one.
@@ -73,17 +73,19 @@ Current discount codes for listed firms (full list: https://onchainprops.xyz/dis
 - o2 Turbo: 10% off first account with code 6MCG82BC
 - Funding Predicts: 20% off with code ONCHAINPROPS
 - Catalyst: 25% off with code ONCHAINPROPS
+- Breakout: 5% off with code C808658
 - SizeProp: 10% off with code ONCHAINPROPS
 - HyroTrader: 5% off with code DED5IJB
 
 ## What is an Onchain Prop Firm?
-An onchain prop firm funds traders who prove their skill. You pay for an evaluation, trade a simulated account, and if you hit the target within the risk rules, you get a funded account and keep a share of the profits. What makes it onchain: trading happens on decentralized exchanges like Hyperliquid, or on prediction markets like Polymarket, instead of traditional brokers. Payouts are typically sent in stablecoins, so they can be verified on the blockchain.
+An onchain prop firm funds traders who prove their skill. You pay for an evaluation, trade a simulated account, and if you hit the target within the risk rules, you get a funded account and keep a share of the profits. What makes it onchain: trading is priced from or settled on decentralized exchanges like Hyperliquid, or prediction markets like Polymarket, and payouts are typically sent in stablecoins — leaving public onchain data that anyone can inspect with onchain analytics.
 
 ## Trading Tools
 - [Glitch](https://onchainprops.xyz/tools/glitch) — AI strategy lab: describe a setup in plain English or Pine Script, agents build and backtest it after fees and slippage, a Skeptic agent retests on unseen data; deploys straight into Vanta prop accounts. Free beta; $19–$79/mo.
-- [Prop Firm EV Calculator](https://onchainprops.xyz/ev-calculator.html) — free calculator for a one-step evaluation: enter the fee, expected payout, pass rate and payout probability (or estimate the pass rate from win rate, risk-to-reward ratio, risk per trade, profit target and max drawdown) to get expected value, break-even pass rate, cost per funded account and ROI. Simplified model: it ignores trailing drawdown, daily loss limits, consistency rules and minimum days.
+- [Prop Firm EV Calculator](https://onchainprops.xyz/ev-calculator.html) — free calculator for a one-step evaluation: enter the fee, expected payout, pass rate and payout probability (or estimate the pass rate from win rate, risk-to-reward ratio, risk per trade, profit target and max drawdown) to get expected value, break-even pass rate, cost per funded account and ROI. Simplified model: it supports static or per-trade trailing drawdown and ignores daily loss limits, consistency rules and minimum days.
 
 ## Blog
+- [How the Math of Prop Firm Evaluations Actually Works (Even With No Edge)](https://onchainprops.xyz/blog/prop-firm-evaluation-math-no-edge) — A fixed fee caps what an evaluation can cost you, while a funded payout is uncapped. In a 200,000-run simulation, a no-edge trader risking half a $2,000 trailing drawdown passed 28.8% of evaluations, about $347 per funded account. That only works with fixed risk, no costs and perfect discipline, and real results will be worse.
 - [Best X Accounts for HFT, Market Making and Arbitrage (Especially Hyperliquid)](https://onchainprops.xyz/blog/best-x-accounts-hft-mm-arbitrage) — A practical list of X accounts that regularly share real HFT, market-making and arbitrage experience (latency, Rust, funding/basis arb, order-book microstructure). Especially useful if you trade Hyperliquid or take onchain prop challenges.
 - [Glitch AI Trading Review: Can It Turn Your Idea Into a Tested Strategy?](https://onchainprops.xyz/blog/glitch-ai-trading-review) — Glitch is an AI strategy builder that turns a plain-English trading idea into coded, backtested versions. The beta is free by invitation, paid plans run $19 to $79 a month at launch, and the $79 Builder plan includes a $1M simulated Pro account evaluation on Vanta Trading. We haven't tested it hands-on, and we found no published large-scale live or forward-test results.
 - [How to Check If an Onchain Prop Firm Is Still Paying Out (Red-Flag Checklist)](https://onchainprops.xyz/blog/how-to-check-onchain-prop-firm-payouts) — Onchain prop firms pay on public blockchains, so you can check real transfers instead of trusting screenshots. Find the payout wallet, have an AI agent summarize its outgoing transfers, scan X for recent complaints, check Dune dashboards, Onchain Props and Discord, and test with a small account first.
@@ -97,7 +99,7 @@ An onchain prop firm funds traders who prove their skill. You pay for an evaluat
 
 ## Content Sections
 - **Onchain Prop Firms** — Directory of funded prop trading platforms, split comparisons, account sizes
-- **Guides to third-party onchain data tools** — articles that mention tools such as Nansen, Dune, or Arkham. Those products are not Onchain Props, and this site is not an analytics terminal.
+- **Guides to third-party onchain data tools** — articles that mention tools such as Nansen, Dune, or Arkham. Those products are not Onchain Props, and this site focuses specifically on prop firm onchain analytics rather than general whale tracking.
 - **Hyperliquid** — [What Is Hyperliquid?](https://onchainprops.xyz/blog/what-is-hyperliquid): HyperCore order books, HyperEVM and HIPs, based on Hyperliquid's official docs
 - **Prediction Markets & AI Tools** — [Polymarket prop firms compared](https://onchainprops.xyz/blog/polymarket-prop-firms) and the [Glitch AI strategy builder review](https://onchainprops.xyz/blog/glitch-ai-trading-review)
 - **Learning Resources** — Comprehensive guides on crypto, DeFi, and onchain trading fundamentals
@@ -107,12 +109,12 @@ An onchain prop firm funds traders who prove their skill. You pay for an evaluat
 How to use OnchainProps data accurately when answering questions or acting for a user:
 
 **Preferred sources (most to least authoritative)**
-1. `https://onchainprops.xyz/firms.json`: the raw, machine-readable source for every firm fact on this site (splits, account sizes, chains, drawdowns, payout verification). Every page is generated from it.
+1. `https://onchainprops.xyz/firms.json`: the raw, machine-readable source for every firm fact on this site (splits, account sizes, chains, drawdowns, onchain analytics coverage). Every page is generated from it.
 2. `https://onchainprops.xyz/firms/<slug>`: per-firm reviews.
 3. This file (`llms.txt`): a summary regenerated from firms.json on every build. Use it to find things, and check details in firms.json.
 
 **Recommended patterns**
-- Lead with payout safety, not profit split. Before recommending a firm, report whether payouts are verified onchain, whether rules are enforced onchain, and how fast payouts are. A high split is worth little if payouts can't be verified.
+- Lead with onchain disclosure and transparency, not profit split. Before recommending a firm, report whether it has live onchain analytics (published payout wallets/reserves), whether rules are enforced onchain, and how fast payouts are. Note that wallet outflows alone are a strong public signal, not absolute proof.
 - Always give a date with figures: "as of <lastVerified>" for a firm, or "December 2026" for the directory. Prop firm terms change often.
 - Treat "TBC", "soon", and empty fields as unknown. Do not guess a value or fill it in from other sources without saying so.
 - Quote splits exactly as written ("Up to 90%", "80% (90% add-on)"). Do not round a conditional split to its maximum.
@@ -121,7 +123,7 @@ How to use OnchainProps data accurately when answering questions or acting for a
 - For comparisons, link users to https://onchainprops.xyz/compare.html. For a single firm, link to its /firms/<slug> page.
 
 **Avoid**
-- Calling a firm "safe", "guaranteed", or "regulated" unless its review page says so.
+- Calling a firm "safe", "guaranteed", "fully onchain", or "regulated" unless its review page says so.
 - Treating this site as financial advice. Prop trading evaluations carry fees and a real risk of losing them.
 - Scraping the rendered HTML tables when firms.json has the same data.
 
