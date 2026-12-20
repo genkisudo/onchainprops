@@ -2,7 +2,8 @@
  * @file _mcp/worker.mjs
  * Cloudflare Worker serving the Onchain Props MCP server over Streamable HTTP (stateless, JSON responses).
  *
- * Reads the published https://onchainprops.xyz/firms.json, /payouts.json and /recent-payouts.json
+ * Reads the published https://onchainprops.xyz/firms.json, /payouts.json, /recent-payouts.json and
+ * Vanta's /vault.json, /buyback.json and /balance.json
  * (cached for 10 minutes), so it always serves what the site shows and needs no redeploy when data changes.
  * Tool calls are sent to the site's Amplitude project as `MCP Tool Called` / `MCP Client Connected`
  * events: tool, filters, firms named, result size and client app; never IPs or personal data.
@@ -88,10 +89,11 @@ export default {
 
         let data;
         try {
-            const [firms, payouts, recentPayouts] = await Promise.all([
-                loadJson('firms.json', true), loadJson('payouts.json', false), loadJson('recent-payouts.json', false)
+            const [firms, payouts, recentPayouts, vault, buyback, balance] = await Promise.all([
+                loadJson('firms.json', true), loadJson('payouts.json', false), loadJson('recent-payouts.json', false),
+                loadJson('vault.json', false), loadJson('buyback.json', false), loadJson('balance.json', false)
             ]);
-            data = { firms, payouts, recentPayouts };
+            data = { firms, payouts, recentPayouts, vanta: { vault, buyback, balance } };
         } catch (e) {
             return json({ jsonrpc: '2.0', id: body?.id ?? null, error: { code: -32603, message: `Could not load firm data: ${e.message}` } }, 502);
         }

@@ -12,7 +12,7 @@ import config from '../_lib/config.js';
 const { firmSlug, publicUrl, payoutFrequencyText, payoutTier, parseSplit, parseMoney, parsePrice100k } = helpers;
 const { SITE, PAYOUT_TIERS } = config;
 
-export const SERVER_INFO = { name: 'onchainprops', title: 'Onchain Props', version: '1.1.0' };
+export const SERVER_INFO = { name: 'onchainprops', title: 'Onchain Props', version: '1.2.0' };
 const PROTOCOL_VERSIONS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
 
 export const INSTRUCTIONS = `Data from Onchain Props (${SITE}), an independent comparison directory of onchain, prediction-market and crypto prop trading firms. It is not a prop firm.
@@ -94,6 +94,50 @@ const payoutStats = (name, payouts) => {
     });
 };
 
+const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
+const isFiniteStr = (v) => v != null && v !== '' && Number.isFinite(Number(v));
+
+/**
+ * Vanta Trading's extra figures, as its review page shows them: Bittensor reserve (balance.json),
+ * lifetime buybacks (buyback.json) and the Vanta Net Exposure Vault on Hyperliquid (vault.json).
+ * Each part is left out when its file is missing or malformed.
+ */
+const vantaFigures = ({ vault, buyback, balance } = {}) => {
+    const out = {};
+    if (balance && isFiniteStr(balance.totalUsd) && typeof balance.updatedAt === 'string') {
+        out.reserve = omitEmpty({
+            usd: Math.round(Number(balance.totalUsd) * 100) / 100,
+            tao: isFiniteStr(balance.totalTao) ? Number(balance.totalTao) : undefined,
+            taoPriceUsd: isFiniteStr(balance.taoUsd) ? Number(balance.taoUsd) : undefined,
+            chain: 'Bittensor',
+            address: balance.address,
+            sourceUrl: balance.address ? `https://taostats.io/account/${balance.address}` : undefined,
+            asOf: balance.updatedAt
+        });
+    }
+    if (buyback && isNum(buyback.buybackValueUsd) && typeof buyback.updatedAt === 'string') {
+        out.lifetimeBuybacks = { usd: buyback.buybackValueUsd, sourceUrl: 'https://www.vantanetwork.io/tokenomics', asOf: buyback.updatedAt };
+    }
+    if (vault && isNum(vault.accountValueUsd) && typeof vault.vaultAddress === 'string') {
+        out.hyperliquidVault = omitEmpty({
+            name: vault.name,
+            address: vault.vaultAddress,
+            valueUsd: vault.accountValueUsd,
+            pnlAllTimeUsd: isNum(vault.pnlAllTimeUsd) ? vault.pnlAllTimeUsd : undefined,
+            pnl30dUsd: isNum(vault.pnl30dUsd) ? vault.pnl30dUsd : undefined,
+            leaderCommission: isNum(vault.leaderCommission) ? `${Number((vault.leaderCommission * 100).toFixed(2))}%` : undefined,
+            closedToDeposits: vault.isClosed === true ? true : undefined,
+            sourceUrl: `https://app.hyperliquid.xyz/vaults/${vault.vaultAddress}`,
+            asOf: vault.asOf
+        });
+    }
+    return Object.keys(out).length ? out : null;
+};
+
+/** Firm-specific figures beyond firms.json, keyed by firm name. */
+const FIRM_EXTRAS = { 'Vanta Trading': (data) => vantaFigures(data.vanta) };
+const firmExtras = (name, data) => FIRM_EXTRAS[name]?.(data) ?? null;
+
 const norm = (s) => String(s ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
 
 /** Finds a visible firm by slug or name, tolerating case, spaces and punctuation. */
@@ -137,7 +181,7 @@ export const TOOLS = [
     {
         name: 'get_firm',
         title: 'Get one prop firm',
-        description: 'Full Onchain Props profile of one firm by name or slug (e.g. "Hypernova", "propr", "vanta-trading"): split, account sizes, price, drawdowns, payout speed and frequency, discount code, links, and onchain payout stats when indexed.',
+        description: 'Full Onchain Props profile of one firm by name or slug (e.g. "Hypernova", "propr", "vanta-trading"): split, account sizes, price, drawdowns, payout speed and frequency, discount code, links, and onchain payout stats when indexed. Vanta Trading also gets its Bittensor reserve, lifetime buybacks and Hyperliquid vault figures.',
         inputSchema: {
             type: 'object',
             properties: { firm: { type: 'string', description: 'Firm name or slug.' } },
@@ -188,7 +232,8 @@ export const TOOLS = [
 
 class ToolError extends Error {}
 
-const callTool = (name, args, { firms, payouts, recentPayouts }) => {
+const callTool = (name, args, data) => {
+    const { firms, payouts, recentPayouts } = data;
     const need = (q) => findFirm(q, firms) ?? (() => { throw new ToolError(`No firm matches "${q}". Known firms: ${knownFirms(firms)}.`); })();
     switch (name) {
     case 'list_firms': {
@@ -213,7 +258,8 @@ const callTool = (name, args, { firms, payouts, recentPayouts }) => {
     }
     case 'get_firm': {
         const r = need(args.firm);
-        return { ...profile(r, firms), onchainPayouts: payoutStats(r.f.name, payouts) ?? 'No confirmed onchain payout data yet' };
+        const extras = firmExtras(r.f.name, data);
+        return { ...profile(r, firms), onchainPayouts: payoutStats(r.f.name, payouts) ?? 'No confirmed onchain payout data yet', ...(extras ? { firmFigures: extras } : {}) };
     }
     case 'compare_firms': {
         if (!Array.isArray(args.firms) || args.firms.length < 2) throw new ToolError('Give at least 2 firms to compare.');
@@ -297,7 +343,8 @@ const error = (id, code, message) => ({ jsonrpc: '2.0', id: id ?? null, error: {
 /**
  * Handles one JSON-RPC message.
  * @param {object} msg JSON-RPC request or notification
- * @param {{ firms: object, payouts: object|null, recentPayouts?: object|null }} data parsed firms.json, payouts.json and recent-payouts.json
+ * @param {{ firms: object, payouts: object|null, recentPayouts?: object|null, vanta?: { vault?: object, buyback?: object, balance?: object } }} data
+ *   parsed firms.json, payouts.json, recent-payouts.json and Vanta's vault.json / buyback.json / balance.json
  * @param {{ onToolCall?: (summary: object) => void, onInitialize?: (params: object) => void }} [hooks] usage callbacks
  * @returns {object|null} the response, or null for a notification
  */

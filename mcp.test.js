@@ -12,7 +12,9 @@ const path = require('path');
 const firms = JSON.parse(fs.readFileSync(path.join(__dirname, 'firms.json'), 'utf8'));
 const payouts = JSON.parse(fs.readFileSync(path.join(__dirname, 'payouts.json'), 'utf8'));
 const recentPayouts = JSON.parse(fs.readFileSync(path.join(__dirname, 'recent-payouts.json'), 'utf8'));
-const data = { firms, payouts, recentPayouts };
+const readJson = (f) => JSON.parse(fs.readFileSync(path.join(__dirname, f), 'utf8'));
+const vanta = { vault: readJson('vault.json'), buyback: readJson('buyback.json'), balance: readJson('balance.json') };
+const data = { firms, payouts, recentPayouts, vanta };
 const allFirms = [...firms.propFirms, ...firms.predictionMarketFirms, ...firms.cryptoPropFirms];
 const visible = allFirms.filter((f) => !f.hidden);
 const hidden = allFirms.filter((f) => f.hidden);
@@ -111,7 +113,7 @@ test('compare_firms and get_payout_stats', () => {
 
 test('worker speaks Streamable HTTP over the published JSON', async () => {
     const realFetch = global.fetch;
-    const files = { 'firms.json': firms, 'payouts.json': payouts, 'recent-payouts.json': recentPayouts };
+    const files = { 'firms.json': firms, 'payouts.json': payouts, 'recent-payouts.json': recentPayouts, 'vault.json': vanta.vault, 'buyback.json': vanta.buyback, 'balance.json': vanta.balance };
     global.fetch = async (url) => {
         const u = new URL(url);
         if (u.hostname === 'api2.amplitude.com') return new Response('{}', { status: 200 });
@@ -206,7 +208,7 @@ test('tool calls reach the usage hook without personal data', () => {
 
 test('worker sends one Amplitude batch per request, and none when MCP_ANALYTICS=off', async () => {
     const realFetch = global.fetch;
-    const files = { 'firms.json': firms, 'payouts.json': payouts, 'recent-payouts.json': recentPayouts };
+    const files = { 'firms.json': firms, 'payouts.json': payouts, 'recent-payouts.json': recentPayouts, 'vault.json': vanta.vault, 'buyback.json': vanta.buyback, 'balance.json': vanta.balance };
     const sent = [];
     global.fetch = async (url, init) => {
         const u = new URL(url);
@@ -243,4 +245,27 @@ test('server.json is a valid registry entry that matches the server', () => {
     assert.ok(entry.description.length <= 100);
     assert.equal(entry.version, SERVER_INFO.version, 'bump _mcp/server.json and SERVER_INFO.version together');
     assert.deepEqual(entry.remotes, [{ type: 'streamable-http', url: 'https://onchainprops.xyz/mcp' }]);
+});
+
+test('get_firm adds Vanta reserve, buybacks and Hyperliquid vault figures, as on its page', () => {
+    const v = call('get_firm', { firm: 'vanta' }).structuredContent;
+    assert.equal(v.name, 'Vanta Trading');
+    const { reserve, lifetimeBuybacks, hyperliquidVault } = v.firmFigures;
+    assert.equal(reserve.usd, Math.round(Number(vanta.balance.totalUsd) * 100) / 100);
+    assert.equal(reserve.chain, 'Bittensor');
+    assert.equal(reserve.asOf, vanta.balance.updatedAt);
+    assert.equal(lifetimeBuybacks.usd, vanta.buyback.buybackValueUsd);
+    assert.equal(hyperliquidVault.valueUsd, vanta.vault.accountValueUsd);
+    assert.equal(hyperliquidVault.pnl30dUsd, vanta.vault.pnl30dUsd);
+    assert.match(hyperliquidVault.sourceUrl, /^https:\/\/app\.hyperliquid\.xyz\/vaults\/0x[0-9a-f]{40}$/);
+    // The page doesn't show these, so neither does the MCP.
+    for (const k of ['apr', 'pnl7dUsd', 'pnl24hUsd', 'volumeAllTimeUsd', 'positions', 'hotkey']) assert.ok(!JSON.stringify(v).includes(k), k);
+    // Other firms get no firmFigures, and missing or malformed files are left out, not errors.
+    assert.ok(!('firmFigures' in call('get_firm', { firm: 'propr' }).structuredContent));
+    const partial = handleRpc({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'get_firm', arguments: { firm: 'vanta' } } },
+        { ...data, vanta: { vault: null, buyback: { invalid: true }, balance: vanta.balance } }).result.structuredContent;
+    assert.deepEqual(Object.keys(partial.firmFigures), ['reserve']);
+    const none = handleRpc({ jsonrpc: '2.0', id: 2, method: 'tools/call', params: { name: 'get_firm', arguments: { firm: 'vanta' } } },
+        { firms, payouts, recentPayouts }).result.structuredContent;
+    assert.ok(!('firmFigures' in none));
 });
