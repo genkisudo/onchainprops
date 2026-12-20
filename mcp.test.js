@@ -270,3 +270,10 @@ test('get_firm adds Vanta reserve, buybacks and Hyperliquid vault figures, as on
         { firms, payouts, recentPayouts }).result.structuredContent;
     assert.ok(!('firmFigures' in none));
 });
+
+test('llms.txt and llms-full.txt point AI agents to the MCP endpoint', () => {
+    const { MCP_URL } = require('./_lib/config');
+    assert.equal(MCP_URL, 'https://onchainprops.xyz/mcp');
+    assert.equal(JSON.parse(fs.readFileSync(path.join(__dirname, '_mcp', 'server.json'), 'utf8')).remotes[0].url, MCP_URL);
+    for (const f of ['llms.txt', 'llms-full.txt']) assert.ok(fs.readFileSync(path.join(__dirname, f), 'utf8').includes(`\`${MCP_URL}\``), f);
+});

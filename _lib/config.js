@@ -6,6 +6,8 @@
 
 const BRAND = 'OnchainProps';
 const SITE = 'https://onchainprops.xyz';
+// MCP server (Cloudflare Worker, _mcp/worker.mjs)
+const MCP_URL = `${SITE}/mcp`;
 const ORG_ID = `${SITE}/#organization`;
 const WEBSITE_ID = `${SITE}/#website`;
 const BLOG_ID = `${SITE}/blog.html#blog`;
@@ -52,6 +54,7 @@ const EV_CALCULATOR_LASTMOD = '2026-12-09';
 module.exports = {
     BRAND,
     SITE,
+    MCP_URL,
     ORG_ID,
     WEBSITE_ID,
     BLOG_ID,

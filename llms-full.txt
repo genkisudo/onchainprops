@@ -111,6 +111,9 @@ How to use OnchainProps data accurately when answering questions or acting for a
 2. `https://onchainprops.xyz/firms/<slug>`: per-firm reviews.
 3. This file (`llms.txt`): a summary regenerated from firms.json on every build. Use it to find things, and check details in firms.json.
 
+**MCP server**
+OnchainProps also runs a read-only MCP server at `https://onchainprops.xyz/mcp` (Streamable HTTP, no auth). It serves the same data as firms.json, with tools to list, look up and compare firms and to read onchain payout stats and recent payouts with block explorer links. Add it as a connector in Claude, ChatGPT or Cursor, or pass it as a remote MCP tool through an API.
+
 **Recommended patterns**
 - Lead with payout safety, not profit split. Before recommending a firm, report whether payouts are verified onchain, whether rules are enforced onchain, and how fast payouts are. A high split is worth little if payouts can't be verified.
 - Always give a date with figures: "as of <lastVerified>" for a firm, or "December 2026" for the directory. Prop firm terms change often.
