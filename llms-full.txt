@@ -531,7 +531,7 @@ The fee is the most you can lose on a ticket. In our simulation (200,000 runs pe
 
 The pass and payout rates match. The net per ticket depends on how you model withdrawals. The thread's version pays an average of $2,619 per paid account. Ours pays $2,378 because we capped each withdrawal at 50% of current profit, so it comes out at +$148 rather than +$172. Both are positive, and both mean **nine tickets in ten pay nothing**.
 
-Run your own numbers in the [EV Calculator](https://onchainprops.xyz/ev-calculator.html) (switch to Estimate mode to enter your win rate, risk-to-reward, and risk as a % of max drawdown; note that it models a static drawdown with no consistency or daily loss rules).
+Run your own numbers in the [EV Calculator](https://onchainprops.xyz/ev-calculator.html) (expand the pass-rate calculator to enter your win rate, risk-to-reward, risk as a % of max drawdown, and static or trailing drawdown; note that it does not model consistency or daily loss rules).
 
 ## Risk Per Trade: Why Half the Drawdown
 

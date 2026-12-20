@@ -41,7 +41,7 @@
       "description": "A no-edge trader can still pass about 29% of prop firm evaluations. We re-ran the simulation: pass rates, risk size, trailing drawdown and consistency rules.",
       "inLanguage": "en",
       "articleSection": "Guides",
-      "wordCount": 1458,
+      "wordCount": 1459,
       "datePublished": "2026-12-20",
       "dateModified": "2026-12-20",
       "mainEntityOfPage": "https://onchainprops.xyz/blog/prop-firm-evaluation-math-no-edge",
@@ -175,7 +175,7 @@
                 <p>The fee is the most you can lose on a ticket. In our simulation (200,000 runs per setup, fixed seed), the no-edge trader:</p>
                 <div class="table-scroll"><table class="prop-table"><thead><tr><th>Result</th><th>Our simulation</th><th>The thread</th></tr></thead><tbody><tr><td>Passes the evaluation</td><td>28.8%</td><td>28.8%</td></tr><tr><td>Average trades to finish a ticket</td><td>3.2</td><td>3.2</td></tr><tr><td>Cost per funded account ($100 ÷ pass rate)</td><td>$347</td><td>$348</td></tr><tr><td>Funded accounts that get paid at least once</td><td>36.1%</td><td>36.1%</td></tr><tr><td>Tickets that end in a payout</td><td>10.4%</td><td>10.4%</td></tr><tr><td>Average net per $100 ticket</td><td>+$148</td><td>+$172</td></tr></tbody></table></div>
                 <p>The pass and payout rates match. The net per ticket depends on how you model withdrawals. The thread's version pays an average of $2,619 per paid account. Ours pays $2,378 because we capped each withdrawal at 50% of current profit, so it comes out at +$148 rather than +$172. Both are positive, and both mean <strong>nine tickets in ten pay nothing</strong>.</p>
-                <p>Run your own numbers in the <a href="../ev-calculator.html">EV Calculator</a> (switch to Estimate mode to enter your win rate, risk-to-reward, and risk as a % of max drawdown; note that it models a static drawdown with no consistency or daily loss rules).</p>
+                <p>Run your own numbers in the <a href="../ev-calculator.html">EV Calculator</a> (expand the pass-rate calculator to enter your win rate, risk-to-reward, risk as a % of max drawdown, and static or trailing drawdown; note that it does not model consistency or daily loss rules).</p>
                 <h2 id="risk-per-trade-why-half-the-drawdown">Risk Per Trade: Why Half the Drawdown</h2>
                 <p>Same no-edge trader, same $2,000 trailing drawdown. Only the size changes:</p>
                 <div class="table-scroll"><table class="prop-table"><thead><tr><th>Risk per trade</th><th>% of drawdown</th><th>Pass rate</th><th>Average trades per ticket</th><th>Cost per funded</th></tr></thead><tbody><tr><td>$200</td><td>10%</td><td>26.8%</td><td>62</td><td>$373</td></tr><tr><td>$500</td><td>25%</td><td>26.6%</td><td>11</td><td>$376</td></tr><tr><td>$1,000</td><td>50%</td><td>28.8%</td><td>3</td><td>$347</td></tr><tr><td>$2,000</td><td>100%</td><td>16.0%</td><td>1-2</td><td>$627</td></tr></tbody></table></div>
