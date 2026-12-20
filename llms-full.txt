@@ -398,7 +398,7 @@ Last updated: 2026-12-01
 - Payouts verified onchain: Not yet
 - Token: No
 - Discount: 5% off with code C808658
-- Last verified: 2026-11-17
+- Last verified: 2026-12-20
 
 #### SizeProp
 - Summary: multi-asset crypto prop firm backed by Igloo Inc (Pudgy Penguins).
