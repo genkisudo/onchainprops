@@ -96,7 +96,7 @@
   <!-- Breakout — firm review & evaluation details -->
   <url>
     <loc>https://onchainprops.xyz/firms/breakout</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -134,7 +134,7 @@
   <!-- Discount codes — current prop firm discount codes -->
   <url>
     <loc>https://onchainprops.xyz/discount-codes</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -251,7 +251,7 @@
   <!-- Privacy policy -->
   <url>
     <loc>https://onchainprops.xyz/privacy.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>

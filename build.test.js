@@ -176,7 +176,7 @@ test('footer nav links About and Disclaimer, and the disclaimer block keeps its 
     assert.deepEqual(missing, []);
 });
 
-test('about and disclaimer sitemap dates stay on the page edit, not the data refresh', () => {
+test('about, disclaimer and privacy sitemap dates stay on the page edit, not the data refresh', () => {
     const lastmodOf = (xml) => {
         const lastmod = new Map();
         for (const block of xml.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
@@ -198,6 +198,7 @@ test('about and disclaimer sitemap dates stay on the page edit, not the data ref
         assert.equal(lastmod.get(`${SITE}/`), '2099-01-01');
         assert.equal(lastmod.get(`${SITE}/about.html`), '2026-12-20');
         assert.equal(lastmod.get(`${SITE}/disclaimer.html`), '2026-12-05');
+        assert.equal(lastmod.get(`${SITE}/privacy.html`), '2026-12-13');
         assert.equal(lastmod.get(`${SITE}/compare.html`), '2099-01-01');
         assert.equal(lastmod.get(`${SITE}/discount-codes`), '2099-01-01');
     } finally {
@@ -212,6 +213,8 @@ test('sitemap dates for hand-edited pages are not older than their last edit', (
     assert.ok(lastmodOf(`${SITE}/ev-calculator.html`) >= '2026-12-20', 'ev-calculator.html lastmod predates the page');
     assert.ok(lastmodOf(`${SITE}/resources`) >= '2026-12-09', 'resources lastmod predates the Trading Tools move');
     assert.ok(lastmodOf(`${SITE}/compare.html`) >= '2026-12-13', 'compare.html lastmod predates the Catalyst badge edit');
+    assert.ok(lastmodOf(`${SITE}/discount-codes`) >= '2026-12-20', 'discount-codes lastmod predates the Breakout code');
+    assert.ok(lastmodOf(`${SITE}/firms/breakout`) >= '2026-12-20', 'firms/breakout lastmod predates the Breakout discount badge');
 });
 
 test('post-merge health-check corrections stay in source and generated copies', () => {

@@ -13,6 +13,7 @@ const {
     VERIFIED_LABEL,
     ABOUT_LASTMOD,
     DISCLAIMER_LASTMOD,
+    PRIVACY_LASTMOD,
     COMPARE_LASTMOD,
     DISCOUNT_CODES_LASTMOD,
     RESOURCES_LASTMOD,
@@ -297,7 +298,7 @@ ${url(`${SITE}/blog.html`, 'weekly', '0.7', 'Blog — payout safety and onchain 
 ${url(`${SITE}/resources`, 'monthly', '0.6', 'Resources — tools & guides for onchain traders', laterOf(lastUpdated, RESOURCES_LASTMOD))}
 ${url(`${SITE}/about.html`, 'monthly', '0.5', 'About OnchainProps', ABOUT_LASTMOD)}
 ${url(`${SITE}/disclaimer.html`, 'yearly', '0.3', 'Disclaimer — independent aggregator and risk notice', DISCLAIMER_LASTMOD)}
-${url(`${SITE}/privacy.html`, 'yearly', '0.3', 'Privacy policy', siteContentDate)}
+${url(`${SITE}/privacy.html`, 'yearly', '0.3', 'Privacy policy', PRIVACY_LASTMOD)}
 ${url(`${SITE}/llms.txt`, 'monthly', '0.5', 'llms.txt — for AI crawler discovery')}
 ${url(`${SITE}/llms-full.txt`, 'monthly', '0.5', 'llms-full.txt — extended AI crawler brief')}
 

@@ -42,10 +42,11 @@ const PAYOUT_TIERS = {
 // siteContentDate tracks firm, payout, and post data and must not be used here.
 const ABOUT_LASTMOD = '2026-12-20';
 const DISCLAIMER_LASTMOD = '2026-12-05';
+const PRIVACY_LASTMOD = '2026-12-13';
 // Hand-written pages that also carry GEN blocks: last real edit (prose, CTAs or rows),
 // or lastUpdated if that is later. Bump the constant when you edit the page by hand.
 const COMPARE_LASTMOD = '2026-12-20';
-const DISCOUNT_CODES_LASTMOD = '2026-12-12';
+const DISCOUNT_CODES_LASTMOD = '2026-12-20';
 const RESOURCES_LASTMOD = '2026-12-09';
 const EV_CALCULATOR_LASTMOD = '2026-12-20';
 
@@ -72,6 +73,7 @@ module.exports = {
     PAYOUT_TIERS,
     ABOUT_LASTMOD,
     DISCLAIMER_LASTMOD,
+    PRIVACY_LASTMOD,
     COMPARE_LASTMOD,
     DISCOUNT_CODES_LASTMOD,
     RESOURCES_LASTMOD,
