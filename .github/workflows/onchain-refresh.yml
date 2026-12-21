@@ -67,7 +67,7 @@ jobs:
           if [ -z "$CHANGED" ]; then echo "No feeds changed."; exit 0; fi
           # Skip runs that only moved a timestamp (generatedAt / lastSuccessAt / cursors) in payouts.json.
           # payouts-state.json always moves (cursors), so only payouts.json decides whether the site changes.
-          if ! git diff -U0 -- payouts.json | grep -E '^[+-] ' | grep -vE '"(generatedAt|lastSuccessAt|checkedAt)"' | grep -q .; then
+          if ! git diff -U0 -- payouts.json | awk '/^[+-] / && !/"(generatedAt|lastSuccessAt|checkedAt)"/ { found=1 } END { exit !found }'; then
             echo "Only timestamps changed; not publishing."; exit 0
           fi
           node build.js
