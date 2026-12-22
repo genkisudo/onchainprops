@@ -1193,9 +1193,9 @@ tldr: Fixture only.
 
 /** Extract the EV calculator solver block and evaluate it in a fresh VM context. */
 const loadEvSolver = () => {
-    const html = fs.readFileSync(path.join(ROOT, 'ev-calculator.html'), 'utf8');
+    const html = fs.readFileSync(path.join(ROOT, 'ev-calculator.js'), 'utf8');
     const block = /\/\/ EV-SOLVER-BEGIN\n([\s\S]*?)\/\/ EV-SOLVER-END/.exec(html)?.[1];
-    assert.ok(block, 'ev-calculator.html is missing the EV-SOLVER block');
+    assert.ok(block, 'ev-calculator.js is missing the EV-SOLVER block');
     const context = { Math, Number, Date };
     vm.runInNewContext(`${block}\nthis.estimatePassRate = estimatePassRate;`, context);
     assert.equal(typeof context.estimatePassRate, 'function');
@@ -1246,7 +1246,7 @@ test('EV calculator trailing cap returns quickly and flags approximate', () => {
 });
 
 test('EV calculator missing or unknown dd query param stays on the static path', () => {
-    const html = fs.readFileSync(path.join(ROOT, 'ev-calculator.html'), 'utf8');
+    const html = fs.readFileSync(path.join(ROOT, 'ev-calculator.js'), 'utf8');
     const loadFn = /function loadFromQueryParams\(\) \{[\s\S]*?\n            \}/.exec(html)?.[0] ?? '';
     assert.match(loadFn, /params\.get\('dd'\) === 'trailing' \? 'trailing' : 'static'/);
     assert.match(html, /drawdownType = DEFAULTS\.dd/);
@@ -1263,4 +1263,36 @@ test('llms-full.txt blog text uses absolute onchainprops links, so relative post
         assert.ok(llms.includes(`](${SITE}/blog/${slug})`), `llms-full.txt missing absolute link to /blog/${slug}`);
     }
     assert.ok(llms.includes(`](${SITE}/firms/hypernova)`), 'llms-full.txt missing absolute ../firms link');
+});
+
+test('every sitemap HTML page and 404.html carry the site CSP (script-src self, no unsafe-inline scripts) and the strict referrer policy', () => {
+    const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
+    const pages = [...sitemap.matchAll(/<loc>https:\/\/onchainprops\.xyz\/([^<]*)<\/loc>/g)]
+        .map((m) => m[1])
+        .filter((p) => !p.endsWith('.txt'))
+        .map((p) => (p === '' ? 'index.html' : p.endsWith('.html') ? p : p.replace(/\/$/, '') + '.html'));
+    pages.push('404.html');
+    assert.ok(pages.length >= 30, 'only ' + pages.length + ' pages found');
+    const problems = [];
+    for (const page of pages) {
+        const file = fs.existsSync(path.join(ROOT, page)) ? page : page.replace(/\.html$/, '/index.html');
+        if (!fs.existsSync(path.join(ROOT, file))) { problems.push(page + ': file not found'); continue; }
+        const html = fs.readFileSync(path.join(ROOT, file), 'utf8');
+        const csp = /<meta http-equiv="Content-Security-Policy" content="([^"]*)"/.exec(html)?.[1] ?? '';
+        const scriptSrc = /script-src([^;]*)/.exec(csp)?.[1] ?? '';
+        if (!/'self'/.test(scriptSrc) || /unsafe-inline|unsafe-eval/.test(scriptSrc)) problems.push(page + ': CSP script-src missing or allows inline');
+        if (!html.includes('<meta name="referrer" content="strict-origin-when-cross-origin">')) problems.push(page + ': referrer meta missing');
+        const execInline = [...html.matchAll(/<script(?![^>]*\bsrc=)([^>]*)>/g)].filter((m) => !/application\/ld\+json/.test(m[1]));
+        if (execInline.length) problems.push(page + ': ' + execInline.length + ' inline executable <script> block(s)');
+    }
+    assert.deepEqual(problems, []);
+});
+
+test('ev-calculator.html loads its calculator from ev-calculator.js with defer and has no inline executable script', () => {
+    const html = fs.readFileSync(path.join(ROOT, 'ev-calculator.html'), 'utf8');
+    assert.match(html, /<script src="ev-calculator\.js" defer><\/script>/);
+    assert.ok(fs.existsSync(path.join(ROOT, 'ev-calculator.js')), 'ev-calculator.js missing');
+    const js = fs.readFileSync(path.join(ROOT, 'ev-calculator.js'), 'utf8');
+    assert.match(js, /\/\/ EV-SOLVER-BEGIN/);
+    assert.match(js, /loadFromQueryParams\(\);\n\s+calculate\(\);/);
 });
