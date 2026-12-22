@@ -40,6 +40,7 @@ Disallow: /hypernova.js
 Disallow: /indexnow.js
 Disallow: /payouts.js
 Disallow: /propr.js
+Disallow: /foxify.js
 Disallow: /vault.js
 Disallow: /watch.js
 # Internal state, npm config, and raw build snapshots (keep /firms.json, /payouts.json, /balance.json allowed)
@@ -53,6 +54,7 @@ Disallow: /carrot.json
 Disallow: /dune.json
 Disallow: /hypernova.json
 Disallow: /propr.json
+Disallow: /foxify.json
 Disallow: /vault.json
 Allow: /
 

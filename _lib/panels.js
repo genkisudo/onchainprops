@@ -148,6 +148,7 @@ const createPanelsBuilder = ({
     hypernova,
     dune,
     propr,
+    foxify,
     detailPath,
     read,
     write,
@@ -315,6 +316,34 @@ ${metrics.map((cells) => `        <tr><th scope="row">${cells[0]}</th>${cells.sl
             vault.leaderCommission !== null && ['Leader commission', `${Number((vault.leaderCommission * 100).toFixed(2))}%`]
         ].filter(Boolean);
         return items.map(([k, v]) => statRow(k, v)).join('\n');
+    };
+
+    const twoPeriodTable = (caption, heads, rows, note) => `<div class="firm-stats-tables">
+<div class="firm-stats-scroll">
+<table class="firm-stats-table firm-stats-table--compare firm-stats-table--two">
+    <caption>${caption}</caption>
+    <thead>
+        <tr><th scope="col"><span class="visually-hidden">Metric</span></th>${heads.map((h) => `<th scope="col">${h}</th>`).join('')}</tr>
+    </thead>
+    <tbody>
+${rows.map(([label, ...cells]) => `        <tr><th scope="row">${label}</th>${cells.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('\n')}
+    </tbody>
+</table>
+</div>
+<p class="firm-stats-note">${note}</p>
+</div>`;
+
+    /** Self-reported platform activity from foxify.json. */
+    const firmFoxifyActivityBlock = () => {
+        const updated = checkFeed(foxify, 'Foxify activity section', 'foxify.json', 'updatedAt', 3, 'foxify.js');
+        if (!updated) return '';
+        const { month: m, lifetime: l } = foxify, int = (n) => n.toLocaleString('en-US');
+        return twoPeriodTable('Platform activity · self-reported by Foxify', ['Past month', 'All time'], [
+            ['Trading volume', fmtUsd(m.volumeUsd), l.volumeUsd >= 1e9 ? `$${(l.volumeUsd / 1e9).toFixed(2)}B` : fmtUsd(l.volumeUsd)],
+            ['Trading fees', fmtUsd(m.feesUsd), fmtUsd(l.feesUsd)],
+            ['Trades', int(m.trades), int(l.trades)],
+            ['Funded journeys', int(m.journeys), int(l.journeys)]
+        ], `Self-reported by Foxify through its <a href="https://api.foxify.trade/FoxifyStats" target="_blank" rel="noopener noreferrer">public stats API</a>, not checked by OnchainProps, and not payout data. Trading fees are not account deposits. "Journey" is Foxify's word for a run through its funded levels, as we read its docs; the API does not define it. Updated <time datetime="${escAttr(foxify.updatedAt)}">${fmtDate(updated)}</time>.`);
     };
 
     const firmProprBlock = () => {
@@ -556,6 +585,10 @@ ${newsletterForm(`firm-${slug}`, {
                 if (f.name === 'Hypernova') {
                     page = inject(page, 'firm-hypernova-dune', firmHypernovaDuneBlock());
                     page = inject(page, 'firm-hypernova-lifetime', firmHypernovaLifetimeBlock());
+                }
+                if (f.name === 'FUNDED by FOXIFY') {
+                    page = ensureGenMarkerBefore(page, 'firm-foxify-activity', '<div class="firm-detail-content">');
+                    page = inject(page, 'firm-foxify-activity', firmFoxifyActivityBlock());
                 }
                 page = ensureGenMarkerBefore(page, 'firm-footer-extras', '</main>');
                 page = inject(page, 'firm-footer-extras', firmFooterExtrasBlock(f));
