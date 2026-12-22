@@ -1,52 +1,59 @@
 # OnchainProps robots.txt
-# Welcomes all crawlers, including AI/LLM bots for maximum visibility
+# All search and AI/LLM crawlers are welcome on public pages, assets, and feeds
+# (including /firms.json, /payouts.json, /balance.json, /llms.txt, /llms-full.txt, /feed.xml).
+# Only internal repository source, build, test, and state files are disallowed.
 
 User-agent: *
+# Explicit allows before /balance.js and /payouts.js prefix rules (for both RFC 9309 and first-match parsers)
+Allow: /balance.json
+Allow: /payouts.json
+# Raw blog sources (published at /blog/) and Dune SQL queries
+Disallow: /posts/
+Disallow: /dune/
+# Internal repo docs and specs (prefix-matches .md and Jekyll-rendered .html)
+Disallow: /CLAUDE
+Disallow: /CODE_OF_CONDUCT
+Disallow: /CONTRIBUTING
+Disallow: /LICENSE
+Disallow: /CNAME
+Disallow: /README
+Disallow: /onchain-fetcher
+Disallow: /payout-wallets
+# Internal build, indexer, worker, and test scripts (keep /script.js and /amplitude.min.js allowed)
+Disallow: /*.test.js
+Disallow: /build.test.js
+Disallow: /carrot.test.js
+Disallow: /dune.test.js
+Disallow: /indexnow.test.js
+Disallow: /payouts.test.js
+Disallow: /vault.test.js
+Disallow: /watch.test.js
+Disallow: /balance.js
+Disallow: /build.js
+Disallow: /buyback.js
+Disallow: /carrot.js
+Disallow: /cloudflare-worker.js
+Disallow: /dune.js
+Disallow: /dune-sync.js
+Disallow: /fetch-util.js
+Disallow: /hypernova.js
+Disallow: /indexnow.js
+Disallow: /payouts.js
+Disallow: /propr.js
+Disallow: /vault.js
+Disallow: /watch.js
+# Internal state, npm config, and raw build snapshots (keep /firms.json, /payouts.json, /balance.json allowed)
+Disallow: /payouts-state.json
+Disallow: /package.json
+Disallow: /package-lock.json
+Disallow: /chains.json
+Disallow: /faq.json
+Disallow: /buyback.json
+Disallow: /carrot.json
+Disallow: /dune.json
+Disallow: /hypernova.json
+Disallow: /propr.json
+Disallow: /vault.json
 Allow: /
 
-# Google & Standard Search
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-# AI & LLM Crawlers — explicitly welcomed for visibility in AI answers
-User-agent: GPTBot
-Allow: /
-
-User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: Claude-SearchBot
-Allow: /
-
-User-agent: Claude-User
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: anthropic-ai
-Allow: /
-
-User-agent: Google-Extended
-Allow: /
-
-User-agent: Applebot-Extended
-Allow: /
-
-User-agent: Gemini-Crawl
-Allow: /
-
-User-agent: meta-externalagent
-Allow: /
-
-# Sitemap
 Sitemap: https://onchainprops.xyz/sitemap.xml
-
-# Crawl delay (0 = no delay)
-Crawl-delay: 0

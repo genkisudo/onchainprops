@@ -1,61 +1,6 @@
 {
-  "updatedAt": "2026-12-17T13:34:36.658Z",
+  "updatedAt": "2026-12-22T14:23:27.032Z",
   "days": [
-    {
-      "date": "2026-11-17",
-      "payoutUsd": 67377.69,
-      "payoutCount": 63,
-      "fundedAumUsd": 9995186.21,
-      "fundedTraders": 137,
-      "signups": 12385,
-      "paidUsers": 1756,
-      "fundedUsers": 562,
-      "revenueUsd": 79017.25
-    },
-    {
-      "date": "2026-11-18",
-      "payoutUsd": 71070.82,
-      "payoutCount": 67,
-      "fundedAumUsd": 9049587.44,
-      "fundedTraders": 132,
-      "signups": 12483,
-      "paidUsers": 1782,
-      "fundedUsers": 564,
-      "revenueUsd": 53249
-    },
-    {
-      "date": "2026-11-19",
-      "payoutUsd": 68312.16,
-      "payoutCount": 73,
-      "fundedAumUsd": 9676229.16,
-      "fundedTraders": 136,
-      "signups": 12574,
-      "paidUsers": 1803,
-      "fundedUsers": 571,
-      "revenueUsd": 77078.75
-    },
-    {
-      "date": "2026-11-20",
-      "payoutUsd": 119562.5,
-      "payoutCount": 103,
-      "fundedAumUsd": 10273700.45,
-      "fundedTraders": 143,
-      "signups": 12664,
-      "paidUsers": 1823,
-      "fundedUsers": 583,
-      "revenueUsd": 82038.5
-    },
-    {
-      "date": "2026-11-21",
-      "payoutUsd": 56633.2,
-      "payoutCount": 57,
-      "fundedAumUsd": 9193860.38,
-      "fundedTraders": 141,
-      "signups": 12765,
-      "paidUsers": 1835,
-      "fundedUsers": 597,
-      "revenueUsd": 48585.25
-    },
     {
       "date": "2026-11-22",
       "payoutUsd": 42417.84,
@@ -330,37 +275,92 @@
       "paidUsers": 2226,
       "fundedUsers": 782,
       "revenueUsd": 79652.5
+    },
+    {
+      "date": "2026-12-17",
+      "payoutUsd": 73617.99,
+      "payoutCount": 61,
+      "fundedAumUsd": 11666991.9,
+      "fundedTraders": 178,
+      "signups": 15605,
+      "paidUsers": 2237,
+      "fundedUsers": 788,
+      "revenueUsd": 68928.95
+    },
+    {
+      "date": "2026-12-18",
+      "payoutUsd": 56941.34,
+      "payoutCount": 47,
+      "fundedAumUsd": 11432710.73,
+      "fundedTraders": 165,
+      "signups": 15676,
+      "paidUsers": 2246,
+      "fundedUsers": 791,
+      "revenueUsd": 61384
+    },
+    {
+      "date": "2026-12-19",
+      "payoutUsd": 33134.02,
+      "payoutCount": 26,
+      "fundedAumUsd": 9854966.03,
+      "fundedTraders": 156,
+      "signups": 15737,
+      "paidUsers": 2254,
+      "fundedUsers": 794,
+      "revenueUsd": 30297.25
+    },
+    {
+      "date": "2026-12-20",
+      "payoutUsd": 40509.74,
+      "payoutCount": 41,
+      "fundedAumUsd": 9047505.28,
+      "fundedTraders": 154,
+      "signups": 15792,
+      "paidUsers": 2261,
+      "fundedUsers": 799,
+      "revenueUsd": 31240.75
+    },
+    {
+      "date": "2026-12-21",
+      "payoutUsd": 50720.38,
+      "payoutCount": 39,
+      "fundedAumUsd": 8671230.51,
+      "fundedTraders": 154,
+      "signups": 15880,
+      "paidUsers": 2284,
+      "fundedUsers": 805,
+      "revenueUsd": 35849.75
     }
   ],
   "lifetime": {
-    "payoutsUsd": 5316540.42,
-    "revenueUsd": 5434888.35,
-    "signups": 15510,
-    "paidUsers": 2226,
-    "fundedUsers": 782,
-    "payoutRecipients": 529
+    "payoutsUsd": 5571463.88,
+    "revenueUsd": 5662589.05,
+    "signups": 15880,
+    "paidUsers": 2284,
+    "fundedUsers": 805,
+    "payoutRecipients": 545
   },
-  "passRatePct": 20.9,
+  "passRatePct": 21,
   "topMarkets": [
     {
       "symbol": "BTC",
-      "sharePct": 32.4
+      "sharePct": 32.5
     },
     {
       "symbol": "ETH",
-      "sharePct": 17.3
+      "sharePct": 17.9
     },
     {
       "symbol": "XYZ100",
-      "sharePct": 15.7
+      "sharePct": 15.4
     },
     {
       "symbol": "GOLD",
-      "sharePct": 10.2
+      "sharePct": 10.1
     },
     {
       "symbol": "CL",
-      "sharePct": 8.9
+      "sharePct": 8.6
     }
   ]
 }

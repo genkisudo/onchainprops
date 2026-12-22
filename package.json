@@ -1,9 +1,10 @@
 {
   "scripts": {
     "build": "node build.js",
-    "test": "node --test"
+    "test": "node --test",
+    "vendor:amplitude": "node -e \"require('fs').copyFileSync('node_modules/@amplitude/analytics-browser/lib/scripts/amplitude-min.umd.js', 'amplitude.min.js')\""
   },
-  "dependencies": {
+  "devDependencies": {
     "@amplitude/analytics-browser": "2.49.1"
   }
 }

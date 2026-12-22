@@ -305,6 +305,7 @@ h1, h2, h3, h4 {
     letter-spacing: -0.03em;
     display: inline-flex;
     align-items: center;
+    color: var(--text-primary);
 }
 
 .logo::before {
@@ -961,25 +962,6 @@ h1, h2, h3, h4 {
     color: var(--text-secondary);
 }
 
-.firm-detail .firm-payouts {
-    margin: -1rem 0 1.75rem;
-    padding: 0.75rem 1rem;
-    font-size: 0.9rem;
-    line-height: 1.6;
-    color: var(--text-secondary);
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-md);
-}
-
-.firm-detail .firm-payouts strong {
-    color: var(--text-primary);
-}
-
-.firm-detail .firm-payouts a {
-    color: var(--accent);
-}
-
 /* Cross-check of onchain payouts against the firm's own stats / DefiLlama */
 .firm-detail .firm-payouts-check {
     margin: -1.25rem 0 1.75rem;
@@ -1029,13 +1011,6 @@ h1, h2, h3, h4 {
 
 .firm-detail .firm-buyback .firm-meta {
     margin-bottom: 0.75rem;
-}
-
-.firm-detail .firm-buyback .firm-buyback-source {
-    margin: 0;
-    font-size: 0.8rem;
-    line-height: 1.5;
-    color: var(--text-secondary);
 }
 
 /* Compact label | value stats (payout wallets, Vanta reserve / buybacks / vault) */
@@ -1259,8 +1234,6 @@ h1, h2, h3, h4 {
     gap: 0.7rem;
 }
 
-.hn-tile-wide { grid-column: 1 / -1; }
-
 .hn-tk-list {
     list-style: none;
     margin: 0.4rem 0 0;
@@ -1289,14 +1262,6 @@ h1, h2, h3, h4 {
     color: var(--text-secondary);
     font-size: 0.8rem;
     white-space: nowrap;
-}
-
-.hn-ref {
-    stroke: var(--text-secondary);
-    stroke-width: 1;
-    stroke-dasharray: 3 3;
-    opacity: 0.6;
-    vector-effect: non-scaling-stroke;
 }
 
 .hn-tile {
@@ -1828,10 +1793,6 @@ h1, h2, h3, h4 {
     gap: 1.1rem;
 }
 
-.cards-grid.two-cols {
-    grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
-}
-
 .article-card {
     display: flex;
     flex-direction: column;
@@ -2156,9 +2117,6 @@ footer {
     .cards-grid {
         grid-template-columns: 1fr;
         gap: 0.9rem;
-    }
-    .cards-grid.two-cols {
-        grid-template-columns: 1fr;
     }
 }
 

@@ -7,7 +7,6 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
-const { execFileSync } = require('child_process');
 const {
     SITE,
     INDEXNOW_ENDPOINT,
@@ -17,19 +16,17 @@ const {
     previousDeploySha
 } = require('./indexnow');
 
-const show = (rev, file) => {
-    try {
-        return execFileSync('git', ['show', `${rev}:${file}`], { encoding: 'utf8' });
-    } catch {
-        return '';
-    }
-};
+const makeSitemap = (paths) => `<urlset>${paths.map((p) => `<url><loc>${SITE}${p}</loc></url>`).join('')}</urlset>`;
 
-const diffLines = (from, to) => execFileSync('git', ['diff', '--name-status', from, to], { encoding: 'utf8' })
-    .split('\n')
-    .filter(Boolean);
-
-const planRange = (from, to) => planChanges(diffLines(from, to), show(from, 'sitemap.xml'), show(to, 'sitemap.xml'));
+const BASE_SITEMAP_PATHS = [
+    '/',
+    '/compare.html',
+    '/firms/propr',
+    '/firms/hypernova',
+    '/blog.html',
+    '/llms.txt',
+    '/llms-full.txt'
+];
 
 test('published key file is exactly the source key', () => {
     const key = fs.readFileSync('_indexnow/key.txt', 'utf8').trim();
@@ -38,14 +35,20 @@ test('published key file is exactly the source key', () => {
 });
 
 test('balance.json-only deploy submits nothing', () => {
-    const plan = planRange('09879b476ff05ba0172f89b22a5a1b7c2b243c2f^', '09879b476ff05ba0172f89b22a5a1b7c2b243c2f');
+    const sitemap = makeSitemap(BASE_SITEMAP_PATHS);
+    const plan = planChanges(['M\tbalance.json'], sitemap, sitemap);
     assert.deepEqual(plan.urls, []);
+    assert.deepEqual(plan.probes, []);
 });
 
 test('payouts refresh submits the changed pages, not the sitemap', () => {
-    const to = '4da3af4da30782fcda38e72cf14955ff5c4ada10';
-    const plan = planRange(`${to}^`, to);
-    const locs = [...show(to, 'sitemap.xml').matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) => m[1]);
+    const sitemap = makeSitemap(BASE_SITEMAP_PATHS);
+    const plan = planChanges(
+        ['M\tpayouts.json', 'M\tpayouts-state.json', 'M\tindex.html', 'M\tfirms/propr.html', 'M\tsitemap.xml'],
+        sitemap,
+        sitemap
+    );
+    const locs = BASE_SITEMAP_PATHS.map((p) => `${SITE}${p}`);
     assert.deepEqual(plan.urls, [
         `${SITE}/`,
         `${SITE}/firms/propr`
@@ -57,8 +60,22 @@ test('payouts refresh submits the changed pages, not the sitemap', () => {
 });
 
 test('a content commit does not expand to every firm page', () => {
-    const to = '9991ef3';
-    const plan = planRange(`${to}^`, to);
+    const oldSitemap = makeSitemap(BASE_SITEMAP_PATHS);
+    const newSitemap = makeSitemap([...BASE_SITEMAP_PATHS, '/blog/what-is-hyperliquid']);
+    const plan = planChanges(
+        [
+            'A\tposts/what-is-hyperliquid.md',
+            'A\tblog/what-is-hyperliquid.html',
+            'M\tblog.html',
+            'M\tindex.html',
+            'M\tllms.txt',
+            'M\tllms-full.txt',
+            'M\tfeed.xml',
+            'M\tsitemap.xml'
+        ],
+        oldSitemap,
+        newSitemap
+    );
     assert.ok(plan.urls.includes(`${SITE}/`));
     assert.ok(plan.urls.includes(`${SITE}/blog.html`));
     assert.ok(plan.urls.includes(`${SITE}/blog/what-is-hyperliquid`));
@@ -87,6 +104,17 @@ test('a removed page is still submitted from the old sitemap', () => {
     const plan = planChanges(['D\tfirms/gone.html'], oldSitemap, '<urlset></urlset>');
     assert.deepEqual(plan.urls, [`${SITE}/firms/gone`]);
     assert.equal(plan.probes[0].deleted, true);
+});
+
+test('a renamed page submits both the old and new URLs', () => {
+    const oldSitemap = `<loc>${SITE}/firms/old</loc>`;
+    const newSitemap = `<loc>${SITE}/firms/new</loc>`;
+    const plan = planChanges(['R100\tfirms/old.html\tfirms/new.html'], oldSitemap, newSitemap);
+    assert.deepEqual(plan.urls, [`${SITE}/firms/new`, `${SITE}/firms/old`]);
+    assert.deepEqual(plan.probes, [
+        { url: `${SITE}/firms/old`, file: 'firms/old.html', deleted: true },
+        { url: `${SITE}/firms/new`, file: 'firms/new.html', deleted: false }
+    ]);
 });
 
 test('submitIndexNow logs 200 and 202 and sends the public key location', async () => {

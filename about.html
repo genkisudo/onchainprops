@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About Us | OnchainProps</title>
     <meta name="description"
-        content="OnchainProps is an independent directory of onchain prop firms. Meet the team, see how we verify payouts and treasuries onchain, and how we make money.">
+        content="OnchainProps is an independent prop firm directory and onchain analytics platform. Meet the team, see what our onchain analytics cover, and how we make money.">
     <link rel="canonical" href="https://onchainprops.xyz/about.html">
 
     <meta name="robots" content="index, follow">
@@ -14,13 +14,13 @@
     <meta property="og:url" content="https://onchainprops.xyz/about.html">
     <meta property="og:title" content="About Us | OnchainProps">
     <meta property="og:description"
-        content="OnchainProps is an independent directory of onchain prop firms. Most prop firms ask you to trust them. We'd rather you check.">
+        content="OnchainProps is an independent prop firm directory and onchain analytics platform. Most prop firms ask you to trust them. We'd rather you inspect the onchain data.">
     <meta property="og:image" content="https://onchainprops.xyz/og-image.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@onchain_props">
     <meta name="twitter:title" content="About Us | OnchainProps">
     <meta name="twitter:description"
-        content="OnchainProps is an independent directory of onchain prop firms. Most prop firms ask you to trust them. We'd rather you check.">
+        content="OnchainProps is an independent prop firm directory and onchain analytics platform. Most prop firms ask you to trust them. We'd rather you inspect the onchain data.">
     <meta name="twitter:image" content="https://onchainprops.xyz/og-image.png">
 
     <meta http-equiv="Content-Security-Policy" content="
@@ -58,7 +58,7 @@
       "@id": "https://onchainprops.xyz/about.html#webpage",
       "url": "https://onchainprops.xyz/about.html",
       "name": "About OnchainProps",
-      "description": "OnchainProps is an independent directory of onchain prop firms. Meet the team, see how we verify payouts and treasuries onchain, and how we make money.",
+      "description": "OnchainProps is an independent prop firm directory and onchain analytics platform. Meet the team, see what our onchain analytics cover, and how we make money.",
       "inLanguage": "en",
       "isPartOf": { "@id": "https://onchainprops.xyz/#website" },
       "about": { "@id": "https://onchainprops.xyz/#organization" },
@@ -119,29 +119,31 @@
                 <h1>About OnchainProps</h1>
             </header>
             <div class="article-body">
-                <p><strong>Most prop firms ask you to trust them. We'd rather you check.</strong></p>
-                <p>OnchainProps is an independent directory of onchain prop firms. We track their rules, costs, splits and, most importantly, whether they actually pay. Wherever the data lives onchain, we verify it ourselves.</p>
-                <p>Our mission is to give every skilled trader a fair shot at capital, wherever they're based. We verify onchain which prop firms actually pay, so traders know where to go.</p>
+                <p><strong>Most prop firms ask you to trust them. We'd rather you inspect the onchain data.</strong></p>
+                <p>OnchainProps is an independent prop firm directory and onchain analytics platform. We track rules, costs, splits, and — wherever a firm publishes wallets or smart contracts — live onchain analytics of payout flows, reserves, and contract activity.</p>
+                <p>Our mission is to give every skilled trader clear, inspectable data before they pay for an evaluation.</p>
 
                 <h2>Why we built this</h2>
                 <p>Prop trading has a trust problem. Most firms make money when traders fail, and those who pass have to trust the firm to pay. Too many have frozen payouts, changed rules after the fact or disappeared.</p>
-                <p>We're traders and data nerds who got tired of screenshots and sponsored rankings. Onchain firms make a better standard possible, so we built the directory we wanted to use.</p>
+                <p>We're traders and data nerds who got tired of screenshots and sponsored rankings. Public blockchains make a better standard possible, so we built the onchain analytics and directory we wanted to use.</p>
 
                 <h2>About the team</h2>
                 <p>OnchainProps is run by <a href="https://x.com/genki_sudo132" target="_blank" rel="noopener noreferrer">Kamil</a> and <a href="https://www.linkedin.com/in/alextopchishvili/" target="_blank" rel="noopener noreferrer">Alex</a>, <a href="https://cryptorank.io/fundraising-platforms/coinlist" target="_blank" rel="noopener noreferrer">CoinList</a> OGs. We spent years helping bring some of crypto's biggest token launches to market, including Solana, Filecoin, Algorand, Ondo, Near, WalletConnect, and DoubleZero. Now we're bringing the same focus on transparency and retail access to prop trading.</p>
 
-                <h2>How we verify firms</h2>
+                <h2>How our onchain analytics work (and honest limits)</h2>
+                <p>There is no such thing as "fully onchain" or "completely transparent" in prop trading today. Trading on eval accounts is mostly in a simulated environment (demo accounts). Even when a firm publishes its payout wallets, you cannot truly "verify" payouts in isolation — it's similar to CEX withdrawals. We can observe outflows leaving a wallet, but we don't know who controls the receiving addresses or who sent the payout. Without connecting deposits/accounts to payouts onchain, onchain outflows are a strong public signal, not absolute proof.</p>
+                <p>Because of this, OnchainProps does not use numeric scores, points, or labels like "Full Transparency" or "Verified." Instead, we focus on factual onchain analytics and what each firm publishes for anyone to inspect:</p>
                 <ul>
-                    <li><strong>Payouts:</strong> where a firm publishes payout wallets, we trace them and track how often they pay, how much and to how many traders</li>
-                    <li><strong>Treasuries:</strong> where firms publish reserve wallets, we track the balances backing payouts</li>
-                    <li><strong>Rules:</strong> we flag firms that enforce evaluation rules onchain</li>
-                    <li><strong>Gaps:</strong> when data isn't onchain, like bank payouts or self-reported sales, we label it</li>
+                    <li><strong>Payout flows:</strong> where a firm publishes payout wallets, our onchain analytics index outflow volume, frequency, and unique recipient addresses</li>
+                    <li><strong>Treasuries &amp; reserves:</strong> where firms publish reserve wallets, we track the balances and inflows/outflows</li>
+                    <li><strong>Onchain rules:</strong> we flag firms that anchor evaluation rules or payout eligibility in smart contracts</li>
+                    <li><strong>Gaps:</strong> when data isn't onchain, like bank payouts or self-reported sales, we label it clearly</li>
                     <li><strong>Dates:</strong> we record when each firm's terms were last checked. Our build warns when a record is older than 90 days. Discount listings show the date; firm reviews keep it in our data</li>
                 </ul>
 
                 <h2>How we make money</h2>
                 <p>Some links are affiliate links, and we may earn a commission at no cost to you. We also take on private data and research engagements.</p>
-                <p>Firms can't pay for ratings. Affiliate deals, sponsorships and data work never affect a firm's grade. Grades are based on the data alone.</p>
+                <p>Firms cannot pay for placement or coverage. We don't use scores, grades, or "verified" stamps — our onchain analytics and listings reflect only what a firm publishes for anyone to inspect.</p>
 
                 <h2>Spotted something?</h2>
                 <p>Payout delayed or rules changed? Tell us. Trader reports help us catch problems early.</p>
