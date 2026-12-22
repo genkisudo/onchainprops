@@ -389,12 +389,34 @@ const configHash = (w, owned) => crypto.createHash('sha256')
 
 const emptyState = (hash) => ({ configHash: hash, cursor: null, recent: [], daily: {}, recipients: [], spamDropped: 0, lastPayoutTs: null, balances: {}, lastSuccessAt: null, error: null });
 
+/**
+ * Etherscan sometimes omits logIndex, so one transfer can arrive as `hash:5:from:to:value` and later as
+ * `hash::from:to:value[#n]` (or the reverse). Splits such an id into its index and the part that never changes;
+ * null for ids from other providers.
+ */
+const etherscanId = (id) => {
+    const m = /^([^:]+):(\d*):([^:]+:[^:]+:\d+)(?:#(\d+))?$/.exec(id);
+    return m && { index: m[2], base: `${m[1]}:${m[3]}`, dup: Number(m[4] ?? 0) };
+};
+
+/** True when `id` is a transfer already in `recent` under its other id form. Upgrades the stored id once the index is known. */
+const seenWithOtherId = (recent, id) => {
+    const e = etherscanId(id);
+    if (!e) return false;
+    const same = recent.filter((r) => etherscanId(r.id)?.base === e.base);
+    if (!e.index) return same.length > e.dup;
+    const blank = same.find((r) => !etherscanId(r.id).index);
+    if (blank) blank.id = id;
+    return Boolean(blank);
+};
+
 const applyRows = (ws, rows, address, sets, nowTs, opts) => {
     const seen = new Set(ws.recent.map((r) => r.id));
     const recipients = new Set(ws.recipients);
     for (const row of [...rows].sort((a, b) => a.ts - b.ts || a.id.localeCompare(b.id))) {
         if (seen.has(row.id)) continue;
         seen.add(row.id);
+        if (seenWithOtherId(ws.recent, row.id)) continue;
         const kind = classify(row, address, sets.owned, sets.ownedShort, opts);
         if (!kind) continue;
         const cp = row.kind || row.from === address ? row.to : row.from;
