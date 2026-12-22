@@ -70,6 +70,7 @@ Current discount codes for listed firms (full list: https://onchainprops.xyz/dis
 - Vanta Trading: 5% extra off with code ONCHAINPROPS
 - Propr: 30% off first purchase with code ONCHAINPROPS
 - Vest Capital: 5% off through our link
+- Carrot Funding: 20% off with code 2VSSOTXBQZ
 - o2 Turbo: 10% off first account with code 6MCG82BC
 - Funding Predicts: 20% off with code ONCHAINPROPS
 - Catalyst: 25% off with code ONCHAINPROPS
@@ -274,6 +275,7 @@ Last updated: 2026-12-01
 - Payout speed: Within 24h
 - Rules enforced onchain: No
 - Onchain analytics: Live
+- Discount: 20% off with code 2VSSOTXBQZ
 - Payout wallets: hyperevm USDC (payout; inferred from payout transactions, not published by the firm) 0x4aabfcc667caf17275624044ca0d96fad11e2571; arbitrum USDC (payout; inferred from payout transactions, not published by the firm) 0x4aabfcc667caf17275624044ca0d96fad11e2571; hyperevm USDC (payout; published by the firm) 0x77f252b5a4c1192efe09fcd7f9934a39c62ec85e; arbitrum USDC (payout; published by the firm) 0x77f252b5a4c1192efe09fcd7f9934a39c62ec85e; hyperevm USDC (reserve; published by the firm) 0xb3dca456864678b906854b3d118369c021b0df66
 - Other addresses (internal, not payout wallets, not counted as trader payouts): hyperevm 0xada3df31614438ec8c96470148d52ce30a037071 (Payout approval multisig (2-of-4 Safe); published by the firm); hyperevm 0xe081b03dbaca5f0dacdd4c61e5bb665db1c2396d (Vault integrations (guardrails); published by the firm); hyperevm 0x930739ab33e3a2b27a0b286cf15093bee21ef5cc (Manual hedging EOA (cannot withdraw); published by the firm); hyperevm 0x8a862fd6c12f9ad34c9c2ff45ab2b6712e8cea27 (Felix (Morpho) USDC vault — yield venue, not a payout; published by the firm); hyperevm 0x00a89d7a5a02160f20150ebea7a2b5e4879a1a8b (HyperLend USDC pool — yield venue, not a payout; published by the firm); hyperevm 0x744e4f26ee30213989216e1632d9be3547c4885b (HyperLend USDC aToken — yield venue, not a payout; inferred from payout transactions, not published by the firm); hyperevm 0x35e63ea3eb0fb7a3bc543c71fb66412e1f6b0e04 (Across Protocol Spoke Pool — bridge, not a payout; inferred from payout transactions, not published by the firm); hyperevm 0x6b9e773128f453f5c2c60935ee2de2cbc5390a24 (Circle core deposit wallet — not a payout; inferred from payout transactions, not published by the firm); hyperevm 0x7890e0ff3d76f71a3d33b17fb5b3f3866512485b (CarrotFunding vCFT token — not a payout; inferred from payout transactions, not published by the firm); arbitrum 0xd47426c7801e406cf5418f981c97a8e571864dc3 (Treasury-style EOA; inferred from payout transactions, not published by the firm)
 - Last verified: 2026-12-14
