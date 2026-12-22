@@ -1,4 +1,4 @@
-# Daily refresh: fetch external stats (balance, buyback, dune, hypernova, propr, vault),
+# Daily refresh: fetch external stats (balance, buyback, defillama, dune, foxify, hypernova, propr, vault),
 # rebuild derived HTML, and commit once if anything changed.
 # Payout wallets are indexed separately by onchain-refresh.yml (PR by default).
 # Triggers are schedule + manual only (never pull_request) so fork PRs cannot access secrets.
@@ -35,7 +35,7 @@ jobs:
 
       - name: Fetch public firm stats
         run: |
-          for s in buyback.js hypernova.js propr.js vault.js; do
+          for s in buyback.js defillama.js foxify.js hypernova.js propr.js vault.js; do
             node "$s" || echo "::warning::$s failed; keeping existing snapshot"
           done
 
@@ -71,7 +71,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          FEEDS="balance.json payouts.json payouts-state.json buyback.json dune.json hypernova.json propr.json vault.json"
+          FEEDS="balance.json payouts.json payouts-state.json buyback.json defillama.json dune.json foxify.json hypernova.json propr.json vault.json"
           CHANGED=$(git diff --name-only -- $FEEDS)
           if [ -z "$CHANGED" ]; then echo "No feeds changed."; exit 0; fi
           for f in $CHANGED; do cp "$f" "$RUNNER_TEMP/$f"; done

@@ -1,0 +1,13 @@
+{
+  "updatedAt": "2026-12-22T20:32:05.521Z",
+  "month": {
+    "volumeUsd": 11716870,
+    "trades": 7288,
+    "journeys": 35
+  },
+  "lifetime": {
+    "volumeUsd": 1179539157,
+    "trades": 625161,
+    "journeys": 2016
+  }
+}

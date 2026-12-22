@@ -1128,6 +1128,19 @@ h1, h2, h3, h4 {
     color: var(--text-primary);
 }
 
+/* Two short value columns: fits a phone without sideways scrolling */
+.firm-stats-table--two {
+    min-width: 0;
+}
+
+.firm-stats-table--two th,
+.firm-stats-table--two td,
+.firm-stats-table--two th[scope="row"] {
+    min-width: 0;
+    width: auto;
+    white-space: normal;
+}
+
 .dune-card {
     display: flex;
     flex-direction: column;

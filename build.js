@@ -13,6 +13,8 @@ const { isValidVault } = require('./vault');
 const { isValidHypernova } = require('./hypernova');
 const { isValidDune } = require('./dune');
 const { isValidPropr } = require('./propr');
+const { isValidDefillama } = require('./defillama');
+const { isValidFoxify } = require('./foxify');
 const {
     BRAND,
     SITE,
@@ -84,6 +86,8 @@ const balance = loadValidated('balance.json', (d) => Number.isFinite(Number(d?.t
 const hypernova = loadValidated('hypernova.json', isValidHypernova);
 const dune = loadValidated('dune.json', isValidDune);
 const propr = loadValidated('propr.json', isValidPropr);
+const defillama = loadValidated('defillama.json', isValidDefillama);
+const foxify = loadValidated('foxify.json', isValidFoxify);
 const faqs = JSON.parse(read('faq.json'));
 
 const [year, monthIdx] = lastUpdated.split('-').map(Number);
@@ -109,7 +113,7 @@ const feeds = createFeedsBuilder({
 
 const panels = createPanelsBuilder({
     allFirms, propFirms, predictionMarketFirms, cryptoPropFirms,
-    payouts, payoutsState, chains, balance, buyback, vault, hypernova, dune, propr,
+    payouts, payoutsState, chains, balance, buyback, vault, hypernova, dune, propr, defillama, foxify,
     detailPath, read, write,
     firmSitemapLastmod: feeds.firmSitemapLastmod,
     firmPanelDate: feeds.firmPanelDate,
