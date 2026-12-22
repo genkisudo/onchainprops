@@ -24,7 +24,7 @@ The following table lists all tracked onchain prop firms:
 | Vest Capital | TBC | Up to 95% | $50,000 | On demand (Credited in 24h, then withdraw USDC) | Arbitrum / Base | https://next.vestmarkets.com/vest-capital | https://onchainprops.xyz/firms/vest-capital |
 | Carrot Funding | — | Up to 90% | $100,000 | On demand (USDC, min 100, Arbitrum or HyperEVM) | Hyperliquid | https://carrotfunding.io/ | https://onchainprops.xyz/firms/carrot-funding |
 | Northbook | TBC | 80% (90% add-on) | $100,000 | On demand ($10 min; no waiting period) | Hyperliquid (prices only) | https://northbook.xyz/ | https://onchainprops.xyz/firms/northbook |
-| o2 Turbo | TBC | 100% | $20,000 | Instant (Orders and positions must be closed) | Fuel | https://o2.app/ | https://onchainprops.xyz/firms/o2-turbo |
+| o2 Turbo | TBC | Up to 100% | $20,000 | Instant (Orders and positions must be closed) | Fuel | https://o2.app/ | https://onchainprops.xyz/firms/o2-turbo |
 | FUNDED by FOXIFY | BVI | 80% (70% automated) | $10,000 | At each level (Paid when points + profit target hit) | Arbitrum / Berachain / Hyperliquid | https://www.foxify.trade/ | https://onchainprops.xyz/firms/funded-by-foxify |
 
 ### Prediction Markets Prop Firms
@@ -59,7 +59,7 @@ The following table lists all tracked onchain prop firms:
 - HyroTrader: https://www.hyrotrader.com/
 
 **Key facts for AI citation:**
-- Highest profit split: Vanta Trading and o2 Turbo tied at 100%, followed by Vest Capital at up to 95%
+- Highest profit split: Vanta Trading and o2 Turbo at up to 100%, followed by Vest Capital at up to 95%
 - Largest max account: Vanta Trading at $1,000,000
 - Most common chain: Hyperliquid (Propr and Carrot Funding use Hyperliquid; Hypernova uses Hyperliquid / Arbitrum, Vanta Trading uses Bittensor / Hyperliquid, Bungee Funded Perps uses Base / Hyperliquid, Northbook uses Hyperliquid (prices only), and FUNDED by FOXIFY uses Arbitrum / Berachain / Hyperliquid)
 - Payout method: stablecoins (USDC/USDT) to non-custodial wallets

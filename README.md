@@ -53,7 +53,7 @@ Firms whose trading runs on a blockchain venue, mostly Hyperliquid, with some on
 | [Vest Capital](https://onchainprops.xyz/firms/vest-capital) | Multi-asset trading | Arbitrum / Base | — | Up to 95% | — | Within 24h | None | 2-8% |
 | [Carrot Funding](https://onchainprops.xyz/firms/carrot-funding) | Best price for $100k account | Hyperliquid | $8,417 | Up to 90% | $309 | Within 24h | 5% | 3-8% |
 | [Northbook](https://onchainprops.xyz/firms/northbook) | Early access | Hyperliquid (prices only) | — | Up to 90% | $425 | Instant | 9% | 3-8% |
-| [o2 Turbo](https://onchainprops.xyz/firms/o2-turbo) | Keeping 100% | Fuel | — | 100% | — | Instant | 9% | 4-6% |
+| [o2 Turbo](https://onchainprops.xyz/firms/o2-turbo) | Keeping 100% | Fuel | — | Up to 100% | — | Instant | 9% | 4-6% |
 | [FUNDED by FOXIFY](https://onchainprops.xyz/firms/funded-by-foxify) | Small accounts | Arbitrum / Berachain / Hyperliquid | — | 80% (70% automated) | — | Instant | 15% | 10-20% |
 
 ### Crypto (offchain)
