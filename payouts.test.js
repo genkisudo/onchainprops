@@ -54,6 +54,21 @@ test('classify: payouts, internal moves, funding and spam', () => {
     assert.equal(classify(tx(TRADER_A, TRADER_B, 5, 0), W, sets.owned, sets.ownedShort), null, 'unrelated');
 });
 
+test('a transfer re-fetched with or without its logIndex is counted once', () => {
+    const id = (i, dup = '') => `0xabc:${i}:${W}:${TRADER_A}:100000000${dup}`;
+    const paid = (...batches) => {
+        const ws = emptyState('h');
+        for (const ids of batches) applyRows(ws, ids.map((x) => tx(W, TRADER_A, 100, 1, x)), W, sets, NOW_TS);
+        const s = walletSummary(firm.payoutWallets[0], ws, NOW_TS);
+        return [s.paidOut.lifetime, s.payoutCount.lifetime, ws.recent.length];
+    };
+    assert.deepEqual(paid([id(2)], [id('')]), [100, 1, 1], 'index lost');
+    assert.deepEqual(paid([id('')], [id(2)], [id('')], [id(2)]), [100, 1, 1], 'index gained, then flapping');
+    // Two identical transfers in one transaction are both real.
+    assert.deepEqual(paid([id(2), id(5)], [id(''), id('', '#1')]), [200, 2, 2], 'pair, index lost');
+    assert.deepEqual(paid([id(''), id('', '#1')], [id(2), id(5)]), [200, 2, 2], 'pair, index gained');
+});
+
 test('windows, lifetime and recipients', () => {
     const ws = emptyState('h');
     applyRows(ws, [
