@@ -1,34 +1,6 @@
 {
-  "updatedAt": "2026-12-22T20:31:53.968Z",
+  "updatedAt": "2026-12-22T20:39:30.283Z",
   "firms": {
-    "Hypernova": {
-      "slug": "hypernova",
-      "since": "2026-03-25",
-      "from": "2026-11-22",
-      "to": "2026-12-21",
-      "last30d": {
-        "feesUsd": 1857040,
-        "payoutsUsd": 2100227
-      },
-      "lifetime": {
-        "feesUsd": 5665410,
-        "payoutsUsd": 5800538
-      }
-    },
-    "Propr": {
-      "slug": "propr",
-      "since": "2026-04-07",
-      "from": "2026-11-22",
-      "to": "2026-12-21",
-      "last30d": {
-        "feesUsd": 1231898,
-        "payoutsUsd": 941609
-      },
-      "lifetime": {
-        "feesUsd": 7705832,
-        "payoutsUsd": 5685437
-      }
-    },
     "FUNDED by FOXIFY": {
       "slug": "foxify",
       "since": "2025-10-22",

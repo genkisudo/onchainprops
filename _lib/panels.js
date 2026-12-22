@@ -334,8 +334,12 @@ ${rows.map(([label, ...cells]) => `        <tr><th scope="row">${label}</th>${ce
 <p class="firm-stats-note">${note}</p>
 </div>`;
 
-    /** Trading fees and staked tokens, for a `defillamaFees` firm (its adapter has no payout data). */
-    const defillamaFeesTable = (f, d) => {
+    /** Trading fees and staked tokens from defillama.json, for firms with a `defillamaFees` slug. */
+    const firmDefillamaBlock = (f) => {
+        if (!checkFeed(defillama, `${f.name} DefiLlama section`, 'defillama.json', 'updatedAt', 3, 'defillama.js')) return '';
+        const d = defillama.firms[f.name];
+        if (!d) { firmPageWarnings.push(`${f.name}: no figures in defillama.json — DefiLlama section hidden`); return ''; }
+        if (Date.now() - Date.parse(d.to) > 4 * 86400e3) firmPageWarnings.push(`${f.name}: DefiLlama figures end ${d.to} — run defillama.js`);
         const s = d.staked, link = `https://defillama.com/protocol/${encodeURIComponent(d.slug)}`;
         return twoPeriodTable('Trading fees · data from DefiLlama', ['30 days', `Since ${fmtDate(d.since)}`], [
             ['Trading fees', fmtUsd(d.last30d.feesUsd), fmtUsd(d.lifetime.feesUsd)]
@@ -352,39 +356,6 @@ ${rows.map(([label, ...cells]) => `        <tr><th scope="row">${label}</th>${ce
             ['Trades', int(m.trades), int(l.trades)],
             ['Funded journeys', int(m.journeys), int(l.journeys)]
         ], `Self-reported by Foxify through its <a href="https://api.foxify.trade/FoxifyStats" target="_blank" rel="noopener noreferrer">public stats API</a>, not checked by OnchainProps, and not payout data. "Journey" is Foxify's word for a run through its funded levels, as we read its docs; the API does not define it. Updated <time datetime="${escAttr(foxify.updatedAt)}">${fmtDate(updated)}</time>.`);
-    };
-
-    /** Fees, payouts and net from defillama.json, for firms with a `payoutChecks.defillama` slug. */
-    const firmDefillamaBlock = (f) => {
-        if (!checkFeed(defillama, `${f.name} DefiLlama section`, 'defillama.json', 'updatedAt', 3, 'defillama.js')) return '';
-        const d = defillama.firms[f.name];
-        if (!d) { firmPageWarnings.push(`${f.name}: no figures in defillama.json — DefiLlama section hidden`); return ''; }
-        if (Date.now() - Date.parse(d.to) > 4 * 86400e3) firmPageWarnings.push(`${f.name}: DefiLlama figures end ${d.to} — run defillama.js`);
-        if (d.staked) return defillamaFeesTable(f, d);
-        const net = (t) => {
-            const n = t.feesUsd - t.payoutsUsd;
-            return `${n < 0 ? '−' : ''}${fmtUsd(Math.abs(n))}`;
-        };
-        const row = (label, cell) => `        <tr><th scope="row">${label}</th><td>${cell(d.last30d)}</td><td>${cell(d.lifetime)}</td></tr>`;
-        const link = `https://defillama.com/protocol/${encodeURIComponent(d.slug)}`;
-        return `<div class="firm-stats-tables">
-<div class="firm-stats-scroll">
-<table class="firm-stats-table firm-stats-table--compare">
-    <caption>Fees and payouts · data from DefiLlama</caption>
-    <thead>
-        <tr><th scope="col"><span class="visually-hidden">Metric</span></th><th scope="col">30 days</th><th scope="col">Lifetime</th></tr>
-    </thead>
-    <tbody>
-${[
-            row('Fees collected', (t) => fmtUsd(t.feesUsd)),
-            row('Paid to traders and affiliates', (t) => fmtUsd(t.payoutsUsd)),
-            row('Fees minus payouts', net)
-        ].join('\n')}
-    </tbody>
-</table>
-</div>
-<p class="firm-stats-note">Data from <a href="${escAttr(link)}" target="_blank" rel="noopener noreferrer">DefiLlama</a>, not calculated by OnchainProps. 30 days: ${fmtDate(d.from)} to ${fmtDate(d.to)}, complete UTC days. Lifetime starts ${fmtDate(d.since)}, the first day DefiLlama tracks. Payouts include affiliate commissions, so they can differ from the trader-only figures on this page. Fees minus payouts leaves out other income and costs, and does not show reserves or solvency.</p>
-</div>`;
     };
 
     const firmProprBlock = () => {
@@ -631,7 +602,7 @@ ${newsletterForm(`firm-${slug}`, {
                     page = ensureGenMarkerBefore(page, 'firm-foxify-activity', '<div class="firm-detail-content">');
                     page = inject(page, 'firm-foxify-activity', firmFoxifyActivityBlock());
                 }
-                if (f.payoutChecks?.defillama || f.defillamaFees) {
+                if (f.defillamaFees) {
                     page = ensureGenMarkerBefore(page, 'firm-defillama', '<div class="firm-detail-content">');
                     page = inject(page, 'firm-defillama', firmDefillamaBlock(f));
                 }
