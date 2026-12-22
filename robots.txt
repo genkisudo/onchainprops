@@ -40,7 +40,6 @@ Disallow: /hypernova.js
 Disallow: /indexnow.js
 Disallow: /payouts.js
 Disallow: /propr.js
-Disallow: /defillama.js
 Disallow: /foxify.js
 Disallow: /vault.js
 Disallow: /watch.js
@@ -55,7 +54,6 @@ Disallow: /carrot.json
 Disallow: /dune.json
 Disallow: /hypernova.json
 Disallow: /propr.json
-Disallow: /defillama.json
 Disallow: /foxify.json
 Disallow: /vault.json
 Allow: /

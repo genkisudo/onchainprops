@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-/** Fetches Foxify's public platform stats (volume, trades, funded journeys) → foxify.json. */
+/** Fetches Foxify's public platform stats (volume, fees, trades, funded journeys) → foxify.json. */
 'use strict';
 
 const { isNum, isIso, num, fetchJson, runFeed } = require('./fetch-util');
 
 const URL = 'https://api.foxify.trade/FoxifyStats';
-const KEYS = ['volumeUsd', 'trades', 'journeys'];
+const KEYS = ['volumeUsd', 'feesUsd', 'trades', 'journeys'];
 
 const isValidFoxify = (d) => Boolean(
     d && isIso(d.updatedAt) && ['month', 'lifetime'].every((p) => d[p] && KEYS.every((k) => isNum(d[p][k]))) &&
@@ -15,6 +15,7 @@ const isValidFoxify = (d) => Boolean(
 const select = ({ raw, now }) => {
     const period = (key) => ({
         volumeUsd: Math.round(num(raw?.volume?.[key], `volume.${key}`)),
+        feesUsd: Math.round(num(raw?.fees?.[key], `fees.${key}`)),
         trades: num(raw?.trades?.[key], `trades.${key}`),
         journeys: num(raw?.journeys?.[key], `journeys.${key}`)
     });
