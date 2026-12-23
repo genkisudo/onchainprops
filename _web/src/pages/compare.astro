@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import ArticleHead from '../components/ArticleHead.astro';
+import Article from '../components/Article.astro';
+import Band from '../components/Band.astro';
+import Alerts from '../components/Alerts.astro';
+import sections from '../articles/compare.js';
+import { links } from '../data.js';
+const site = 'https://onchainprops.xyz';
+const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+  { '@type': 'ListItem', position: 1, name: 'Home', item: site + '/' },
+  { '@type': 'ListItem', position: 2, name: 'Compare Firms', item: site + '/compare' },
+] };
+---
+<Base title="Comparing Onchain Prop Firms: The Full Guide | OnchainProps" desc="A deep-dive comparison of the best onchain prop trading firms. Profit splits, rules, account sizes, chains, and who each firm is best for." path="/compare" ogType="article" ld={[crumbs]}>
+<ArticleHead
+  crumb="Compare Firms"
+  sub={'Everything you need to know before picking a\u00a0funded trading account — profit splits, rules, account sizes, chains, and who each firm actually suits.'}
+  meta={['Updated November 2026', '10 min read', 'By OnchainProps']}
+>Comparing Onchain Prop Firms: <em>The Full Guide</em></ArticleHead>
+<Article sections={sections} label="Contents" long />
+<Band lines={['Ready to compare', 'side by side?']} text={'See all firms in one table — onchain payouts, profit splits, $100k prices and payout speed at a\u00a0glance.'} cta="View Comparison Table" href={links.firms} glass="glass-compare" />
+<Alerts
+  kind="light"
+  lines={['Know when a firm', '<em>stops paying</em>, before', 'you buy the eval.']}
+  text={'A short weekly email tracking payout delays, rule changes and new onchain firms. No\u00a0shilling, one email a\u00a0week at most.'}
+/>
+</Base>

@@ -125,6 +125,8 @@ Most onchain prop firms in the directory pay to a non-custodial wallet in stable
 
 ## About this repo
 
+**The pages visitors see are in [`_web/`](_web/README.md)** (Astro). They read the data files and `posts/` from the repository root. How to add a logo, a firm, an article or the calendar link, and how to publish or roll back: [_web/README.md](_web/README.md). The rest of this section describes the data scripts and the previous version of the site, which stays in the root as a rollback.
+
 This repo is a **static site**: vanilla HTML, CSS, and JavaScript, deployed to **GitHub Pages** from the `main` branch (custom domain: `onchainprops.xyz`). There is no app server.
 
 **Single source of truth.** Firm facts (splits, account sizes, chains, drawdowns, payout verification) live in `firms.json`. FAQ copy lives in `faq.json`. Blog posts are written as Markdown in `posts/` and built into `blog/`. A zero-dependency build script regenerates derived copies — including table data, some `index.html` regions, `llms.txt`, and the sitemap:

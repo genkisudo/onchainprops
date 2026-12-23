@@ -1,0 +1,13 @@
+---
+import StripesHero from './StripesHero.astro';
+import { arrow } from '../icons.js';
+const { t, html, cta, url } = Astro.props;
+---
+<div class="verdict" data-loop {...Astro.props.at}>
+  <StripesHero lazy sizes="(max-width: 1099px) 92vw, 760px" />
+  <div class="verdict-in">
+    <h3 set:html={t} />
+    <p set:html={html} />
+    <a class="btn btn-teal" href={url} target="_blank" rel="sponsored noopener">{cta} <Fragment set:html={arrow} /></a>
+  </div>
+</div>

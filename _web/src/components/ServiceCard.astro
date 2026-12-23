@@ -1,0 +1,15 @@
+---
+import GrowthCard from './GrowthCard.astro';
+const { title, text, card, i = 0 } = Astro.props;
+const sizes = '(max-width: 700px) 92vw, (max-width: 1099px) 46vw, 640px';
+---
+<li class="svc" data-loop data-glass-area data-reveal style={`--i:${i}`}>
+  <picture>
+    <source type="image/avif" srcset="/img/stripes-calc-640.avif 640w, /img/stripes-calc-1280.avif 1280w" sizes={sizes} />
+    <img class="stripes" src="/img/stripes-calc-640.webp" srcset="/img/stripes-calc-640.webp 640w, /img/stripes-calc-1280.webp 1280w" sizes={sizes} alt="" width="1280" height="928" loading="lazy" decoding="async" />
+  </picture>
+  <div class="svc-in">
+    <GrowthCard kind={card} />
+    <div class="svc-text"><h3>{title}</h3><p class="t-xl">{text}</p></div>
+  </div>
+</li>

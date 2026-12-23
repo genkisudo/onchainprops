@@ -1,0 +1,35 @@
+---
+import { resources, resTabs, links } from '../data.js';
+import { arrow } from '../icons.js';
+import CalcCard from './CalcCard.astro';
+---
+<section class="resources" id="resources">
+  <div class="wrap">
+    <div class="res-head" data-reveal-group>
+      <h2 class="h2" data-reveal="line">Resources</h2>
+      <p class="t-xl gray" data-reveal style="--i:1">Curated tools and guides for onchain trading.</p>
+    </div>
+    <div class="res-bar" data-reveal-group>
+      <div class="tabs-scroll" data-reveal style="--i:2">
+        <div class="tabs" role="tablist" aria-label="Resource type"><span class="tab-pill" aria-hidden="true"></span>
+          {resTabs.map(([k, t, n], i) => <button class="tab" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-rcat={k}>{t} <small>{n}</small></button>)}
+        </div>
+      </div>
+      <a class="suggest" data-reveal style="--i:2" href={links.suggest} target="_blank" rel="noopener">Suggest a resource</a>
+    </div>
+    <div class="res-grid is-limited" data-reveal-group>
+      <CalcCard />
+      {resources.map((r, i) => (
+        <a class={`card${i >= 6 ? ' is-extra' : ''}${i >= 4 ? ' is-extra-m' : ''}`} href={r.url} data-rcat={r.cat} data-reveal style={`--i:${i < 4 ? i % 2 : i % 4};--stagger:.05s`} {...(r.url.startsWith('http') && !r.url.includes('onchainprops.xyz') ? { target: '_blank', rel: 'noopener' } : {})}>
+          <div><span class="tag">{r.tag}</span><h3 class="h4">{r.title}</h3></div>
+          <div class="card-foot"><p class="t-s">{r.text}</p><span class="arrow" aria-hidden="true" set:html={arrow} /></div>
+        </a>
+      ))}
+    </div>
+    <button class="btn btn-light res-more" data-res-all>Show all 13 resources</button>
+  </div>
+</section>
+
+<script>
+  import '../scripts/resources.js';
+</script>

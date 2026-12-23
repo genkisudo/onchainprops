@@ -1,0 +1,13 @@
+---
+import StripesHero from './StripesHero.astro';
+import Glass from './Glass.astro';
+const { cat, figure, glass, live = false } = Astro.props;
+const H = { book: 282, shield: 378, compass: 353, star: 346, flask: 339, chain: 335, dice: 328, wallet: 385, coin: 353, candles: 366 };
+const name = glass || figure || { 'payout-safety': 'shield', general: 'compass', 'firm-reviews': 'star' }[cat] || 'book';
+---
+<div class:list={['cover', { cut: live }]} {...(live ? { 'data-loop': '', 'data-first': '', 'data-glass-area': '' } : {})} aria-hidden="true">
+  <StripesHero lazy={!live} sizes={live ? '(max-width: 700px) 92vw, (max-width: 1099px) 92vw, 528px' : '(max-width: 700px) 92vw, 400px'} />
+  <div class:list={['cover-glass', { 'is-shield': name === 'shield', 'is-tool': glass, 'is-art': figure }]} style={figure ? `--r:${Math.min(1, 350 / H[name]).toFixed(3)}` : undefined} data-glass="26">
+    <Glass src={`glass-${name}`} w={350} h={H[name]} sizes="(max-width: 700px) 220px, 300px" eager={live} />
+  </div>
+</div>

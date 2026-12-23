@@ -1,0 +1,53 @@
+---
+import FirmSign from '../components/FirmSign.astro';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import StripesHero from '../components/StripesHero.astro';
+import PromoCode from '../components/PromoCode.astro';
+import { codes, links, firmUrl, hasReview } from '../data.js';
+import { arrow } from '../icons.js';
+const top = [...codes].sort((a, b) => b.off - a.off);
+const max = top[0].off;
+---
+<Base title="Prop Firm Discount Codes 2026 — Onchain & Crypto Prop Firms | OnchainProps" desc={`Discount codes for ${codes.length} onchain and crypto prop firms, up to ${max}% off. Copy a code or open the firm with the discount applied.`} path="/discount-codes">
+<PageHero crumb="Discount Codes" lines={['Prop Firm', '<em>Discount Codes</em>']} fit={6.75}>
+  <div class="btns">
+    <a class="btn btn-dark" href={links.compare}>Compare Firms</a>
+    <a class="btn btn-light" href={links.firms}>← Back to Directory</a>
+  </div>
+  <div slot="card" class="payout offs cut" data-loop data-first aria-label="Discounts by firm">
+    <StripesHero />
+    <div class="payout-in">
+      <div><p class="offs-lbl">Up to</p><p class="payout-sum tnum" data-count={max} data-suf="%">{max}%</p></div>
+      <ul class="bars">
+        {top.map((c, i) => (
+          <li class="bar-row" style={`--i:${i}`}>
+            <span class="n">{c.name}</span><span class="bar"><i style={`--s:${(c.off / max).toFixed(4)}`}></i></span><span class="v tnum">{c.off}%</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</PageHero>
+<section class="codes">
+  <div class="wrap">
+    <table class="codes-t" role="table" aria-label="Discount codes">
+      <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Firm</th><th scope="col" role="columnheader">Discount</th><th scope="col" role="columnheader">Code</th><th scope="col" role="columnheader"><span class="sr">Link</span></th></tr></thead>
+      <tbody role="rowgroup">
+        {codes.map((c) => (
+          <tr role="row" data-reveal="row" data-reveal-group>
+            <th scope="row" role="rowheader"><FirmSign firm={c} size={36} /><div class="codes-id">{hasReview(c) ? <a class="codes-n" href={firmUrl(c)}>{c.name}</a> : <span class="codes-n">{c.name}</span>}<small>{c.best}{c.chain && <span class="codes-ch"> · {c.chain}</span>}</small></div></th>
+            <td role="cell" class="codes-off">{c.note && <small>{c.note}</small>}<b class="tnum">{c.off}%</b></td>
+            <td role="cell" class="codes-code">{c.code ? <PromoCode code={c.code} /> : <span class="codes-link">Applied via link</span>}</td>
+            <td role="cell" class="codes-go"><a class="visit" href={c.url} target="_blank" rel="sponsored noopener" aria-label={`Visit ${c.name}`}>Visit <Fragment set:html={arrow} /></a></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <div class="codes-how" data-reveal data-reveal-group>
+      <h2 class="h4">How we list codes</h2>
+      <p class="t-l">Run a prop firm and want to offer readers a code? Message <a class="tlink" href={links.x} target="_blank" rel="noopener">@onchain_props</a> on X.</p>
+    </div>
+  </div>
+</section>
+</Base>

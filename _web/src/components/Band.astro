@@ -1,0 +1,12 @@
+---
+import Glass from './Glass.astro';
+const { id = 'band-h', lines, text, cta, href, glass } = Astro.props;
+---
+<section class="band" aria-labelledby={id}>
+  <div class="band-in" data-glass-area data-reveal-group>
+    <div class="band-glass" data-glass="30"><Glass src={glass} w={480} h={480} sizes="(max-width: 700px) 176px, (max-width: 1099px) 300px, 480px" /></div>
+    <h2 class="lines" id={id}>{lines.map((l, i) => <><span class="line" data-reveal="line" style={`--i:${i}`}>{l}</span>{' '}</>)}</h2>
+    <p class="t-xl" data-reveal style="--d:.2s">{text}</p>
+    <div data-reveal style="--d:.28s"><a class="btn btn-dark" href={href}>{cta}</a></div>
+  </div>
+</section>

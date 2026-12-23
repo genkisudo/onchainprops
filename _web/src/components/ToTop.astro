@@ -1,0 +1,4 @@
+---
+const { cls, label = false, ...rest } = Astro.props;
+---
+<a class:list={['to-top', cls]} href="#top" aria-label={label ? undefined : 'Back to top'} {...rest}>{label && <span>Back to top</span>}<i aria-hidden="true"><b>↑</b></i></a>

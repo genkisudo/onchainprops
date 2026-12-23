@@ -1,0 +1,33 @@
+---
+import Blocks from './Blocks.astro';
+const { sections, intro = [], label = 'On this page', long = false } = Astro.props;
+const own = long ? { 'data-reveal-group': '' } : {};
+---
+<section class:list={['article', { 'article-long': long }]}>
+  <div class="wrap">
+    <div class="toc">
+      <p class="toc-lbl" id="toc-lbl">{label}</p>
+      <nav class="toc-bar" aria-labelledby="toc-lbl" data-toc>
+        <div class="toc-scroll">
+          <ul class="toc-list">
+            {sections.map(([id, t], i) => <li><a href={`#${id}`} aria-current={i === 0 ? 'true' : undefined}>{t}</a></li>)}
+            <span class="toc-ink" aria-hidden="true"></span>
+          </ul>
+        </div>
+        <span class="toc-track" aria-hidden="true"><i></i></span>
+      </nav>
+    </div>
+    <div class="prose">
+      {intro.length > 0 && <div class="prose-intro"><Blocks body={intro} long={long} /></div>}
+      {sections.map(([id, t, body]) => (
+        <section id={id} {...(long ? {} : { 'data-reveal-group': '' })}>
+          <h2 class="h3" data-reveal="line" {...own}>{t}</h2>
+          <Blocks body={body} long={long} id={id} label={t} />
+        </section>
+      ))}
+    </div>
+  </div>
+</section>
+<script>
+  import '../scripts/toc.js';
+</script>

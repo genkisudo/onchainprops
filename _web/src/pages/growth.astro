@@ -1,0 +1,133 @@
+---
+import Base from '../layouts/Base.astro';
+import Chain from '../components/Chain.astro';
+import GrowthCard from '../components/GrowthCard.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import { links } from '../data.js';
+import { clients } from '../clients.js';
+
+const title = 'OnchainProps Growth: user acquisition for prop firms';
+const desc = 'We put prop firms in front of traders through 200+ trading creators and top trading media in 8 languages, and track every campaign to real signups and revenue.';
+const path = '/growth';
+const ld = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'OnchainProps Growth', serviceType: 'User acquisition for prop firms', description: desc, url: 'https://onchainprops.xyz' + path, provider: { '@type': 'Organization', name: 'OnchainProps', url: 'https://onchainprops.xyz' } }];
+
+const shapes = {
+  d: { w: 556, h: 246, r: 22, x: [323, 56, 375], y: [82, 164], o: 0 },
+  t: { w: 307, h: 246, r: 18, x: [159, 28, 280], y: [82, 164], o: 0 },
+  m: { w: 299, h: 234, r: 16, x: [159, 20, 280], y: [78, 156], o: 0 },
+};
+const facts = [
+  { v: '200+', n: 200, suf: '+', t: 'creators worldwide' },
+  { v: '$50M+', n: 50, pre: '$', suf: 'M+', t: 'in spend driven through creator codes' },
+  { v: '8', n: 8, t: 'languages spoken across the network' },
+];
+const languages = ['English', 'Spanish', 'Russian', 'Ukrainian', 'Vietnamese', 'Turkish', 'Chinese', 'Korean'];
+const thesis = [
+  'At the same time, more people than ever are turning to trading as AI radically reshapes the job market. Millions need a new way to earn, and they’re looking for firms they can trust.',
+  'We believe high-quality prop firms are a real way for ordinary people to learn to trade and work toward economic freedom.',
+  'The winners will be firms aligned with their traders, with transparent payouts, that turn their best traders’ alpha into real trading profits, not just eval revenue.',
+];
+const steps = [
+  ['Audit', 'We map how AI and traders see you today: where you show up in AI answers, which creators fit your audience, and where you’re losing them.'],
+  ['Launch', 'We activate creators and media in your target markets, and fix your site, listings and reputation so AI recommends you.'],
+  ['Track and optimize', 'Every creator gets a tracked code, and AI visibility gets checked monthly. You get signups, revenue and share-of-voice reports. We cut what doesn’t work and scale what does.'],
+];
+const services = [
+  { title: 'User acquisition', text: 'Get in front of millions of traders through our proprietary creator network and ad network built around crypto-native and trading-native audiences.', card: 'creators' },
+  { title: 'AEO', text: 'Become the answer when traders ask ChatGPT, Perplexity, Claude and Google which product to choose. We optimize your site, listings, and reputation so AI recommends you over competitors.', card: 'answer' },
+];
+---
+<Base title={title} desc={desc} path={path} ld={ld}>
+<section class="ghero dark" data-glass-area data-loop data-first>
+  <picture>
+    <source type="image/avif" srcset="/img/stripes-hero-528.avif 528w, /img/stripes-hero-1056.avif 1056w" sizes="100vw" />
+    <img class="stripes" src="/img/stripes-hero-1056.webp" srcset="/img/stripes-hero-528.webp 528w, /img/stripes-hero-1056.webp 1056w" sizes="100vw" alt="" width="1056" height="1200" fetchpriority="high" decoding="async" />
+  </picture>
+  <div class="ghero-shade" aria-hidden="true"></div>
+  <div class="ghero-in">
+    <div class="ghero-text">
+      <h1 class="lines"><span class="line">Your next traders</span> <span class="line">already follow</span> <span class="line">someone.</span> <span class="line"><em>We know who.</em></span></h1>
+      <p class="h4">Growth for prop firms, measured in traders, not&nbsp;impressions.</p>
+      <p class="ghero-sub">OnchainProps is a user acquisition engine for prop firms. We put you in front of traders through our proprietary network of trading creators and top trading media, and track every campaign to real signups and revenue.</p>
+      <a class="btn btn-teal" href={links.call} target="_blank" rel="noopener">Book a call</a>
+    </div>
+    <div class="ghero-fig">
+      <GrowthCard kind="campaign" />
+      <div class="facts" data-reveal-group>
+        <Chain shapes={shapes} id="facts" />
+        <ul>{facts.map((f, k) => <li class={`fact fact-${k + 1}`} data-reveal="piece" style={`--k:${k}`}><b data-count={f.n} data-pre={f.pre} data-suf={f.suf} data-lock>{f.v}</b><span>{f.t}</span></li>)}</ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="worked" aria-labelledby="worked-h">
+  <div class="wrap" data-reveal-group>
+    <h2 class="cap" id="worked-h" data-reveal>Our team has worked with</h2>
+    <ul>{clients.map((c, i) => <li data-reveal="row" style={`--i:${i};--d:.1s;--stagger:var(--stagger-list);--w:${c.w}px;--wt:${c.wt}px`}><svg viewBox={c.vb} role="img" aria-label={c.name} style={`aspect-ratio:${c.w}/${c.h}`} set:html={c.svg} /></li>)}</ul>
+  </div>
+</section>
+
+<section class="svcs" aria-label="Services">
+  <ul class="wrap" data-reveal-group>{services.map((s, i) => <ServiceCard {...s} i={i} />)}</ul>
+</section>
+
+<section class="steps" aria-labelledby="steps-h">
+  <div class="wrap">
+    <div data-reveal-group><h2 class="h2" id="steps-h" data-reveal="line">How we approach distribution</h2></div>
+    <ol data-reveal-group>
+      {steps.map(([t, x], i) => (
+        <li style={`--i:${i}`}>
+          <b class="step-n" aria-hidden="true" data-reveal style={`--i:${i};--d:.1s`}>{'0' + (i + 1)}</b>
+          <h3 data-reveal style={`--i:${i};--d:.15s`}>{t}</h3>
+          <p data-reveal style={`--i:${i};--d:.2s`}>{x}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<section class="langs" aria-labelledby="langs-h">
+  <div class="wrap" data-reveal-group>
+    <h2 class="cap" id="langs-h" data-reveal>Creators in 8 languages</h2>
+    <ul>{languages.map((l, i) => <li data-reveal="row" style={`--i:${i};--d:.1s;--stagger:var(--stagger-list)`}>{l}</li>)}</ul>
+  </div>
+</section>
+
+<section class="thesis" aria-labelledby="thesis-h">
+  <div class="wrap">
+    <div data-reveal-group>
+      <p class="cap" data-reveal>Our thesis</p>
+      <h2 class="h2" id="thesis-h" data-reveal="line" style="--i:1">The old prop firm model is broken. Shady rules, blocked payouts, and firms that only win when traders fail. <span>That model is&nbsp;dying.</span></h2>
+    </div>
+    <div class="thesis-text" data-reveal-group>
+      {thesis.map((t, i) => <p class="t-xl gray" data-reveal style={`--i:${i}`}>{t}</p>)}
+      <p class="h4 quote" data-reveal style="--i:3">That’s why we’re selective. We partner exclusively with firms that have a real edge and actually pay their&nbsp;traders.</p>
+    </div>
+  </div>
+</section>
+
+<section class="edge" data-loop aria-labelledby="edge-h">
+  <div class="wrap"><div class="edge-card dark" data-reveal-group>
+    <picture>
+      <source type="image/avif" srcset="/img/stripes-foot-960.avif 960w, /img/stripes-foot-1872.avif 1872w" sizes="(max-width: 700px) 92vw, 1312px" />
+      <img class="stripes" src="/img/stripes-foot-960.webp" srcset="/img/stripes-foot-960.webp 960w, /img/stripes-foot-1872.webp 1872w" sizes="(max-width: 700px) 92vw, 1312px" alt="" width="1872" height="909" loading="lazy" decoding="async" />
+    </picture>
+    <h2 class="h2" id="edge-h" data-reveal="line">Built for firms with a&nbsp;real&nbsp;edge</h2>
+    <p class="t-xl" data-reveal style="--i:1">We work with prop firms across stocks, crypto and prediction markets that have something traders want: better prices, faster payouts, fairer rules. Creators get traders to the door. Your offer closes&nbsp;them.</p>
+  </div></div>
+</section>
+
+<section class="gcta" aria-labelledby="gcta-h">
+  <div class="wrap">
+    <div class="gcta-card" data-reveal-group>
+      <h2 class="lines" id="gcta-h"><span class="line" data-reveal="line">Let’s find your next</span> <span class="line" data-reveal="line" style="--i:1"><em>1,000 traders.</em></span></h2>
+      <p class="t-xl gray" data-reveal style="--d:.2s">Tell us about your firm and we’ll show you which creators fit. Every partnership starts with a 3‑month test. If the numbers aren’t there, we part&nbsp;ways.</p>
+      <div class="gcta-row" data-reveal style="--d:.28s">
+        <a class="btn btn-dark" href={links.call} target="_blank" rel="noopener">Book a call</a>
+        <p>Prefer X? Message us at <a class="lnk" href={links.x} target="_blank" rel="noopener"><span class="lnk-t">@onchain_props</span></a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</Base>

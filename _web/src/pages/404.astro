@@ -1,0 +1,7 @@
+---
+import ErrorScreen from '../components/ErrorScreen.astro';
+import { links } from '../data.js';
+---
+<ErrorScreen title="Page not found | OnchainProps" desc="That page isn't on Onchain Props." h1="This page went offchain" text="The link is broken or the page has moved.">
+  <a class="btn btn-teal" href={links.firms}>Homepage comparison</a><a class="btn btn-ghost" href={links.blog}>Blog</a>
+</ErrorScreen>

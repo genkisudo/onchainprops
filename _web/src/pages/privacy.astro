@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import ArticleHead from '../components/ArticleHead.astro';
+import Article from '../components/Article.astro';
+import { privacy as doc } from '../articles/legal.js';
+---
+<Base title="Privacy Policy | OnchainProps" desc="What data onchainprops.xyz collects, which scripts send it and how the newsletter form works." path="/privacy">
+<ArticleHead small crumb="Privacy Policy" sub={doc.sub}>Privacy Policy</ArticleHead>
+<Article sections={doc.sections} label="Contents" />
+</Base>

@@ -1,0 +1,13 @@
+---
+const { items, id = 'q' } = Astro.props;
+---
+<ul class="faq-list" data-reveal-group>
+  {items.map(([q, a], i) => (
+    <li class="qa" data-reveal="row" style={`--i:${i};--stagger:var(--stagger-list)`}>
+      <button aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`${id}a${i}`} id={`${id}b${i}`}>
+        <span class="h5">{q}</span><span class="pm" aria-hidden="true"><i></i></span>
+      </button>
+      <div class="acc-panel" id={`${id}a${i}`} role="region" aria-labelledby={`${id}b${i}`}><div><div class="t-l">{a.map((p) => (p.startsWith('<ul') ? <Fragment set:html={p} /> : <p set:html={p} />))}</div></div></div>
+    </li>
+  ))}
+</ul>

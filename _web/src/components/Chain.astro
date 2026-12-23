@@ -1,0 +1,25 @@
+---
+const { shapes, id } = Astro.props;
+
+const arcPath = (pts, R) => pts.map((v, i) => {
+  const p = pts[(i + pts.length - 1) % pts.length], n = pts[(i + 1) % pts.length];
+  const len = (q) => Math.hypot(q[0] - v[0], q[1] - v[1]);
+  const r = Math.min(R, len(p) / 2, len(n) / 2);
+  const u = (q) => [(q[0] - v[0]) / len(q), (q[1] - v[1]) / len(q)];
+  const a = u(p), b = u(n);
+  const s = [v[0] + a[0] * r, v[1] + a[1] * r], e = [v[0] + b[0] * r, v[1] + b[1] * r];
+  const cross = (v[0] - p[0]) * (n[1] - v[1]) - (v[1] - p[1]) * (n[0] - v[0]);
+  return `${i ? 'L' : 'M'}${s[0]} ${s[1]}A${r} ${r} 0 0 ${cross > 0 ? 1 : 0} ${e[0]} ${e[1]}`;
+}).join('') + 'Z';
+const draw = ({ w: W, h: H, r, x: [x1, x2, x3], y: [y1, y2], o }) => ({
+  outline: arcPath([[0, 0], [x1, 0], [x1, y1 - o], [W, y1 - o], [W, y2 + o], [x3, y2 + o], [x3, H], [0, H], [0, y2], [x2, y2], [x2, y1], [0, y1]], r),
+  rows: [[0, 0, x1, y1], [x2, y1 - o, W, y2 + o], [0, y2, x3, H]],
+});
+---
+{Object.entries(shapes).map(([k, c]) => { const s = draw(c); return (
+  <svg class={`chain chain-${k}`} width={c.w} height={c.h} viewBox={`0 0 ${c.w} ${c.h}`} aria-hidden="true">
+    <filter id={`goo-${id}-${k}`} x="-10%" y="-20%" width="120%" height="140%"><feGaussianBlur stdDeviation="10" /><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10" /></filter>
+    <g class="gooey" filter={`url(#goo-${id}-${k})`}>{s.rows.map(([x, y, x2, y2], i) => <rect class="row" data-reveal="piece" style={`--k:${i}`} x={x} y={y} width={x2 - x} height={y2 - y} rx={c.r} />)}</g>
+    <path class="final" d={s.outline} />
+  </svg>
+); })}

@@ -1,0 +1,28 @@
+---
+import SectionHead from './SectionHead.astro';
+import FirmSign from './FirmSign.astro';
+import TextLink from './TextLink.astro';
+import { firms, firmUrl, links } from '../data.js';
+import { arrowR } from '../icons.js';
+const { items, label = 'Payouts verified' } = Astro.props;
+const list = items.map(([name, max, ok, split]) => ({ f: firms.find((x) => x.name === name), max, ok, split })).filter((x) => x.f).map((x) => ({ ...x, max: x.f.max || x.max }));
+---
+<section class="alts" aria-labelledby="alts-h">
+  <div class="wrap">
+    <SectionHead title="Compare alternatives" id="alts-h"><TextLink href={links.compare}>Full comparison guide</TextLink></SectionHead>
+    <ul class="alts-grid" data-reveal-group>
+      {list.map(({ f, max, ok, split }, i) => (
+        <li data-reveal style={`--i:${i}`}>
+          <a class="alt" href={firmUrl(f)}>
+            <FirmSign firm={f} cls="alt-sign" size={48} />
+            <span class="alt-name"><b class="h4">{f.name}</b><small>{f.chain ? f.chain.replace(' / ', ', ') : 'Crypto offchain'}</small></span>
+            <span class="arrow arrow-r" aria-hidden="true" set:html={arrowR} />
+            <span class="alt-kv"><small>Profit split</small><b>{split || (f.upTo ? 'Up to ' : '') + f.split}</b></span>
+            <span class="alt-kv"><small>Max account</small><b>{max}</b></span>
+            <span class="alt-kv"><small>{label}</small><b class={['Yes', 'Live'].includes(ok) ? 'is-yes' : undefined}>{ok}</b></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

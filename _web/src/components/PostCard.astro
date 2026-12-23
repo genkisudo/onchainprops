@@ -1,0 +1,15 @@
+---
+import Cover from './Cover.astro';
+import { blogCats, blogArt } from '../data.js';
+const { p, wide = false, span2 = false, full = false, fullT = false, i = 0, cover = true } = Astro.props;
+const art = cover && blogArt[p.slug];
+---
+<a class:list={['card', 'post', { 'is-wide': wide, 'is-span2': span2, 'is-full': full, 'is-full-t': fullT }]} href={`/blog/${p.slug}/`} data-cat={p.cat} data-art={art ? '' : undefined} data-glass-area data-reveal data-reveal-group style={`--i:${i};--stagger:.05s`}>
+  {art && <Cover figure={art} />}
+  <div class="post-text">
+    <span class="post-tag">{blogCats[p.cat]}</span>
+    <h3>{p.title}</h3>
+    <p class="post-lead">{p.lead}</p>
+    <p class="post-meta"><time datetime={p.iso}>{p.date}</time><span aria-hidden="true">·</span><span>{p.min} min read</span></p>
+  </div>
+</a>

@@ -1,0 +1,13 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import { slug } from '../data.js';
+const { firm, cls = 'sign', size, lazy = true } = Astro.props;
+// Logo: public/img/firms-bw/<address of the firm>.webp, .png, .svg or .jpg, square, from 176 px. No file: initials
+const name = `/img/firms-bw/${slug(firm)}`;
+const file = ['.webp', '.png', '.svg', '.jpg'].map((x) => name + x).find((x) => fs.existsSync(path.join(process.cwd(), 'public', x)));
+const has = !!file, gray = has && !file.endsWith('.webp') ? 'filter:grayscale(1)' : undefined; // the ready .webp files are already black and white
+---
+{has
+  ? <span class={`${cls} has-logo`} aria-hidden="true"><img src={file} style={gray} alt="" width={size} height={size} loading={lazy ? 'lazy' : undefined} decoding="async" /></span>
+  : <span class={cls} aria-hidden="true">{firm.ini}</span>}

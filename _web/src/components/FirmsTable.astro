@@ -1,0 +1,122 @@
+---
+import FirmSign from './FirmSign.astro';
+import { firms, firmUrl, hasReview } from '../data.js';
+import { updated } from '../live.js';
+import { arrow, chev } from '../icons.js';
+
+const speedCls = (s) => (s === 'Instant' ? 'instant' : s === 'Scheduled' ? 'scheduled' : s ? '' : 'none');
+const splitNum = (f) => parseFloat(f.split) || 0;
+const counts = {
+  all: firms.length,
+  onchain: firms.filter((f) => f.cat === 'onchain').length,
+  offchain: firms.filter((f) => f.cat === 'offchain').length,
+  prediction: firms.filter((f) => f.cat === 'prediction').length,
+};
+const chips = [
+  ['verified', 'Verified payouts', (f) => f.verified],
+  ['instant', 'Instant payout', (f) => f.speed === 'Instant'],
+  ['24h', 'Paid within 24h', (f) => f.speed === 'Within 24h'],
+  ['hl', 'Hyperliquid', (f) => f.chain.includes('Hyperliquid')],
+  ['100k', 'Has $100k', (f) => !!f.price],
+  ['disc', 'Discounts', (f) => !!f.badge],
+];
+const flags = (f) => chips.filter((c) => c[2](f)).map((c) => c[0]).join(' ');
+---
+<section class="compare" id="firms">
+  <div class="wrap">
+    <div class="sec-head" data-reveal-group>
+      <h2 class="h2" data-reveal="line">Prop firm comparison</h2>
+      <p class="t-xl gray" data-reveal style="--i:1">Every firm we track in one table.</p>
+    </div>
+    <div data-reveal-group>
+      <div class="panel" data-reveal style="--d:.14s">
+        <div class="tabs-scroll">
+          <div class="tabs" role="tablist" aria-label="Firm type"><span class="tab-pill" aria-hidden="true"></span>
+            {[['all', 'All'], ['onchain', 'Crypto onchain'], ['offchain', 'Crypto offchain'], ['prediction', 'Prediction markets']].map(([k, t], i) => (
+              <button class="tab" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-cat={k}>{t} <small>{counts[k]}</small></button>
+            ))}
+          </div>
+        </div>
+        <div class="tools">
+          <label class="search">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="M12 12l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <span class="sr">Search firms</span><input type="search" placeholder="Search firms" aria-label="Search firms" autocomplete="off" />
+          </label>
+          <div class="sort" data-dd>
+            <button class="sort-field" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="sort-list"><span class="sort-lbl">Sort by</span> <b data-dd-val>Profit split</b><svg class="sort-arr" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4.5 7l4.5 4.5L13.5 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <ul class="sort-list" id="sort-list" role="listbox" aria-label="Sort by" tabindex="-1"><li role="option" id="sort-split" data-value="split" aria-selected="true"><span>Profit split</span><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9.5l3.2 3L14 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></li><li role="option" id="sort-price" data-value="price" aria-selected="false"><span>$100k price</span><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9.5l3.2 3L14 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></li><li role="option" id="sort-name" data-value="name" aria-selected="false"><span>Name</span><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9.5l3.2 3L14 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></li></ul>
+          </div>
+          <button class="sort-btn" aria-label="Sort by profit split" data-sort-toggle>
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 5h12M5 9h8M7 13h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="chips" data-reveal style="--d:.2s">
+        <span class="lbl">Filter</span>
+        {chips.map(([k, t, fn]) => (
+          <button class="chip" aria-pressed="false" data-flag={k}>{t} <small>{firms.filter(fn).length}</small><span class="x" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></button>
+        ))}
+        <span class="count" aria-live="polite"><span data-shown>{firms.length}</span> of {firms.length} firms<span class="upd"> · updated {updated}</span></span>
+      </div>
+    </div>
+    <div class="show-sel"><span>Show</span>
+      <div class="seg">
+        <button aria-pressed="true" data-show="split">Split</button><button aria-pressed="false" data-show="price">Price</button><button aria-pressed="false" data-show="speed">Speed</button>
+      </div>
+    </div>
+    <div class="table" data-show="split" data-reveal-group>
+      <div class="thead" aria-hidden="true">
+        <span>Firm</span>
+        <span class="r th-split"><span class="th-sort">Profit split <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 2.5v7M3 6.5l3 3 3-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+        <span class="r th-price">$100k price</span>
+        <span class="pad th-speed">Payout speed</span>
+        <span class="r c-target">Profit target</span>
+        <span class="r c-dd">Max drawdown</span>
+        <span class="c-act"></span>
+        <span class="th-chev"></span>
+      </div>
+      <ul class="firms">
+        {firms.map((f, i) => (
+          <li class={`firm${i >= 5 ? ' is-extra' : ''}`} data-reveal="row" style={`--i:${Math.min(i, 8)};--stagger:var(--stagger-list)`} data-cat={f.cat} data-flags={flags(f)} data-name={f.name.toLowerCase()} data-split={splitNum(f)} data-price={parseFloat(f.price.slice(1)) || 99999} data-order={i}>
+            <div class="f-main">
+              <div class="f-id">
+                <FirmSign firm={f} size={36} />
+                <span class="f-name">{hasReview(f) ? <a class="f-link" href={firmUrl(f)}>{f.name}</a> : f.name}{f.badge && <span class="badge">{f.badge}</span>}</span>
+                <span class="f-desc"><span class="full">{f.best}{f.chain && ` · ${f.chain}`}</span><span class="compact">{f.best.replace('Best for', 'For')}{f.badge && ' '}{f.badge && <span class="badge">{f.badge.split(' ').slice(0, 2).join(' ')}</span>}</span></span>
+              </div>
+              <span class="val c-split">{f.upTo && <small>up to</small>}<span class={f.split.length > 5 ? 'tight' : ''}>{f.split}</span></span>
+              <span class="val r c-price">{f.price || <span class="dim">—</span>}</span>
+              <span class="pad c-speed"><span class={`speed ${speedCls(f.speed)}`}>{f.speed || 'Not listed'}</span></span>
+              <span class="r c-target t-m">{f.target || <span class="dim">—</span>}</span>
+              <span class="r c-dd t-m">{f.dd || <span class="dim">—</span>}</span>
+              <span class="c-act">
+                {hasReview(f) && <a class="review" href={firmUrl(f)} aria-label={`Review of ${f.name}`}>Review</a>}
+                {f.url ? <a class="visit" href={f.url} target="_blank" rel="sponsored noopener">Visit <Fragment set:html={arrow} /></a> : <span class="visit dim">Visit</span>}
+              </span>
+              <span class="f-chev" set:html={chev} />
+              <button class="f-toggle" aria-expanded="false" aria-label={`${f.name} details`}></button>
+            </div>
+            <div class="acc-panel"><div><div class="f-more">
+              <dl>
+                <div class="m-price"><dt>$100k price</dt><dd>{f.price || '—'}</dd></div>
+                <div class="m-speed"><dt>Payout speed</dt><dd><span class={`speed ${speedCls(f.speed)}`}>{f.speed || 'Not listed'}</span></dd></div>
+                <div><dt>Profit target</dt><dd>{f.target || '—'}</dd></div>
+                <div><dt>Max drawdown</dt><dd>{f.dd || '—'}</dd></div>
+              </dl>
+              <div class="f-btns">
+                {f.url && <a class="go" href={f.url} target="_blank" rel="sponsored noopener">Visit <Fragment set:html={arrow} /></a>}
+                {hasReview(f) && <a class="rv" href={firmUrl(f)}>Review</a>}
+              </div>
+            </div></div></div>
+          </li>
+        ))}
+      </ul>
+      <p class="empty">No firms match these filters.</p>
+    </div>
+    <button class="btn btn-light show-all" data-show-all>Show all {firms.length} firms</button>
+  </div>
+</section>
+
+<script>
+  import '../scripts/table.js';
+</script>

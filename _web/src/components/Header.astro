@@ -1,0 +1,20 @@
+---
+import { nav, links, menuItem } from '../data.js';
+const cmp = Astro.url.pathname.startsWith(links.compare.slice(0, -1)) ? links.firms : links.compare;
+const act = Astro.url.pathname.startsWith(links.forFirms.slice(0, -1))
+  ? { href: links.call, text: 'Book a call', target: '_blank', rel: 'noopener' }
+  : { href: cmp, text: 'Compare firms' };
+const { text: actText, ...actAttrs } = act;
+---
+<header class="header" id="top">
+  <div class="wrap">
+    <a class="logo" href={Astro.url.pathname === '/' ? '#top' : '/'} aria-label="OnchainProps home"><i></i>OnchainProps</a>
+    <nav class="nav" aria-label="Main">{nav.map(([t, h]) => <a {...menuItem(h, Astro.url.pathname)}>{t}</a>)}</nav>
+    <a class="btn btn-dark" {...actAttrs}>{actText}</a>
+    <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+    <div class="menu" id="menu">
+      {nav.map(([t, h], i) => <a {...menuItem(h, Astro.url.pathname)} style={`--i:${i}`}>{t}</a>)}
+      <a class="btn btn-dark" {...actAttrs} style={`--i:${nav.length}`}>{actText}</a>
+    </div>
+  </div>
+</header>

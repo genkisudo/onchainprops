@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Overview from '../components/Overview.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Info from '../components/Info.astro';
+import Alerts from '../components/Alerts.astro';
+const a = (h, t) => `<a href="${h}" target="_blank" rel="noopener">${t}</a>`;
+const facts = [
+  ['Payout flows', 'Where a firm publishes payout wallets, our onchain analytics index outflow volume, frequency, and unique recipient addresses.'],
+  ['Treasuries & reserves', 'Where firms publish reserve wallets, we track the balances and inflows/outflows.'],
+  ['Onchain rules', 'We flag firms that anchor evaluation rules or payout eligibility in smart contracts.'],
+  ['Gaps', 'When data isn’t onchain, like bank payouts or self‑reported sales, we label it clearly.'],
+  ['Dates', 'We record when each firm’s terms were last checked. Our build warns when a record is older than 90 days. Discount listings show the date; firm reviews keep it in our data.'],
+];
+---
+<Base title="About Us | OnchainProps" desc="OnchainProps is an independent prop firm directory and onchain analytics platform. Who runs it, how our onchain analytics work and how we make money." path="/about">
+<PageHero lines={['About', '<em>OnchainProps</em>']} fit={6.1} sub="Most prop firms ask you to trust them. We’d rather you inspect the onchain data.">
+  <Overview slot="card" label="Our mission" text="Our mission is to give every skilled trader clear, inspectable data before they pay for an evaluation." rows={[['Rules'], ['Costs'], ['Splits'], ['Onchain analytics']]} tags={facts.map((f) => f[0])} />
+</PageHero>
+<section class="about">
+  <div class="wrap">
+    <div class="infos">
+      <Info title="Why we built this" text={[
+        'Prop trading has a&nbsp;trust problem. Most firms make money when traders fail, and those who pass have to trust the firm to pay. Too many have frozen payouts, changed rules after the fact or disappeared.',
+        'We’re traders and data nerds who got tired of screenshots and sponsored rankings. Public blockchains make a&nbsp;better standard possible, so we built the onchain analytics and directory we wanted to use.',
+      ]} />
+      <Info title="About the team" text={[
+        `OnchainProps is run by ${a('https://x.com/genki_sudo132', 'Kamil')} and ${a('https://www.linkedin.com/in/alextopchishvili/', 'Alex')}, ${a('https://cryptorank.io/fundraising-platforms/coinlist', 'CoinList')} OGs. We spent years helping bring some of crypto’s biggest token launches to market, including Solana, Filecoin, Algorand, Ondo, Near, WalletConnect, and DoubleZero.`,
+        'Now we’re bringing the same focus on transparency and retail access to prop trading.',
+      ]} />
+    </div>
+    <SectionHead title="How our onchain analytics work (and honest limits)"><p class="t-xl gray">Factual onchain analytics and what each firm publishes for anyone to inspect.</p></SectionHead>
+    <div class="infos">
+      <Info title="Honest limits" text={[
+        'There is no such thing as “fully onchain” or “completely transparent” in prop trading today. Trading on eval accounts is mostly in a&nbsp;simulated environment (demo accounts). Even when a&nbsp;firm publishes its payout wallets, you cannot truly “verify” payouts in isolation — it’s similar to CEX withdrawals.',
+        'We can observe outflows leaving a&nbsp;wallet, but we don’t know who controls the receiving addresses or who sent the payout. Without connecting deposits/accounts to payouts onchain, onchain outflows are a&nbsp;strong public signal, not absolute proof. Because of this, OnchainProps does not use numeric scores, points, or labels like “Full Transparency” or “Verified.”',
+      ]} />
+      <ul class="facts-g" data-reveal-group>{facts.map(([t, x], i) => <li data-reveal style={`--i:${i};--stagger:.05s`}><h3 class="h4">{t}</h3><p class="t-s">{x}</p></li>)}</ul>
+    </div>
+    <div class="infos about-end">
+      <Info title="How we make money" text={[
+        'Some links are affiliate links, and we may earn a&nbsp;commission at no cost to you. We also take on private data and research engagements.',
+        'Firms cannot pay for placement or coverage. We don’t use scores, grades, or “verified” stamps — our onchain analytics and listings reflect only what a&nbsp;firm publishes for anyone to inspect.',
+      ]} />
+      <Info title="Spotted something?" text={['Payout delayed or rules changed? Tell us. Trader reports help us catch problems early.']} cta="Report an issue" href="https://github.com/genkisudo/onchainprops/issues/new" />
+    </div>
+  </div>
+</section>
+<Alerts kind="light" lines={['Know when a firm', '<em>stops paying</em>, before', 'you buy the eval.']} text={'A short weekly email tracking payout delays, rule changes and new onchain firms. No\u00a0shilling, one email a\u00a0week at most.'} />
+</Base>

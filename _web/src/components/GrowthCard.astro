@@ -1,0 +1,30 @@
+---
+const { kind } = Astro.props;
+const name = { campaign: 'Creator campaign', creators: 'Creators', answer: 'AI answer' }[kind];
+const creators = [['EN', 'English', 'NORTH10', 512, 51.2], ['ES', 'Spanish', 'LUNA15', 388, 38.8], ['TR', 'Turkish', 'DELTA20', 246, 24.6], ['KO', 'Korean', 'KAI10', 138, 13.8]];
+---
+<div class={`gcard gcard-${kind}`} data-reveal-group data-glass="20">
+  <div class="gcard-tilt" data-glass-in>
+  <div class="gcard-bg" aria-hidden="true"></div>
+  <div class="gcard-in">
+    <div class="gcard-head"><b>{name}</b><span class="gtag">Example</span></div>
+    {kind === 'campaign' && <>
+      <p class="gsum tnum" data-count="128.4" data-fmt="k">$128.4K</p>
+      <p class="gsum-t">Revenue from 1,284 signups</p>
+      <ul class="gbars">{creators.map(([, , code, , sum], i) => <li style={`--i:${i};--s:${[1, 0.758, 0.48, 0.27][i]}`}><b>{code}</b><span class="gbar"><i></i></span><b class="tnum">${sum}K</b></li>)}</ul>
+    </>}
+    {kind === 'creators' && <>
+      <div class="gcols"><span>Creator</span><span class="gcols-code">Code</span><span>Signups</span></div>
+      <ul class="gcreators">{creators.map(([l, lang, code, n], i) => (
+        <li data-reveal style={`--i:${i};--d:.15s`}><span class="gava" aria-hidden="true">{l}</span><span class="gwho"><b>Creator 0{i + 1}</b><small>{lang}</small></span><span class="gcode"><span class="gtag">{code}</span></span><b class="gnum tnum">{n}</b></li>
+      ))}</ul>
+    </>}
+    {kind === 'answer' && <>
+      <p class="gask" data-reveal style="--d:.15s">Which prop firm should I choose?</p>
+      <p class="gsay" data-reveal style="--d:.45s">Clear rules and fast payouts matter most. Top picks:</p>
+      <ol class="gpicks">{['Your firm', 'Firm B', 'Firm C'].map((f, i) => <li data-reveal style={`--i:${i};--d:.6s`}><b>{i + 1}</b><b>{f}</b>{i === 0 && <span>Best match</span>}</li>)}</ol>
+      <p class="gfield" aria-hidden="true"><span>Ask a follow-up</span><i>↑</i></p>
+    </>}
+  </div>
+  </div>
+</div>

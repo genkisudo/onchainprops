@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import Article from '../../components/Article.astro';
+import Alerts from '../../components/Alerts.astro';
+import Cover from '../../components/Cover.astro';
+import sections from '../../articles/glitch.js';
+import { links } from '../../data.js';
+import { arrow } from '../../icons.js';
+const site = 'https://onchainprops.xyz', path = '/tools/glitch', url = 'https://tradewithglitch.com/?ref=onchainprops';
+const desc = 'Glitch review: AI agents build, backtest and stress-test your trading setups, then deploy them into Vanta prop accounts. Free beta; plans $19–$79/mo.';
+const lead = 'An AI strategy lab that builds, backtests and tries to break your trading ideas before they cost you an evaluation fee, then deploys them straight into Vanta prop accounts.';
+const facts = [['Category', 'Strategy testing & automation'], ['Pricing', 'Free, $19, $39, $79/mo'], ['Access', 'Free beta, by invite'], ['Prop integration', 'Vanta (native)'], ['Input', 'Plain English or Pine Script']];
+const org = { '@type': 'Organization', name: 'OnchainProps', url: site };
+const qa = sections.flatMap((s) => s[2]).find((b) => b.faq).faq;
+const ld = [
+  { '@context': 'https://schema.org', '@type': 'Review', name: 'Glitch Review', description: desc, url: site + path, itemReviewed: { '@type': 'SoftwareApplication', name: 'Glitch', applicationCategory: 'FinanceApplication', operatingSystem: 'Web', url: 'https://tradewithglitch.com/' }, author: org, publisher: org },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: qa.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.join(' ').replace(/<[^>]+>/g, '') } })) },
+];
+---
+<Base title="Glitch Review 2026: AI Strategy Lab Built Into Vanta | OnchainProps" desc={desc} path={path} ogType="article" ld={ld}>
+<section class="phead phead-l">
+  <div class="wrap">
+    <div class="phead-text">
+      <nav class="crumbs crumbs-a" aria-label="Breadcrumb"><a href={links.resources}>Resources</a><span aria-hidden="true">/</span><b aria-current="page">Glitch</b></nav>
+      <h1>Glitch Review</h1>
+      <p class="t-xl ahead-sub">{lead}</p>
+      <div class="btns"><a class="btn btn-dark" href={url} target="_blank" rel="sponsored noopener">Try Glitch <Fragment set:html={arrow} /></a><small>Referral link</small></div>
+    </div>
+    <Cover glass="flask" live />
+    <dl class="phead-facts">{facts.map(([t, v]) => <div><dt>{t}</dt><dd>{v}</dd></div>)}</dl>
+  </div>
+</section>
+<Article sections={sections} label="Contents" long />
+<Alerts kind="light" lines={['Know when a firm', '<em>stops paying</em>, before', 'you buy the eval.']} text={'A short weekly email tracking payout delays, rule changes and new onchain firms. No\u00a0shilling, one email a\u00a0week at most.'} />
+</Base>

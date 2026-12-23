@@ -1,0 +1,27 @@
+---
+import DataTable from './DataTable.astro';
+import TextTable from './TextTable.astro';
+import FirmReview from './FirmReview.astro';
+import Qa from './Qa.astro';
+import Verdict from './Verdict.astro';
+const { body, long = false, id = 'q', label } = Astro.props;
+const own = long ? { 'data-reveal-group': '' } : {};
+---
+{body.map((b, i) => {
+  const at = { 'data-reveal': '', ...(long ? own : { style: `--i:${i + 1}` }) };
+  if (typeof b === 'string') return <p class="t-xl" {...at}>{b}</p>;
+  if (b.h) return <h3 class="prose-h" {...at}>{b.h}</h3>;
+  if (b.html) return <p class="t-xl" {...at} set:html={b.html} />;
+  if (b.quote) return <blockquote class="quote prose-q" {...at} set:html={b.quote} />;
+  if (b.ul) return <ul class:list={['plist', 't-xl', { 'is-red': b.red }]} {...at}>{b.ul.map((x) => <li><span set:html={x} /></li>)}</ul>;
+  if (b.ol) return <ol class="plist t-xl" {...at}>{b.ol.map((x) => <li><span set:html={x} /></li>)}</ol>;
+  if (b.faq) return <Qa items={b.faq} id={id} />;
+  if (b.table) return <div {...at}><TextTable {...b.table} label={label} /></div>;
+  if (b.context) return <aside class="ctx" {...at}><h3>{b.context.t}</h3><p set:html={b.context.html} /></aside>;
+  if (b.verdict) return <Verdict {...b.verdict} at={at} />;
+  if (b.flags) return <div class="flags" {...at}>{b.flags.map(([t, s, red, li]) => <div class="box-w"><h3>{t}</h3><small>{s}</small><ul class:list={{ 'is-red': red }}>{li.map((x) => <li>{x}</li>)}</ul></div>)}</div>;
+  if (b.countries) return <div class="box-w ctry" {...at}><h3>Not available in</h3><ul>{b.countries.list.map((x) => <li>{x}</li>)}</ul><p>{b.countries.note}</p></div>;
+  if (b.criteria) return <ul class="crit" data-reveal-group>{b.criteria.map(([n, x], k) => <li data-reveal style={`--i:${k}`}><h4>{n}</h4><p>{x}</p></li>)}</ul>;
+  if (b.firms) return <ul class="revs">{b.firms.map((f) => <FirmReview f={f} />)}</ul>;
+  return <div {...at}><DataTable {...b} label={label} /></div>;
+})}
