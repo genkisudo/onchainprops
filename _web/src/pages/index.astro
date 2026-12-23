@@ -11,7 +11,8 @@ const verified = firms.filter((f) => f.verified).length;
 const instant = firms.filter((f) => f.speed === 'Instant').length;
 const title = 'OnchainProps: compare onchain prop firms that actually pay';
 const desc = 'Independent comparison of onchain crypto prop firms. We verify payouts onchain and compare firms on rules, profit splits and price, so you know where you will get paid before you buy.';
-const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.join(' ') } })) };
+const unesc = (s) => s.replace(/&lt;/g, '<').replace(/&amp;/g, '&');
+const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: unesc(a.join(' ')) } })) };
 ---
 <Base title={title} desc={desc} ld={[faqLd]}>
 <section class="hero">

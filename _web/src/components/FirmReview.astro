@@ -11,7 +11,7 @@ const f = review(Astro.props.f);
   <p>{f.text}</p>
   <div class="rev-act">
     <TextLink href={firmUrl(f)} cls="lnk-ink">Read the {f.name} review</TextLink>
-    <TextLink href={f.url} out sponsored>{f.cta}</TextLink>
+    <TextLink href={f.url} out>{f.cta}</TextLink>
     {f.offer && <div class="rev-offer"><span>{f.offer}</span>{f.code && <PromoCode code={f.code} />}</div>}
   </div>
 </li>

@@ -90,7 +90,7 @@ export default function finish(dist) {
     have.add(key(p));
     return u;
   });
-  const extra = Object.keys(hashes).filter((p) => !have.has(key(p)) && !hidden.has(p));
+  const extra = Object.keys(hashes).filter((p) => !have.has(key(p)) && !hidden.has(key(p)));
   map = map.replace('</urlset>', () => extra.map((p) => `  <url>\n    <loc>${SITE}${p}</loc>\n  </url>\n`).join('') + '</urlset>');
   fs.writeFileSync(path.join(dist, 'sitemap.xml'), map);
   // what is published: indexnow.mjs compares it with the previous version

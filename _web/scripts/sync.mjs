@@ -14,20 +14,20 @@ const slugOf = (n) => n.toLowerCase().replace(/[\s/]+/g, '-').replace(/[^a-z0-9-
 
 // plain text with curly quotes, non-breaking hyphens and spaces
 const ent = (s) => s.replace(/&quot;/g, '"').replace(/&#39;|&apos;|&rsquo;/g, "'").replace(/&nbsp;/g, ' ').replace(/&mdash;/g, '—').replace(/&ndash;/g, '–').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
-const text = (s) => {
+const plain = (s) => {
   let open = true;
   return ent(s.replace(/<!--[\s\S]*?-->|<[^>]+>/g, '')).replace(/\s+/g, ' ').trim()
     .replace(/'/g, '’').replace(/"/g, () => ((open = !open) ? '”' : '“'))
     .replace(/(?<![\w\u2011-])([A-Za-z0-9]{1,3})-(?=\w)/g, '$1\u2011')
-    .replace(/(?<![\w’])(a|A|an) (?=\S)/g, '$1\u00a0')
-    .replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    .replace(/(?<![\w’])(a|A|an) (?=\S)/g, '$1\u00a0');
 };
+const text = (s) => plain(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
 // Questions come from faq.json by way of the generated index.html: build.js fills in the answers that depend on firms.json
 const readFaq = (html) => {
   const q = [...html.matchAll(/<details[^>]*>([\s\S]*?)<\/details>/g)].map(([, d]) => {
     const t = d.match(/<summary[^>]*>([\s\S]*?)<\/summary>/);
-    return t && [text(t[1]), [...d.slice(t.index + t[0].length).matchAll(/<p[^>]*>([\s\S]*?)<\/p>/g)].map((m) => text(m[1])).filter(Boolean)];
+    return t && [plain(t[1]), [...d.slice(t.index + t[0].length).matchAll(/<p[^>]*>([\s\S]*?)<\/p>/g)].map((m) => text(m[1])).filter(Boolean)];
   }).filter(Boolean);
   must(q.length >= 5 && q.every(([a, b]) => a && b.length), 'index.html: could not read the FAQ');
   return q;

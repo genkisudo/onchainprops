@@ -3,7 +3,8 @@ import Base from '../layouts/Base.astro';
 import ArticleHead from '../components/ArticleHead.astro';
 import Qa from '../components/Qa.astro';
 import { faq } from '../data.js';
-const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.join(' ') } })) };
+const unesc = (s) => s.replace(/&lt;/g, '<').replace(/&amp;/g, '&');
+const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: unesc(a.join(' ')) } })) };
 ---
 <Base title="Frequently Asked Questions | OnchainProps" desc="What an onchain prop firm is, how crypto payouts work, what onchain analytics can and cannot prove, and what A-booking and B-booking mean." path="/faq" ld={[ld]}>
 <ArticleHead small crumb="FAQ" sub="Everything you need to know before risking evaluation fees.">Frequently Asked Questions</ArticleHead>

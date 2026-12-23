@@ -8,6 +8,6 @@ const { t, html, cta, url } = Astro.props;
   <div class="verdict-in">
     <h3 set:html={t} />
     <p set:html={html} />
-    <a class="btn btn-teal" href={url} target="_blank" rel="sponsored noopener">{cta} <Fragment set:html={arrow} /></a>
+    <a class="btn btn-teal" href={url} target="_blank" rel="noopener">{cta} <Fragment set:html={arrow} /></a>
   </div>
 </div>

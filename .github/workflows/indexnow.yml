@@ -41,11 +41,13 @@ jobs:
           if [ "$type" = "workflow" ]; then echo "skip=yes" >> "$GITHUB_OUTPUT"; fi
 
       - uses: actions/checkout@v4
+        if: steps.pages.outputs.skip != 'yes'
         with:
           ref: ${{ github.event.deployment.sha }}
           fetch-depth: 0
 
       - uses: actions/setup-node@v4
+        if: steps.pages.outputs.skip != 'yes'
         with:
           node-version: 22
 

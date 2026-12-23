@@ -7,7 +7,7 @@ import PromoCode from '../components/PromoCode.astro';
 import { codes, links, firmUrl, hasReview } from '../data.js';
 import { arrow } from '../icons.js';
 const top = [...codes].sort((a, b) => b.off - a.off);
-const max = top[0].off;
+const max = top[0]?.off ?? 0;
 ---
 <Base title="Prop Firm Discount Codes 2026 — Onchain & Crypto Prop Firms | OnchainProps" desc={`Discount codes for ${codes.length} onchain and crypto prop firms, up to ${max}% off. Copy a code or open the firm with the discount applied.`} path="/discount-codes">
 <PageHero crumb="Discount Codes" lines={['Prop Firm', '<em>Discount Codes</em>']} fit={6.75}>
@@ -22,7 +22,7 @@ const max = top[0].off;
       <ul class="bars">
         {top.map((c, i) => (
           <li class="bar-row" style={`--i:${i}`}>
-            <span class="n">{c.name}</span><span class="bar"><i style={`--s:${(c.off / max).toFixed(4)}`}></i></span><span class="v tnum">{c.off}%</span>
+            <span class="n">{c.name}</span><span class="bar"><i style={`--s:${(c.off / (max || 1)).toFixed(4)}`}></i></span><span class="v tnum">{c.off}%</span>
           </li>
         ))}
       </ul>
@@ -39,7 +39,7 @@ const max = top[0].off;
             <th scope="row" role="rowheader"><FirmSign firm={c} size={36} /><div class="codes-id">{hasReview(c) ? <a class="codes-n" href={firmUrl(c)}>{c.name}</a> : <span class="codes-n">{c.name}</span>}<small>{c.best}{c.chain && <span class="codes-ch"> · {c.chain}</span>}</small></div></th>
             <td role="cell" class="codes-off">{c.note && <small>{c.note}</small>}<b class="tnum">{c.off}%</b></td>
             <td role="cell" class="codes-code">{c.code ? <PromoCode code={c.code} /> : <span class="codes-link">Applied via link</span>}</td>
-            <td role="cell" class="codes-go"><a class="visit" href={c.url} target="_blank" rel="sponsored noopener" aria-label={`Visit ${c.name}`}>Visit <Fragment set:html={arrow} /></a></td>
+            <td role="cell" class="codes-go"><a class="visit" href={c.url} target="_blank" rel="noopener" aria-label={`Visit ${c.name}`}>Visit <Fragment set:html={arrow} /></a></td>
           </tr>
         ))}
       </tbody>

@@ -38,7 +38,7 @@ const faqLd = qa && { '@context': 'https://schema.org', '@type': 'FAQPage', main
       <ul class:list={['tags', { 'tags-no': p.verified === false }]}>{p.tags.map((t) => <li>{t}</li>)}</ul>
       <p class="sub t-xl gray">{p.lead}</p>
       <div class="btns">
-        <a class="btn btn-dark" href={f.url} target="_blank" rel="sponsored noopener">{p.cta} <Fragment set:html={arrow} /></a>
+        <a class="btn btn-dark" href={f.url} target="_blank" rel="noopener">{p.cta} <Fragment set:html={arrow} /></a>
         <a class="btn btn-light" href={links.compare}>Compare with others</a>
         <small>{p.small || 'Affiliate link'}</small>
       </div>

@@ -21,7 +21,7 @@ const inline = (raw) => typo(esc(raw)
     // links between pages: any form used in the posts becomes a path from the site root
     const u = new URL(href, 'https://onchainprops.xyz/blog/x');
     if (u.origin !== 'https://onchainprops.xyz') return text;
-    return `<a href="${u.pathname.replace(/\.html$/, '').replace(/\/?$/, '/')}${u.hash}">${text}</a>`;
+    return `<a href="${u.pathname.replace(/\.html$/, '').replace(/\/?$/, '/')}${u.search}${u.hash}">${text}</a>`;
   }));
 
 const LIST = /^\s*([-*]|\d+\.)\s+/;

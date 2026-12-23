@@ -59,11 +59,18 @@ $$('.chip').forEach((c) => c.addEventListener('click', () => {
   apply();
 }));
 $('.search input').addEventListener('input', (e) => { state.q = e.target.value.trim().toLowerCase(); apply(true); });
+let syncSort = () => {};
 (() => {
   const dd = $('[data-dd]'); if (!dd) return;
   const field = $('.sort-field', dd), listEl = $('.sort-list', dd), val = $('[data-dd-val]', dd);
   const opts = $$('[role=option]', listEl);
   let act = -1;
+  syncSort = (v) => {
+    const o = opts.find((x) => x.dataset.value === v);
+    if (!o) return;
+    opts.forEach((x) => x.setAttribute('aria-selected', String(x === o)));
+    val.textContent = o.textContent.trim();
+  };
   const setAct = (i) => { act = (i + opts.length) % opts.length; opts.forEach((o, k) => o.classList.toggle('is-active', k === act)); listEl.setAttribute('aria-activedescendant', opts[act].id); };
   const open = (on) => {
     dd.classList.toggle('is-open', on);
@@ -72,8 +79,7 @@ $('.search input').addEventListener('input', (e) => { state.q = e.target.value.t
     else { opts.forEach((o) => o.classList.remove('is-active')); }
   };
   const pick = (o) => {
-    opts.forEach((x) => x.setAttribute('aria-selected', String(x === o)));
-    val.textContent = o.textContent.trim();
+    syncSort(o.dataset.value);
     open(false); field.focus({ preventScroll: true });
     if (state.sort !== o.dataset.value) { state.sort = o.dataset.value; apply(); }
   };
@@ -95,7 +101,8 @@ $('.search input').addEventListener('input', (e) => { state.q = e.target.value.t
 })();
 $('[data-sort-toggle]').addEventListener('click', (e) => {
   state.sort = state.sort === 'split' ? 'order' : 'split';
-  e.currentTarget.setAttribute('aria-label', state.sort === 'split' ? 'Sort by profit split' : 'Original order');
+  syncSort(state.sort);
+  e.currentTarget.setAttribute('aria-label', state.sort === 'split' ? 'Original order' : 'Sort by profit split');
   apply();
 });
 $('[data-show-all]').addEventListener('click', () => { table.classList.add('is-all'); $('.compare').classList.add('is-all'); });

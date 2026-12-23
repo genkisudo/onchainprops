@@ -53,5 +53,5 @@ export const blogArt = {
   'what-is-hyperliquid': 'candles',
 };
 
-// Address of the Kit form, for example 'https://app.kit.com/forms/10146847/subscriptions'. While it is empty, the form says that sign-up is not open yet
-export const subscribeUrl = '';
+// Address of the Kit form. While it is empty, the form says that sign-up is not open yet
+export const subscribeUrl = 'https://app.kit.com/forms/10146847/subscriptions';
