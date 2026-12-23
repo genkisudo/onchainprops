@@ -1223,9 +1223,9 @@ tldr: Fixture only.
 
 /** Extract the EV calculator solver block and evaluate it in a fresh VM context. */
 const loadEvSolver = () => {
-    const html = fs.readFileSync(path.join(ROOT, 'ev-calculator.html'), 'utf8');
-    const block = /\/\/ EV-SOLVER-BEGIN\n([\s\S]*?)\/\/ EV-SOLVER-END/.exec(html)?.[1];
-    assert.ok(block, 'ev-calculator.html is missing the EV-SOLVER block');
+    const js = fs.readFileSync(path.join(ROOT, 'ev-calculator.js'), 'utf8');
+    const block = /\/\/ EV-SOLVER-BEGIN\n([\s\S]*?)\/\/ EV-SOLVER-END/.exec(js)?.[1];
+    assert.ok(block, 'ev-calculator.js is missing the EV-SOLVER block');
     const context = { Math, Number, Date };
     vm.runInNewContext(`${block}\nthis.estimatePassRate = estimatePassRate;`, context);
     assert.equal(typeof context.estimatePassRate, 'function');
@@ -1276,11 +1276,20 @@ test('EV calculator trailing cap returns quickly and flags approximate', () => {
 });
 
 test('EV calculator missing or unknown dd query param stays on the static path', () => {
-    const html = fs.readFileSync(path.join(ROOT, 'ev-calculator.html'), 'utf8');
-    const loadFn = /function loadFromQueryParams\(\) \{[\s\S]*?\n            \}/.exec(html)?.[0] ?? '';
+    const js = fs.readFileSync(path.join(ROOT, 'ev-calculator.js'), 'utf8');
+    const loadFn = /function loadFromQueryParams\(\) \{[\s\S]*?\n    \}/.exec(js)?.[0] ?? '';
     assert.match(loadFn, /params\.get\('dd'\) === 'trailing' \? 'trailing' : 'static'/);
-    assert.match(html, /drawdownType = DEFAULTS\.dd/);
-    assert.match(html, /dd: 'static'/);
+    assert.match(js, /drawdownType = DEFAULTS\.dd/);
+    assert.match(js, /dd: 'static'/);
+});
+
+test('ev-calculator.html enforces script-src self CSP with no inline executable scripts', () => {
+    const html = fs.readFileSync(path.join(ROOT, 'ev-calculator.html'), 'utf8');
+    assert.match(html, /http-equiv="Content-Security-Policy"/);
+    assert.match(html, /script-src 'self';/);
+    const inlineScripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+        .filter(([, attrs, body]) => !/type="application\/ld\+json"/i.test(attrs) && body.trim().length > 0);
+    assert.deepEqual(inlineScripts, []);
 });
 
 test('llms-full.txt blog text uses absolute onchainprops links, so relative post links do not 404 from the site root', () => {
