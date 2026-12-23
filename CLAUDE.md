@@ -11,6 +11,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **`_web/` is what visitors see**: an Astro static site, built and published by `.github/workflows/pages.yml` ("Publish site"). It reads `firms.json`, `faq.json`, `posts/` and the stats snapshots from the repository root (`_web/scripts/sync.mjs` checks them and stops the build if they are bad). Read [`_web/README.md`](_web/README.md) before changing a page.
 - **The root pages** (`index.html`, `firms/*.html`, `compare.html`, `script.js`, `style.css` …) are the previous version, kept as a rollback. `build.js` must still run: the new site takes titles, descriptions, JSON-LD, FAQ answers, recent Hypernova payouts, `sitemap.xml`, `feed.xml` and `llms.txt` from its output.
 - So design, layout and review text changes go in `_web/src/`. Editing the prose in `firms/<slug>.html` or `compare.html`, or the root CSS and JS, does not change the live site. The rest of this file describes the data scripts and the root version.
+- Keep firm reviews (`_web/src/firms/*.js`) short: about 1,100 words or fewer, each fact once. See "Length of a review" in `_web/README.md`.
 - Check `_web` changes with `cd _web && npm ci && STRICT=1 npm run build` (Node 22.23.4 or newer). `STRICT=1` fails on broken links, as pull requests do.
 
 ## Quick Start
