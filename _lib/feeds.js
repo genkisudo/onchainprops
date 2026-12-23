@@ -223,7 +223,7 @@ Last updated: ${lastUpdated}
                 const otherText = (w) => [w.chain, w.address, `(${w.label ?? 'internal'}; ${walletOrigin(w)})`].join(' ');
                 lines.push(`- Other addresses (internal, not payout wallets, not counted as trader payouts): ${otherWalletList.map(otherText).join('; ')}`);
             }
-            if (f.lastVerified) lines.push(`- Last verified: ${f.lastVerified}`);
+            if (f.lastVerified) lines.push(`- Terms last checked: ${f.lastVerified}`);
             return lines.join('\n');
         };
 

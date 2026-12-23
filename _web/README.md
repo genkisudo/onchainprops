@@ -38,9 +38,9 @@ Discounts, codes, links, splits, prices and limits are edited only in `firms.jso
 Keep firm pages short. Aim for about 1,100 words or fewer for the whole review, with tables and FAQ (`northbook.js` is the example).
 
 - State each fact once. The hero cards and tables already show the split, sizes, prices and limits, so do not repeat them in prose.
-- Keep what changes a trader's decision: costs, limits, bans, payout conditions, what we could not verify. Cut background and worked examples the rule does not need.
+- Keep what changes a trader's decision: costs, limits, bans, payout conditions, what we could not check. Cut background and worked examples the rule does not need.
 - Use one to three sentences per paragraph, and a list for rules. FAQ answers are one to three sentences.
-- When you shorten a page, keep every number, caveat and "not verified" statement that still matters.
+- When you shorten a page, keep every number, caveat and "not tracked" or "could not check" statement that still matters.
 
 ### New article
 
@@ -62,7 +62,7 @@ A picture is optional: add the article to `blogArt` in `_web/src/data.js` with t
 
 ### Links to a filtered table
 
-The table on the homepage keeps its tab, filters, sort and search in the address, so you can filter it and copy the link, for example `/?type=onchain&filter=verified&sort=price`.
+The table on the homepage keeps its tab, filters, sort and search in the address, so you can filter it and copy the link, for example `/?type=onchain&filter=tracked&sort=price`.
 
 ### Other texts
 

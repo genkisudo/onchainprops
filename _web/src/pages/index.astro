@@ -5,12 +5,12 @@ import FirmsTable from '../components/FirmsTable.astro';
 import Alerts from '../components/Alerts.astro';
 import Resources from '../components/Resources.astro';
 import Faq from '../components/Faq.astro';
-import { firms, payouts, paidTotal, faq, links, codes } from '../data.js';
+import { firms, payouts, paidTop, faq, links, codes } from '../data.js';
 
-const verified = firms.filter((f) => f.verified).length;
+const tracked = firms.filter((f) => f.verified).length;
 const instant = firms.filter((f) => f.speed === 'Instant').length;
 const title = 'OnchainProps: compare onchain prop firms that actually pay';
-const desc = 'Independent comparison of onchain crypto prop firms. We verify payouts onchain and compare firms on rules, profit splits and price, so you know where you will get paid before you buy.';
+const desc = 'Independent comparison of onchain crypto prop firms. We track payouts onchain and compare firms on rules, profit splits and price, so you know where you will get paid before you buy.';
 const unesc = (s) => s.replace(/&lt;/g, '<').replace(/&amp;/g, '&');
 const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: unesc(a.join(' ')) } })) };
 ---
@@ -18,9 +18,9 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
 <section class="hero">
   <div class="wrap">
     <div class="hero-text">
-      <p class="pill"><span class="pill-long">Verified onchain data across Hyperliquid, Solana, Base and more</span><span class="pill-short">Verified onchain data on Hyperliquid, Solana, Base</span></p>
+      <p class="pill"><span class="pill-long">Onchain data across Hyperliquid, Solana, Base and more</span><span class="pill-short">Onchain data on Hyperliquid, Solana, Base</span></p>
       <h1 class="h1 lines"><span class="line">Get funded by</span> <span class="line">a prop firm that</span> <span class="line"><em>actually pays.</em></span></h1>
-      <p class="sub t-xl gray">Trade stocks, crypto, forex and prediction markets. We verify payouts onchain and compare firms on rules, splits and price, so you know where you'll get paid before you buy.</p>
+      <p class="sub t-xl gray">Trade stocks, crypto, forex and prediction markets. We track payouts onchain and compare firms on rules, splits and price, so you know where you'll get paid before you buy.</p>
       <div class="btns">
         <a class="btn btn-dark" href={links.compare}>Compare firms</a>
         <a class="btn btn-light" href={links.discounts}>Get discount codes</a>
@@ -33,10 +33,10 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
       </picture>
       <div class="payout-in">
         <div class="paid-top">
-          <p class="paid-lbl">Verified payouts to traders, last 30 days</p>
-          <p class="payout-sum tnum" data-count={(paidTotal / 1e6).toFixed(2)} data-fmt="m">${(paidTotal / 1e6).toFixed(2)}M</p>
+          <p class="paid-lbl">{paidTop.name} payouts, last 30 days</p>
+          <p class="payout-sum tnum" {...(paidTop.n ? { 'data-count': paidTop.n, ...(paidTop.pre ? { 'data-lock': '', 'data-pre': paidTop.pre, 'data-suf': paidTop.suf } : { 'data-fmt': 'm' }) } : {})}>{paidTop.sum}</p>
         </div>
-        <ul class="bars">
+        <ul class="bars" aria-label="Payouts by firm, last 30 days">
           {payouts.map((p, i) => (
             <li class="bar-row" style={`--i:${i}`}>
               <span class="n">{p.name}</span>
@@ -52,7 +52,7 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
 
 <Stats label="Key numbers" items={[
   { v: String(firms.length), n: firms.length, t: 'firms tracked' },
-  { v: String(verified), n: verified, t: 'with verified payouts' },
+  { v: String(tracked), n: tracked, t: 'with payouts tracked onchain' },
   { v: String(instant), n: instant, t: 'pay out instantly' },
   { v: String(codes.length), n: codes.length, t: 'with discount codes' },
 ]} />

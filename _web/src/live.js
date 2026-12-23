@@ -62,13 +62,14 @@ export const review = (f) => {
 
 const paidList = firms.filter((f) => f.verified && pay.firms[f.name]).map((f) => ({ name: f.name, sum: pay.firms[f.name].totals.paidOut['30d'] })).filter((x) => x.sum > 0).sort((a, b) => b.sum - a.sum);
 export const payouts = paidList.map((x) => ({ name: x.name, value: big(x.sum), share: Math.max(x.sum / paidList[0].sum, 6 / 216) }));
-export const paidTotal = paidList.reduce((s, x) => s + x.sum, 0);
 
 export const faq = faqLive;
 export const updated = new Date(till).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 const money = (n) => (n >= 1e6 ? { sum: usd(n), n: +(n / 1e6).toFixed(2), pre: undefined, suf: undefined }
   : n >= 1e4 ? { sum: usd(n), n: Math.round(n / 1e3), pre: '$', suf: 'K' } : { sum: big(n), n: undefined, pre: undefined, suf: undefined });
+// the firm with the highest 30-day payouts, for the big number on the homepage card (one firm, not a sum)
+export const paidTop = { name: paidList[0].name, ...money(paidList[0].sum) };
 const paidOf = (name) => {
   const { totals: t, wallets } = pay.firms[name];
   const ws = wallets.filter((w) => w.role === 'payout' && w.largestPayout30d);

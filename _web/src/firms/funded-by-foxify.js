@@ -3,11 +3,11 @@ export default {
   title: "FUNDED by FOXIFY Review 2026: Instant Funding, Splits & Payout Rules | OnchainProps",
   desc: "FUNDED by FOXIFY review: 80% (70% automated) profit split, max account $10,000. No public onchain payout analytics yet. Instant funding from a $100 deposit.",
   verified: false,
-  tags: ["Payouts not verified", "Crypto onchain", "Arbitrum", "Berachain", "Hyperliquid"],
+  tags: ["Payouts not tracked", "Crypto onchain", "Arbitrum", "Berachain", "Hyperliquid"],
   lead: "Instant funding from a $100 deposit, with an 80% split on manual trading (70% on automated accounts) and live levels up to $10K.",
   cta: "Visit Foxify",
   small: "Official website",
-  paid: {"label": "Onchain analytics", "sum": "None yet", "stats": [["Payout speed", "Instant"], ["Frequency", "At each level"], ["Manual review", "None"], ["Own token", "Yes"], ["Registered in", "BVI"], ["Rules onchain", "No"]], "note": "We have not independently verified payouts."},
+  paid: {"label": "Onchain analytics", "sum": "None yet", "stats": [["Payout speed", "Instant"], ["Frequency", "At each level"], ["Manual review", "None"], ["Own token", "Yes"], ["Registered in", "BVI"], ["Rules onchain", "No"]], "note": "We do not track payouts from this firm onchain yet."},
   terms: [
     {"v": "80%", "t": "profit split", "n": 80, "suf": "%", "note": "70% on automated accounts"},
     {"v": "$10K", "t": "max account", "n": 10, "pre": "$", "suf": "K", "note": "highest live level"},

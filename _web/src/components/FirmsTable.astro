@@ -13,7 +13,7 @@ const counts = {
   prediction: firms.filter((f) => f.cat === 'prediction').length,
 };
 const chips = [
-  ['verified', 'Verified payouts', (f) => f.verified],
+  ['tracked', 'Payouts tracked', (f) => f.verified],
   ['instant', 'Instant payout', (f) => f.speed === 'Instant'],
   ['24h', 'Paid within 24h', (f) => f.speed === 'Within 24h'],
   ['hl', 'Hyperliquid', (f) => f.chain.includes('Hyperliquid')],

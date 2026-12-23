@@ -49,7 +49,7 @@ That isn't a scam by itself; it's how much of the industry works. The issue is d
 
 1. **Follow the incentives.** Ask how the firm makes money. Heavy reliance on evaluation fees plus B-booking is a red flag, even if payouts arrive.
 2. **Verify hedging onchain.** If a firm says it A-books, look for the hedges on a public venue like Hyperliquid.
-3. **Verify payouts onchain.** Payouts sent in stablecoins to wallets leave a public trail. [Hypernova](../firms/hypernova) goes further: payout eligibility lives in smart contracts, and traders are paid from an onchain reserve with no manual approval.
+3. **Check payouts onchain.** Payouts sent in stablecoins to wallets leave a public trail. [Hypernova](../firms/hypernova) goes further: payout eligibility lives in smart contracts, and traders are paid from an onchain reserve with no manual approval.
 4. **Check the treasury.** A visible onchain wallet or reserve shows whether there's money behind the promises.
 5. **Know which dashboard you're reading.** Onchain dashboards read from smart contracts and blockchain transactions. Offchain dashboards pull from the firm's own database, so you're taking its word for it.
 
@@ -71,6 +71,6 @@ At many firms, yes. Ask whether your account is hedged, or verify it onchain.
 
 ### Are crypto prop firms legit?
 
-Some are, some aren't. Check the business model, and verify hedging, payouts and treasuries onchain where possible.
+Some are, some aren't. Check the business model, and check hedging, payouts and treasuries onchain where possible.
 
 Want to compare onchain prop firms by chain, profit split and payout proof? Browse [onchainprops.xyz](https://onchainprops.xyz/) and follow [@onchain_props](https://x.com/onchain_props). No black boxes, just blockchain data.

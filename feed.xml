@@ -175,7 +175,7 @@
     <pubDate>Sun, 22 Nov 2026 00:00:00 GMT</pubDate>
     <dc:creator>OnchainProps</dc:creator>
     <category>Payout Safety</category>
-    <description>Onchain prop firms pay on public blockchains. Use a 30-second red-flag check, an AI agent, Grok, Dune and Discord to verify payouts before you buy a challenge.</description>
+    <description>Onchain prop firms pay on public blockchains. Use a 30-second red-flag check, an AI agent, Grok, Dune and Discord to check payouts before you buy a challenge.</description>
     <content:encoded><![CDATA[<p>Onchain firms pay out on public blockchains, so you can check the real transfers instead of trusting screenshots or Trustpilot. Here is a fast way to do it before you pay for a challenge.</p>
 <h2 id="30-second-red-flag-check">30-Second Red-Flag Check</h2>
 <p>If any of these apply, slow down:</p>
@@ -191,23 +191,23 @@
 <h2 id="3-check-dune-dashboards">3. Check Dune Dashboards</h2>
 <p>Our dashboards are on the <a href="https://dune.com/blockchain_explorators" target="_blank" rel="noopener noreferrer">blockchain_explorators Dune profile</a>. They track payouts, reserves and treasury flows for the firms we cover.</p>
 <h2 id="4-check-onchain-props">4. Check Onchain Props</h2>
-<p>This is what we do. <a href="https://onchainprops.xyz/">Onchain Props</a> tracks onchain prop firms and checks the payout data for you. The <a href="https://onchainprops.xyz/#firms">comparison table</a> shows whether each firm's payouts are verified, whether its rules live onchain and how fast it pays. Firm pages with payout data link to the real transfers on Etherscan or the chain explorer, so you can confirm them yourself. Follow <a href="https://x.com/onchain_props" target="_blank" rel="noopener noreferrer">@onchain_props</a> for updates.</p>
+<p>This is what we do. <a href="https://onchainprops.xyz/">Onchain Props</a> tracks onchain prop firms and checks the payout data for you. The <a href="https://onchainprops.xyz/#firms">comparison table</a> shows which firms' payouts we track onchain and how fast each firm pays. Firm pages with payout data link to the real transfers on Etherscan or the chain explorer, so you can look at them yourself. Follow <a href="https://x.com/onchain_props" target="_blank" rel="noopener noreferrer">@onchain_props</a> for updates.</p>
 <h2 id="5-check-their-discord">5. Check Their Discord</h2>
 <p>The team should actively reply to users' questions. An empty Discord is a red flag.</p>
 <h2 id="use-common-sense-and-start-small">Use Common Sense, and Start Small</h2>
-<p>Test the payout process with a small account before buying a larger evaluation. For a fuller verification routine, see <a href="https://onchainprops.xyz/blog/are-onchain-prop-firms-legit">are onchain prop firms legit</a>, and compare firms in the <a href="https://onchainprops.xyz/#firms">live table</a>.</p>
+<p>Test the payout process with a small account before buying a larger evaluation. For a fuller checklist, see <a href="https://onchainprops.xyz/blog/are-onchain-prop-firms-legit">are onchain prop firms legit</a>, and compare firms in the <a href="https://onchainprops.xyz/#firms">live table</a>.</p>
 <p>Not financial advice. Always do your own research.</p>
 <h2 id="faq">FAQ</h2>
 <h3 id="how-can-i-check-if-an-onchain-prop-firm-is-paying-traders">How can I check if an onchain prop firm is paying traders?</h3>
 <p>Find its payout wallet and look at the outgoing transfers on a block explorer, or ask an AI agent connected to a blockchain data MCP server to summarize them. Check how many unique wallets were paid, the total, and the biggest payouts.</p>
 <h3 id="what-are-the-red-flags-that-a-prop-firm-has-stopped-paying">What are the red flags that a prop firm has stopped paying?</h3>
 <p>No public payout wallet, payouts that slowed or stopped in the last 2 weeks, payouts going to only a few wallets, an undisclosed or tiny treasury, and a wave of X complaints about delays, denials or bans.</p>
-<h3 id="can-an-ai-agent-verify-prop-firm-payouts">Can an AI agent verify prop firm payouts?</h3>
+<h3 id="can-an-ai-agent-check-prop-firm-payouts">Can an AI agent check prop firm payouts?</h3>
 <p>Yes. Connect Claude, Cursor or another MCP client to a blockchain data server such as Etherscan, or give it a public RPC endpoint, and ask it to summarize a wallet's outgoing transfers over the last 30 days.</p>
 <h3 id="how-do-i-find-out-what-traders-are-saying-about-a-prop-firm">How do I find out what traders are saying about a prop firm?</h3>
 <p>Ask Grok to compile X posts from the last 30 days (or 7 days) about the firm and its payouts, covering delays, denials, bans, rule changes and successful payouts.</p>
-<h3 id="where-can-i-see-which-onchain-prop-firms-have-verified-payouts">Where can I see which onchain prop firms have verified payouts?</h3>
-<p>On <a href="https://onchainprops.xyz/">Onchain Props</a>. The comparison table marks each firm's payout verification and onchain rules, and firm pages link to the underlying onchain payout data.</p>
+<h3 id="where-can-i-see-which-onchain-prop-firms-have-payouts-tracked-onchain">Where can I see which onchain prop firms have payouts tracked onchain?</h3>
+<p>On <a href="https://onchainprops.xyz/">Onchain Props</a>. The comparison table has a filter for firms whose payouts we track, and firm pages link to the underlying onchain payout data.</p>
 <h3 id="should-i-buy-a-large-challenge-right-away">Should I buy a large challenge right away?</h3>
 <p>No. Test the payout process with a small account first.</p>]]></content:encoded>
   </item>
@@ -349,43 +349,43 @@
 <h3 id="how-much-money-do-you-need-to-start-algorithmic-crypto-trading">How much money do you need to start algorithmic crypto trading?</h3>
 <p>Jeff Yan said he personally started with under $10,000. His advice was to aim for live pnl first and improve the system later.</p>
 <h3 id="do-these-tips-apply-to-prop-firm-accounts">Do these tips apply to prop firm accounts?</h3>
-<p>Mostly, yes. Small position limits, checking your fills and knowing the liquidation rules matter even more under a prop firm's drawdown limits. Also check whether the firm's accounts trade on the live order book and whether its payouts can be verified onchain.</p>
+<p>Mostly, yes. Small position limits, checking your fills and knowing the liquidation rules matter even more under a prop firm's drawdown limits. Also check whether the firm's accounts trade on the live order book and whether its payouts can be seen onchain.</p>
 <hr>
 <p><em>Credit: compiled from the public 2023 X posts of Jeff Yan (@chameleon_jeff), co-founder of Hyperliquid and founder of Chameleon Trading. Quotes are his, linked to each post. Commentary between quotes is ours. All figures are from 2023. This article is for education only and is not financial advice.</em></p>]]></content:encoded>
   </item>
   <item>
-    <title>Are Onchain Prop Firms Legit? How to Verify a Payout Before You Buy a Challenge</title>
+    <title>Are Onchain Prop Firms Legit? How to Check a Payout Before You Buy a Challenge</title>
     <link>https://onchainprops.xyz/blog/are-onchain-prop-firms-legit</link>
     <guid isPermaLink="true">https://onchainprops.xyz/blog/are-onchain-prop-firms-legit</guid>
     <pubDate>Sun, 01 Nov 2026 00:00:00 GMT</pubDate>
     <dc:creator>OnchainProps</dc:creator>
     <category>Payout Safety</category>
-    <description>Are onchain prop firms legit? A 6-step checklist to verify payouts, treasuries and rules onchain before paying for a challenge, plus where each firm stands.</description>
+    <description>Are onchain prop firms legit? A 6-step checklist to check payouts, treasuries and rules onchain before paying for a challenge, plus where each firm stands.</description>
     <content:encoded><![CDATA[<p>Before you pay for a challenge, ask one question: are onchain prop firms legit, and can I prove it before I pay? Profit split and account size are easy to compare. Whether the firm actually pays out is the part that costs traders money, and onchain it is something you can check.</p>
 <h2 id="are-onchain-prop-firms-legit">Are Onchain Prop Firms Legit?</h2>
 <p>Some are, and some aren't. "Onchain prop firm" is a loose label. It covers firms whose rules and payouts live in smart contracts, and firms that trade on a blockchain venue like Hyperliquid but run everything else on their own servers.</p>
-<p>The label alone proves nothing. What matters is how much of the firm you can verify without trusting it. A firm that shows its payouts, its treasury and its rules publicly asks for less trust than one that shows a nice dashboard.</p>
-<h2 id="why-payout-verification-matters-more-than-profit-split">Why Payout Verification Matters More Than Profit Split</h2>
+<p>The label alone proves nothing. What matters is how much of the firm you can check without trusting it. A firm that shows its payouts, its treasury and its rules publicly asks for less trust than one that shows a nice dashboard.</p>
+<h2 id="why-payout-records-matter-more-than-profit-split">Why Payout Records Matter More Than Profit Split</h2>
 <p>A 90% split means nothing if the payout never arrives. The failure mode in prop trading is rarely a bad split. It is a firm that reviews your payout request, finds a reason to reject it, or pauses operations after collecting fees.</p>
 <p>The problem is structural: in most prop firms, the company that took your fee also decides whether your payout is valid. Onchain, parts of that decision can move into public code and public transactions, which is why I rank payout proof above every other column in the table.</p>
-<h2 id="6-step-checklist-how-to-verify-an-onchain-prop-firm">6-Step Checklist: How to Verify an Onchain Prop Firm</h2>
+<h2 id="6-step-checklist-how-to-check-an-onchain-prop-firm">6-Step Checklist: How to Check an Onchain Prop Firm</h2>
 <ol><li><strong>Find real payouts with transaction hashes.</strong> Ask for payout proof you can open on a block explorer. A screenshot of a payout is not proof. A transaction hash is. Payouts sent in stablecoins to wallets leave a public trail.</li><li><strong>Check the treasury or reserve.</strong> A visible onchain wallet or reserve shows whether there is money behind the promises. Compare its size to the payouts the firm advertises.</li><li><strong>See where the rules live.</strong> If payout eligibility is enforced by a smart contract, no one has to approve it by hand. If rules sit in the firm's database, you are trusting the firm to apply them fairly.</li><li><strong>Know which dashboard you're reading.</strong> Onchain dashboards read from smart contracts and blockchain transactions. Offchain dashboards pull from the firm's own database, so you are taking its word for it.</li><li><strong>Check how the firm makes money.</strong> Does it earn when you win, or when you fail? A firm that lives on evaluation fees and B-books its traders does not need you to succeed. See <a href="https://onchainprops.xyz/blog/how-do-prop-firms-make-money">how prop firms make money</a> for the A-book vs B-book breakdown.</li><li><strong>Look at the team and the entity.</strong> Check whether the founders are named, and where the company is registered. An anonymous team with no entity gives you nowhere to go if a payout is refused.</li></ol>
 <p>No firm passes all six perfectly, and nothing guarantees safety. The goal is to know exactly what you are trusting before you pay.</p>
 <h2 id="red-flags-to-watch-for">Red Flags to Watch For</h2>
 <ul><li><strong>Payout "proof" without transaction hashes.</strong> Screenshots and testimonials are easy to fake.</li><li><strong>A payout ledger you can't cross-check.</strong> If entries can't be matched to a chain, they are the firm's claims, not data.</li><li><strong>No visible treasury.</strong> You can't tell if funded traders can actually be paid.</li><li><strong>Vague account type.</strong> The firm calls an account "funded" but won't say whether your trades are simulated or hedged.</li><li><strong>Rules that change after you pay.</strong> Look for versioned, public rules rather than a page that can be edited quietly.</li><li><strong>Pressure to buy now.</strong> Countdown timers and "last discount" banners do not tell you anything about solvency.</li></ul>
-<h2 id="where-each-firm-stands-on-payout-verification">Where Each Firm Stands on Payout Verification</h2>
-<p>Our <a href="https://onchainprops.xyz/#firms">comparison table</a> marks each firm's payout verification and whether its rules live onchain. Here is how some of the listed firms stood when this was written:</p>
-<div class="table-scroll"><table class="prop-table"><thead><tr><th>Firm</th><th>Payouts verified</th><th>Rules onchain</th></tr></thead><tbody><tr><td><a href="https://onchainprops.xyz/firms/hypernova">Hypernova</a></td><td>Yes</td><td>Yes</td></tr><tr><td><a href="https://onchainprops.xyz/firms/propr">Propr</a></td><td>Yes</td><td>No</td></tr><tr><td><a href="https://onchainprops.xyz/firms/dojifunded">DojiFunded</a></td><td>Yes</td><td>No (evaluation data onchain)</td></tr><tr><td><a href="https://onchainprops.xyz/firms/carrot-funding">Carrot Funding</a></td><td>Yes</td><td>No</td></tr><tr><td><a href="https://onchainprops.xyz/firms/vanta-trading">Vanta Trading</a></td><td>Work in progress</td><td>No</td></tr></tbody></table></div>
-<p>A "Yes" means we found payouts we could verify. It is not a safety guarantee, and a "No" does not mean a firm is a scam. It means we have not been able to verify its payouts yet, so you would be relying on trust. Statuses change, so check the live table before you buy.</p>
-<p><a href="https://onchainprops.xyz/firms/hypernova">Hypernova</a> is currently the furthest along on this checklist: payout eligibility lives in smart contracts, and traders are paid from an onchain reserve with no manual approval. For a firm that is still building its verification, read <a href="https://onchainprops.xyz/blog/what-is-vanta-trading">what is Vanta Trading</a> to see which parts of its pitch you can check today and which you can't.</p>
+<h2 id="where-each-firm-stands-on-onchain-payouts">Where Each Firm Stands on Onchain Payouts</h2>
+<p>Our <a href="https://onchainprops.xyz/#firms">comparison table</a> shows which firms' payouts we track onchain, and each review says whether the rules live onchain. Here is how some of the listed firms stood when this was written:</p>
+<div class="table-scroll"><table class="prop-table"><thead><tr><th>Firm</th><th>Payouts seen onchain</th><th>Rules onchain</th></tr></thead><tbody><tr><td><a href="https://onchainprops.xyz/firms/hypernova">Hypernova</a></td><td>Yes</td><td>Yes</td></tr><tr><td><a href="https://onchainprops.xyz/firms/propr">Propr</a></td><td>Yes</td><td>No</td></tr><tr><td><a href="https://onchainprops.xyz/firms/dojifunded">DojiFunded</a></td><td>No</td><td>No (evaluation data onchain)</td></tr><tr><td><a href="https://onchainprops.xyz/firms/carrot-funding">Carrot Funding</a></td><td>Yes</td><td>No</td></tr><tr><td><a href="https://onchainprops.xyz/firms/vanta-trading">Vanta Trading</a></td><td>Work in progress</td><td>No</td></tr></tbody></table></div>
+<p>A "Yes" means we saw transfers that look like payouts onchain. We see the transfers, not who controls the receiving wallets, so it is not a safety guarantee, and a "No" does not mean a firm is a scam. It means we have not seen its payouts onchain yet, so you would be relying on trust. Statuses change, so check the live table before you buy.</p>
+<p><a href="https://onchainprops.xyz/firms/hypernova">Hypernova</a> is currently the furthest along on this checklist: payout eligibility lives in smart contracts, and traders are paid from an onchain reserve with no manual approval. For a firm that is still building its onchain record, read <a href="https://onchainprops.xyz/blog/what-is-vanta-trading">what is Vanta Trading</a> to see which parts of its pitch you can check today and which you can't.</p>
 <h2 id="a-simple-pre-purchase-routine">A Simple Pre-Purchase Routine</h2>
 <p>Before paying for any challenge:</p>
 <ol><li>Open the firm's payout page and pick three recent payouts.</li><li>Look each one up on a block explorer and confirm the amount, the date and the receiving wallet.</li><li>Find the treasury or reserve and see whether it can cover what has been paid.</li><li>Read the rules for payout approval and note who decides.</li><li>Start with the smallest account size. Keep your first fee small until the firm has paid you.</li></ol>
 <p>It takes about ten minutes, and it is the cheapest risk control a prop trader has.</p>
 <h2 id="faq">FAQ</h2>
 <h3 id="are-onchain-prop-firms-legit">Are onchain prop firms legit?</h3>
-<p>Some are, some aren't. Verify payouts with transaction hashes, check the treasury, and see whether rules are enforced by smart contracts before you buy.</p>
-<h3 id="how-can-i-verify-an-onchain-prop-firm-s-payouts">How can I verify an onchain prop firm's payouts?</h3>
+<p>Some are, some aren't. Look up payouts by transaction hash, check the treasury, and see whether rules are enforced by smart contracts before you buy.</p>
+<h3 id="how-can-i-check-an-onchain-prop-firm-s-payouts">How can I check an onchain prop firm's payouts?</h3>
 <p>Ask for payout transaction hashes and look them up on a block explorer. Confirm the amount, date and receiving wallet. Screenshots are not proof.</p>
 <h3 id="are-onchain-prop-firm-funded-accounts-real">Are onchain prop firm funded accounts real?</h3>
 <p>Often they are simulated, with real payouts on top. Ask whether your account is hedged in the market, and look for the hedges on a public venue like Hyperliquid.</p>
@@ -411,7 +411,7 @@
 <p>Founder and CEO Arrash Yasavolian argues that the core problem with prop firms is trust: the firm that took your fee also decides whether your payout is valid. He points to The Funded Trader, which blocked over $2M in withdrawals and then paused operations.</p>
 <p>His answer has three parts:</p>
 <ul><li><strong>Open source:</strong> Vanta Network's rules are public code that anyone can read.</li><li><strong>Onchain:</strong> activity and payouts can be checked independently.</li><li><strong>Decentralized:</strong> independent validators receive every order, apply the rules and reach consensus on payouts, so no single company has the final say.</li></ul>
-<p>That is the pitch. In practice, only part of it is verifiable today: USDC rewards have public transaction hashes, but the evaluation rules themselves are enforced by Vanta rather than a smart contract. Read the Payout Ledger yourself before relying on the claim.</p>
+<p>That is the pitch. In practice, only part of it can be checked today: USDC rewards have public transaction hashes, but the evaluation rules themselves are enforced by Vanta rather than a smart contract. Read the Payout Ledger yourself before relying on the claim.</p>
 <p>He also separates the two brands. Vanta Network (SN8) is the open infrastructure. Vanta Trading is one prop firm built on it. Other firms can build on SN8 too, and traders can join the network directly as miners.</p>
 <p>At the network level, payouts are made in SN8's alpha token (theta) based on profit, and prop firms pay the network in theta to fund their traders. Vanta Trading then pays its own customers in USDC or in the network's alpha token. Validators, in turn, get access to the trading data, which gives them a reason to help find the best traders.</p>
 <h2 id="vanta-tokenomics-buybacks-burns-and-locked-emissions">Vanta Tokenomics: Buybacks, Burns and Locked Emissions</h2>
@@ -498,7 +498,7 @@
 <p>That isn't a scam by itself; it's how much of the industry works. The issue is disclosure. If a firm calls an account "funded" without saying whether your trades are hedged, ask. Onchain prop firms make this easier: Propr, for instance, hedges publicly on Hyperliquid.</p>
 <h2 id="are-crypto-prop-firms-legit-how-to-check">Are Crypto Prop Firms Legit? How to Check</h2>
 <p>"Crypto prop firm" covers everything from legacy firms that just added crypto deposits to firms running their rules and payouts onchain. Here's how I'd judge one:</p>
-<ol><li><strong>Follow the incentives.</strong> Ask how the firm makes money. Heavy reliance on evaluation fees plus B-booking is a red flag, even if payouts arrive.</li><li><strong>Verify hedging onchain.</strong> If a firm says it A-books, look for the hedges on a public venue like Hyperliquid.</li><li><strong>Verify payouts onchain.</strong> Payouts sent in stablecoins to wallets leave a public trail. <a href="https://onchainprops.xyz/firms/hypernova">Hypernova</a> goes further: payout eligibility lives in smart contracts, and traders are paid from an onchain reserve with no manual approval.</li><li><strong>Check the treasury.</strong> A visible onchain wallet or reserve shows whether there's money behind the promises.</li><li><strong>Know which dashboard you're reading.</strong> Onchain dashboards read from smart contracts and blockchain transactions. Offchain dashboards pull from the firm's own database, so you're taking its word for it.</li></ol>
+<ol><li><strong>Follow the incentives.</strong> Ask how the firm makes money. Heavy reliance on evaluation fees plus B-booking is a red flag, even if payouts arrive.</li><li><strong>Verify hedging onchain.</strong> If a firm says it A-books, look for the hedges on a public venue like Hyperliquid.</li><li><strong>Check payouts onchain.</strong> Payouts sent in stablecoins to wallets leave a public trail. <a href="https://onchainprops.xyz/firms/hypernova">Hypernova</a> goes further: payout eligibility lives in smart contracts, and traders are paid from an onchain reserve with no manual approval.</li><li><strong>Check the treasury.</strong> A visible onchain wallet or reserve shows whether there's money behind the promises.</li><li><strong>Know which dashboard you're reading.</strong> Onchain dashboards read from smart contracts and blockchain transactions. Offchain dashboards pull from the firm's own database, so you're taking its word for it.</li></ol>
 <p>Nothing guarantees safety, but the more that lives onchain, the less trust you need to extend.</p>
 <h2 id="faq">FAQ</h2>
 <h3 id="how-do-prop-firms-make-money">How do prop firms make money?</h3>
@@ -508,7 +508,7 @@
 <h3 id="are-prop-firm-funded-accounts-simulated">Are prop firm funded accounts simulated?</h3>
 <p>At many firms, yes. Ask whether your account is hedged, or verify it onchain.</p>
 <h3 id="are-crypto-prop-firms-legit">Are crypto prop firms legit?</h3>
-<p>Some are, some aren't. Check the business model, and verify hedging, payouts and treasuries onchain where possible.</p>
+<p>Some are, some aren't. Check the business model, and check hedging, payouts and treasuries onchain where possible.</p>
 <p>Want to compare onchain prop firms by chain, profit split and payout proof? Browse <a href="https://onchainprops.xyz/">onchainprops.xyz</a> and follow <a href="https://x.com/onchain_props" target="_blank" rel="noopener noreferrer">@onchain_props</a>. No black boxes, just blockchain data.</p>]]></content:encoded>
   </item>
   <item>
@@ -518,7 +518,7 @@
     <pubDate>Thu, 29 Oct 2026 00:00:00 GMT</pubDate>
     <dc:creator>OnchainProps</dc:creator>
     <category>General</category>
-    <description>Onchain prop trading explained: how onchain prop firms like Propr and Hypernova move hedging, rules and payouts onchain so traders can verify them.</description>
+    <description>Onchain prop trading explained: how onchain prop firms like Propr and Hypernova move hedging, rules and payouts onchain so traders can check them.</description>
     <content:encoded><![CDATA[<p>Traditional prop trading has a structural problem: the incentives are broken from day one.</p>
 <h2 id="the-problem-with-legacy-prop-firms-b-booking-and-evaluation-fees">The Problem With Legacy Prop Firms: B-Booking and Evaluation Fees</h2>
 <p>Most legacy prop firms don't actually need their traders to succeed. Their revenue comes mainly from evaluation fees, and most accounts are heavily B-booked. That means traders are on simulated accounts, and the firm takes the other side, so every dollar a trader wins comes straight out of the firm's pocket. When your business model depends on traders failing, it's hard to claim you're on their side.</p>
@@ -557,7 +557,7 @@
 <p>That's what we're closing at @onchain_props. We've built a dedicated data tools section to help traders navigate onchain prop firms, and I've been working on analytics covering the whole space. No black boxes, just blockchain data.</p>
 <h2 id="faq">FAQ</h2>
 <h3 id="what-is-onchain-prop-trading">What is onchain prop trading?</h3>
-<p>Onchain prop trading means anyone can audit the code and check the data for themselves. Onchain prop firms move parts of the business, such as hedging, account rules, payouts and revenue, onto the blockchain so traders can verify them instead of taking the firm's word for it.</p>
+<p>Onchain prop trading means anyone can audit the code and check the data for themselves. Onchain prop firms move parts of the business, such as hedging, account rules, payouts and revenue, onto the blockchain so traders can check them instead of taking the firm's word for it.</p>
 <h3 id="what-s-wrong-with-the-traditional-prop-firm-model">What's wrong with the traditional prop firm model?</h3>
 <p>Most legacy prop firms earn mainly from evaluation fees, and most accounts are heavily B-booked: traders are on simulated accounts and the firm takes the other side, so every dollar a trader wins comes out of the firm's pocket.</p>
 <h3 id="what-is-the-difference-between-a-book-and-b-book-at-a-prop-firm">What is the difference between A-book and B-book at a prop firm?</h3>
@@ -576,7 +576,7 @@
     <pubDate>Thu, 29 Oct 2026 00:00:00 GMT</pubDate>
     <dc:creator>OnchainProps</dc:creator>
     <category>Guides</category>
-    <description>Polymarket prop firms compared: evaluation rules, payout methods and what you can verify onchain at Funding Predicts, PolyFundr, PropMarket and more.</description>
+    <description>Polymarket prop firms compared: evaluation rules, payout methods and what you can check onchain at Funding Predicts, PolyFundr, PropMarket and more.</description>
     <content:encoded><![CDATA[<p>Every week someone slides into my DMs with the same question: which Polymarket prop firm actually pays? Fair. A year ago this category barely existed. Now a handful of firms sell funded accounts on event contracts. I read every firm's site and docs so you don't have to. Here's what's live, what the rules say, and what you can check onchain.</p>
 <p><strong>What is a prediction market prop firm?</strong> A prediction market prop firm sells a one-time evaluation. You trade event contracts, usually priced off live Polymarket order books, on a simulated balance. Hit the profit target without breaking the loss limits and you get a funded account. Then you keep a share of profits, typically 80–90%, paid in USDC or fiat.</p>
 <h2 id="how-it-differs-from-perps-prop-trading">How It Differs From Perps Prop Trading</h2>
@@ -595,7 +595,7 @@
 <ul><li><strong>Evaluation:</strong> $5K–$150K for $49–$665. 10% target, 2% daily loss, 3% trailing drawdown. 3 minimum trading days. 5–95¢ entry band. No time limit (<a href="https://fundmyprediction.com/faq" target="_blank" rel="noopener noreferrer">FAQ</a>).</li><li><strong>Payouts:</strong> 80% split, 90% as an add-on. $10 minimum. Decisions "within 24 hours." One-time KYC before your first payout. Payout method: not disclosed.</li><li><strong>Onchain:</strong> nothing disclosed. Status is mixed. The homepage says "Now open." The FAQ banner still says "launching soon." Schrödinger's prop firm.</li></ul>
 <p><strong>Not included:</strong> Propr, a perps firm that now also sells a Predictions challenge on Polymarket Up/Down markets (<a href="https://www.propr.xyz/rules" target="_blank" rel="noopener noreferrer">rulebook</a>, <a href="https://onchainprops.xyz/firms/propr">our review</a>). FundedPoly is winding down. PolyFunded's site is under maintenance.</p>
 <h2 id="risks-i-d-weigh-first">Risks I'd Weigh First</h2>
-<ul><li><strong>It's all simulated.</strong> Payouts come from the firm's revenue. Your real counterparty is the firm's balance sheet. Firm solvency is the risk that matters.</li><li><strong>Little is verifiable onchain.</strong> No firm here publishes a treasury or payout wallet. PolyFundr's Polygon USDC payouts come closest.</li><li><strong>Rules change fast.</strong> Re-read the rulebook before every purchase. Yes, every one.</li><li><strong>Resolution edge cases</strong> are undocumented everywhere. Hope is not a risk model.</li></ul>
+<ul><li><strong>It's all simulated.</strong> Payouts come from the firm's revenue. Your real counterparty is the firm's balance sheet. Firm solvency is the risk that matters.</li><li><strong>Little can be checked onchain.</strong> No firm here publishes a treasury or payout wallet. PolyFundr's Polygon USDC payouts come closest.</li><li><strong>Rules change fast.</strong> Re-read the rulebook before every purchase. Yes, every one.</li><li><strong>Resolution edge cases</strong> are undocumented everywhere. Hope is not a risk model.</li></ul>
 <h2 id="faq">FAQ</h2>
 <h3 id="what-is-a-polymarket-prop-firm">What is a polymarket prop firm?</h3>
 <p>A firm that sells an evaluation priced off Polymarket markets and pays a profit share on a funded, usually simulated, account.</p>
@@ -603,7 +603,7 @@
 <p>At the firms above, no. Trades are simulated against live prices. The payouts are real.</p>
 <h3 id="which-prediction-market-prop-firm-pays-in-usdc">Which prediction market prop firm pays in USDC?</h3>
 <p>PolyFundr pays in USDC on Polygon. Funding Predicts pays through Rise.</p>
-<h3 id="can-i-verify-a-prediction-market-funded-trader-s-payouts-onchain">Can I verify a prediction market funded trader's payouts onchain?</h3>
+<h3 id="can-i-check-a-prediction-market-funded-trader-s-payouts-onchain">Can I check a prediction market funded trader's payouts onchain?</h3>
 <p>Partly. You can see your own USDC transfer. No firm publishes a payout wallet yet.</p>
 <hr>
 <p>I'm tracking this category as it grows. Compare firms on <a href="https://onchainprops.xyz/">onchainprops.xyz</a> and follow <a href="https://x.com/onchain_props" target="_blank" rel="noopener noreferrer">@onchain_props</a> for updates.</p>]]></content:encoded>

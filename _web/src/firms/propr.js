@@ -2,7 +2,7 @@ export default {
   name: 'Propr',
   title: 'Propr Review 2026: Onchain Prop Firm on Hyperliquid | OnchainProps',
   desc: 'Propr review: 80% profit split, max account $300,000. Live onchain analytics tracked. Hyperliquid perps firm that publishes payouts and reserve wallets.',
-  tags: ['Verified payouts', 'Crypto onchain', 'Hyperliquid', 'USDC payouts'],
+  tags: ['Payouts tracked onchain', 'Crypto onchain', 'Hyperliquid', 'USDC payouts'],
   lead: 'Perps prop firm on Hyperliquid with an 80% split, 140+ markets, up to $300K in funded accounts and public onchain payouts.',
   cta: 'Visit Propr',
   small: '30% off first purchase with code ONCHAINPROPS',

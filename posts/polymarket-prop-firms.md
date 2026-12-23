@@ -1,11 +1,11 @@
 ---
 title: "Polymarket Prop Firms: Funded Prediction Market Trading Compared"
-description: "Polymarket prop firms compared: evaluation rules, payout methods and what you can verify onchain at Funding Predicts, PolyFundr, PropMarket and more."
+description: "Polymarket prop firms compared: evaluation rules, payout methods and what you can check onchain at Funding Predicts, PolyFundr, PropMarket and more."
 seoTitle: "Polymarket Prop Firms Compared: Funded Accounts 2026"
 category: guides
 date: 2026-10-29
 updated: 2026-12-23
-tldr: Polymarket prop firms sell a one-time evaluation on simulated event-contract accounts priced off live Polymarket order books, then pay 70–90% of profits on funded accounts. Live today are Funding Predicts, PolyFundr, PropMarket and FundMyPrediction. None publishes a treasury or payout wallet, so onchain verification is limited to your own payout transfer.
+tldr: Polymarket prop firms sell a one-time evaluation on simulated event-contract accounts priced off live Polymarket order books, then pay 70–90% of profits on funded accounts. Live today are Funding Predicts, PolyFundr, PropMarket and FundMyPrediction. None publishes a treasury or payout wallet, so what you can check onchain is limited to your own payout transfer.
 ---
 
 Every week someone slides into my DMs with the same question: which Polymarket prop firm actually pays? Fair. A year ago this category barely existed. Now a handful of firms sell funded accounts on event contracts. I read every firm's site and docs so you don't have to. Here's what's live, what the rules say, and what you can check onchain.
@@ -55,7 +55,7 @@ Our review: [Funding Predicts](https://onchainprops.xyz/firms/funding-predicts) 
 ## Risks I'd Weigh First
 
 - **It's all simulated.** Payouts come from the firm's revenue. Your real counterparty is the firm's balance sheet. Firm solvency is the risk that matters.
-- **Little is verifiable onchain.** No firm here publishes a treasury or payout wallet. PolyFundr's Polygon USDC payouts come closest.
+- **Little can be checked onchain.** No firm here publishes a treasury or payout wallet. PolyFundr's Polygon USDC payouts come closest.
 - **Rules change fast.** Re-read the rulebook before every purchase. Yes, every one.
 - **Resolution edge cases** are undocumented everywhere. Hope is not a risk model.
 
@@ -73,7 +73,7 @@ At the firms above, no. Trades are simulated against live prices. The payouts ar
 
 PolyFundr pays in USDC on Polygon. Funding Predicts pays through Rise.
 
-### Can I verify a prediction market funded trader's payouts onchain?
+### Can I check a prediction market funded trader's payouts onchain?
 
 Partly. You can see your own USDC transfer. No firm publishes a payout wallet yet.
 

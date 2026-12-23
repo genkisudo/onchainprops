@@ -1,8 +1,8 @@
 export default {
   name: 'Hypernova',
-  title: 'Hypernova Review 2026: Verified Onchain Payouts, 80-90% Split | OnchainProps',
-  desc: 'Hypernova review: 80% profit split (90% with the add-on), up to $500K total funding, 1-step evaluation, risk tiers, fees and payouts verified onchain on Arbitrum.',
-  tags: ['Verified payouts', 'Crypto onchain', 'Arbitrum', 'Hyperliquid data'],
+  title: 'Hypernova Review 2026: Onchain Payouts, 80-90% Split | OnchainProps',
+  desc: 'Hypernova review: 80% profit split (90% with the add-on), up to $500K total funding, 1-step evaluation, risk tiers, fees and payouts tracked onchain on Arbitrum.',
+  tags: ['Payouts tracked onchain', 'Crypto onchain', 'Arbitrum', 'Hyperliquid data'],
   lead: 'Onchain prop protocol with smart-contract payouts in seconds, an 80% split (90% with the add‑on), 100+ perpetual markets and up to $500K in total funding.',
   cta: 'Join the beta',
   paid: {

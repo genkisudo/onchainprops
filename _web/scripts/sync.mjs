@@ -53,7 +53,7 @@ const check = (d) => {
   must(!Number.isNaN(Date.parse(d.payouts.generatedAt)), 'payouts.json: no "generatedAt"');
   for (const f of shown.filter((x) => x.payoutsVerified === 'Yes')) {
     const p = d.payouts.firms[f.name];
-    if (!p) { console.warn(`! ${f.name}: payouts are marked as verified, but payouts.json has no data yet`); continue; }
+    if (!p) { console.warn(`! ${f.name}: payoutsVerified is "Yes", but payouts.json has no data yet`); continue; }
     must(num(p.totals.paidOut['30d']) && num(p.totals.paidOut.lifetime) && num(p.totals.payoutCount['30d']) && num(p.totals.uniqueRecipients['30d']), `${f.name}: payouts.json has no totals`);
     for (const w of p.wallets) must(/^(0x[0-9a-fA-F]{40}|[1-9A-HJ-NP-Za-km-z]{32,44})$/.test(w.address) && d.chains[w.chain], `${f.name}: unexpected wallet address or chain`);
   }
