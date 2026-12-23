@@ -181,16 +181,35 @@ const firmItemLists = (body, file, articleUrl, root) => {
     return lists;
 };
 
+const parseYamlScalar = (raw, context) => {
+    const val = raw.trim();
+    if (val.startsWith('"')) {
+        if (val.length < 2 || !val.endsWith('"')) throw new Error(`${context}: unterminated double-quoted YAML value`);
+        return JSON.parse(val);
+    }
+    if (val.startsWith("'")) {
+        if (val.length < 2 || !val.endsWith("'")) throw new Error(`${context}: unterminated single-quoted YAML value`);
+        return val.slice(1, -1).replace(/''/g, "'");
+    }
+    return val;
+};
+
+const parseFrontmatter = (block, context = 'frontmatter') => Object.fromEntries(
+    block.split('\n').filter(Boolean).map((l) => {
+        const i = l.indexOf(':');
+        if (i === -1) throw new Error(`${context}: invalid frontmatter line "${l}"`);
+        const key = l.slice(0, i).trim();
+        return [key, parseYamlScalar(l.slice(i + 1), `${context} (${key})`)];
+    })
+);
+
 const loadPosts = (root) => {
     const dir = path.join(root, 'posts');
     if (!fs.existsSync(dir)) return [];
     return fs.readdirSync(dir).filter((f) => f.endsWith('.md') && !f.startsWith('_')).map((f) => {
         const m = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(fs.readFileSync(path.join(root, 'posts', f), 'utf8').replace(/\r/g, ''));
         if (!m) throw new Error(`posts/${f}: missing frontmatter`);
-        const meta = Object.fromEntries(m[1].split('\n').filter(Boolean).map((l) => {
-            const i = l.indexOf(':');
-            return [l.slice(0, i).trim(), l.slice(i + 1).trim()];
-        }));
+        const meta = parseFrontmatter(m[1], `posts/${f}`);
         for (const k of ['title', 'description', 'category', 'date', 'tldr']) if (!meta[k]) throw new Error(`posts/${f}: frontmatter "${k}" is required`);
         if (!CATEGORIES[meta.category]) throw new Error(`posts/${f}: category must be one of ${Object.keys(CATEGORIES).join(', ')}`);
         if (meta.howto != null && meta.howto !== 'true' && meta.howto !== 'false') throw new Error(`posts/${f}: howto must be true or false`);
@@ -424,6 +443,7 @@ ${posts.map((p) => `  <item>
 `;
 
 module.exports = {
+    parseFrontmatter,
     loadPosts,
     blogCards,
     blogPosting,

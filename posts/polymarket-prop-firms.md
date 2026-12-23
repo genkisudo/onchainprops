@@ -1,7 +1,7 @@
 ---
-title: Polymarket Prop Firms: Funded Prediction Market Trading Compared
-description: Polymarket prop firms compared: evaluation rules, payout methods and what you can verify onchain at Funding Predicts, PolyFundr, PropMarket and more.
-seoTitle: Polymarket Prop Firms Compared: Funded Accounts 2026
+title: "Polymarket Prop Firms: Funded Prediction Market Trading Compared"
+description: "Polymarket prop firms compared: evaluation rules, payout methods and what you can verify onchain at Funding Predicts, PolyFundr, PropMarket and more."
+seoTitle: "Polymarket Prop Firms Compared: Funded Accounts 2026"
 category: guides
 date: 2026-10-29
 updated: 2026-12-03

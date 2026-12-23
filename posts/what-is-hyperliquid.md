@@ -1,6 +1,6 @@
 ---
 title: What Is Hyperliquid?
-description: What is Hyperliquid? A plain-English guide to the onchain order book L1: HyperCore, HyperEVM, HIP-3 markets, builder codes and HIP-4 outcomes.
+description: "What is Hyperliquid? A plain-English guide to the onchain order book L1: HyperCore, HyperEVM, HIP-3 markets, builder codes and HIP-4 outcomes."
 seoTitle: What Is Hyperliquid? HyperCore, HIP-3 & Builder Codes
 category: guides
 about: Hyperliquid

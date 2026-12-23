@@ -16,6 +16,7 @@ const path = require('path');
 const vm = require('node:vm');
 const { execFileSync } = require('child_process');
 const { PAYOUT_FREQUENCY } = require('./_lib/config');
+const { parseFrontmatter } = require('./_lib/blog');
 
 const ROOT = __dirname;
 const SITE = 'https://onchainprops.xyz';
@@ -417,15 +418,16 @@ test('build drops a firm-webpage block once the firm is no longer eligible', () 
         assert.equal(fs.readFileSync(dojifunded, 'utf8'), original);
 
         const vantaPath = path.join(dir, 'firms/vanta-trading.html');
-        // The daily cron moves the real panel-date, so pin it to a fixed past date in this copy. The
-        // build must then keep that date (not recompute it from buyback.json) while the page is hidden
-        // and after it comes back.
-        const PINNED_PANEL_DATE = '2026-01-15';
-        fs.writeFileSync(vantaPath, fs.readFileSync(vantaPath, 'utf8')
-            .replace(/<!-- panel-date:\d{4}-\d{2}-\d{2} -->/, `<!-- panel-date:${PINNED_PANEL_DATE} -->`));
+        const buybackPath = path.join(dir, 'buyback.json');
+        const PINNED_DATE = '2026-12-28';
+        const buybackData = JSON.parse(fs.readFileSync(buybackPath, 'utf8'));
+        buybackData.valueChangedAt = PINNED_DATE;
+        fs.writeFileSync(buybackPath, JSON.stringify(buybackData, null, 2) + '\n');
         runBuild(dir);
         const vantaOriginal = fs.readFileSync(vantaPath, 'utf8');
-        assert.ok(vantaOriginal.includes(`<!-- panel-date:${PINNED_PANEL_DATE} -->`), 'build changed the pinned panel-date');
+        assert.equal(vantaOriginal.includes('panel-hash:'), false, 'HTML should not carry panel-hash comments');
+        assert.equal(vantaOriginal.includes('panel-date:'), false, 'HTML should not carry panel-date comments');
+        assert.ok(vantaOriginal.includes(`"dateModified": "${PINNED_DATE}"`), 'Vanta WebPage dateModified should use buyback.valueChangedAt');
         const firmsPath = path.join(dir, 'firms.json');
         const firms = JSON.parse(fs.readFileSync(firmsPath, 'utf8'));
         const vanta = firms.propFirms.find((f) => f.name === 'Vanta Trading');
@@ -439,8 +441,6 @@ test('build drops a firm-webpage block once the firm is no longer eligible', () 
         const hidden = fs.readFileSync(vantaPath, 'utf8');
         assert.equal(hidden.includes('firm-webpage'), false);
         assert.equal(hidden.includes('"@type": "WebPage"'), false);
-        assert.match(hidden, /<!-- panel-hash:[a-f0-9]{64} -->/);
-        assert.ok(hidden.includes(`<!-- panel-date:${PINNED_PANEL_DATE} -->`));
 
         fs.copyFileSync(path.join(ROOT, 'firms.json'), firmsPath);
         runBuild(dir);
@@ -448,6 +448,17 @@ test('build drops a firm-webpage block once the firm is no longer eligible', () 
     } finally {
         fs.rmSync(dir, { recursive: true, force: true });
     }
+});
+
+test('buyback.select preserves valueChangedAt when buybackValueUsd is unchanged and updates it when changed', () => {
+    const { select, isValidBuyback } = require('./buyback');
+    const prev = { updatedAt: '2026-12-20T12:00:00.000Z', buybackValueUsd: 500000, valueChangedAt: '2026-12-18' };
+    const same = select({ last_updated: '2026-12-22T12:00:00.000Z', lifetime: { buyback_value_usd: 500000 } }, prev);
+    assert.equal(isValidBuyback(same), true);
+    assert.equal(same.valueChangedAt, '2026-12-18');
+    const changed = select({ last_updated: '2026-12-22T12:00:00.000Z', lifetime: { buyback_value_usd: 500001.25 } }, prev);
+    assert.equal(isValidBuyback(changed), true);
+    assert.equal(changed.valueChangedAt, '2026-12-22');
 });
 
 /** The label map in _lib/config.js. No ranks. */
@@ -809,11 +820,30 @@ const postFrontmatter = (slug) => {
     const raw = readTmp(`posts/${slug}.md`).replace(/\r/g, '');
     const m = /^---\n([\s\S]*?)\n---/.exec(raw);
     assert.ok(m, `${slug}: missing frontmatter`);
-    return Object.fromEntries(m[1].split('\n').filter(Boolean).map((l) => {
-        const i = l.indexOf(':');
-        return [l.slice(0, i).trim(), l.slice(i + 1).trim()];
-    }));
+    return parseFrontmatter(m[1], `posts/${slug}.md`);
 };
+
+test('all posts/*.md frontmatter values are valid strict YAML', () => {
+    const files = fs.readdirSync(path.join(tmp, 'posts')).filter((f) => f.endsWith('.md')).sort();
+    const problems = [];
+    for (const file of files) {
+        const raw = readTmp(`posts/${file}`).replace(/\r/g, '');
+        const m = /^---\n([\s\S]*?)\n---/.exec(raw);
+        assert.ok(m, `posts/${file}: missing frontmatter`);
+        for (const line of m[1].split('\n').filter(Boolean)) {
+            const i = line.indexOf(':');
+            assert.notEqual(i, -1, `posts/${file}: invalid frontmatter line "${line}"`);
+            const key = line.slice(0, i).trim();
+            const val = line.slice(i + 1).trim();
+            const quoted = (val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"));
+            if (!quoted && /:\s|:$|\s#|^[-?:,[\]{}#&*!|>'"%@`]/.test(val)) {
+                problems.push(`posts/${file} (${key}): unquoted YAML-special value`);
+            }
+        }
+        parseFrontmatter(m[1], `posts/${file}`);
+    }
+    assert.deepEqual(problems, []);
+});
 
 const BLOG_CATEGORIES = { general: 'General', 'payout-safety': 'Payout Safety', guides: 'Guides', reviews: 'Firm Reviews' };
 const SCHEMA_TYPES = new Set([
@@ -1051,7 +1081,7 @@ test('HowTo opt-in rejects a post that does not yield numbered steps', () => {
         const legit = path.join(dir, 'posts/are-onchain-prop-firms-legit.md');
         const original = fs.readFileSync(legit, 'utf8');
         fs.writeFileSync(legit, original.replace(
-            'howtoSection: 6-Step Checklist: How to Verify an Onchain Prop Firm',
+            'howtoSection: "6-Step Checklist: How to Verify an Onchain Prop Firm"',
             'howtoSection: A Simple Pre-Purchase Routine'
         ));
         assert.throws(() => runBuild(dir), (err) => {
@@ -1060,8 +1090,8 @@ test('HowTo opt-in rejects a post that does not yield numbered steps', () => {
         });
 
         fs.writeFileSync(legit, original.replace(
-            'howtoSection: 6-Step Checklist: How to Verify an Onchain Prop Firm',
-            'howto: true\nhowtoSection: 6-Step Checklist: How to Verify an Onchain Prop Firm'
+            'howtoSection: "6-Step Checklist: How to Verify an Onchain Prop Firm"',
+            'howto: true\nhowtoSection: "6-Step Checklist: How to Verify an Onchain Prop Firm"'
         ));
         assert.throws(() => runBuild(dir), (err) => {
             assert.match(`${err.stderr ?? ''}\n${err.message}`, /set howto or howtoSection, not both/);
@@ -1069,7 +1099,7 @@ test('HowTo opt-in rejects a post that does not yield numbered steps', () => {
         });
 
         fs.writeFileSync(legit, original.replace(
-            'howtoSection: 6-Step Checklist: How to Verify an Onchain Prop Firm',
+            'howtoSection: "6-Step Checklist: How to Verify an Onchain Prop Firm"',
             'howto: false\nhowtoSection: A Simple Pre-Purchase Routine'
         ));
         runBuild(dir);
@@ -1193,9 +1223,9 @@ tldr: Fixture only.
 
 /** Extract the EV calculator solver block and evaluate it in a fresh VM context. */
 const loadEvSolver = () => {
-    const html = fs.readFileSync(path.join(ROOT, 'ev-calculator.html'), 'utf8');
-    const block = /\/\/ EV-SOLVER-BEGIN\n([\s\S]*?)\/\/ EV-SOLVER-END/.exec(html)?.[1];
-    assert.ok(block, 'ev-calculator.html is missing the EV-SOLVER block');
+    const js = fs.readFileSync(path.join(ROOT, 'ev-calculator.js'), 'utf8');
+    const block = /\/\/ EV-SOLVER-BEGIN\n([\s\S]*?)\/\/ EV-SOLVER-END/.exec(js)?.[1];
+    assert.ok(block, 'ev-calculator.js is missing the EV-SOLVER block');
     const context = { Math, Number, Date };
     vm.runInNewContext(`${block}\nthis.estimatePassRate = estimatePassRate;`, context);
     assert.equal(typeof context.estimatePassRate, 'function');
@@ -1246,11 +1276,20 @@ test('EV calculator trailing cap returns quickly and flags approximate', () => {
 });
 
 test('EV calculator missing or unknown dd query param stays on the static path', () => {
-    const html = fs.readFileSync(path.join(ROOT, 'ev-calculator.html'), 'utf8');
-    const loadFn = /function loadFromQueryParams\(\) \{[\s\S]*?\n            \}/.exec(html)?.[0] ?? '';
+    const js = fs.readFileSync(path.join(ROOT, 'ev-calculator.js'), 'utf8');
+    const loadFn = /function loadFromQueryParams\(\) \{[\s\S]*?\n    \}/.exec(js)?.[0] ?? '';
     assert.match(loadFn, /params\.get\('dd'\) === 'trailing' \? 'trailing' : 'static'/);
-    assert.match(html, /drawdownType = DEFAULTS\.dd/);
-    assert.match(html, /dd: 'static'/);
+    assert.match(js, /drawdownType = DEFAULTS\.dd/);
+    assert.match(js, /dd: 'static'/);
+});
+
+test('ev-calculator.html enforces script-src self CSP with no inline executable scripts', () => {
+    const html = fs.readFileSync(path.join(ROOT, 'ev-calculator.html'), 'utf8');
+    assert.match(html, /http-equiv="Content-Security-Policy"/);
+    assert.match(html, /script-src 'self';/);
+    const inlineScripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+        .filter(([, attrs, body]) => !/type="application\/ld\+json"/i.test(attrs) && body.trim().length > 0);
+    assert.deepEqual(inlineScripts, []);
 });
 
 test('llms-full.txt blog text uses absolute onchainprops links, so relative post links do not 404 from the site root', () => {
