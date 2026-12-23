@@ -1,4 +1,5 @@
 import { $, $$, EASE, fadeIn } from './dom.js';
+import { readView, writeView } from './table-url.js';
 
 const table = $('.table');
 const list = $('.firms');
@@ -32,6 +33,8 @@ function render(anim) {
 const visible = () => rows.filter((r) => !r.hidden && getComputedStyle(r).display !== 'none');
 let tblBusy = null;
 function apply(soft) {
+  // Safari throws when the address changes too often; the table works without it
+  try { history.replaceState(history.state, '', location.pathname + writeView(location.search, state) + location.hash); } catch { /* same */ }
   const old = visible();
   if (soft || !old[0]?.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) { render(false); return; }
   const run = tblBusy = {};
@@ -68,6 +71,7 @@ let syncSort = () => {};
   syncSort = (v) => {
     const o = opts.find((x) => x.dataset.value === v);
     if (!o) return;
+    $('[data-sort-toggle]').setAttribute('aria-label', v === 'split' ? 'Original order' : 'Sort by profit split');
     opts.forEach((x) => x.setAttribute('aria-selected', String(x === o)));
     val.textContent = o.textContent.trim();
   };
@@ -99,10 +103,9 @@ let syncSort = () => {};
   });
   document.addEventListener('pointerdown', (e) => { if (dd.classList.contains('is-open') && !dd.contains(e.target)) open(false); });
 })();
-$('[data-sort-toggle]').addEventListener('click', (e) => {
+$('[data-sort-toggle]').addEventListener('click', () => {
   state.sort = state.sort === 'split' ? 'order' : 'split';
   syncSort(state.sort);
-  e.currentTarget.setAttribute('aria-label', state.sort === 'split' ? 'Original order' : 'Sort by profit split');
   apply();
 });
 $('[data-show-all]').addEventListener('click', () => { table.classList.add('is-all'); $('.compare').classList.add('is-all'); });
@@ -118,3 +121,18 @@ rows.forEach((r) => {
     btn.setAttribute('aria-expanded', String(open));
   });
 });
+
+// a view from the address
+const view = readView(location.search, {
+  cats: $$('.compare .tab').map((t) => t.dataset.cat),
+  flags: $$('.chip').map((c) => c.dataset.flag),
+  sorts: $$('.sort-list [role=option]').map((o) => o.dataset.value),
+});
+if (view.cat !== state.cat || view.flags.length || view.sort !== state.sort || view.q) {
+  Object.assign(state, view, { flags: new Set(view.flags) });
+  $$('.compare .tab').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.cat === state.cat)));
+  $$('.chip').forEach((c) => c.setAttribute('aria-pressed', String(state.flags.has(c.dataset.flag))));
+  $('.search input').value = state.q;
+  syncSort(state.sort);
+  render(true);
+}
