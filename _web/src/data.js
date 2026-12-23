@@ -27,8 +27,8 @@ export const links = {
   home: '/', firms: '/#firms', resources: '/resources/', faq: '/faq/',
   compare: '/compare/', discounts: '/discount-codes/', blog: '/blog/', about: '/about/',
   disclaimer: '/disclaimer/', privacy: '/privacy/', calc: '/ev-calculator/', glitch: '/tools/glitch/', suggest: 'https://t.me/wtfonchain', forFirms: '/growth/', contact: 'https://t.me/wtfonchain', x: 'https://x.com/onchain_props',
-  // CALENDAR LINK: both "Book a call" buttons on /growth take the address from here
-  call: 'https://t.me/wtfonchain',
+  // CALENDAR LINK: "Book a call" buttons on /growth take the address from here
+  call: 'https://calendly.com/alextopchishvili/30min',
 };
 export const nav = [
   ['Prop Firms', links.firms], ['Discounts', links.discounts], ['Blog', links.blog],
