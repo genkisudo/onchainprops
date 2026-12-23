@@ -1,7 +1,7 @@
 ---
 const { code } = Astro.props;
 ---
-<button class="promo" type="button" data-copy={code} aria-label={`Copy discount code ${code}`}><b>{code}</b><span class="promo-btn" aria-live="polite">Copy</span></button>
+<button class="promo" type="button" data-copy={code} title="Copy discount code"><b>{code}</b><span class="promo-btn" aria-live="polite">Copy</span></button>
 <script>
   import '../scripts/copy.js';
 </script>
