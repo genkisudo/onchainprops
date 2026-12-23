@@ -63,7 +63,7 @@ Crypto-focused funded trading firms whose trading and payouts are not onchain. K
 | Firm | Best for | Paid (30d) | Split | $100k price | Payout speed | Profit target | Max drawdown |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | [Breakout](https://onchainprops.xyz/firms/breakout) | Static drawdowns | — | Up to 90% | — | Within 24h | 9% | 3-6% |
-| [SizeProp](https://onchainprops.xyz/firms/sizeprop) | High splits | — | Up to 95% | — | Within 24h | — | — |
+| [SizeProp](https://onchainprops.xyz/firms/sizeprop) | High splits | — | Up to 95% | $521 | Within 24h | 6.5% | 3-3.5% |
 | [HyroTrader](https://onchainprops.xyz/firms/hyrotrader) | Flexible plan types | $313K | Up to 90% | — | Within 24h | 10% | 5-10% |
 
 ### Prediction markets
