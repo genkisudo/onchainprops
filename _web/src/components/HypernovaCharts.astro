@@ -1,0 +1,42 @@
+---
+// Three charts from Hypernova's public stats (hypernova.json, refreshed daily): daily payouts, payouts against fees, and traded markets.
+import SectionHead from './SectionHead.astro';
+const { data } = Astro.props;
+const { daily, money, markets } = data;
+---
+<section class="proof charts" aria-labelledby="charts-h">
+  <div class="wrap">
+    <SectionHead title="Payouts, fees and markets" id="charts-h"><p>{data.note}</p></SectionHead>
+    <div class="proof-grid" data-reveal-group>
+      <figure class="box charts-wide" data-reveal aria-labelledby="chart-daily">
+        <figcaption><h3 class="h4" id="chart-daily">Paid to traders per day</h3><p>{daily.sum}</p></figcaption>
+        <div class="days" aria-hidden="true">
+          {daily.ticks.map((t) => <span class="days-tick" style={`--y:${t.y}`}><small class="tnum">{t.label}</small></span>)}
+          <div class="days-bars">
+            {daily.bars.map((b) => <span class="days-bar"><i style={`--y:${b.y}`}></i><span class="days-tip"><b class="tnum">{b.usd}</b>{b.date}, {b.count} payouts</span></span>)}
+          </div>
+        </div>
+        <p class="days-axis" aria-hidden="true"><span>{daily.bars[0].date}</span><span>{daily.bars.at(-1).date}</span></p>
+        <details class="days-table">
+          <summary>Show as a table</summary>
+          <table><thead><tr><th scope="col">Day</th><th scope="col">Paid</th><th scope="col">Payouts</th></tr></thead>
+            <tbody>{daily.bars.map((b) => <tr><th scope="row">{b.date}</th><td class="tnum">{b.usd}</td><td class="tnum">{b.count}</td></tr>)}</tbody></table>
+        </details>
+      </figure>
+      <figure class="box funnel" data-reveal style="--i:1" aria-labelledby="chart-money">
+        <figcaption><h3 class="h4" id="chart-money">Fees collected against payouts</h3></figcaption>
+        {money.map((g) => (
+          <div class="fun-group">
+            <h4>{g.t}</h4>
+            {g.rows.map((r, i) => <div class="fun"><p><span>{r.t}</span><b class="h4 tnum">{r.usd}</b></p><span class="scale"><i class={r.fees ? 'is-dark' : undefined} style={`--s:${r.s};--i:${i}`}></i></span></div>)}
+            <small>{g.note}</small>
+          </div>
+        ))}
+      </figure>
+      <figure class="box funnel" data-reveal style="--i:2" aria-labelledby="chart-markets">
+        <figcaption><h3 class="h4" id="chart-markets">Most traded markets</h3><p>Share of trading volume in paid assessments, top {markets.length}</p></figcaption>
+        {markets.map((m, i) => <div class="fun"><p><span>{m.t}</span><b class="h4 tnum">{m.pct}</b></p><span class="scale"><i style={`--s:${m.s};--i:${i}`}></i></span></div>)}
+      </figure>
+    </div>
+  </div>
+</section>

@@ -580,29 +580,6 @@
       "pageHook": "Kalshi and Polymarket challenge with low one-time fees, simulated accounts, and a fixed payout instead of a profit split.",
       "price100k": "$389",
       "priceCheckedAt": "2026-12-12"
-    },
-    {
-      "name": "Cashed",
-      "hidden": true,
-      "bestFor": { "label": "Best for perps + prediction markets" },
-      "country": "TBC",
-      "split": "80% (90% on Futures)",
-      "maxAccount": "$500,000",
-      "profitTarget": "3-10%",
-      "dailyDrawdown": "2-4%",
-      "maxDrawdown": "3-7%",
-      "website": "https://cashed.fun/join?ref=GENKISUD-209C78",
-      "publicUrl": "https://www.cashed.fun/",
-      "chain": "Hyperliquid / Polymarket",
-      "chainPhrase": "Hyperliquid and Polymarket",
-      "isAffiliate": true,
-      "token": "No",
-      "payoutSpeed": "On demand",
-      "rulesOnchain": "No",
-      "maxLeverage": "10x",
-      "payoutsVerified": "No",
-      "lastVerified": "2026-12-23",
-      "pageHook": "simulated perps, prediction markets and futures with one-time fees from $9."
     }
   ],
   "cryptoPropFirms": [
