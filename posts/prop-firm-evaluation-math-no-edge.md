@@ -1,6 +1,6 @@
 ---
 title: How the Math of Prop Firm Evaluations Actually Works (Even With No Edge)
-description: A no-edge trader can still pass about 29% of prop firm evaluations. We re-ran the simulation: pass rates, risk size, trailing drawdown and consistency rules.
+description: "A no-edge trader can still pass about 29% of prop firm evaluations. We re-ran the simulation: pass rates, risk size, trailing drawdown and consistency rules."
 seoTitle: Prop Firm Evaluation Math, Even With No Edge (2026)
 category: guides
 date: 2026-12-20

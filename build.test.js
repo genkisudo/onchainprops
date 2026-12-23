@@ -16,6 +16,7 @@ const path = require('path');
 const vm = require('node:vm');
 const { execFileSync } = require('child_process');
 const { PAYOUT_FREQUENCY } = require('./_lib/config');
+const { parseFrontmatter } = require('./_lib/blog');
 
 const ROOT = __dirname;
 const SITE = 'https://onchainprops.xyz';
@@ -809,11 +810,30 @@ const postFrontmatter = (slug) => {
     const raw = readTmp(`posts/${slug}.md`).replace(/\r/g, '');
     const m = /^---\n([\s\S]*?)\n---/.exec(raw);
     assert.ok(m, `${slug}: missing frontmatter`);
-    return Object.fromEntries(m[1].split('\n').filter(Boolean).map((l) => {
-        const i = l.indexOf(':');
-        return [l.slice(0, i).trim(), l.slice(i + 1).trim()];
-    }));
+    return parseFrontmatter(m[1], `posts/${slug}.md`);
 };
+
+test('all posts/*.md frontmatter values are valid strict YAML', () => {
+    const files = fs.readdirSync(path.join(tmp, 'posts')).filter((f) => f.endsWith('.md')).sort();
+    const problems = [];
+    for (const file of files) {
+        const raw = readTmp(`posts/${file}`).replace(/\r/g, '');
+        const m = /^---\n([\s\S]*?)\n---/.exec(raw);
+        assert.ok(m, `posts/${file}: missing frontmatter`);
+        for (const line of m[1].split('\n').filter(Boolean)) {
+            const i = line.indexOf(':');
+            assert.notEqual(i, -1, `posts/${file}: invalid frontmatter line "${line}"`);
+            const key = line.slice(0, i).trim();
+            const val = line.slice(i + 1).trim();
+            const quoted = (val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"));
+            if (!quoted && /:\s|:$|\s#|^[-?:,[\]{}#&*!|>'"%@`]/.test(val)) {
+                problems.push(`posts/${file} (${key}): unquoted YAML-special value`);
+            }
+        }
+        parseFrontmatter(m[1], `posts/${file}`);
+    }
+    assert.deepEqual(problems, []);
+});
 
 const BLOG_CATEGORIES = { general: 'General', 'payout-safety': 'Payout Safety', guides: 'Guides', reviews: 'Firm Reviews' };
 const SCHEMA_TYPES = new Set([
@@ -1051,7 +1071,7 @@ test('HowTo opt-in rejects a post that does not yield numbered steps', () => {
         const legit = path.join(dir, 'posts/are-onchain-prop-firms-legit.md');
         const original = fs.readFileSync(legit, 'utf8');
         fs.writeFileSync(legit, original.replace(
-            'howtoSection: 6-Step Checklist: How to Verify an Onchain Prop Firm',
+            'howtoSection: "6-Step Checklist: How to Verify an Onchain Prop Firm"',
             'howtoSection: A Simple Pre-Purchase Routine'
         ));
         assert.throws(() => runBuild(dir), (err) => {
@@ -1060,8 +1080,8 @@ test('HowTo opt-in rejects a post that does not yield numbered steps', () => {
         });
 
         fs.writeFileSync(legit, original.replace(
-            'howtoSection: 6-Step Checklist: How to Verify an Onchain Prop Firm',
-            'howto: true\nhowtoSection: 6-Step Checklist: How to Verify an Onchain Prop Firm'
+            'howtoSection: "6-Step Checklist: How to Verify an Onchain Prop Firm"',
+            'howto: true\nhowtoSection: "6-Step Checklist: How to Verify an Onchain Prop Firm"'
         ));
         assert.throws(() => runBuild(dir), (err) => {
             assert.match(`${err.stderr ?? ''}\n${err.message}`, /set howto or howtoSection, not both/);
@@ -1069,7 +1089,7 @@ test('HowTo opt-in rejects a post that does not yield numbered steps', () => {
         });
 
         fs.writeFileSync(legit, original.replace(
-            'howtoSection: 6-Step Checklist: How to Verify an Onchain Prop Firm',
+            'howtoSection: "6-Step Checklist: How to Verify an Onchain Prop Firm"',
             'howto: false\nhowtoSection: A Simple Pre-Purchase Routine'
         ));
         runBuild(dir);

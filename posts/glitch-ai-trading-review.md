@@ -1,7 +1,7 @@
 ---
-title: Glitch AI Trading Review: Can It Turn Your Idea Into a Tested Strategy?
-description: Glitch AI trading review: plain-English strategy builder with backtests, a $1M Vanta Pro evaluation on the Builder plan, pricing, risks and alternatives.
-seoTitle: Glitch AI Trading Review: Pricing, Vanta Link & Risks
+title: "Glitch AI Trading Review: Can It Turn Your Idea Into a Tested Strategy?"
+description: "Glitch AI trading review: plain-English strategy builder with backtests, a $1M Vanta Pro evaluation on the Builder plan, pricing, risks and alternatives."
+seoTitle: "Glitch AI Trading Review: Pricing, Vanta Link & Risks"
 category: guides
 date: 2026-11-26
 tldr: Glitch is an AI strategy builder that turns a plain-English trading idea into coded, backtested versions. The beta is free by invitation, paid plans run $19 to $79 a month at launch, and the $79 Builder plan includes a $1M simulated Pro account evaluation on Vanta Trading. We haven't tested it hands-on, and we found no published large-scale live or forward-test results.

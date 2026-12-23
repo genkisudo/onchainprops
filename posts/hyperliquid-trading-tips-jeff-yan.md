@@ -1,10 +1,10 @@
 ---
-title: Hyperliquid Trading Tips: 11 Rules From Founder Jeff Yan
-description: Hyperliquid founder Jeff Yan's 11 trading rules from 2023: when to cross the spread, funding arb, liquidations, latency and sizing. Every quote sourced.
-seoTitle: Hyperliquid Trading Tips: 11 Rules From Jeff Yan
+title: "Hyperliquid Trading Tips: 11 Rules From Founder Jeff Yan"
+description: "Hyperliquid founder Jeff Yan's 11 trading rules from 2023: when to cross the spread, funding arb, liquidations, latency and sizing. Every quote sourced."
+seoTitle: "Hyperliquid Trading Tips: 11 Rules From Jeff Yan"
 category: guides
 date: 2026-11-15
-tldr: In 2023, Hyperliquid founder Jeff Yan (@chameleon_jeff) posted long threads on how professional crypto traders make money. His core advice: know who pays you, trade only where the order book is enforced onchain, cross the spread when you have a signal, collect funding but hedge it, and keep positions small while you prove your edge with markouts.
+tldr: "In 2023, Hyperliquid founder Jeff Yan (@chameleon_jeff) posted long threads on how professional crypto traders make money. His core advice: know who pays you, trade only where the order book is enforced onchain, cross the spread when you have a signal, collect funding but hedge it, and keep positions small while you prove your edge with markouts."
 ---
 
 ## Hyperliquid trading tips at a glance
