@@ -9,13 +9,15 @@
  * In CI (refresh.yml) the report goes to the job summary and to one open
  * GitHub issue labelled `payout-watch`, which is closed when all clear.
  *
- * Checks (deterministic, from payouts.json only):
+ * Checks (deterministic, from the committed snapshots only):
  *  - wallet_stale: a wallet's last successful index is over STALE_H old, or it errored
  *  - payout_pause: no trader payout for longer than the firm's usual gap allows
  *  - payout_drop:  last 24h paid is under DROP_RATIO of the 7-day daily average
  *  - hot_balance_low: tracked wallets hold under LOW_DAYS days of 7d-average payouts
  *    (hot wallets only; not a solvency measure, cold reserves are not indexed)
  *  - reconciliation_mismatch: a payoutChecks comparison failed (over 3% off)
+ *  - feed_stale: a daily stats snapshot (FEEDS) is over FEED_STALE_H old or unreadable.
+ *    The fetchers keep the last good file when they fail, so the job itself stays green
  */
 'use strict';
 const fs = require('fs');
@@ -26,6 +28,10 @@ const PAUSE_MIN_H = 24;   // never alert on a pause shorter than this
 const PAUSE_GAPS = 4;     // ...or shorter than 4 average gaps between payouts
 const DROP_RATIO = 0.25;
 const LOW_DAYS = 2;
+const FEED_STALE_H = 48;  // refreshed daily: two missed runs in a row
+// Snapshots written by refresh.yml -> field that says when the data was read (payouts have wallet_stale)
+const FEEDS = { 'balance.json': 'updatedAt', 'buyback.json': 'updatedAt', 'dune.json': 'updatedAt', 'foxify.json': 'updatedAt',
+  'hypernova.json': 'updatedAt', 'propr.json': 'updatedAt', 'vault.json': 'asOf' };
 const H = 3600e3;
 
 const usd = (n) => '$' + Math.round(n).toLocaleString('en-US');
@@ -86,8 +92,24 @@ function detect(payouts, now, hidden = new Set()) {
   return alerts.sort((a, b) => (a.severity === b.severity ? 0 : a.severity === 'high' ? -1 : 1));
 }
 
+/**
+ * @param {(file:string) => object} read returns a parsed snapshot, throws when it is unreadable
+ * @param {number} now ms timestamp
+ */
+function detectStaleFeeds(read, now) {
+  return Object.entries(FEEDS).flatMap(([file, field]) => {
+    let message;
+    try {
+      const at = Date.parse(read(file)[field]);
+      if (!Number.isFinite(at)) message = `${file}: no valid "${field}"`;
+      else if (now - at > FEED_STALE_H * H) message = `${file}: not refreshed for ${hours(now - at)}, check its step in the refresh run`;
+    } catch (e) { message = `${file}: unreadable: ${e.message}`; }
+    return message ? [{ firm: '(data feed)', type: 'feed_stale', severity: 'medium', message }] : [];
+  });
+}
+
 function report(alerts, generatedAt) {
-  const head = `## Payout Watch\n\nData from payouts.json (generated ${generatedAt || 'unknown'}).\n\n`;
+  const head = `## Payout Watch\n\nPayout data generated ${generatedAt || 'unknown'}.\n\n`;
   if (!alerts.length) return head + 'All clear: no anomalies.\n';
   const rows = alerts.map((a) => `| ${a.severity === 'high' ? '🔴' : '🟠'} ${a.severity} | ${a.firm} | \`${a.type}\` | ${a.message.replace(/\|/g, '\\|')} |`);
   return head + `${alerts.length} alert(s).\n\n| Severity | Firm | Check | Detail |\n|---|---|---|---|\n${rows.join('\n')}\n`;
@@ -95,12 +117,14 @@ function report(alerts, generatedAt) {
 
 if (require.main === module) {
   const dir = __dirname;
-  const payouts = JSON.parse(fs.readFileSync(path.join(dir, 'payouts.json'), 'utf8'));
-  const firms = JSON.parse(fs.readFileSync(path.join(dir, 'firms.json'), 'utf8'));
+  const read = (f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+  const payouts = read('payouts.json');
+  const firms = read('firms.json');
   const list = Array.isArray(firms) ? firms : Object.values(firms).flat().filter((x) => x && x.name);
   const hidden = new Set(list.filter((x) => x.hidden).map((x) => x.name));
-  const alerts = detect(payouts, Date.now(), hidden);
+  const now = Date.now();
+  const alerts = [...detect(payouts, now, hidden), ...detectStaleFeeds(read, now)];
   process.stdout.write(process.argv.includes('--json') ? JSON.stringify(alerts, null, 2) + '\n' : report(alerts, payouts.generatedAt));
 }
 
-module.exports = { detect, report };
+module.exports = { detect, detectStaleFeeds, report, FEEDS };

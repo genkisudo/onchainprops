@@ -6,8 +6,8 @@
 # Switch with the repo variable ONCHAIN_REFRESH_MODE=commit, or the manual-run input.
 #
 # PR mode needs: Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests".
-# Note: PRs created with GITHUB_TOKEN do not trigger test.yml; open/close the PR once or use a PAT/GitHub App
-# token if you want CI on them.
+# Note: CI on PRs opened with GITHUB_TOKEN waits for a manual approval, so this job runs the test suite itself
+# before it pushes. A failed test stops the run and nothing is published.
 #
 # Triggers are schedule + manual only (never pull_request) so fork PRs cannot reach secrets.
 # refresh.yml no longer indexes payouts. Both workflows share the `daily-refresh` concurrency
@@ -71,6 +71,8 @@ jobs:
             echo "Only timestamps changed; not publishing."; exit 0
           fi
           node build.js
+          # GitHub holds back CI on pull requests opened by a bot, so test here before anything is pushed
+          node --test --test-reporter=dot
           key=$(tr -d '[:space:]' < _indexnow/key.txt)
           ADD="$FEEDS index.html compare.html discount-codes.html script.js llms.txt llms-full.txt sitemap.xml feed.xml firms blog.html blog ${key}.txt"
 
