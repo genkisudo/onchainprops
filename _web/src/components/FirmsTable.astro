@@ -1,5 +1,6 @@
 ---
 import FirmSign from './FirmSign.astro';
+import Report from './Report.astro';
 import { firms, firmUrl, hasReview } from '../data.js';
 import { updated } from '../live.js';
 import { arrow, chev } from '../icons.js';
@@ -114,6 +115,7 @@ const flags = (f) => chips.filter((c) => c[2](f)).map((c) => c[0]).join(' ');
       <p class="empty">No firms match these filters.</p>
     </div>
     <button class="btn btn-light show-all" data-show-all>Show all {firms.length} firms</button>
+    <Report />
   </div>
 </section>
 

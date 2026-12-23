@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import PaidCard from '../../components/PaidCard.astro';
 import Stats from '../../components/Stats.astro';
+import Report from '../../components/Report.astro';
 import OnchainProof from '../../components/OnchainProof.astro';
 import HypernovaCharts from '../../components/HypernovaCharts.astro';
 import Article from '../../components/Article.astro';
@@ -48,7 +49,9 @@ const faqLd = qa && { '@context': 'https://schema.org', '@type': 'FAQPage', main
   </div>
 </section>
 
-<Stats label="Key terms" items={p.terms} terms />
+<Stats label="Key terms" items={p.terms} terms>
+  <div class="wrap"><Report firm={p.name} path={path} /></div>
+</Stats>
 {p.onchain && <OnchainProof data={p.onchain} />}
 {p.charts && <HypernovaCharts data={p.charts} />}
 <Article sections={p.sections} />

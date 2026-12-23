@@ -60,6 +60,10 @@ A picture is optional: add the article to `blogArt` in `_web/src/data.js` with t
 
 `subscribeUrl` in the same file: the address of the Kit form. While it is empty, the form tells visitors that sign-up is not open yet.
 
+### Report incorrect data
+
+The button on firm pages and under the homepage table (`_web/src/components/Report.astro`). It opens the GitHub form `.github/ISSUE_TEMPLATE/data-correction.yml`, or a post on X that mentions @onchain_props. Not Telegram: t.me/wtfonchain is a channel, so visitors cannot write there.
+
 ### Links to a filtered table
 
 The table on the homepage keeps its tab, filters, sort and search in the address, so you can filter it and copy the link, for example `/?type=onchain&filter=tracked&sort=price`.

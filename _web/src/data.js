@@ -30,6 +30,7 @@ export const links = {
   // CALENDAR LINK: "Book a call" buttons on /growth take the address from here
   call: 'https://calendly.com/alextopchishvili/30min',
 };
+export const repo = 'https://github.com/genkisudo/onchainprops';
 export const nav = [
   ['Prop Firms', links.firms], ['Discounts', links.discounts], ['Blog', links.blog],
   ['Resources', links.resources], ['FAQ', links.faq], ['About', links.about],
