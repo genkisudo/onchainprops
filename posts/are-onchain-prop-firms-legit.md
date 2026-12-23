@@ -51,7 +51,7 @@ Our [comparison table](https://onchainprops.xyz/#firms) shows which firms' payou
 |------|----------------------|---------------|
 | [Hypernova](../firms/hypernova) | Yes | Yes |
 | [Propr](../firms/propr) | Yes | No |
-| [DojiFunded](../firms/dojifunded) | Yes | No (evaluation data onchain) |
+| [DojiFunded](../firms/dojifunded) | No | No (evaluation data onchain) |
 | [Carrot Funding](../firms/carrot-funding) | Yes | No |
 | [Vanta Trading](../firms/vanta-trading) | Work in progress | No |
 

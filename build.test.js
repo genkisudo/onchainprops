@@ -1054,7 +1054,7 @@ test('a firm-link markdown table becomes one ItemList of firm pages', () => {
     })), [
         { position: 1, name: 'Hypernova', url: `${SITE}/firms/hypernova`, description: 'Payouts seen onchain: Yes. Rules onchain: Yes.' },
         { position: 2, name: 'Propr', url: `${SITE}/firms/propr`, description: 'Payouts seen onchain: Yes. Rules onchain: No.' },
-        { position: 3, name: 'DojiFunded', url: `${SITE}/firms/dojifunded`, description: 'Payouts seen onchain: Yes. Rules onchain: No (evaluation data onchain).' },
+        { position: 3, name: 'DojiFunded', url: `${SITE}/firms/dojifunded`, description: 'Payouts seen onchain: No. Rules onchain: No (evaluation data onchain).' },
         { position: 4, name: 'Carrot Funding', url: `${SITE}/firms/carrot-funding`, description: 'Payouts seen onchain: Yes. Rules onchain: No.' },
         { position: 5, name: 'Vanta Trading', url: `${SITE}/firms/vanta-trading`, description: 'Payouts seen onchain: Work in progress. Rules onchain: No.' }
     ]);

@@ -1313,7 +1313,7 @@ Our [comparison table](https://onchainprops.xyz/#firms) shows which firms' payou
 |------|----------------------|---------------|
 | [Hypernova](https://onchainprops.xyz/firms/hypernova) | Yes | Yes |
 | [Propr](https://onchainprops.xyz/firms/propr) | Yes | No |
-| [DojiFunded](https://onchainprops.xyz/firms/dojifunded) | Yes | No (evaluation data onchain) |
+| [DojiFunded](https://onchainprops.xyz/firms/dojifunded) | No | No (evaluation data onchain) |
 | [Carrot Funding](https://onchainprops.xyz/firms/carrot-funding) | Yes | No |
 | [Vanta Trading](https://onchainprops.xyz/firms/vanta-trading) | Work in progress | No |
 
