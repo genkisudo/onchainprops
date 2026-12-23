@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T21:16:03.174Z",
+  "updatedAt": "2026-12-23T19:28:19.179Z",
   "source": "https://api.carrotfunding.io/transparency/payouts",
   "listed": {
     "payoutUsd": 110683.96,
@@ -7,10 +7,6 @@
     "recipients": 29
   },
   "days": [
-    {
-      "date": "2026-11-22",
-      "payoutUsd": 178.24
-    },
     {
       "date": "2026-11-23",
       "payoutUsd": 0
@@ -125,6 +121,10 @@
     },
     {
       "date": "2026-12-21",
+      "payoutUsd": 0
+    },
+    {
+      "date": "2026-12-22",
       "payoutUsd": 0
     }
   ]
