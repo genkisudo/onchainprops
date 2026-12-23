@@ -53,7 +53,7 @@ const faqLd = qa && { '@context': 'https://schema.org', '@type': 'FAQPage', main
 <Alternatives items={p.alternatives} label={p.altLabel} />
 <Alerts
   kind="light"
-  lines={[`Know when <em>${p.name}</em>`, 'changes rules or', 'stops paying.']}
-  text={`A short weekly email when ${p.name} or another tracked firm changes splits, drawdown rules, or misses a payout window. No\u00a0shilling.`}
+  lines={['Rule changes and payouts at', `<em>${p.name}</em> and other firms, in one weekly email`]}
+  text={'We track splits, drawdown rules and missed payout windows. No\u00a0shilling.'}
 />
 </Base>
