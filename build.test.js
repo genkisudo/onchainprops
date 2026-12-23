@@ -212,6 +212,8 @@ test('sitemap dates for hand-edited pages are not older than their last edit', (
     assert.ok(lastmodOf(`${SITE}/ev-calculator.html`) >= '2026-12-20', 'ev-calculator.html lastmod predates the page');
     assert.ok(lastmodOf(`${SITE}/resources`) >= '2026-12-09', 'resources lastmod predates the Trading Tools move');
     assert.ok(lastmodOf(`${SITE}/compare.html`) >= '2026-12-13', 'compare.html lastmod predates the Catalyst badge edit');
+    assert.ok(lastmodOf(`${SITE}/firms/funding-predicts`) >= '2026-12-22', 'funding-predicts lastmod predates the 2026-12-22 rules fix');
+    assert.ok(lastmodOf(`${SITE}/firms/hyrotrader`) >= '2026-12-22', 'hyrotrader lastmod predates the 2026-12-22 payout minimum fix');
 });
 
 test('post-merge health-check corrections stay in source and generated copies', () => {
@@ -230,9 +232,9 @@ test('post-merge health-check corrections stay in source and generated copies', 
 
     const firms = JSON.parse(readRoot('firms.json'));
     assert.equal(firms.lastUpdated, '2026-12-01');
-    for (const name of ['Funding Predicts', 'Catalyst']) {
+    for (const [name, updated] of [['Funding Predicts', '2026-12-22'], ['Catalyst', '2026-12-12']]) {
         const firm = firms.predictionMarketFirms.find((f) => f.name === name);
-        assert.equal(firm.updated, '2026-12-12', name);
+        assert.equal(firm.updated, updated, name);
     }
 
     const section = /### Funding Predicts\n([\s\S]*?)\n### PolyFundr/.exec(readRoot('posts/polymarket-prop-firms.md'))?.[1] ?? '';
