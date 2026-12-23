@@ -41,8 +41,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60  # first HyperEVM backfill: ~110 bulk windows per wallet + receipt checks (minutes), then incremental
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
 
@@ -94,9 +94,12 @@ jobs:
           git commit -q -m "chore: on-chain refresh"
           git push -q --force origin "$BRANCH"
           if [ -z "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')" ]; then
-            gh pr create --base main --head "$BRANCH" \
+            if ! gh pr create --base main --head "$BRANCH" \
               --title "chore: on-chain payout data refresh" \
-              --body "Automated refresh of \`payouts.json\` / \`payouts-state.json\` plus the regenerated pages (\`node build.js\`). Review the per-wallet \`verification\` and \`error\` fields before merging. Merging redeploys GitHub Pages."
+              --body "Automated refresh of \`payouts.json\` / \`payouts-state.json\` plus the regenerated pages (\`node build.js\`). Review the per-wallet \`verification\` and \`error\` fields before merging. Merging redeploys GitHub Pages."; then
+              echo "::error title=Payout data not published::The refreshed data is on $BRANCH, but the pull request could not be opened. Turn on Settings → Actions → General → Allow GitHub Actions to create and approve pull requests, or set the repository variable ONCHAIN_REFRESH_MODE to commit."
+              exit 1
+            fi
           else
             echo "Existing PR updated by the force-push."
           fi

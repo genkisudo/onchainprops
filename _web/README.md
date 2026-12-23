@@ -76,7 +76,7 @@ Page addresses are the same as before, `/faq` and `/growth` are new.
 
 ## On your computer
 
-Node 22.
+Node 22.23.4 or newer.
 
 ```
 cd _web
