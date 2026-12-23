@@ -3,11 +3,11 @@ export default {
   title: "Funding Predicts Review 2026: Prediction Markets Prop Firm | OnchainProps",
   desc: "Funding Predicts review: Up to 90% profit split, max account $150,000. No public onchain payout analytics yet. Trading on Polymarket. Payout speed: Weekly.",
   verified: false,
-  tags: ["Payouts not verified", "Prediction markets", "Polymarket"],
+  tags: ["Payouts not tracked", "Prediction markets", "Polymarket"],
   lead: "Simulated prediction-market accounts priced from Polymarket: a 1‑Step challenge, up to 90% profit split and accounts up to $150K.",
   cta: "Visit Funding Predicts",
   small: "20% off with code ONCHAINPROPS",
-  paid: {"label": "Onchain analytics", "sum": "None yet", "stats": [["Payout speed", "Weekly"], ["On Elite", "On demand"], ["Paid through", "Rise"], ["Lifetime cap", "$100K", "Standard only"], ["Backed by", "MyFundedFutures"], ["Rules onchain", "TBC"]], "note": "We have not independently verified payouts."},
+  paid: {"label": "Onchain analytics", "sum": "None yet", "stats": [["Payout speed", "Weekly"], ["On Elite", "On demand"], ["Paid through", "Rise"], ["Lifetime cap", "$100K", "Standard only"], ["Backed by", "MyFundedFutures"], ["Rules onchain", "TBC"]], "note": "We do not track payouts from this firm onchain yet."},
   terms: [
     {"v": "90%", "t": "max profit split", "n": 90, "suf": "%", "note": "80% on Elite"},
     {"v": "$150K", "t": "max account", "n": 150, "pre": "$", "suf": "K", "note": "$300K in total"},

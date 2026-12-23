@@ -1,9 +1,9 @@
 ---
-title: Are Onchain Prop Firms Legit? How to Verify a Payout Before You Buy a Challenge
-description: Are onchain prop firms legit? A 6-step checklist to verify payouts, treasuries and rules onchain before paying for a challenge, plus where each firm stands.
-seoTitle: Are Onchain Prop Firms Legit? Verify Payouts (2026)
+title: Are Onchain Prop Firms Legit? How to Check a Payout Before You Buy a Challenge
+description: Are onchain prop firms legit? A 6-step checklist to check payouts, treasuries and rules onchain before paying for a challenge, plus where each firm stands.
+seoTitle: Are Onchain Prop Firms Legit? How to Check (2026)
 category: payout-safety
-howtoSection: "6-Step Checklist: How to Verify an Onchain Prop Firm"
+howtoSection: "6-Step Checklist: How to Check an Onchain Prop Firm"
 date: 2026-11-01
 updated: 2026-12-23
 tldr: Some onchain prop firms are legit and some aren't, and you can check before you pay. Look for payouts with public transaction hashes, a visible treasury or reserve, rules enforced by smart contracts, public hedging, and a named team. The fewer of these a firm can show, the more you are taking its word for it.
@@ -15,15 +15,15 @@ Before you pay for a challenge, ask one question: are onchain prop firms legit, 
 
 Some are, and some aren't. "Onchain prop firm" is a loose label. It covers firms whose rules and payouts live in smart contracts, and firms that trade on a blockchain venue like Hyperliquid but run everything else on their own servers.
 
-The label alone proves nothing. What matters is how much of the firm you can verify without trusting it. A firm that shows its payouts, its treasury and its rules publicly asks for less trust than one that shows a nice dashboard.
+The label alone proves nothing. What matters is how much of the firm you can check without trusting it. A firm that shows its payouts, its treasury and its rules publicly asks for less trust than one that shows a nice dashboard.
 
-## Why Payout Verification Matters More Than Profit Split
+## Why Payout Records Matter More Than Profit Split
 
 A 90% split means nothing if the payout never arrives. The failure mode in prop trading is rarely a bad split. It is a firm that reviews your payout request, finds a reason to reject it, or pauses operations after collecting fees.
 
 The problem is structural: in most prop firms, the company that took your fee also decides whether your payout is valid. Onchain, parts of that decision can move into public code and public transactions, which is why I rank payout proof above every other column in the table.
 
-## 6-Step Checklist: How to Verify an Onchain Prop Firm
+## 6-Step Checklist: How to Check an Onchain Prop Firm
 
 1. **Find real payouts with transaction hashes.** Ask for payout proof you can open on a block explorer. A screenshot of a payout is not proof. A transaction hash is. Payouts sent in stablecoins to wallets leave a public trail.
 2. **Check the treasury or reserve.** A visible onchain wallet or reserve shows whether there is money behind the promises. Compare its size to the payouts the firm advertises.
@@ -43,21 +43,21 @@ No firm passes all six perfectly, and nothing guarantees safety. The goal is to 
 - **Rules that change after you pay.** Look for versioned, public rules rather than a page that can be edited quietly.
 - **Pressure to buy now.** Countdown timers and "last discount" banners do not tell you anything about solvency.
 
-## Where Each Firm Stands on Payout Verification
+## Where Each Firm Stands on Onchain Payouts
 
-Our [comparison table](https://onchainprops.xyz/#firms) marks each firm's payout verification and whether its rules live onchain. Here is how some of the listed firms stood when this was written:
+Our [comparison table](https://onchainprops.xyz/#firms) shows which firms' payouts we track onchain, and each review says whether the rules live onchain. Here is how some of the listed firms stood when this was written:
 
-| Firm | Payouts verified | Rules onchain |
-|------|------------------|---------------|
+| Firm | Payouts seen onchain | Rules onchain |
+|------|----------------------|---------------|
 | [Hypernova](../firms/hypernova) | Yes | Yes |
 | [Propr](../firms/propr) | Yes | No |
 | [DojiFunded](../firms/dojifunded) | Yes | No (evaluation data onchain) |
 | [Carrot Funding](../firms/carrot-funding) | Yes | No |
 | [Vanta Trading](../firms/vanta-trading) | Work in progress | No |
 
-A "Yes" means we found payouts we could verify. It is not a safety guarantee, and a "No" does not mean a firm is a scam. It means we have not been able to verify its payouts yet, so you would be relying on trust. Statuses change, so check the live table before you buy.
+A "Yes" means we saw transfers that look like payouts onchain. We see the transfers, not who controls the receiving wallets, so it is not a safety guarantee, and a "No" does not mean a firm is a scam. It means we have not seen its payouts onchain yet, so you would be relying on trust. Statuses change, so check the live table before you buy.
 
-[Hypernova](../firms/hypernova) is currently the furthest along on this checklist: payout eligibility lives in smart contracts, and traders are paid from an onchain reserve with no manual approval. For a firm that is still building its verification, read [what is Vanta Trading](what-is-vanta-trading) to see which parts of its pitch you can check today and which you can't.
+[Hypernova](../firms/hypernova) is currently the furthest along on this checklist: payout eligibility lives in smart contracts, and traders are paid from an onchain reserve with no manual approval. For a firm that is still building its onchain record, read [what is Vanta Trading](what-is-vanta-trading) to see which parts of its pitch you can check today and which you can't.
 
 ## A Simple Pre-Purchase Routine
 
@@ -75,9 +75,9 @@ It takes about ten minutes, and it is the cheapest risk control a prop trader ha
 
 ### Are onchain prop firms legit?
 
-Some are, some aren't. Verify payouts with transaction hashes, check the treasury, and see whether rules are enforced by smart contracts before you buy.
+Some are, some aren't. Look up payouts by transaction hash, check the treasury, and see whether rules are enforced by smart contracts before you buy.
 
-### How can I verify an onchain prop firm's payouts?
+### How can I check an onchain prop firm's payouts?
 
 Ask for payout transaction hashes and look them up on a block explorer. Confirm the amount, date and receiving wallet. Screenshots are not proof.
 

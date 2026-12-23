@@ -26,7 +26,7 @@ His answer has three parts:
 - **Onchain:** activity and payouts can be checked independently.
 - **Decentralized:** independent validators receive every order, apply the rules and reach consensus on payouts, so no single company has the final say.
 
-That is the pitch. In practice, only part of it is verifiable today: USDC rewards have public transaction hashes, but the evaluation rules themselves are enforced by Vanta rather than a smart contract. Read the Payout Ledger yourself before relying on the claim.
+That is the pitch. In practice, only part of it can be checked today: USDC rewards have public transaction hashes, but the evaluation rules themselves are enforced by Vanta rather than a smart contract. Read the Payout Ledger yourself before relying on the claim.
 
 He also separates the two brands. Vanta Network (SN8) is the open infrastructure. Vanta Trading is one prop firm built on it. Other firms can build on SN8 too, and traders can join the network directly as miners.
 

@@ -91,11 +91,11 @@ An onchain prop firm funds traders who prove their skill. You pay for an evaluat
 - [Glitch AI Trading Review: Can It Turn Your Idea Into a Tested Strategy?](https://onchainprops.xyz/blog/glitch-ai-trading-review) — Glitch is an AI strategy builder that turns a plain-English trading idea into coded, backtested versions. The beta is free by invitation, paid plans run $19 to $79 a month at launch, and the $79 Builder plan includes a $1M simulated Pro account evaluation on Vanta Trading. We haven't tested it hands-on, and we found no published large-scale live or forward-test results.
 - [How to Check If an Onchain Prop Firm Is Still Paying Out (Red-Flag Checklist)](https://onchainprops.xyz/blog/how-to-check-onchain-prop-firm-payouts) — Onchain prop firms pay on public blockchains, so you can check real transfers instead of trusting screenshots. Find the payout wallet, have an AI agent summarize its outgoing transfers, scan X for recent complaints, check Dune dashboards, Onchain Props and Discord, and test with a small account first.
 - [Hyperliquid Trading Tips: 11 Rules From Founder Jeff Yan](https://onchainprops.xyz/blog/hyperliquid-trading-tips-jeff-yan) — In 2023, Hyperliquid founder Jeff Yan (@chameleon_jeff) posted long threads on how professional crypto traders make money. His core advice: know who pays you, trade only where the order book is enforced onchain, cross the spread when you have a signal, collect funding but hedge it, and keep positions small while you prove your edge with markouts.
-- [Are Onchain Prop Firms Legit? How to Verify a Payout Before You Buy a Challenge](https://onchainprops.xyz/blog/are-onchain-prop-firms-legit) — Some onchain prop firms are legit and some aren't, and you can check before you pay. Look for payouts with public transaction hashes, a visible treasury or reserve, rules enforced by smart contracts, public hedging, and a named team. The fewer of these a firm can show, the more you are taking its word for it.
+- [Are Onchain Prop Firms Legit? How to Check a Payout Before You Buy a Challenge](https://onchainprops.xyz/blog/are-onchain-prop-firms-legit) — Some onchain prop firms are legit and some aren't, and you can check before you pay. Look for payouts with public transaction hashes, a visible treasury or reserve, rules enforced by smart contracts, public hedging, and a named team. The fewer of these a firm can show, the more you are taking its word for it.
 - [What Is Vanta Trading?](https://onchainprops.xyz/blog/what-is-vanta-trading) — Vanta Trading is a prop trading evaluation platform built on Bittensor Subnet 8 (Vanta Network). You pay a one-time fee, pass a one-step challenge with a 10% profit target on a simulated account, and earn weekly rewards in USDC or Vanta Network alpha, with a 100% profit split by default.
 - [How Do Crypto Prop Firms Make Money? A-Book vs B-Book Explained](https://onchainprops.xyz/blog/how-do-prop-firms-make-money) — Prop firms make money from evaluation fees, their share of the profit split on funded accounts, and extras like resets. On a B-book, traders sit on simulated accounts and the firm takes the other side, so trader losses are firm revenue. On an A-book, trader flow is hedged in the market and the firm earns when traders do.
-- [Onchain Prop Trading: Why the Books Are Finally Opening](https://onchainprops.xyz/blog/onchain-prop-trading) — Onchain prop trading means anyone can audit the code and check the data themselves. Onchain prop firms move hedging, account rules, payouts and revenue onto the blockchain, so traders verify the firm instead of taking its word for it.
-- [Polymarket Prop Firms: Funded Prediction Market Trading Compared](https://onchainprops.xyz/blog/polymarket-prop-firms) — Polymarket prop firms sell a one-time evaluation on simulated event-contract accounts priced off live Polymarket order books, then pay 70–90% of profits on funded accounts. Live today are Funding Predicts, PolyFundr, PropMarket and FundMyPrediction. None publishes a treasury or payout wallet, so onchain verification is limited to your own payout transfer.
+- [Onchain Prop Trading: Why the Books Are Finally Opening](https://onchainprops.xyz/blog/onchain-prop-trading) — Onchain prop trading means anyone can audit the code and check the data themselves. Onchain prop firms move hedging, account rules, payouts and revenue onto the blockchain, so traders check the firm instead of taking its word for it.
+- [Polymarket Prop Firms: Funded Prediction Market Trading Compared](https://onchainprops.xyz/blog/polymarket-prop-firms) — Polymarket prop firms sell a one-time evaluation on simulated event-contract accounts priced off live Polymarket order books, then pay 70–90% of profits on funded accounts. Live today are Funding Predicts, PolyFundr, PropMarket and FundMyPrediction. None publishes a treasury or payout wallet, so what you can check onchain is limited to your own payout transfer.
 - [What Is Hyperliquid?](https://onchainprops.xyz/blog/what-is-hyperliquid) — Hyperliquid is a layer-1 blockchain built around an onchain exchange. Its core, HyperCore, runs perpetual futures and spot order books with one-block finality, and HyperEVM adds smart contracts on the same chain. HIP-3 lets anyone deploy perp markets, builder codes let apps earn fees on the trades they route, and HIP-4 adds outcome markets.
 
 ## Content Sections
@@ -174,7 +174,7 @@ Last updated: 2026-12-01
 - Token: No
 - Payout wallets: arbitrum USDC (payout; published by the firm) 0x920973eebffd3bf7da14dd9fb52bd3bea1664c67; arbitrum USDC (reserve; published by the firm) 0x43c5f0a81d538a527dbf35d27faa583ac7fada07; arbitrum USDC (payout; inferred from payout transactions, not published by the firm) 0x761483b729517b88c0f368935910a519dd00f201
 - Other addresses (internal, not payout wallets, not counted as trader payouts): arbitrum 0x429d8f223acb622e5e748f6a7bdf1235b2334fcb (TradingAccounts contract; published by the firm); arbitrum 0x88ee7cb41813639cac63f2f3209502d75388a44c (Payout reserve (per DefiLlama adapter); inferred from payout transactions, not published by the firm); arbitrum 0x924e3ed4fc2130b103470270b403b2a4ac808240 (Assessment treasury (per DefiLlama adapter); inferred from payout transactions, not published by the firm)
-- Last verified: 2026-12-23
+- Terms last checked: 2026-12-23
 
 #### Vanta Trading
 - Summary: prop firm from Taoshi, the team behind Bittensor Subnet 8, with a trader-selectable reward split and automatic promotion to larger Pro accounts.
@@ -194,7 +194,7 @@ Last updated: 2026-12-01
 - Onchain analytics: In progress
 - Token: No
 - Discount: 5% extra off with code ONCHAINPROPS
-- Last verified: 2026-12-23
+- Terms last checked: 2026-12-23
 
 #### Propr
 - Summary: Hyperliquid perps firm that publishes payouts and reserve wallets.
@@ -216,7 +216,7 @@ Last updated: 2026-12-01
 - Discount: 30% off first purchase with code ONCHAINPROPS
 - Payout wallets: ethereum USDC (payout; published by the firm) 0x6E810d5c33a4355cE1b4107F5722787bFD7AcF24; ethereum USDC (reserve; published by the firm) 0x0353f53BD55b8011BAD3dE1D939FF4D8335cbB1d
 - Other addresses (internal, not payout wallets, not counted as trader payouts): hyperliquid 0x3b9e9c9f82eb1C321535FD2Bc48d8DB9E8E8c503 (Hedging wallet; published by the firm)
-- Last verified: 2026-12-23
+- Terms last checked: 2026-12-23
 
 #### Bungee Funded Perps
 - Summary: One-step perps program from the team behind Socket.
@@ -236,7 +236,7 @@ Last updated: 2026-12-01
 - Rules enforced onchain: No
 - Onchain analytics: None yet
 - Token: No
-- Last verified: 2026-11-27
+- Terms last checked: 2026-11-27
 
 #### Vest Capital
 - Summary: funded accounts on the Vest Markets perp exchange across crypto, stocks, indices, and commodities, with 1-Step evaluations, instant funding and a static drawdown.
@@ -257,10 +257,10 @@ Last updated: 2026-12-01
 - Onchain analytics: None yet
 - Token: No
 - Discount: 5% off through our link
-- Last verified: 2026-12-23
+- Terms last checked: 2026-12-23
 
 #### Carrot Funding
-- Summary: the Verifiable Prop Firm, trading on Hyperliquid with an onchain HyperEVM vault, published payout tx hashes, and NFT challenges.
+- Summary: trading on Hyperliquid with an onchain HyperEVM vault, published payout tx hashes, and NFT challenges.
 - Review page: https://onchainprops.xyz/firms/carrot-funding
 - Official website: https://carrotfunding.io/
 - Chain / markets: Hyperliquid (HyperCore), with its vault on HyperEVM
@@ -278,7 +278,7 @@ Last updated: 2026-12-01
 - Discount: 20% off with code 2VSSOTXBQZ
 - Payout wallets: hyperevm USDC (payout; inferred from payout transactions, not published by the firm) 0x4aabfcc667caf17275624044ca0d96fad11e2571; arbitrum USDC (payout; inferred from payout transactions, not published by the firm) 0x4aabfcc667caf17275624044ca0d96fad11e2571; hyperevm USDC (payout; published by the firm) 0x77f252b5a4c1192efe09fcd7f9934a39c62ec85e; arbitrum USDC (payout; published by the firm) 0x77f252b5a4c1192efe09fcd7f9934a39c62ec85e; hyperevm USDC (reserve; published by the firm) 0xb3dca456864678b906854b3d118369c021b0df66
 - Other addresses (internal, not payout wallets, not counted as trader payouts): hyperevm 0xada3df31614438ec8c96470148d52ce30a037071 (Payout approval multisig (2-of-4 Safe); published by the firm); hyperevm 0xe081b03dbaca5f0dacdd4c61e5bb665db1c2396d (Vault integrations (guardrails); published by the firm); hyperevm 0x930739ab33e3a2b27a0b286cf15093bee21ef5cc (Manual hedging EOA (cannot withdraw); published by the firm); hyperevm 0x8a862fd6c12f9ad34c9c2ff45ab2b6712e8cea27 (Felix (Morpho) USDC vault — yield venue, not a payout; published by the firm); hyperevm 0x00a89d7a5a02160f20150ebea7a2b5e4879a1a8b (HyperLend USDC pool — yield venue, not a payout; published by the firm); hyperevm 0x744e4f26ee30213989216e1632d9be3547c4885b (HyperLend USDC aToken — yield venue, not a payout; inferred from payout transactions, not published by the firm); hyperevm 0x35e63ea3eb0fb7a3bc543c71fb66412e1f6b0e04 (Across Protocol Spoke Pool — bridge, not a payout; inferred from payout transactions, not published by the firm); hyperevm 0x50cfe7c1938db66a1a6d2e86d36f39fbef3d5c4a (Bridge contract — not a payout; inferred from payout transactions, not published by the firm); hyperevm 0x6b9e773128f453f5c2c60935ee2de2cbc5390a24 (Circle core deposit wallet — not a payout; inferred from payout transactions, not published by the firm); hyperevm 0x7890e0ff3d76f71a3d33b17fb5b3f3866512485b (CarrotFunding vCFT token — not a payout; inferred from payout transactions, not published by the firm); arbitrum 0xd47426c7801e406cf5418f981c97a8e571864dc3 (Treasury-style EOA; inferred from payout transactions, not published by the firm)
-- Last verified: 2026-12-23
+- Terms last checked: 2026-12-23
 
 #### Northbook
 - Summary: Invite-only beta; no payout wallet published yet.
@@ -297,7 +297,7 @@ Last updated: 2026-12-01
 - Rules enforced onchain: No
 - Onchain analytics: None yet
 - Token: No
-- Last verified: 2026-12-01
+- Terms last checked: 2026-12-01
 
 #### o2 Turbo
 - Summary: Fuel spot exchange that funds traders from its own pool.
@@ -318,7 +318,7 @@ Last updated: 2026-12-01
 - Onchain analytics: None yet
 - Token: TBC
 - Discount: 10% off first account with code 6MCG82BC
-- Last verified: 2026-12-23
+- Terms last checked: 2026-12-23
 
 #### FUNDED by FOXIFY
 - Summary: Instant funding from a $100 deposit, with manual or automated trading.
@@ -337,7 +337,7 @@ Last updated: 2026-12-01
 - Rules enforced onchain: No
 - Onchain analytics: None yet
 - Token: Yes
-- Last verified: 2026-12-23
+- Terms last checked: 2026-12-23
 
 ### Prediction Markets Prop Firms
 
@@ -359,7 +359,7 @@ Last updated: 2026-12-01
 - Onchain analytics: None yet
 - Token: No
 - Discount: 20% off with code ONCHAINPROPS
-- Last verified: 2026-12-23
+- Terms last checked: 2026-12-23
 
 #### Catalyst
 - Summary: Kalshi and Polymarket challenge with low one-time fees, simulated accounts, and a fixed payout instead of a profit split.
@@ -379,7 +379,7 @@ Last updated: 2026-12-01
 - Onchain analytics: None yet
 - Token: No
 - Discount: 25% off with code ONCHAINPROPS
-- Last verified: 2026-12-12
+- Terms last checked: 2026-12-12
 
 ### Crypto (offchain) Prop Firms
 
@@ -401,7 +401,7 @@ Last updated: 2026-12-01
 - Onchain analytics: None yet
 - Token: No
 - Discount: 5% off with code C808658
-- Last verified: 2026-12-23
+- Terms last checked: 2026-12-23
 
 #### SizeProp
 - Summary: multi-asset crypto prop firm backed by Igloo Inc (Pudgy Penguins).
@@ -421,7 +421,7 @@ Last updated: 2026-12-01
 - Onchain analytics: None yet
 - Token: No
 - Discount: 10% off with code ONCHAINPROPS
-- Last verified: 2026-12-23
+- Terms last checked: 2026-12-23
 
 #### HyroTrader
 - Summary: Crypto futures firm with Core, One-Step, Two-Step and Instant plans.
@@ -441,7 +441,7 @@ Last updated: 2026-12-01
 - Token: No
 - Discount: 5% off with code DED5IJB
 - Payout wallets: solana USDT/USDC (payout; published by the firm) Gry8B7fxWo6qce15A1ULPM7bC8YSkWghNDWQgYMNPCsS
-- Last verified: 2026-12-23
+- Terms last checked: 2026-12-23
 
 ---
 
@@ -921,7 +921,7 @@ Our dashboards are on the [blockchain_explorators Dune profile](https://dune.com
 
 ## 4. Check Onchain Props
 
-This is what we do. [Onchain Props](https://onchainprops.xyz/) tracks onchain prop firms and checks the payout data for you. The [comparison table](https://onchainprops.xyz/#firms) shows whether each firm's payouts are verified, whether its rules live onchain and how fast it pays. Firm pages with payout data link to the real transfers on Etherscan or the chain explorer, so you can confirm them yourself. Follow [@onchain_props](https://x.com/onchain_props) for updates.
+This is what we do. [Onchain Props](https://onchainprops.xyz/) tracks onchain prop firms and checks the payout data for you. The [comparison table](https://onchainprops.xyz/#firms) shows which firms' payouts we track onchain and how fast each firm pays. Firm pages with payout data link to the real transfers on Etherscan or the chain explorer, so you can look at them yourself. Follow [@onchain_props](https://x.com/onchain_props) for updates.
 
 ## 5. Check Their Discord
 
@@ -929,7 +929,7 @@ The team should actively reply to users' questions. An empty Discord is a red fl
 
 ## Use Common Sense, and Start Small
 
-Test the payout process with a small account before buying a larger evaluation. For a fuller verification routine, see [are onchain prop firms legit](https://onchainprops.xyz/blog/are-onchain-prop-firms-legit), and compare firms in the [live table](https://onchainprops.xyz/#firms).
+Test the payout process with a small account before buying a larger evaluation. For a fuller checklist, see [are onchain prop firms legit](https://onchainprops.xyz/blog/are-onchain-prop-firms-legit), and compare firms in the [live table](https://onchainprops.xyz/#firms).
 
 Not financial advice. Always do your own research.
 
@@ -943,7 +943,7 @@ Find its payout wallet and look at the outgoing transfers on a block explorer, o
 
 No public payout wallet, payouts that slowed or stopped in the last 2 weeks, payouts going to only a few wallets, an undisclosed or tiny treasury, and a wave of X complaints about delays, denials or bans.
 
-### Can an AI agent verify prop firm payouts?
+### Can an AI agent check prop firm payouts?
 
 Yes. Connect Claude, Cursor or another MCP client to a blockchain data server such as Etherscan, or give it a public RPC endpoint, and ask it to summarize a wallet's outgoing transfers over the last 30 days.
 
@@ -951,9 +951,9 @@ Yes. Connect Claude, Cursor or another MCP client to a blockchain data server su
 
 Ask Grok to compile X posts from the last 30 days (or 7 days) about the firm and its payouts, covering delays, denials, bans, rule changes and successful payouts.
 
-### Where can I see which onchain prop firms have verified payouts?
+### Where can I see which onchain prop firms have payouts tracked onchain?
 
-On [Onchain Props](https://onchainprops.xyz/). The comparison table marks each firm's payout verification and onchain rules, and firm pages link to the underlying onchain payout data.
+On [Onchain Props](https://onchainprops.xyz/). The comparison table has a filter for firms whose payouts we track, and firm pages link to the underlying onchain payout data.
 
 ### Should I buy a large challenge right away?
 
@@ -1257,7 +1257,7 @@ Jeff Yan said he personally started with under $10,000. His advice was to aim fo
 
 ### Do these tips apply to prop firm accounts?
 
-Mostly, yes. Small position limits, checking your fills and knowing the liquidation rules matter even more under a prop firm's drawdown limits. Also check whether the firm's accounts trade on the live order book and whether its payouts can be verified onchain.
+Mostly, yes. Small position limits, checking your fills and knowing the liquidation rules matter even more under a prop firm's drawdown limits. Also check whether the firm's accounts trade on the live order book and whether its payouts can be seen onchain.
 
 ---
 
@@ -1265,7 +1265,7 @@ Mostly, yes. Small position limits, checking your fills and knowing the liquidat
 
 ---
 
-### Are Onchain Prop Firms Legit? How to Verify a Payout Before You Buy a Challenge
+### Are Onchain Prop Firms Legit? How to Check a Payout Before You Buy a Challenge
 - URL: https://onchainprops.xyz/blog/are-onchain-prop-firms-legit
 - Category: Payout Safety
 - Published: 2026-11-01 (Updated: 2026-12-23)
@@ -1277,15 +1277,15 @@ Before you pay for a challenge, ask one question: are onchain prop firms legit, 
 
 Some are, and some aren't. "Onchain prop firm" is a loose label. It covers firms whose rules and payouts live in smart contracts, and firms that trade on a blockchain venue like Hyperliquid but run everything else on their own servers.
 
-The label alone proves nothing. What matters is how much of the firm you can verify without trusting it. A firm that shows its payouts, its treasury and its rules publicly asks for less trust than one that shows a nice dashboard.
+The label alone proves nothing. What matters is how much of the firm you can check without trusting it. A firm that shows its payouts, its treasury and its rules publicly asks for less trust than one that shows a nice dashboard.
 
-## Why Payout Verification Matters More Than Profit Split
+## Why Payout Records Matter More Than Profit Split
 
 A 90% split means nothing if the payout never arrives. The failure mode in prop trading is rarely a bad split. It is a firm that reviews your payout request, finds a reason to reject it, or pauses operations after collecting fees.
 
 The problem is structural: in most prop firms, the company that took your fee also decides whether your payout is valid. Onchain, parts of that decision can move into public code and public transactions, which is why I rank payout proof above every other column in the table.
 
-## 6-Step Checklist: How to Verify an Onchain Prop Firm
+## 6-Step Checklist: How to Check an Onchain Prop Firm
 
 1. **Find real payouts with transaction hashes.** Ask for payout proof you can open on a block explorer. A screenshot of a payout is not proof. A transaction hash is. Payouts sent in stablecoins to wallets leave a public trail.
 2. **Check the treasury or reserve.** A visible onchain wallet or reserve shows whether there is money behind the promises. Compare its size to the payouts the firm advertises.
@@ -1305,21 +1305,21 @@ No firm passes all six perfectly, and nothing guarantees safety. The goal is to 
 - **Rules that change after you pay.** Look for versioned, public rules rather than a page that can be edited quietly.
 - **Pressure to buy now.** Countdown timers and "last discount" banners do not tell you anything about solvency.
 
-## Where Each Firm Stands on Payout Verification
+## Where Each Firm Stands on Onchain Payouts
 
-Our [comparison table](https://onchainprops.xyz/#firms) marks each firm's payout verification and whether its rules live onchain. Here is how some of the listed firms stood when this was written:
+Our [comparison table](https://onchainprops.xyz/#firms) shows which firms' payouts we track onchain, and each review says whether the rules live onchain. Here is how some of the listed firms stood when this was written:
 
-| Firm | Payouts verified | Rules onchain |
-|------|------------------|---------------|
+| Firm | Payouts seen onchain | Rules onchain |
+|------|----------------------|---------------|
 | [Hypernova](https://onchainprops.xyz/firms/hypernova) | Yes | Yes |
 | [Propr](https://onchainprops.xyz/firms/propr) | Yes | No |
 | [DojiFunded](https://onchainprops.xyz/firms/dojifunded) | Yes | No (evaluation data onchain) |
 | [Carrot Funding](https://onchainprops.xyz/firms/carrot-funding) | Yes | No |
 | [Vanta Trading](https://onchainprops.xyz/firms/vanta-trading) | Work in progress | No |
 
-A "Yes" means we found payouts we could verify. It is not a safety guarantee, and a "No" does not mean a firm is a scam. It means we have not been able to verify its payouts yet, so you would be relying on trust. Statuses change, so check the live table before you buy.
+A "Yes" means we saw transfers that look like payouts onchain. We see the transfers, not who controls the receiving wallets, so it is not a safety guarantee, and a "No" does not mean a firm is a scam. It means we have not seen its payouts onchain yet, so you would be relying on trust. Statuses change, so check the live table before you buy.
 
-[Hypernova](https://onchainprops.xyz/firms/hypernova) is currently the furthest along on this checklist: payout eligibility lives in smart contracts, and traders are paid from an onchain reserve with no manual approval. For a firm that is still building its verification, read [what is Vanta Trading](https://onchainprops.xyz/blog/what-is-vanta-trading) to see which parts of its pitch you can check today and which you can't.
+[Hypernova](https://onchainprops.xyz/firms/hypernova) is currently the furthest along on this checklist: payout eligibility lives in smart contracts, and traders are paid from an onchain reserve with no manual approval. For a firm that is still building its onchain record, read [what is Vanta Trading](https://onchainprops.xyz/blog/what-is-vanta-trading) to see which parts of its pitch you can check today and which you can't.
 
 ## A Simple Pre-Purchase Routine
 
@@ -1337,9 +1337,9 @@ It takes about ten minutes, and it is the cheapest risk control a prop trader ha
 
 ### Are onchain prop firms legit?
 
-Some are, some aren't. Verify payouts with transaction hashes, check the treasury, and see whether rules are enforced by smart contracts before you buy.
+Some are, some aren't. Look up payouts by transaction hash, check the treasury, and see whether rules are enforced by smart contracts before you buy.
 
-### How can I verify an onchain prop firm's payouts?
+### How can I check an onchain prop firm's payouts?
 
 Ask for payout transaction hashes and look them up on a block explorer. Confirm the amount, date and receiving wallet. Screenshots are not proof.
 
@@ -1383,7 +1383,7 @@ His answer has three parts:
 - **Onchain:** activity and payouts can be checked independently.
 - **Decentralized:** independent validators receive every order, apply the rules and reach consensus on payouts, so no single company has the final say.
 
-That is the pitch. In practice, only part of it is verifiable today: USDC rewards have public transaction hashes, but the evaluation rules themselves are enforced by Vanta rather than a smart contract. Read the Payout Ledger yourself before relying on the claim.
+That is the pitch. In practice, only part of it can be checked today: USDC rewards have public transaction hashes, but the evaluation rules themselves are enforced by Vanta rather than a smart contract. Read the Payout Ledger yourself before relying on the claim.
 
 He also separates the two brands. Vanta Network (SN8) is the open infrastructure. Vanta Trading is one prop firm built on it. Other firms can build on SN8 too, and traders can join the network directly as miners.
 
@@ -1576,7 +1576,7 @@ That isn't a scam by itself; it's how much of the industry works. The issue is d
 
 1. **Follow the incentives.** Ask how the firm makes money. Heavy reliance on evaluation fees plus B-booking is a red flag, even if payouts arrive.
 2. **Verify hedging onchain.** If a firm says it A-books, look for the hedges on a public venue like Hyperliquid.
-3. **Verify payouts onchain.** Payouts sent in stablecoins to wallets leave a public trail. [Hypernova](https://onchainprops.xyz/firms/hypernova) goes further: payout eligibility lives in smart contracts, and traders are paid from an onchain reserve with no manual approval.
+3. **Check payouts onchain.** Payouts sent in stablecoins to wallets leave a public trail. [Hypernova](https://onchainprops.xyz/firms/hypernova) goes further: payout eligibility lives in smart contracts, and traders are paid from an onchain reserve with no manual approval.
 4. **Check the treasury.** A visible onchain wallet or reserve shows whether there's money behind the promises.
 5. **Know which dashboard you're reading.** Onchain dashboards read from smart contracts and blockchain transactions. Offchain dashboards pull from the firm's own database, so you're taking its word for it.
 
@@ -1598,7 +1598,7 @@ At many firms, yes. Ask whether your account is hedged, or verify it onchain.
 
 ### Are crypto prop firms legit?
 
-Some are, some aren't. Check the business model, and verify hedging, payouts and treasuries onchain where possible.
+Some are, some aren't. Check the business model, and check hedging, payouts and treasuries onchain where possible.
 
 Want to compare onchain prop firms by chain, profit split and payout proof? Browse [onchainprops.xyz](https://onchainprops.xyz/) and follow [@onchain_props](https://x.com/onchain_props). No black boxes, just blockchain data.
 
@@ -1608,7 +1608,7 @@ Want to compare onchain prop firms by chain, profit split and payout proof? Brow
 - URL: https://onchainprops.xyz/blog/onchain-prop-trading
 - Category: General
 - Published: 2026-10-29
-- TL;DR: Onchain prop trading means anyone can audit the code and check the data themselves. Onchain prop firms move hedging, account rules, payouts and revenue onto the blockchain, so traders verify the firm instead of taking its word for it.
+- TL;DR: Onchain prop trading means anyone can audit the code and check the data themselves. Onchain prop firms move hedging, account rules, payouts and revenue onto the blockchain, so traders check the firm instead of taking its word for it.
 
 Traditional prop trading has a structural problem: the incentives are broken from day one.
 
@@ -1691,7 +1691,7 @@ That's what we're closing at @onchain_props. We've built a dedicated data tools 
 
 ### What is onchain prop trading?
 
-Onchain prop trading means anyone can audit the code and check the data for themselves. Onchain prop firms move parts of the business, such as hedging, account rules, payouts and revenue, onto the blockchain so traders can verify them instead of taking the firm's word for it.
+Onchain prop trading means anyone can audit the code and check the data for themselves. Onchain prop firms move parts of the business, such as hedging, account rules, payouts and revenue, onto the blockchain so traders can check them instead of taking the firm's word for it.
 
 ### What's wrong with the traditional prop firm model?
 
@@ -1719,7 +1719,7 @@ Propr makes its hedging public, with onchain hedging on Hyperliquid, payouts and
 - URL: https://onchainprops.xyz/blog/polymarket-prop-firms
 - Category: Guides
 - Published: 2026-10-29 (Updated: 2026-12-23)
-- TL;DR: Polymarket prop firms sell a one-time evaluation on simulated event-contract accounts priced off live Polymarket order books, then pay 70–90% of profits on funded accounts. Live today are Funding Predicts, PolyFundr, PropMarket and FundMyPrediction. None publishes a treasury or payout wallet, so onchain verification is limited to your own payout transfer.
+- TL;DR: Polymarket prop firms sell a one-time evaluation on simulated event-contract accounts priced off live Polymarket order books, then pay 70–90% of profits on funded accounts. Live today are Funding Predicts, PolyFundr, PropMarket and FundMyPrediction. None publishes a treasury or payout wallet, so what you can check onchain is limited to your own payout transfer.
 
 Every week someone slides into my DMs with the same question: which Polymarket prop firm actually pays? Fair. A year ago this category barely existed. Now a handful of firms sell funded accounts on event contracts. I read every firm's site and docs so you don't have to. Here's what's live, what the rules say, and what you can check onchain.
 
@@ -1768,7 +1768,7 @@ Our review: [Funding Predicts](https://onchainprops.xyz/firms/funding-predicts) 
 ## Risks I'd Weigh First
 
 - **It's all simulated.** Payouts come from the firm's revenue. Your real counterparty is the firm's balance sheet. Firm solvency is the risk that matters.
-- **Little is verifiable onchain.** No firm here publishes a treasury or payout wallet. PolyFundr's Polygon USDC payouts come closest.
+- **Little can be checked onchain.** No firm here publishes a treasury or payout wallet. PolyFundr's Polygon USDC payouts come closest.
 - **Rules change fast.** Re-read the rulebook before every purchase. Yes, every one.
 - **Resolution edge cases** are undocumented everywhere. Hope is not a risk model.
 
@@ -1786,7 +1786,7 @@ At the firms above, no. Trades are simulated against live prices. The payouts ar
 
 PolyFundr pays in USDC on Polygon. Funding Predicts pays through Rise.
 
-### Can I verify a prediction market funded trader's payouts onchain?
+### Can I check a prediction market funded trader's payouts onchain?
 
 Partly. You can see your own USDC transfer. No firm publishes a payout wallet yet.
 

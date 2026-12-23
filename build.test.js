@@ -645,14 +645,24 @@ test('llms-full lists only payout and reserve addresses as payout wallets and fl
     assert.deepEqual(problems, []);
 });
 
-test('firm meta descriptions do not claim independent verification of payouts', () => {
+test('nothing a visitor reads calls payouts verified', () => {
+    // We only see transfers, so the site says "tracked onchain" (see CLAUDE.md)
+    const claim = /\b(?:un)?verif(?:y|ied|iable|ication|ying)\s+(?:\w+\s+){0,3}payouts?\b|\bpayouts?\s+(?:(?:is|are|were|was|be|been|can|not|yet|aren't|aren’t|independently)\s+)*(?:un)?verif/i;
+    const web = fs.readdirSync(path.join(ROOT, '_web/src'), { recursive: true })
+        .filter((f) => /\.(js|astro)$/.test(f) && !f.startsWith('client')).map((f) => `_web/src/${f}`);
+    const posts = fs.readdirSync(path.join(ROOT, 'posts')).filter((f) => f.endsWith('.md')).map((f) => `posts/${f}`);
     const problems = [];
-    for (const f of htmlFiles().filter((file) => file.startsWith('firms/'))) {
-        const desc = /<meta name="description"\s+content="([^"]*)"/.exec(readTmp(f))?.[1] ?? '';
-        if (!desc) problems.push(`${f}: no meta description`);
-        else if (/payouts verified/i.test(desc) || (/independently verified/i.test(desc) && !/not yet independently verified/i.test(desc))) problems.push(f);
+    for (const f of [...htmlFiles(), ...web, ...posts, 'faq.json', 'llms.txt', 'llms-full.txt', 'feed.xml']) {
+        const text = fs.readFileSync(path.join(f.startsWith('_web/') ? ROOT : tmp, f), 'utf8').replace(/<[^>]+>/g, (tag) => (/^<meta/i.test(tag) ? tag : ' '));
+        const hit = claim.exec(text);
+        if (hit) problems.push(`${f}: "${hit[0]}"`);
     }
     assert.deepEqual(problems, []);
+});
+
+test('every firm page has a meta description', () => {
+    const missing = htmlFiles().filter((f) => f.startsWith('firms/') && !/<meta name="description"\s+content="[^"]+"/.test(readTmp(f)));
+    assert.deepEqual(missing, []);
 });
 
 test('llms.txt has the payout frequency column and one source per visible firm', () => {
@@ -1002,7 +1012,7 @@ test('HowTo is opt-in and the payouts checklist is unchanged', () => {
 
     const legit = howtoOf('are-onchain-prop-firms-legit');
     assert.equal(legit.length, 1);
-    assert.equal(legit[0].name, '6-Step Checklist: How to Verify an Onchain Prop Firm');
+    assert.equal(legit[0].name, '6-Step Checklist: How to Check an Onchain Prop Firm');
     assert.notEqual(legit[0].name, postFrontmatter('are-onchain-prop-firms-legit').title);
     assert.deepEqual(legit[0].step.map((s) => [s.position, s.name]), [
         [1, 'Find real payouts with transaction hashes.'],
@@ -1023,7 +1033,7 @@ test('HowTo is opt-in and the payouts checklist is unchanged', () => {
     assert.deepEqual(money[0].step.map((s) => s.name), [
         'Follow the incentives.',
         'Verify hedging onchain.',
-        'Verify payouts onchain.',
+        'Check payouts onchain.',
         'Check the treasury.',
         'Know which dashboard you\'re reading.'
     ]);
@@ -1037,16 +1047,16 @@ test('a firm-link markdown table becomes one ItemList of firm pages', () => {
     const lists = jsonLdBlocks('blog/are-onchain-prop-firms-legit.html').filter((b) => b['@type'] === 'ItemList');
     assert.equal(lists.length, 1);
     const list = lists[0];
-    assert.equal(list.name, 'Where Each Firm Stands on Payout Verification');
+    assert.equal(list.name, 'Where Each Firm Stands on Onchain Payouts');
     assert.equal(list.numberOfItems, 5);
     assert.deepEqual(list.itemListElement.map((item) => ({
         position: item.position, name: item.name, url: item.url, description: item.description
     })), [
-        { position: 1, name: 'Hypernova', url: `${SITE}/firms/hypernova`, description: 'Payouts verified: Yes. Rules onchain: Yes.' },
-        { position: 2, name: 'Propr', url: `${SITE}/firms/propr`, description: 'Payouts verified: Yes. Rules onchain: No.' },
-        { position: 3, name: 'DojiFunded', url: `${SITE}/firms/dojifunded`, description: 'Payouts verified: Yes. Rules onchain: No (evaluation data onchain).' },
-        { position: 4, name: 'Carrot Funding', url: `${SITE}/firms/carrot-funding`, description: 'Payouts verified: Yes. Rules onchain: No.' },
-        { position: 5, name: 'Vanta Trading', url: `${SITE}/firms/vanta-trading`, description: 'Payouts verified: Work in progress. Rules onchain: No.' }
+        { position: 1, name: 'Hypernova', url: `${SITE}/firms/hypernova`, description: 'Payouts seen onchain: Yes. Rules onchain: Yes.' },
+        { position: 2, name: 'Propr', url: `${SITE}/firms/propr`, description: 'Payouts seen onchain: Yes. Rules onchain: No.' },
+        { position: 3, name: 'DojiFunded', url: `${SITE}/firms/dojifunded`, description: 'Payouts seen onchain: Yes. Rules onchain: No (evaluation data onchain).' },
+        { position: 4, name: 'Carrot Funding', url: `${SITE}/firms/carrot-funding`, description: 'Payouts seen onchain: Yes. Rules onchain: No.' },
+        { position: 5, name: 'Vanta Trading', url: `${SITE}/firms/vanta-trading`, description: 'Payouts seen onchain: Work in progress. Rules onchain: No.' }
     ]);
     for (const item of list.itemListElement) {
         assert.equal(item['@type'], 'ListItem');
@@ -1088,7 +1098,7 @@ test('HowTo opt-in rejects a post that does not yield numbered steps', () => {
         const legit = path.join(dir, 'posts/are-onchain-prop-firms-legit.md');
         const original = fs.readFileSync(legit, 'utf8');
         fs.writeFileSync(legit, original.replace(
-            'howtoSection: "6-Step Checklist: How to Verify an Onchain Prop Firm"',
+            'howtoSection: "6-Step Checklist: How to Check an Onchain Prop Firm"',
             'howtoSection: A Simple Pre-Purchase Routine'
         ));
         assert.throws(() => runBuild(dir), (err) => {
@@ -1097,8 +1107,8 @@ test('HowTo opt-in rejects a post that does not yield numbered steps', () => {
         });
 
         fs.writeFileSync(legit, original.replace(
-            'howtoSection: "6-Step Checklist: How to Verify an Onchain Prop Firm"',
-            'howto: true\nhowtoSection: "6-Step Checklist: How to Verify an Onchain Prop Firm"'
+            'howtoSection: "6-Step Checklist: How to Check an Onchain Prop Firm"',
+            'howto: true\nhowtoSection: "6-Step Checklist: How to Check an Onchain Prop Firm"'
         ));
         assert.throws(() => runBuild(dir), (err) => {
             assert.match(`${err.stderr ?? ''}\n${err.message}`, /set howto or howtoSection, not both/);
@@ -1106,7 +1116,7 @@ test('HowTo opt-in rejects a post that does not yield numbered steps', () => {
         });
 
         fs.writeFileSync(legit, original.replace(
-            'howtoSection: "6-Step Checklist: How to Verify an Onchain Prop Firm"',
+            'howtoSection: "6-Step Checklist: How to Check an Onchain Prop Firm"',
             'howto: false\nhowtoSection: A Simple Pre-Purchase Routine'
         ));
         runBuild(dir);

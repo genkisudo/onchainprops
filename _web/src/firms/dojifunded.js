@@ -4,11 +4,11 @@ export default {
   desc: "DojiFunded review: Up to 90% profit split, max account $100,000. No public onchain payout analytics yet. Trading on the Arbitrum chain.",
   firm: {"ini": "D", "url": "https://app.dojifunded.com/kol/onchainprops"},
   verified: false,
-  tags: ["Payouts not verified", "Crypto onchain", "Arbitrum"],
+  tags: ["Payouts not tracked", "Crypto onchain", "Arbitrum"],
   lead: "Crypto prop firm on Arbitrum with accounts from $1K to $100K and up to a 90% profit split.",
   cta: "Visit DojiFunded",
   small: "10% off through our link",
-  paid: {"label": "Onchain analytics", "sum": "None yet", "stats": [["Payout speed", "TBC"], ["Network", "Arbitrum"], ["Trade receipts", "NFT"], ["Bots and AI", "Allowed"], ["Registered in", "Delaware, US"], ["Rules onchain", "No"]], "note": "We have not independently verified payouts."},
+  paid: {"label": "Onchain analytics", "sum": "None yet", "stats": [["Payout speed", "TBC"], ["Network", "Arbitrum"], ["Trade receipts", "NFT"], ["Bots and AI", "Allowed"], ["Registered in", "Delaware, US"], ["Rules onchain", "No"]], "note": "We do not track payouts from this firm onchain yet."},
   terms: [
     {"v": "90%", "t": "max profit split", "n": 90, "suf": "%"},
     {"v": "$100K", "t": "max account", "n": 100, "pre": "$", "suf": "K", "note": "from $1K"},
@@ -19,7 +19,7 @@ export default {
   sections: [
     ["about", "How it works", [{"html": "You pay a one‑time fee, pass an evaluation inside the drawdown limits and trade a funded account for a share of the profit. The most you can lose is the fee. Markets cover crypto, stocks, indices, commodities and forex. DojiFunded is registered in Delaware, US."}]],
     ["accounts", "Account types", [{"table": {"head": ["Plan", "Profit target", "Daily drawdown", "Max drawdown"], "rows": [["1‑Step", "10%", "3%", "6% static"], ["2‑Step Classic", "5%, then 10%", "3%", "6% static"], ["2‑Step Elite", "5%, then 10%", "5%", "8% static"], ["Instant (coming soon)", "None", "None", "5% static"]], "kind": "plans"}}, {"ul": ["<strong>Leverage:</strong> 5x on crypto, 10x on indices, up to 10x on commodities and stocks, and 15x on forex.", "<strong>Daily drawdown:</strong> resets at 00:00 UTC from the higher of balance or equity.", "<strong>Activity:</strong> one trade every 30 days, and each trade must last at least 60 seconds.", "<strong>Withdrawals:</strong> at least 1% of the account size. Instant needs 5% profit first.", "<strong>No</strong> time limit, minimum trading days or consistency rule. News trading and weekend holding are allowed.", "<strong>Banned:</strong> copy trading between users and account arbitrage."]}, {"html": "Breaking a drawdown limit locks the account. Source: <a href=\"https://docs.dojifunded.com/doji-accounts.md\" target=\"_blank\" rel=\"noopener\">DojiFunded docs</a>, checked December 23, 2026."}]],
-    ["verification", "Onchain verification", [{"html": "DojiFunded says each closed trade is minted as an NFT receipt with its direction, size, leverage, prices, profit or loss, fees and any rule breach. That records trades, not payouts, and we have not verified any payout."}]],
+    ["verification", "Onchain trade receipts", [{"html": "DojiFunded says each closed trade is minted as an NFT receipt with its direction, size, leverage, prices, profit or loss, fees and any rule breach. That records trades, not payouts, and we have not seen any payout onchain."}]],
   ],
   altLabel: 'Onchain analytics',
   alternatives: [["Hypernova", "$500,000", "Live", "80%"], ["Propr", "$300,000", "Live"], ["Carrot Funding", "$100,000", "Live"]],

@@ -297,7 +297,7 @@ Jeff Yan said he personally started with under $10,000. His advice was to aim fo
 
 ### Do these tips apply to prop firm accounts?
 
-Mostly, yes. Small position limits, checking your fills and knowing the liquidation rules matter even more under a prop firm's drawdown limits. Also check whether the firm's accounts trade on the live order book and whether its payouts can be verified onchain.
+Mostly, yes. Small position limits, checking your fills and knowing the liquidation rules matter even more under a prop firm's drawdown limits. Also check whether the firm's accounts trade on the live order book and whether its payouts can be seen onchain.
 
 ---
 

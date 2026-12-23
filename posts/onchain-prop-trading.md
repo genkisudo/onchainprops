@@ -1,10 +1,10 @@
 ---
 title: "Onchain Prop Trading: Why the Books Are Finally Opening"
-description: "Onchain prop trading explained: how onchain prop firms like Propr and Hypernova move hedging, rules and payouts onchain so traders can verify them."
+description: "Onchain prop trading explained: how onchain prop firms like Propr and Hypernova move hedging, rules and payouts onchain so traders can check them."
 seoTitle: "Onchain Prop Trading: Why Prop Firm Books Are Opening"
 category: general
 date: 2026-10-29
-tldr: Onchain prop trading means anyone can audit the code and check the data themselves. Onchain prop firms move hedging, account rules, payouts and revenue onto the blockchain, so traders verify the firm instead of taking its word for it.
+tldr: Onchain prop trading means anyone can audit the code and check the data themselves. Onchain prop firms move hedging, account rules, payouts and revenue onto the blockchain, so traders check the firm instead of taking its word for it.
 ---
 
 Traditional prop trading has a structural problem: the incentives are broken from day one.
@@ -88,7 +88,7 @@ That's what we're closing at @onchain_props. We've built a dedicated data tools 
 
 ### What is onchain prop trading?
 
-Onchain prop trading means anyone can audit the code and check the data for themselves. Onchain prop firms move parts of the business, such as hedging, account rules, payouts and revenue, onto the blockchain so traders can verify them instead of taking the firm's word for it.
+Onchain prop trading means anyone can audit the code and check the data for themselves. Onchain prop firms move parts of the business, such as hedging, account rules, payouts and revenue, onto the blockchain so traders can check them instead of taking the firm's word for it.
 
 ### What's wrong with the traditional prop firm model?
 

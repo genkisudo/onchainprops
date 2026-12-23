@@ -1,6 +1,6 @@
 // Links, menu, resources, blog categories and pictures. Firms, discounts, payouts and questions come from the data files in the repository root (src/live.js)
-import { firms, codes, payouts, paidTotal, faq } from './live.js';
-export { firms, codes, payouts, paidTotal, faq };
+import { firms, codes, payouts, paidTop, faq } from './live.js';
+export { firms, codes, payouts, paidTop, faq };
 
 export const resources = [
   { tag: 'Ecosystem', cat: 'tools', title: 'Hyperliquid Ecosystem', text: 'Browse ecosystem projects on Hypurr', url: '/resources/#hyperliquid-ecosystem' },

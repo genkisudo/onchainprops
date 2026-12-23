@@ -71,7 +71,7 @@ Link the page you used: the firm's docs, rulebook, pricing page, or a block expl
 
 Bump optional `updated` (`YYYY-MM-DD`) only when the firm page's visible content changes; not for head-only, homepage-table or compare-only changes.
 
-Say what you could not verify. `payoutsVerified` is `"Yes"`, `"No"`, or `"Work in progress"`. `"Yes"` means payouts were found that a reader can check. It is not a safety guarantee. `"No"` means not checked yet. `"Work in progress"` means verification is incomplete.
+Say what you could not check. `payoutsVerified` (an internal name; the site says "tracked onchain", never "verified") is `"Yes"`, `"No"`, or `"Work in progress"`. `"Yes"` means payouts were found that a reader can check. It is not a safety guarantee. `"No"` means not checked yet. `"Work in progress"` means tracking is incomplete.
 
 ## Blog posts
 

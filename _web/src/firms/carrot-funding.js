@@ -1,9 +1,9 @@
 export default {
   name: "Carrot Funding",
-  title: "Carrot Funding Review 2026: Verifiable Prop Firm on Hyperliquid | OnchainProps",
+  title: "Carrot Funding Review 2026: Prop Firm on Hyperliquid | OnchainProps",
   desc: "Carrot Funding review: Up to 90% profit split, max account $100,000. Live onchain analytics tracked. Payout speed: Within 24h.",
-  tags: ["Verified payouts", "Crypto onchain", "Hyperliquid", "USDC payouts"],
-  lead: "The “Verifiable Prop Firm”: trades on Hyperliquid, keeps its capital in a HyperEVM vault, links payouts to their onchain transactions and lets you pick a 60%, 80% or 90% split.",
+  tags: ["Payouts tracked onchain", "Crypto onchain", "Hyperliquid", "USDC payouts"],
+  lead: "Calls itself the “Verifiable Prop Firm”: trades on Hyperliquid, keeps its capital in a HyperEVM vault, links payouts to their onchain transactions and lets you pick a 60%, 80% or 90% split.",
   cta: "Visit Carrot Funding",
   small: "20% off with code 2VSSOTXBQZ",
   paid: {"sum": "$3.9K", "unit": "USDC", "stats": [["Payouts, 30 days", "7", "145 lifetime"], ["Lifetime paid", "$117K"], ["Largest, 30 days", "$1,739", "", "https://arbiscan.io/tx/0xd97aa7056e41f5c4670d9b4e45675a95c02cce2401a9b52ec41512245f8a3d43"], ["Minimum payout", "$125"], ["Frequency", "On demand"], ["Payout wallet", "0x4aab…2571", "", "https://arbiscan.io/address/0x4aabfcc667caf17275624044ca0d96fad11e2571#tokentxns"]], "note": "Data from HyperEVMScan and Arbiscan. Nov 22 to Dec 22, 2026, updated Dec 22."},

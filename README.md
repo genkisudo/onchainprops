@@ -4,19 +4,19 @@
 
 The live site is **[https://onchainprops.xyz/](https://onchainprops.xyz/)**. This repository is the source for that site, which is a static vanilla HTML/JS project hosted on GitHub Pages.
 
-Use the site to compare onchain payouts, profit splits, $100k prices, payout speed, profit targets, drawdown rules and payout verification across the firms listed below. Listings are not endorsements, and this is not financial advice. Some outbound links on the site are affiliate links; the site states that this does not affect its rankings.
+Use the site to compare onchain payouts, profit splits, $100k prices, payout speed, profit targets and drawdown rules across the firms listed below. Listings are not endorsements, and this is not financial advice. Some outbound links on the site are affiliate links; the site states that this does not affect its rankings.
 
 ## What is an onchain prop firm?
 
 An onchain prop trading firm provides capital to traders, typically in cryptocurrency. Traders usually pass an evaluation by trading on decentralized exchanges or onchain protocols rather than legacy brokers, then share profits with the firm. Many firms pay the trader’s share in stablecoins (such as USDC or USDT) to a non-custodial wallet.
 
-“Onchain prop firm” is a loose label. It covers firms whose rules and payouts live in smart contracts, and firms that trade on a blockchain venue such as Hyperliquid but run everything else on their own servers. The label alone is not proof that payouts or rules can be verified.
+“Onchain prop firm” is a loose label. It covers firms whose rules and payouts live in smart contracts, and firms that trade on a blockchain venue such as Hyperliquid but run everything else on their own servers. The label alone is not proof that payouts or rules can be checked.
 
 ## Key pages
 
 - **Homepage / comparison directory:** [https://onchainprops.xyz/](https://onchainprops.xyz/)
 - **Onchain prop firm comparison guide:** [https://onchainprops.xyz/compare.html](https://onchainprops.xyz/compare.html)
-- **Are onchain prop firms legit? How to verify a payout:** [https://onchainprops.xyz/blog/are-onchain-prop-firms-legit](https://onchainprops.xyz/blog/are-onchain-prop-firms-legit)
+- **Are onchain prop firms legit? How to check a payout:** [https://onchainprops.xyz/blog/are-onchain-prop-firms-legit](https://onchainprops.xyz/blog/are-onchain-prop-firms-legit)
 - **A-book vs B-book / how prop firms make money:** [https://onchainprops.xyz/blog/how-do-prop-firms-make-money](https://onchainprops.xyz/blog/how-do-prop-firms-make-money)
 - **Polymarket prop firms:** [https://onchainprops.xyz/blog/polymarket-prop-firms](https://onchainprops.xyz/blog/polymarket-prop-firms)
 - **What is Hyperliquid?:** [https://onchainprops.xyz/blog/what-is-hyperliquid](https://onchainprops.xyz/blog/what-is-hyperliquid)
@@ -75,13 +75,13 @@ Funded firms that trade prediction markets (Polymarket), alone or alongside perp
 | [Funding Predicts](https://onchainprops.xyz/firms/funding-predicts) | Polymarket traders | Polymarket | — | Up to 90% | $359 | Scheduled | 6% | 3.7-5% |
 | [Catalyst](https://onchainprops.xyz/firms/catalyst) | Low-cost entry | Kalshi / Polymarket | — | Fixed payout | $389 | — | 12% | 4-5% trailing |
 
-On the site, filter pills narrow the table to firms with **verified payouts** (currently Hypernova, Propr, Carrot Funding and HyroTrader), instant payouts, payouts within 24h, rules onchain, Hyperliquid, a $100k plan, or a discount. Current discount codes are on [the discount codes page](https://onchainprops.xyz/discount-codes.html). “Best for” labels are editorial picks, not rankings.
+On the site, filter pills narrow the table to firms whose **payouts are tracked onchain** (currently Hypernova, Propr, Carrot Funding and HyroTrader), instant payouts, payouts within 24h, rules onchain, Hyperliquid, a $100k plan, or a discount. Current discount codes are on [the discount codes page](https://onchainprops.xyz/discount-codes.html). “Best for” labels are editorial picks, not rankings.
 
-## How reviews and payout verification work
+## How reviews and payout tracking work
 
-Profit split and account size are easy to compare. Whether a firm actually pays is the part that costs traders money, and on a public chain it is something you can check. Onchain Props records, for each firm it can, whether **payouts have been verified** and whether **rules are enforced onchain**.
+Profit split and account size are easy to compare. Whether a firm actually pays is the part that costs traders money, and on a public chain it is something you can check. Onchain Props records, for each firm it can, whether **payouts are tracked onchain** and whether **rules are enforced onchain**.
 
-A **Yes** for payouts verified means payouts were found that could be checked (for example, with public transaction hashes). It is not a safety guarantee. A **No** does not mean a firm is a scam; it means payouts have not been verified yet, so you would be relying on trust. **Work in progress** means verification is incomplete. Statuses change. Use the live table’s Verified payouts filter and the firm’s review page.
+Tracked means we see transfers leaving a firm’s payout wallets. As with withdrawals from a centralized exchange, we cannot tell who controls the receiving wallets, so we never call payouts “verified”, and tracking is not a safety guarantee. Not tracked does not mean a firm is a scam; it means we have not seen its payouts onchain, so you would be relying on trust. Statuses change. Use the live table’s Payouts tracked filter and the firm’s review page.
 
 ### Checklist before paying for a challenge
 
@@ -106,9 +106,9 @@ An onchain prop trading firm provides capital to traders, typically in cryptocur
 
 ### Are onchain prop firms legit?
 
-Some are, and some aren’t. The “onchain” label is not enough. Before you pay, verify payouts with transaction hashes, check whether a treasury or reserve is visible, and see whether rules are enforced by smart contracts. The fewer of these a firm can show, the more you are taking its word for it. Full checklist: [Are Onchain Prop Firms Legit?](https://onchainprops.xyz/blog/are-onchain-prop-firms-legit).
+Some are, and some aren’t. The “onchain” label is not enough. Before you pay, look up payouts by transaction hash, check whether a treasury or reserve is visible, and see whether rules are enforced by smart contracts. The fewer of these a firm can show, the more you are taking its word for it. Full checklist: [Are Onchain Prop Firms Legit?](https://onchainprops.xyz/blog/are-onchain-prop-firms-legit).
 
-### How do I verify a prop firm payout?
+### How do I check a prop firm payout?
 
 Ask for payout transaction hashes and look them up on a block explorer. Confirm the amount, the date, and the receiving wallet. If the firm publishes a treasury address, compare its balance to outstanding obligations. Regular stablecoin transfers to many distinct wallets are a stronger signal than screenshots or testimonials. Complement that with the usual checks: audit status, community feedback, and whether the team is publicly known. Most onchain prop firms are not regulated like traditional brokers, so due diligence is on you.
 
@@ -128,7 +128,7 @@ Most onchain prop firms in the directory pay to a non-custodial wallet in stable
 
 This repo is a **static site**: vanilla HTML, CSS, and JavaScript, deployed to **GitHub Pages** from the `main` branch (custom domain: `onchainprops.xyz`). There is no app server.
 
-**Single source of truth.** Firm facts (splits, account sizes, chains, drawdowns, payout verification) live in `firms.json`. FAQ copy lives in `faq.json`. Blog posts are written as Markdown in `posts/` and built into `blog/`. A zero-dependency build script regenerates derived copies — including table data, some `index.html` regions, `llms.txt`, and the sitemap:
+**Single source of truth.** Firm facts (splits, account sizes, chains, drawdowns, payout tracking) live in `firms.json`. FAQ copy lives in `faq.json`. Blog posts are written as Markdown in `posts/` and built into `blog/`. A zero-dependency build script regenerates derived copies — including table data, some `index.html` regions, `llms.txt`, and the sitemap:
 
 ```bash
 node build.js
@@ -161,7 +161,7 @@ Some links on the site are affiliate links. The site may earn a commission if yo
 - Contributing: [CONTRIBUTING.md](CONTRIBUTING.md)
 - Website: [https://onchainprops.xyz/](https://onchainprops.xyz/)
 - Compare firms: [https://onchainprops.xyz/compare.html](https://onchainprops.xyz/compare.html)
-- Payout verification guide: [https://onchainprops.xyz/blog/are-onchain-prop-firms-legit](https://onchainprops.xyz/blog/are-onchain-prop-firms-legit)
+- Payout checking guide: [https://onchainprops.xyz/blog/are-onchain-prop-firms-legit](https://onchainprops.xyz/blog/are-onchain-prop-firms-legit)
 - Firm data (JSON): [https://onchainprops.xyz/firms.json](https://onchainprops.xyz/firms.json)
 - X: [https://x.com/onchain_props](https://x.com/onchain_props)
 - Telegram: [https://t.me/wtfonchain](https://t.me/wtfonchain)

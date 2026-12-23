@@ -12,12 +12,12 @@ const card = (p, i) => ({ p, ...l[i], i: i % 3 });
 const cats = Object.entries(blogCats);
 const tabs = [['all', 'All'], ...['general', 'payout-safety', 'guides', 'firm-reviews'].map((k) => [k, blogCats[k]])];
 ---
-<Base title="Blog — Payout Safety & Onchain Prop Trading Guides | OnchainProps" desc="Payout verification, profit-split breakdowns, and firm-by-firm guides, written for traders who check the contract before they check the marketing." path="/blog">
-<PageHero pill="Read Before You Deposit" lines={['The OnchainProps', '<em>Blog</em>']} fit={8.05} sub="Payout verification, profit-split breakdowns, and firm-by-firm guides — written for traders who check the contract before they check the marketing.">
+<Base title="Blog — Payout Safety & Onchain Prop Trading Guides | OnchainProps" desc="Payout tracking, profit-split breakdowns, and firm-by-firm guides, written for traders who check the contract before they check the marketing." path="/blog">
+<PageHero pill="Read Before You Deposit" lines={['The OnchainProps', '<em>Blog</em>']} fit={8.05} sub="Payout tracking, profit-split breakdowns, and firm-by-firm guides — written for traders who check the contract before they check the marketing.">
   <Overview slot="card"
     nums={[[posts.length, 'articles'], [posts.reduce((s, p) => s + p.min, 0), 'min of reading']]}
     rows={cats.map(([k, t]) => [t, posts.filter((p) => p.cat === k).length])}
-    tags={['Hyperliquid', 'Payout verification', 'Onchain prop firms', 'Polymarket', 'A‑Book vs B‑Book', 'Vanta']}
+    tags={['Hyperliquid', 'Payout tracking', 'Onchain prop firms', 'Polymarket', 'A‑Book vs B‑Book', 'Vanta']}
     note={`Latest article ${posts[0].date}`} />
 </PageHero>
 <section class="blog">
