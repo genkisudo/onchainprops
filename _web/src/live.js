@@ -98,6 +98,27 @@ const agree = (name) => {
 const inSection = (sections, id, fn) => sections.map((s) => (s[0] === id ? [s[0], s[1], s[2].map(fn)] : s));
 const has = (b, t) => b.html?.replace(/\u2011/g, '-').includes(t);
 
+// the charts on the Hypernova page, all from Hypernova's public stats so fees and payouts share one source
+const MARKET = { XYZ100: 'Nasdaq 100 (XYZ100)', GOLD: 'Gold', SILVER: 'Silver', CL: 'Crude oil (CL)' };
+const hyperCharts = () => {
+  const { days, lifetime, topMarkets } = hyper;
+  const sum = (k) => days.reduce((a, d) => a + d[k], 0);
+  const top = Math.max(...days.map((d) => d.payoutUsd)), step = [25e3, 5e4, 1e5, 25e4, 5e5, 1e6].find((s) => top / s <= 4) || 5e6;
+  const max = Math.ceil(top / step) * step, y = (n) => (n / max).toFixed(4);
+  const group = (t, fees, paid) => ({ t, note: `$${(paid / fees).toFixed(2)} paid out for every $1 of fees`,
+    rows: [['Fees collected', fees, true], ['Paid to traders', paid]].map(([name, n, isFees]) => ({ t: name, usd: usd(n), fees: isFees, s: (n / Math.max(fees, paid)).toFixed(4) })) });
+  return {
+    note: `From Hypernova’s own stats, updated ${full(hyper.updatedAt)}.`,
+    daily: {
+      sum: `${usd(sum('payoutUsd'))} in ${n0(sum('payoutCount'))} payouts over ${days.length} days`,
+      ticks: Array.from({ length: max / step + 1 }, (_, i) => ({ y: y(i * step), label: i ? `$${i * step / 1e3}K` : '$0' })),
+      bars: days.map((d) => ({ date: day(d.date).md, usd: `$${n0(d.payoutUsd)}`, count: d.payoutCount, y: y(d.payoutUsd) })),
+    },
+    money: [group(`Last ${days.length} days`, sum('revenueUsd'), sum('payoutUsd')), group('All time', lifetime.revenueUsd, lifetime.payoutsUsd)],
+    markets: topMarkets.map((m) => ({ t: MARKET[m.symbol] || m.symbol, pct: `${m.sharePct.toFixed(1)}%`, s: (m.sharePct / 100).toFixed(4) })),
+  };
+};
+
 const own = {
   Hypernova(p) {
     const w = pay.firms.Hypernova.wallets, box = w.find((x) => x.role === 'payout'), res = w.find((x) => x.role === 'reserve');
@@ -105,6 +126,7 @@ const own = {
     const total = cash(box) + cash(res), rate = pay.firms.Hypernova.totals.paidOut['7d'] / 7, f = dune.funnel, l = hyper.lifetime;
     const share = (a, b, k = 0) => `${(a / b * 100).toFixed(k)}%`;
     return {
+      charts: hyperCharts(),
       onchain: { ...p.onchain, note: `Data from Arbitrum, ${time(till)}.`, recent: recent.map(([a, t, v]) => [short(a), t, v]),
         funnel: [
           { t: 'Evaluations bought', n: dune.evalAccounts },

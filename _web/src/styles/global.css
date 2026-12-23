@@ -829,6 +829,32 @@ html:not(.js) .show-all, html:not(.js) .res-more, html:not(.js) .burger, html:no
 .fun small { font-size: 14px; line-height: 1.4; color: var(--gray); }
 .fun-foot { font-size: 14px; line-height: 1.4; color: var(--gray); }
 .fun-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.charts figure { margin: 0; }
+.charts-wide { grid-column: 1 / -1; }
+.charts figcaption p { margin-top: 4px; font-size: 15px; color: var(--gray); }
+.charts .fun-group { display: flex; flex-direction: column; gap: 14px; }
+.charts .fun-group h4 { font: 500 14px/20px var(--ft); color: var(--gray); }
+.charts .fun-group > small { font-size: 14px; line-height: 1.4; color: var(--gray); }
+.charts .scale i, .charts .fun:first-of-type .scale i { background: var(--teal); }
+.charts .fun .scale i.is-dark { background: var(--teal-dark); }
+.days { position: relative; height: 220px; margin-top: 32px; }
+.days-tick { position: absolute; left: 0; right: 0; bottom: calc(var(--y) * 100%); border-top: 1px solid var(--line); }
+.days-tick small { position: absolute; left: 0; bottom: 2px; font-size: 12px; line-height: 16px; color: var(--light); }
+.days-bars { position: absolute; inset: 0 0 0 48px; display: flex; }
+.days-bar { position: relative; flex: 1; display: flex; align-items: flex-end; justify-content: center; }
+.days-bar i { width: calc(100% - 2px); max-width: 24px; height: calc(var(--y) * 100%); border-radius: 4px 4px 0 0; background: var(--teal-text); }
+.days-tip { position: absolute; left: 50%; bottom: calc(100% + 6px); z-index: 2; transform: translateX(-50%); padding: 8px 12px; border-radius: 10px; background: var(--ink); color: #fff; font-size: 13px; line-height: 18px; white-space: nowrap; visibility: hidden; pointer-events: none; }
+.days-tip b { display: block; font-size: 15px; font-weight: 500; }
+.days-bar:nth-child(-n+6) .days-tip { left: 0; transform: none; }
+.days-bar:nth-last-child(-n+6) .days-tip { left: auto; right: 0; transform: none; }
+.days-bar:hover .days-tip { visibility: visible; }
+.days-bar:hover i { background: var(--teal-dark); }
+.days-axis { display: flex; justify-content: space-between; margin: 8px 0 0 48px; font-size: 13px; color: var(--gray); }
+.days-table { margin-top: 16px; font-size: 14px; }
+.days-table summary { width: fit-content; color: var(--teal-text); font-weight: 500; cursor: pointer; }
+.days-table table { width: 100%; max-width: 420px; margin-top: 12px; border-collapse: collapse; }
+.days-table :is(th, td) { padding: 6px 0; border-bottom: 1px solid var(--line); font-weight: 400; text-align: right; }
+.days-table th:first-child { text-align: left; }
 
 .article { padding-bottom: var(--sec); }
 .article .wrap { display: grid; grid-template-columns: 304px minmax(0, 760px); justify-content: space-between; gap: 32px; }
