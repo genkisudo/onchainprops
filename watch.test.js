@@ -1,7 +1,7 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert');
-const { detect, report } = require('./watch.js');
+const { detect, detectStaleFeeds, report, FEEDS } = require('./watch.js');
 
 const H = 3600e3;
 const NOW = Date.parse('2026-12-08T07:00:00Z');
@@ -51,4 +51,19 @@ test('hidden firms and show:false wallets are skipped', () => {
 test('report renders all clear and escapes pipes', () => {
   assert.match(report([], 'x'), /All clear/);
   assert.match(report([{ firm: 'X', type: 't', severity: 'high', message: 'a|b' }]), /a\\\|b/);
+});
+
+test('feed_stale flags old, undated and unreadable snapshots only', () => {
+  const at = (h) => (f) => ({ [FEEDS[f]]: iso(NOW - h * H) });
+  assert.deepStrictEqual(detectStaleFeeds(at(30), NOW), []);
+  assert.strictEqual(detectStaleFeeds(at(49), NOW).length, Object.keys(FEEDS).length);
+  const mixed = detectStaleFeeds((f) => {
+    if (f === 'dune.json') throw new Error('bad JSON');
+    return f === 'vault.json' ? {} : at(1)(f);
+  }, NOW);
+  assert.deepStrictEqual(mixed.map((a) => a.message), ['dune.json: unreadable: bad JSON', 'vault.json: no valid "asOf"']);
+});
+
+test('every feed in FEEDS has its date field in the committed snapshot', () => {
+  for (const [f, field] of Object.entries(FEEDS)) assert.ok(Number.isFinite(Date.parse(require(`./${f}`)[field])), f);
 });
