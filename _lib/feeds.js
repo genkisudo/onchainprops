@@ -12,6 +12,7 @@ const {
     VERIFIED_LABEL,
     ABOUT_LASTMOD,
     DISCLAIMER_LASTMOD,
+    PRIVACY_LASTMOD,
     COMPARE_LASTMOD,
     DISCOUNT_CODES_LASTMOD,
     RESOURCES_LASTMOD,
@@ -282,11 +283,11 @@ ${url(`${SITE}/compare.html`, 'weekly', '0.8', 'Compare Firms — long-form comp
 ${url(`${SITE}/tools/glitch`, 'monthly', '0.7', 'Glitch — trading tool review')}
 ${url(`${SITE}/ev-calculator.html`, 'monthly', '0.7', 'Prop Firm EV Calculator — expected value of a 1-step evaluation', laterOf(lastUpdated, EV_CALCULATOR_LASTMOD))}
 ${url(`${SITE}/discount-codes`, 'weekly', '0.7', 'Discount codes — current prop firm discount codes', laterOf(lastUpdated, DISCOUNT_CODES_LASTMOD))}
-${url(`${SITE}/blog.html`, 'weekly', '0.7', 'Blog — payout safety and onchain prop trading guides')}${postUrls}
+${url(`${SITE}/blog.html`, 'weekly', '0.7', 'Blog — payout safety and onchain prop trading guides', laterOf(lastUpdated, ...posts.flatMap((p) => [p.date, p.updated])))}${postUrls}
 ${url(`${SITE}/resources`, 'monthly', '0.6', 'Resources — tools & guides for onchain traders', laterOf(lastUpdated, RESOURCES_LASTMOD))}
 ${url(`${SITE}/about.html`, 'monthly', '0.5', 'About OnchainProps', ABOUT_LASTMOD)}
 ${url(`${SITE}/disclaimer.html`, 'yearly', '0.3', 'Disclaimer — independent aggregator and risk notice', DISCLAIMER_LASTMOD)}
-${url(`${SITE}/privacy.html`, 'yearly', '0.3', 'Privacy policy', siteContentDate)}
+${url(`${SITE}/privacy.html`, 'yearly', '0.3', 'Privacy policy', PRIVACY_LASTMOD)}
 ${url(`${SITE}/llms.txt`, 'monthly', '0.5', 'llms.txt — for AI crawler discovery')}
 ${url(`${SITE}/llms-full.txt`, 'monthly', '0.5', 'llms-full.txt — extended AI crawler brief')}
 

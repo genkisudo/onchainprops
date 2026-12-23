@@ -331,7 +331,7 @@ ${item.paragraphs.map((p) => `        <p>${p}</p>`).join('\n')}
             '@context': 'https://schema.org', '@type': 'CollectionPage',
             name: `Top Onchain Prop Trading Firms ${year}`,
             headline: `Prop Firm Comparison: Onchain Payouts, Profit Splits and Prices ${year}`,
-            description: `Onchain crypto, offchain crypto and prediction market prop firms compared in one table by onchain payouts (30 days), profit split, $100k price, payout speed, profit target and max drawdown. Includes ${joinNames(tableFirms.map(({ f }) => f.name))}.`,
+            description: `Onchain crypto, offchain crypto and prediction market prop firms compared in one table by profit split, $100k price, payout speed, profit target and max drawdown. Includes ${joinNames(tableFirms.map(({ f }) => f.name))}.`,
             url: SITE, datePublished: '2025-06-15', dateModified: siteContentDate,
             isPartOf: { '@id': WEBSITE_ID }, author: { '@id': ORG_ID }, publisher: { '@id': ORG_ID },
             about: { '@type': 'Thing', name: 'Onchain Prop Trading', description: 'Proprietary trading using decentralized, blockchain-based platforms' },

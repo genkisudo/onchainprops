@@ -177,7 +177,7 @@ test('footer nav links About and Disclaimer, and the disclaimer block keeps its 
     assert.deepEqual(missing, []);
 });
 
-test('about and disclaimer sitemap dates stay on the page edit, not the data refresh', () => {
+test('about, disclaimer and privacy sitemap dates stay on the page edit, not the data refresh', () => {
     const lastmodOf = (xml) => {
         const lastmod = new Map();
         for (const block of xml.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
@@ -199,6 +199,7 @@ test('about and disclaimer sitemap dates stay on the page edit, not the data ref
         assert.equal(lastmod.get(`${SITE}/`), '2099-01-01');
         assert.equal(lastmod.get(`${SITE}/about.html`), '2026-12-20');
         assert.equal(lastmod.get(`${SITE}/disclaimer.html`), '2026-12-05');
+        assert.equal(lastmod.get(`${SITE}/privacy.html`), '2026-12-13');
         assert.equal(lastmod.get(`${SITE}/compare.html`), '2099-01-01');
         assert.equal(lastmod.get(`${SITE}/discount-codes`), '2099-01-01');
     } finally {
@@ -213,6 +214,12 @@ test('sitemap dates for hand-edited pages are not older than their last edit', (
     assert.ok(lastmodOf(`${SITE}/ev-calculator.html`) >= '2026-12-20', 'ev-calculator.html lastmod predates the page');
     assert.ok(lastmodOf(`${SITE}/resources`) >= '2026-12-09', 'resources lastmod predates the Trading Tools move');
     assert.ok(lastmodOf(`${SITE}/compare.html`) >= '2026-12-13', 'compare.html lastmod predates the Catalyst badge edit');
+    assert.ok(lastmodOf(`${SITE}/discount-codes`) >= '2026-12-22', 'discount-codes lastmod predates the Carrot Funding code');
+    assert.ok(lastmodOf(`${SITE}/firms/breakout`) >= '2026-12-20', 'breakout lastmod predates its discount badge');
+    assert.ok(lastmodOf(`${SITE}/firms/funding-predicts`) >= '2026-12-22', 'funding-predicts lastmod predates the rules fix');
+    assert.ok(lastmodOf(`${SITE}/firms/hyrotrader`) >= '2026-12-22', 'hyrotrader lastmod predates the payout minimum fix');
+    const newestPost = [...sitemap.matchAll(/\/blog\/[^<]+<\/loc>\s*<lastmod>([^<]+)/g)].map((m) => m[1]).sort().pop();
+    assert.ok(newestPost && lastmodOf(`${SITE}/blog.html`) >= newestPost, `blog.html lastmod predates its newest post (${newestPost})`);
 });
 
 test('post-merge health-check corrections stay in source and generated copies', () => {
@@ -231,9 +238,9 @@ test('post-merge health-check corrections stay in source and generated copies', 
 
     const firms = JSON.parse(readRoot('firms.json'));
     assert.equal(firms.lastUpdated, '2026-12-01');
-    for (const name of ['Funding Predicts', 'Catalyst']) {
+    for (const [name, updated] of [['Funding Predicts', '2026-12-22'], ['Catalyst', '2026-12-12']]) {
         const firm = firms.predictionMarketFirms.find((f) => f.name === name);
-        assert.equal(firm.updated, '2026-12-12', name);
+        assert.ok(firm.updated >= updated, name);
     }
 
     const section = /### Funding Predicts\n([\s\S]*?)\n### PolyFundr/.exec(readRoot('posts/polymarket-prop-firms.md'))?.[1] ?? '';
@@ -880,6 +887,7 @@ test('homepage CollectionPage describes the one table and names every firm in it
     assert.ok(block, 'collection-schema block missing');
     const schema = JSON.parse(block[1]);
     assert.equal(/account size/i.test(schema.headline), false, 'headline still mentions the removed account size column');
+    assert.doesNotMatch(schema.description, /onchain payouts \(30 days\)/i, 'description still mentions the removed Paid (30d) column');
     const d = firmsData();
     const names = [...d.propFirms, ...d.cryptoPropFirms, ...d.predictionMarketFirms].filter((f) => !f.hidden).map((f) => f.name);
     const missing = names.filter((n) => !schema.description.includes(n));
