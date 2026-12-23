@@ -106,16 +106,14 @@ home.validateBestFor();
 const feeds = createFeedsBuilder({
     lastUpdated, monthYear, siteContentDate,
     propFirms, predictionMarketFirms, cryptoPropFirms, visibleFirms,
-    posts, buyback, hypernova, propr, detailPath, read, home
+    posts, buyback, hypernova, propr, detailPath, home
 });
 
 const panels = createPanelsBuilder({
     allFirms, propFirms, predictionMarketFirms, cryptoPropFirms,
     payouts, payoutsState, chains, balance, buyback, vault, hypernova, dune, propr, foxify,
     detailPath, read, write,
-    firmSitemapLastmod: feeds.firmSitemapLastmod,
-    firmPanelDate: feeds.firmPanelDate,
-    vantaBuybackHash: feeds.vantaBuybackHash
+    firmSitemapLastmod: feeds.firmSitemapLastmod
 });
 
 const publishIndexNowKey = () => {

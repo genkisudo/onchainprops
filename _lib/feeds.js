@@ -1,10 +1,9 @@
 /**
  * @file _lib/feeds.js
- * Machine-readable site feeds: llms.txt, llms-full.txt, sitemap.xml, and panel-date hashing.
+ * Machine-readable site feeds: llms.txt, llms-full.txt, and sitemap.xml.
  */
 'use strict';
 
-const crypto = require('crypto');
 const {
     BRAND,
     SITE,
@@ -33,8 +32,6 @@ const {
 } = require('./helpers');
 const { absoluteMdLinks } = require('./blog');
 
-const panelHash = (v) => crypto.createHash('sha256').update(JSON.stringify(v)).digest('hex');
-
 const createFeedsBuilder = ({
     lastUpdated,
     monthYear,
@@ -48,19 +45,12 @@ const createFeedsBuilder = ({
     hypernova,
     propr,
     detailPath,
-    read,
     home
 }) => {
-    const vantaBuybackHash = () => (buyback && !buyback.invalid ? panelHash({ buybackValueUsd: buyback.buybackValueUsd }) : null);
-
-    const firmPanelDate = (f, pageSrc) => {
+    const firmPanelDate = (f) => {
         if (f.name === 'Hypernova' && hypernova && !hypernova.invalid && hypernova.days?.length) return isoDay(hypernova.days[hypernova.days.length - 1].date);
         if (f.name === 'Propr' && propr && !propr.invalid && propr.days?.length) return isoDay(propr.days[propr.days.length - 1].date);
-        if (f.name === 'Vanta Trading' && buyback && !buyback.invalid) {
-            const priorHash = /<!-- panel-hash:([a-f0-9]{64}) -->/.exec(pageSrc)?.[1];
-            const priorDate = /<!-- panel-date:(\d{4}-\d{2}-\d{2}) -->/.exec(pageSrc)?.[1];
-            return priorHash === vantaBuybackHash() && priorDate ? priorDate : isoDay(buyback.updatedAt);
-        }
+        if (f.name === 'Vanta Trading' && buyback && !buyback.invalid) return buyback.valueChangedAt;
         return null;
     };
 
@@ -69,8 +59,7 @@ const createFeedsBuilder = ({
         const dates = [isoDay(lastUpdated)];
         if (isRealIsoDay(f.updated)) dates.push(f.updated);
         if (DAILY_PANEL_FIRMS.has(f.name)) {
-            const rel = detailPath(f);
-            const panel = firmPanelDate(f, rel ? read(`${rel}.html`) : '');
+            const panel = firmPanelDate(f);
             if (panel) dates.push(panel);
         }
         return dates.filter(Boolean).sort().pop();
@@ -306,7 +295,6 @@ ${url(`${SITE}/llms-full.txt`, 'monthly', '0.5', 'llms-full.txt — extended AI 
     };
 
     return {
-        vantaBuybackHash,
         firmPanelDate,
         firmSitemapLastmod,
         llmsTxt,

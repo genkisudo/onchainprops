@@ -110,29 +110,17 @@ const titleDrift = (f, title) => {
 const removeFirmWebPage = (src) => {
     const bi = src.indexOf(FIRM_WEBPAGE_BEGIN), ei = src.indexOf(FIRM_WEBPAGE_END);
     if (bi === -1 || ei === -1 || ei < bi) return src;
-    const notes = src.slice(bi + FIRM_WEBPAGE_BEGIN.length, ei).match(/<!-- panel-(?:hash:[a-f0-9]{64}|date:\d{4}-\d{2}-\d{2}) -->/g) ?? [];
-    const lineStart = src.lastIndexOf('\n', bi) + 1, indent = src.slice(lineStart, bi);
+    const lineStart = src.lastIndexOf('\n', bi) + 1;
     let after = ei + FIRM_WEBPAGE_END.length;
     if (src[after] === '\n') after += 1;
-    return src.slice(0, lineStart) + (notes.length ? notes.map((n) => indent + n).join('\n') + '\n' : '') + src.slice(after);
+    return src.slice(0, lineStart) + src.slice(after);
 };
 
-const stripLoosePanelNotes = (src) => {
-    const bi = src.indexOf(FIRM_WEBPAGE_BEGIN), ei = src.indexOf(FIRM_WEBPAGE_END);
-    if (bi === -1 || ei === -1 || ei < bi) return src;
-    const end = ei + FIRM_WEBPAGE_END.length;
-    const drop = (c) => c.replace(/^[ \t]*<!-- panel-(?:hash:[a-f0-9]{64}|date:\d{4}-\d{2}-\d{2}) -->\n/gm, '');
-    return drop(src.slice(0, bi)) + src.slice(bi, end) + drop(src.slice(end));
-};
-
-const firmWebPageBlock = (urlPath, title, date, hash, panelDate = null) => {
-    const script = ldScript({
-        '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${SITE}/${urlPath}#webpage`,
-        url: `${SITE}/${urlPath}`, name: title, dateModified: date,
-        isPartOf: { '@id': WEBSITE_ID }, publisher: { '@id': ORG_ID }
-    });
-    return hash ? `${script}\n<!-- panel-hash:${hash} -->\n<!-- panel-date:${panelDate || date} -->` : script;
-};
+const firmWebPageBlock = (urlPath, title, date) => ldScript({
+    '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${SITE}/${urlPath}#webpage`,
+    url: `${SITE}/${urlPath}`, name: title, dateModified: date,
+    isPartOf: { '@id': WEBSITE_ID }, publisher: { '@id': ORG_ID }
+});
 
 const createPanelsBuilder = ({
     allFirms,
@@ -152,9 +140,7 @@ const createPanelsBuilder = ({
     detailPath,
     read,
     write,
-    firmSitemapLastmod,
-    firmPanelDate,
-    vantaBuybackHash
+    firmSitemapLastmod
 }) => {
     const firmPageWarnings = [];
 
@@ -570,9 +556,7 @@ ${newsletterForm(`firm-${slug}`, {
                     ]
                 }));
                 if (contentDate) {
-                    const hash = f.name === 'Vanta Trading' ? vantaBuybackHash() : null;
-                    page = inject(page, 'firm-webpage', firmWebPageBlock(p, title, contentDate, hash, hash ? firmPanelDate(f, page) : null));
-                    page = stripLoosePanelNotes(page);
+                    page = inject(page, 'firm-webpage', firmWebPageBlock(p, title, contentDate));
                 }
                 if (f.name === 'Vanta Trading') {
                     page = inject(page, 'firm-buyback', firmBuybackBlock());

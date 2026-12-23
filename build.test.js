@@ -418,15 +418,16 @@ test('build drops a firm-webpage block once the firm is no longer eligible', () 
         assert.equal(fs.readFileSync(dojifunded, 'utf8'), original);
 
         const vantaPath = path.join(dir, 'firms/vanta-trading.html');
-        // The daily cron moves the real panel-date, so pin it to a fixed past date in this copy. The
-        // build must then keep that date (not recompute it from buyback.json) while the page is hidden
-        // and after it comes back.
-        const PINNED_PANEL_DATE = '2026-01-15';
-        fs.writeFileSync(vantaPath, fs.readFileSync(vantaPath, 'utf8')
-            .replace(/<!-- panel-date:\d{4}-\d{2}-\d{2} -->/, `<!-- panel-date:${PINNED_PANEL_DATE} -->`));
+        const buybackPath = path.join(dir, 'buyback.json');
+        const PINNED_DATE = '2026-12-28';
+        const buybackData = JSON.parse(fs.readFileSync(buybackPath, 'utf8'));
+        buybackData.valueChangedAt = PINNED_DATE;
+        fs.writeFileSync(buybackPath, JSON.stringify(buybackData, null, 2) + '\n');
         runBuild(dir);
         const vantaOriginal = fs.readFileSync(vantaPath, 'utf8');
-        assert.ok(vantaOriginal.includes(`<!-- panel-date:${PINNED_PANEL_DATE} -->`), 'build changed the pinned panel-date');
+        assert.equal(vantaOriginal.includes('panel-hash:'), false, 'HTML should not carry panel-hash comments');
+        assert.equal(vantaOriginal.includes('panel-date:'), false, 'HTML should not carry panel-date comments');
+        assert.ok(vantaOriginal.includes(`"dateModified": "${PINNED_DATE}"`), 'Vanta WebPage dateModified should use buyback.valueChangedAt');
         const firmsPath = path.join(dir, 'firms.json');
         const firms = JSON.parse(fs.readFileSync(firmsPath, 'utf8'));
         const vanta = firms.propFirms.find((f) => f.name === 'Vanta Trading');
@@ -440,8 +441,6 @@ test('build drops a firm-webpage block once the firm is no longer eligible', () 
         const hidden = fs.readFileSync(vantaPath, 'utf8');
         assert.equal(hidden.includes('firm-webpage'), false);
         assert.equal(hidden.includes('"@type": "WebPage"'), false);
-        assert.match(hidden, /<!-- panel-hash:[a-f0-9]{64} -->/);
-        assert.ok(hidden.includes(`<!-- panel-date:${PINNED_PANEL_DATE} -->`));
 
         fs.copyFileSync(path.join(ROOT, 'firms.json'), firmsPath);
         runBuild(dir);
@@ -449,6 +448,17 @@ test('build drops a firm-webpage block once the firm is no longer eligible', () 
     } finally {
         fs.rmSync(dir, { recursive: true, force: true });
     }
+});
+
+test('buyback.select preserves valueChangedAt when buybackValueUsd is unchanged and updates it when changed', () => {
+    const { select, isValidBuyback } = require('./buyback');
+    const prev = { updatedAt: '2026-12-20T12:00:00.000Z', buybackValueUsd: 500000, valueChangedAt: '2026-12-18' };
+    const same = select({ last_updated: '2026-12-22T12:00:00.000Z', lifetime: { buyback_value_usd: 500000 } }, prev);
+    assert.equal(isValidBuyback(same), true);
+    assert.equal(same.valueChangedAt, '2026-12-18');
+    const changed = select({ last_updated: '2026-12-22T12:00:00.000Z', lifetime: { buyback_value_usd: 500001.25 } }, prev);
+    assert.equal(isValidBuyback(changed), true);
+    assert.equal(changed.valueChangedAt, '2026-12-22');
 });
 
 /** The label map in _lib/config.js. No ranks. */
