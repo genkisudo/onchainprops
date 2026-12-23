@@ -1,0 +1,102 @@
+# Builds the site from _web/ and publishes it to GitHub Pages.
+#
+# Runs after the workflows that write data to main (their commits carry [skip ci], so a push trigger would miss them),
+# by hand, and on pull requests (build and link check only, nothing is published).
+#
+# Publishes only when Settings → Pages → Source is "GitHub Actions". While it is "Deploy from a branch",
+# the previous version of the site from the repository root stays live and this workflow only checks the build.
+# To roll back, switch the source back to the branch main.
+name: Publish site
+
+on:
+  workflow_run:
+    workflows: ["Regenerate from firms.json", "Daily data refresh", "On-chain refresh"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-site-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      publish: ${{ steps.source.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: _web/package-lock.json
+
+      - run: npm ci
+        working-directory: _web
+
+      - run: npm run build
+        working-directory: _web
+        env:
+          STRICT: ${{ github.event_name == 'pull_request' && '1' || '' }}
+
+      - name: Check where Pages publishes from
+        id: source
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          type=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type 2>/dev/null || true)
+          if [ "$type" = "workflow" ]; then
+            echo "publish=yes" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Built, not published: Settings → Pages → Source is not GitHub Actions"
+          fi
+
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.source.outputs.publish == 'yes'
+        with:
+          path: _web/dist
+
+  publish:
+    needs: build
+    if: needs.build.outputs.publish == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Remember what is live now
+        run: node _web/scripts/indexnow.mjs before "$RUNNER_TEMP/old.json"
+
+      - uses: actions/deploy-pages@v4
+        id: deploy
+
+      - name: Submit changed pages to IndexNow
+        continue-on-error: true
+        run: node _web/scripts/indexnow.mjs after "$RUNNER_TEMP/old.json"

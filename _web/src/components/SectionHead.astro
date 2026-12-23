@@ -1,0 +1,7 @@
+---
+const { title, id } = Astro.props;
+---
+<div class="side-head" data-reveal-group>
+  <h2 class="h2" id={id} data-reveal="line">{title}</h2>
+  <div class="side-note" data-reveal style="--i:1"><slot /></div>
+</div>

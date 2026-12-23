@@ -1,0 +1,14 @@
+---
+const { items, label, terms = false } = Astro.props;
+---
+<section class:list={['stats', { 'stats-terms': terms }]} aria-label={label}>
+  <ul class="wrap" data-reveal-group>
+    {items.map((s, i) => (
+      <li class="stat" style={`--i:${i}`}>
+        <b class="tnum" data-reveal data-count={s.n} data-pre={s.pre} data-suf={s.suf} style={`--i:${i};--d:.1s`}>{s.v}</b>
+        <span data-reveal style={`--i:${i};--d:.15s`}>{s.t}</span>
+        {s.note && <small data-reveal style={`--i:${i};--d:.2s`}>{s.note}</small>}
+      </li>
+    ))}
+  </ul>
+</section>

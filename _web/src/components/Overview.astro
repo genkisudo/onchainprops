@@ -1,0 +1,15 @@
+---
+import StripesHero from './StripesHero.astro';
+const { nums, label, text, rows, tags, note } = Astro.props;
+---
+<div class="payout over cut" data-loop data-first>
+  <StripesHero />
+  <div class="over-in" data-reveal-group>
+    {nums && <ul class="over-nums">{nums.map(([n, t], i) => <li><b class="tnum" data-count={n} data-reveal="fade" style={`--i:${i}`}>{n}</b><span>{t}</span></li>)}</ul>}
+    {label && <p class="over-lbl">{label}</p>}
+    {text && <p class="over-text t-l">{text}</p>}
+    <ul class="over-rows">{rows.map(([t, v], i) => <li data-reveal="row" style={`--i:${i};--d:.15s;--stagger:var(--stagger-list)`}><span>{t}</span>{v !== undefined && <b class="tnum">{v}</b>}</li>)}</ul>
+    <ul class="over-tags" data-reveal="fade" style="--d:.35s">{tags.map((t) => <li>{t}</li>)}</ul>
+    {note && <p class="over-note" data-reveal="fade" style="--d:.4s">{note}</p>}
+  </div>
+</div>

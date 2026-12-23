@@ -20,6 +20,7 @@ on:
 permissions:
   contents: read
   deployments: read
+  pages: read
 
 concurrency:
   group: indexnow-${{ github.event.deployment.sha }}
@@ -30,16 +31,28 @@ jobs:
     if: github.event.deployment.environment == 'github-pages' && github.event.deployment_status.state == 'success' && github.event.deployment.ref == 'main'
     runs-on: ubuntu-latest
     steps:
+      # pages.yml does this itself when it publishes the site
+      - name: Check who publishes the site
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          type=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type 2>/dev/null || true)
+          if [ "$type" = "workflow" ]; then echo "skip=yes" >> "$GITHUB_OUTPUT"; fi
+
       - uses: actions/checkout@v4
+        if: steps.pages.outputs.skip != 'yes'
         with:
           ref: ${{ github.event.deployment.sha }}
           fetch-depth: 0
 
       - uses: actions/setup-node@v4
+        if: steps.pages.outputs.skip != 'yes'
         with:
           node-version: 22
 
       - name: Submit changed URLs once they are live
+        if: steps.pages.outputs.skip != 'yes'
         env:
           DEPLOY_SHA: ${{ github.event.deployment.sha }}
           GITHUB_TOKEN: ${{ github.token }}

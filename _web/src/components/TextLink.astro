@@ -1,0 +1,5 @@
+---
+import { arrow, arrowR } from '../icons.js';
+const { href, out = false, sponsored = false, cls } = Astro.props;
+---
+<a class:list={['lnk', { 'lnk-in': !out }, cls]} href={href} {...(out ? { target: '_blank', rel: sponsored ? 'sponsored noopener' : 'noopener' } : {})}><span class="lnk-t"><slot /></span><Fragment set:html={out ? arrow : arrowR} /></a>

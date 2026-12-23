@@ -1,0 +1,7 @@
+# the root .gitignore skips every scripts/ folder, these two are part of the site
+!scripts/
+node_modules/
+dist/
+.astro/
+# written by scripts/sync.mjs before every build
+src/client/

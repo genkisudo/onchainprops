@@ -1,0 +1,59 @@
+---
+import Base from '../../layouts/Base.astro';
+import PaidCard from '../../components/PaidCard.astro';
+import Stats from '../../components/Stats.astro';
+import OnchainProof from '../../components/OnchainProof.astro';
+import Article from '../../components/Article.astro';
+import Alternatives from '../../components/Alternatives.astro';
+import Alerts from '../../components/Alerts.astro';
+import FirmSign from '../../components/FirmSign.astro';
+import { links, slug, firms } from '../../data.js';
+import { autoPage } from '../../firms-auto.js';
+import { anyFirm, firmPage } from '../../live.js';
+import { arrow } from '../../icons.js';
+
+export function getStaticPaths() {
+  // reviews from src/firms; a firm without one gets a page with the facts from firms.json
+  const own = Object.values(import.meta.glob('../../firms/*.js', { eager: true })).map((m) => m.default).filter((p) => anyFirm(p.name) || p.firm);
+  const rest = firms.filter((f) => !own.some((p) => p.name === f.name)).map(autoPage);
+  return [...own, ...rest].map((p) => ({ params: { firm: slug(p) }, props: { p } }));
+}
+const p = firmPage(Astro.props.p);
+const f = anyFirm(p.name) || p.firm;
+const path = `/firms/${slug(p)}`;
+const site = 'https://onchainprops.xyz';
+const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+  { '@type': 'ListItem', position: 1, name: 'Prop firms', item: site + '/' },
+  { '@type': 'ListItem', position: 2, name: p.name, item: site + path },
+] };
+const qa = p.sections.flatMap((s) => s[2]).find((b) => b.faq)?.faq;
+const faqLd = qa && { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: qa.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.join(' ').replace(/<[^>]+>/g, '') } })) };
+---
+<Base title={p.title} desc={p.desc} path={path} ogType="article" ld={[crumbs, faqLd].filter(Boolean)}>
+<section class="fhero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href={links.firms}>Prop firms</a><span aria-hidden="true">/</span><b aria-current="page">{p.name}</b></nav>
+    <div class="fhero-text">
+      <div class="fid"><FirmSign firm={{ ...f, name: p.name }} cls="fid-sign" size={88} lazy={false} /><h1>{p.name}</h1></div>
+      <ul class:list={['tags', { 'tags-no': p.verified === false }]}>{p.tags.map((t) => <li>{t}</li>)}</ul>
+      <p class="sub t-xl gray">{p.lead}</p>
+      <div class="btns">
+        <a class="btn btn-dark" href={f.url} target="_blank" rel="noopener">{p.cta} <Fragment set:html={arrow} /></a>
+        <a class="btn btn-light" href={links.compare}>Compare with others</a>
+        <small>{p.small || 'Affiliate link'}</small>
+      </div>
+    </div>
+    <PaidCard paid={p.paid} />
+  </div>
+</section>
+
+<Stats label="Key terms" items={p.terms} terms />
+{p.onchain && <OnchainProof data={p.onchain} />}
+<Article sections={p.sections} />
+<Alternatives items={p.alternatives} label={p.altLabel} />
+<Alerts
+  kind="light"
+  lines={[`Know when <em>${p.name}</em>`, 'changes rules or', 'stops paying.']}
+  text={`A short weekly email when ${p.name} or another tracked firm changes splits, drawdown rules, or misses a payout window. No\u00a0shilling.`}
+/>
+</Base>

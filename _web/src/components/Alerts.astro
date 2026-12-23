@@ -1,0 +1,46 @@
+---
+import Chain from './Chain.astro';
+import { subscribeUrl } from '../data.js';
+const { kind = 'dark', lines, text } = Astro.props;
+const dark = kind === 'dark';
+
+const d = { w: 466, h: 368, r: 28, x: [410, 56, 380], y: [128, 240], o: 8 };
+const chain = dark ? {
+  d,
+  t: { w: 340, h: 332, r: 24, x: [290, 50, 280], y: [116, 216], o: 8 },
+  m: { w: 350, h: 332, r: 24, x: [300, 44, 290], y: [116, 216], o: 8 },
+} : {
+  d,
+  t: { w: 260, h: 240, r: 20, x: [232, 28, 232], y: [80, 160], o: 0 },
+  m: { w: 288, h: 276, r: 20, x: [260, 28, 260], y: [92, 184], o: 0 },
+};
+const events = [['Payout delay', 'A firm misses its stated payout window.'], ['Rule change', 'Drawdown, split or payout terms quietly edited.'], ['New firm', 'A new onchain firm added to the directory.']];
+---
+<section class:list={['watch', dark ? 'dark' : 'watch-light']} data-loop={dark ? '' : undefined} aria-labelledby="watch-h">
+  {dark && <div class="watch-bg" aria-hidden="true">
+    <picture>
+      <source type="image/avif" srcset="/img/stripes-foot-960.avif 960w, /img/stripes-foot-1872.avif 1872w" sizes="(max-width: 700px) 100vw, 72vw" />
+      <img class="stripes" src="/img/stripes-foot-960.webp" srcset="/img/stripes-foot-960.webp 960w, /img/stripes-foot-1872.webp 1872w" sizes="(max-width: 700px) 100vw, 72vw" alt="" width="1872" height="909" loading="lazy" decoding="async" />
+    </picture>
+  </div>}
+  <div class="wrap">
+    <div class="watch-text" data-reveal-group>
+      <h2 class:list={[dark ? 'h2' : 'h3', 'lines', 'lines-d']} id="watch-h">{lines.map((l, i) => <><span class="line" data-reveal="line" style={i ? `--i:${i}` : undefined} set:html={l} />{' '}</>)}</h2>
+      <p class="t-xl" data-reveal style="--d:.2s">{text}</p>
+      <form class="sub-form" data-reveal style="--d:.28s" data-subscribe method="post" action={subscribeUrl || undefined}>
+        <label class="sr" for="email">Email</label>
+        <input id="email" type="email" name="email_address" placeholder="you@email.com" autocomplete="email" required aria-describedby="sub-note" />
+        <button class:list={['btn', dark ? 'btn-teal' : 'btn-dark']} type="submit"><span class="sub-lbl">Get alerts</span></button>
+      </form>
+      <p class="fine" id="sub-note" role="status" data-reveal="fade" style="--d:.35s">Free. Unsubscribe in one click.</p>
+    </div>
+    <div class="events" data-reveal-group>
+      <Chain shapes={chain} id="watch" />
+      {events.map(([t, x], k) => (
+        <div class={`ev ev-${k + 1}`} data-reveal="piece" style={`--k:${k}`}>
+          <small>{t}</small><p class="h4">{x}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,9 @@
+---
+const { kind, head, short = [], rows, label } = Astro.props;
+---
+<table class={`dt dt-${kind}`} role="table" aria-label={label}>
+  <thead role="rowgroup"><tr role="row">{head.map((h) => <th scope="col" role="columnheader">{h}</th>)}</tr></thead>
+  <tbody role="rowgroup">
+    {rows.map((r) => <tr role="row">{r.map((c, i) => (i ? <td role="cell" data-l={short[i] || undefined}>{c}</td> : <th scope="row" role="rowheader">{c}</th>))}</tr>)}
+  </tbody>
+</table>

@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Overview from '../components/Overview.astro';
+import SectionHead from '../components/SectionHead.astro';
+import CalcCard from '../components/CalcCard.astro';
+import Info from '../components/Info.astro';
+import Alerts from '../components/Alerts.astro';
+import items from '../articles/toolkit.js';
+import { links } from '../data.js';
+import { arrow } from '../icons.js';
+const cards = [
+  { tag: 'Tool', title: 'Glitch', text: 'AI strategy lab: build, backtest and stress‑test setups, then deploy them into Vanta accounts', url: links.glitch },
+  { tag: 'Cashback', title: 'ether.fi — 3% cashback', text: 'Pay for prop trading challenges with ether.fi and earn 3% cashback on every purchase (referral link).', url: 'https://www.ether.fi/@327dc90e', out: true },
+];
+const names = [['data', 'Data'], ['guides', 'Guides'], ['dev', 'Dev'], ['analytics', 'Analytics'], ['research', 'Research'], ['tools', 'Tools']];
+const inTools = cards.length + 1;
+const num = (k) => items.filter((x) => x.cat === k).length + (k === 'tools' ? inTools : 0);
+const total = items.length + inTools;
+const rows = ['data', 'tools', 'guides', 'dev'].map((k) => [names.find((n) => n[0] === k)[1], num(k)]);
+---
+<Base title="Resources — Tools & Guides for Onchain Traders | OnchainProps" desc="Curated tools, data and guides for onchain traders: funding rates, backtesting data, bots, research and the prop firm EV calculator." path="/resources">
+<PageHero lines={['Tools & Guides for', '<em>Onchain Traders</em>']} fit={8.1} sub="Tools, guides, and research for the onchain trader who reads documentation.">
+  <Overview slot="card" nums={[[total, 'resources'], [names.length, 'categories']]} rows={rows} tags={['Hyperliquid', 'Funding rates', 'Backtesting', 'HIP‑3', 'Polymarket', 'Cashback']} />
+</PageHero>
+<section class="kit">
+  <div class="wrap">
+    <div class="res-bar" data-reveal-group>
+      <div class="tabs-scroll" data-reveal>
+        <div class="tabs" role="tablist" aria-label="Resource type"><span class="tab-pill" aria-hidden="true"></span>
+          {[['all', 'All'], ...names].map(([k, t], i) => <button class="tab" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-rcat={k}>{t} <small>{k === 'all' ? total : num(k)}</small></button>)}
+        </div>
+      </div>
+      <a class="suggest" data-reveal href={links.suggest} target="_blank" rel="noopener">Suggest a resource</a>
+    </div>
+    <div class="kit-part kit-tools" data-part>
+      <SectionHead title="Trading Tools"><p class="t-xl gray">Tools we've reviewed for onchain traders.</p></SectionHead>
+      <div class="kit-grid" data-reveal-group>
+        <CalcCard />
+        {cards.map((r, i) => (
+          <a class="card" href={r.url} data-rcat="tools" data-reveal style={`--i:${i + 1}`} {...(r.out ? { target: '_blank', rel: 'sponsored noopener' } : {})}>
+            <div><span class="tag">{r.tag}</span><h3 class="h4">{r.title}</h3></div>
+            <div class="card-foot"><p class="t-s">{r.text}</p><span class="arrow" aria-hidden="true" set:html={arrow} /></div>
+          </a>
+        ))}
+      </div>
+    </div>
+    <div class="kit-part infos" data-part>
+      {items.map((r) => <Info {...r} />)}
+    </div>
+  </div>
+</section>
+<Alerts kind="light" lines={['Know when a firm', '<em>stops paying</em>, before', 'you buy the eval.']} text={'A short weekly email tracking payout delays, rule changes and new onchain firms. No\u00a0shilling, one email a\u00a0week at most.'} />
+</Base>
+<script>
+  import '../scripts/toolkit.js';
+</script>

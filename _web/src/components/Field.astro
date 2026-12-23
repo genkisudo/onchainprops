@@ -1,0 +1,8 @@
+---
+const { name, label, hint, hintKey, value, unit } = Astro.props;
+---
+<label class="f">
+  <span class="f-l">{label}</span>
+  <span class="f-h" data-o={hintKey}>{hint}</span>
+  <span class="f-in"><input type="text" name={name} value={value} inputmode="decimal" /><span aria-hidden="true">{unit}</span></span>
+</label>

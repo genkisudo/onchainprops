@@ -1,0 +1,56 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { firms } from '../live.js';
+const hosts = JSON.stringify(Object.fromEntries(firms.map((f) => [new URL(f.url).hostname.replace(/^www\./, ''), f.name])));
+const { title, desc, path = '/', ld = [], ogType = 'website', noindex = false, bare = false } = Astro.props;
+const url = 'https://onchainprops.xyz' + path;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={desc} />
+  {noindex ? <meta name="robots" content="noindex" /> : <><link rel="canonical" href={url} /><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" /></>}
+  <link rel="alternate" type="application/rss+xml" title="OnchainProps Blog" href="https://onchainprops.xyz/feed.xml" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="twitter:site" content="@onchain_props" />
+  <meta property="og:type" content={ogType} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={desc} />
+  <meta property="og:url" content={url} />
+  <meta property="og:site_name" content="OnchainProps" />
+  <meta property="og:image" content="https://onchainprops.xyz/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="OnchainProps: onchain prop firm directory" />
+  <meta name="twitter:image" content="https://onchainprops.xyz/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content={bare ? '#03393c' : '#f2f5f5'} />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preload" href="/fonts/host-grotesk-500.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin />
+  <script is:inline>document.documentElement.classList.add('js')</script>
+  {ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
+</head>
+<body class={bare ? 'bare' : undefined}>
+<Header />
+<main>
+<slot />
+</main>
+{!bare && <Footer />}
+<script type="application/json" id="firm-hosts" set:html={hosts} />
+<script>
+  import '../scripts/analytics.js';
+  import '../scripts/motion.js';
+  import '../scripts/ui.js';
+</script>
+</body>
+</html>

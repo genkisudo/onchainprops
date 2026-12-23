@@ -1,0 +1,23 @@
+---
+import { arrow } from '../icons.js';
+import { links } from '../data.js';
+---
+<article class="calc cut" data-loop data-glass-area data-rcat="tools">
+  <picture>
+    <source type="image/avif" srcset="/img/stripes-calc-640.avif 640w, /img/stripes-calc-1280.avif 1280w" sizes="(max-width: 700px) 92vw, 680px" />
+    <img class="stripes" src="/img/stripes-calc-640.webp" srcset="/img/stripes-calc-640.webp 640w, /img/stripes-calc-1280.webp 1280w" sizes="(max-width: 700px) 92vw, 680px" alt="" width="1280" height="928" loading="lazy" decoding="async" />
+  </picture>
+  <div class="glass" data-glass="70" aria-hidden="true">
+    <picture>
+      <source type="image/avif" srcset="/img/glass-tiles-300.avif 300w, /img/glass-tiles-560.avif 560w" sizes="290px" />
+      <img src="/img/glass-tiles-300.webp" srcset="/img/glass-tiles-300.webp 300w, /img/glass-tiles-560.webp 560w" sizes="290px" alt="" width="560" height="586" loading="lazy" decoding="async" />
+    </picture>
+  </div>
+  <div class="calc-in" data-reveal style="--d:.1s">
+    <div><span class="tag">Tool</span><h3 class="h3">Prop Firm EV<br />Calculator</h3></div>
+    <div class="calc-bottom">
+      <p class="t-xl">Expected value, break-even pass rate and cost per funded account for a 1‑step evaluation</p>
+      <a class="btn btn-teal" href={links.calc}>Open calculator <Fragment set:html={arrow} /></a>
+    </div>
+  </div>
+</article>

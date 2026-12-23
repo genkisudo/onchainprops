@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import ArticleHead from '../components/ArticleHead.astro';
+import Article from '../components/Article.astro';
+import { disclaimer as doc } from '../articles/legal.js';
+---
+<Base title="Disclaimer | OnchainProps" desc="OnchainProps is an independent information aggregator, not a prop firm, broker or financial advisor. Terms, risks and affiliate disclosure." path="/disclaimer">
+<ArticleHead small crumb="Disclaimer" sub={doc.sub}>Disclaimer</ArticleHead>
+<Article sections={doc.sections} label="Contents" />
+</Base>

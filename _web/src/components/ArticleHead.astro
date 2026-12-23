@@ -1,0 +1,12 @@
+---
+import { links } from '../data.js';
+const { parent = ['Home', links.home], crumb, sub, meta, small = false } = Astro.props;
+---
+<section class:list={['ahead', { 'ahead-s': small }]}>
+  <div class="wrap">
+    <nav class="crumbs crumbs-a" aria-label="Breadcrumb"><a href={parent[1]}>{parent[0]}</a><span aria-hidden="true">/</span><b aria-current="page">{crumb}</b></nav>
+    <h1><slot /></h1>
+    <p class="t-xl ahead-sub">{sub}</p>
+    {meta && <ul class="ahead-meta">{meta.map((m) => <li>{m}</li>)}</ul>}
+  </div>
+</section>

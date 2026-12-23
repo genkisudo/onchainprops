@@ -1,0 +1,16 @@
+---
+import { links } from '../data.js';
+const { lines, sub, pill, crumb, fit = 8 } = Astro.props;
+---
+<section class:list={['hero', 'phero', { 'phero-crumb': crumb }]}>
+  <div class="wrap">
+    <div class="hero-text" style={`--fit:${fit}`}>
+      {crumb && <nav class="crumbs" aria-label="Breadcrumb"><a href={links.home}>Home</a><span aria-hidden="true">/</span><b aria-current="page">{crumb}</b></nav>}
+      {pill && <p class="pill">{pill}</p>}
+      <h1 class="h1 lines">{lines.map((l) => <><span class="line" set:html={l} />{' '}</>)}</h1>
+      {sub && <p class="sub t-xl gray">{sub}</p>}
+      <slot />
+    </div>
+    <slot name="card" />
+  </div>
+</section>

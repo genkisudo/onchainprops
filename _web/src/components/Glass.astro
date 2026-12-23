@@ -1,0 +1,8 @@
+---
+const { src, w, h, w2 = w * 2, sizes = w + 'px', eager = false, cls } = Astro.props;
+const set = (e) => `/img/${src}-${w}.${e} ${w}w, /img/${src}-${w2}.${e} ${w2}w`;
+---
+<picture class={cls}>
+  <source type="image/avif" srcset={set('avif')} sizes={sizes} />
+  <img src={`/img/${src}-${w}.webp`} srcset={set('webp')} sizes={sizes} alt="" width={w} height={h} decoding="async" {...(eager ? { fetchpriority: 'high' } : { loading: 'lazy' })} />
+</picture>

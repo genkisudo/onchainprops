@@ -1,0 +1,17 @@
+---
+import TextLink from './TextLink.astro';
+import PromoCode from './PromoCode.astro';
+import { firmUrl } from '../data.js';
+import { review } from '../live.js';
+const f = review(Astro.props.f);
+---
+<li class="rev" data-reveal data-reveal-group>
+  <h3 class="h4">{f.name}</h3>
+  <ul class="tags">{f.tags.map((t) => <li>{t}</li>)}</ul>
+  <p>{f.text}</p>
+  <div class="rev-act">
+    <TextLink href={firmUrl(f)} cls="lnk-ink">Read the {f.name} review</TextLink>
+    <TextLink href={f.url} out>{f.cta}</TextLink>
+    {f.offer && <div class="rev-offer"><span>{f.offer}</span>{f.code && <PromoCode code={f.code} />}</div>}
+  </div>
+</li>

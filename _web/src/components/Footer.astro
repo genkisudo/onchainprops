@@ -1,0 +1,48 @@
+---
+import Socials from './Socials.astro';
+import Ojo from './Ojo.astro';
+import ToTop from './ToTop.astro';
+import { links, menuItem } from '../data.js';
+const b2b = Astro.url.pathname.startsWith(links.forFirms.slice(0, -1));
+const at = (href) => menuItem(href, Astro.url.pathname);
+const head = b2b ? ['Growth for prop', 'firms, <em>measured in</em>', '<em>traders.</em>'] : ['Get funded by', 'a firm that', '<em>actually pays.</em>'];
+---
+<footer class="footer">
+  <div class="foot" data-loop>
+    <picture>
+      <source type="image/avif" srcset="/img/stripes-foot-960.avif 960w, /img/stripes-foot-1872.avif 1872w" sizes="100vw" />
+      <img class="stripes" src="/img/stripes-foot-960.webp" srcset="/img/stripes-foot-960.webp 960w, /img/stripes-foot-1872.webp 1872w" sizes="100vw" alt="" width="1872" height="909" loading="lazy" decoding="async" />
+    </picture>
+    <div class="foot-in dark">
+      <div class="foot-top">
+        <div class="foot-cta" data-reveal-group>
+          <p class="disp lines lines-d">{head.map((l, i) => <><span class="line" data-reveal="line" style={i ? `--i:${i}` : undefined} set:html={l} />{' '}</>)}</p>
+          <div class="btns" data-reveal style="--d:.25s">
+            {b2b ? <a class="btn btn-teal" href={links.call} target="_blank" rel="noopener">Book a call</a> : <>
+              <a class="btn btn-teal" href={links.compare}>Compare firms</a>
+              <a class="btn btn-ghost" href={links.discounts}>Get discount codes</a>
+            </>}
+          </div>
+        </div>
+        <div class="foot-side" data-reveal-group>
+          <nav class="foot-links" aria-label="Footer" data-reveal-group>
+          <div data-reveal style="--d:.1s;--i:0;--stagger:.06s"><small>Directory</small><a {...at(links.firms)}>Prop Firms</a><a {...at(links.discounts)}>Discount Codes</a><a {...at(links.resources)}>Resources</a><a {...at(links.blog)}>Blog</a></div>
+          <div data-reveal style="--d:.1s;--i:1;--stagger:.06s"><small>Company</small><a {...at(links.about)}>About Us</a><a {...at(links.faq)}>FAQ</a><a {...at(links.disclaimer)}>Disclaimer</a><a {...at(links.privacy)}>Privacy Policy</a></div>
+          <div data-reveal style="--d:.1s;--i:2;--stagger:.06s"><small>For prop firms</small><a {...at(links.forFirms)}>List your firm</a><a {...at(links.forFirms)}>Packages</a><a href={links.contact} target="_blank" rel="noopener">Contact us</a></div>
+        </nav>
+          <div class="follow follow-t" data-reveal="fade" style="--d:.3s"><span>Follow us</span><Socials /><ToTop label />
+        </div>
+        </div>
+      </div>
+      <div data-reveal-group><p class="big" aria-hidden="true">OnchainProps</p></div>
+      <div class="foot-bottom" data-reveal-group>
+        <span class="copy" data-reveal="fade" style="--d:.4s">© 2026 OnchainProps</span>
+        <p class="disc" data-reveal="fade" style="--d:.4s">Independent information aggregator. Not a prop firm and not financial advice. Some links are affiliate links; they never affect our rankings. <a href={links.disclaimer}>Full disclaimer</a></p>
+        <div class="follow follow-b" data-reveal="fade" style="--d:.45s"><span>Follow us</span><Socials />
+        </div>
+        <ToTop cls="to-top-b" data-reveal="fade" style="--d:.5s" />
+        <div class="ojo" data-reveal="fade" style="--d:.5s"><Ojo /></div>
+      </div>
+    </div>
+  </div>
+</footer>

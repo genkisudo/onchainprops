@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+import ArticleHead from '../components/ArticleHead.astro';
+import Alerts from '../components/Alerts.astro';
+import Field from '../components/Field.astro';
+import StripesHero from '../components/StripesHero.astro';
+import Glass from '../components/Glass.astro';
+import { links } from '../data.js';
+const desc = 'Free prop firm EV calculator: estimate expected value, break-even pass rate, cost per funded account and ROI of a one-step evaluation.';
+const ld = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Prop Firm EV Calculator', url: 'https://onchainprops.xyz/ev-calculator', description: desc, applicationCategory: 'FinanceApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } };
+const rows = [
+  ['Combined success probability', 'Pass Rate × Payout Prob', 'combined', '15.0%'],
+  ['Break-even pass rate', 'Fee / (Payout Prob × Expected Payout)', 'breakeven', '20.83%'],
+  ['Expected cost per funded account', 'Fee / Pass Rate', 'cost', '$2,000.00'],
+  ['ROI per attempt', 'EV / Fee', 'roi', '+20.0%'],
+];
+---
+<Base title="Prop Firm EV Calculator | OnchainProps" desc={desc} path="/ev-calculator" ld={[ld]}>
+<ArticleHead small parent={['Resources', links.resources]} crumb="EV Calculator" sub="Estimate the Expected Value, break-even pass rate, cost per funded account, and ROI of a one‑step evaluation.">Prop Firm EV Calculator</ArticleHead>
+<section class="evc" aria-label="Calculator">
+  <div class="wrap">
+    <form class="ev-form" data-ev novalidate autocomplete="off">
+      <Field name="passRate" label="Pass rate" hint="Chance of passing the 1‑step eval" hintKey="passHint" value={25} unit="%" />
+      <div class="ev-est">
+        <button class="ev-more" type="button" aria-expanded="true" aria-controls="ev-est"><span>Calculate pass rate from win rate &amp; R:R</span><span class="pm" aria-hidden="true"><i></i></span></button>
+        <div class="acc-panel" id="ev-est"><div><div class="ev-est-in">
+          <div class="ev-sum">
+            <dl><div><dt>Calculated</dt><dd data-o="calc">39.35%</dd></div><div><dt>Edge / trade</dt><dd data-o="edge">0.00R</dd></div></dl>
+            <button class="btn btn-dark ev-use" type="button">Use this</button>
+          </div>
+          <div class="ev-dd" role="group" aria-labelledby="ev-dd">
+            <p class="f-l" id="ev-dd">Drawdown type</p>
+            <div class="ev-seg"><button type="button" data-dd="static" aria-pressed="true">Static</button><button type="button" data-dd="trailing" aria-pressed="false">Trailing</button></div>
+            <p class="f-h" data-o="ddHint">Static (drawdown stays below the starting balance)</p>
+          </div>
+          <div class="ev-two">
+            <Field name="winRate" label="Win rate" hint="0–100%" value={40} unit="%" />
+            <Field name="rr" label="Risk‑to‑Reward ratio" hint="Reward per 1R risked (e.g. 1.5)" value={1.5} unit="R" />
+          </div>
+          <Field name="riskPct" label="Risk per trade (% of max drawdown)" hint="50% = two straight losses from your start hit the drawdown" value={50} unit="%" />
+          <div class="ev-two">
+            <Field name="target" label="Profit target (1‑step rule)" hint="% of account size" value={6} unit="%" />
+            <Field name="drawdown" label="Max drawdown (1‑step rule)" hint="% of account size" value={4} unit="%" />
+          </div>
+        </div></div></div>
+      </div>
+      <Field name="payoutProb" label="Payout probability given pass" hint="Chance a funded account reaches at least one payout (consistency, min days)" value={60} unit="%" />
+      <div class="ev-two">
+        <Field name="payout" label="Expected total payout after passing" hint="Your net take‑home after split" value={4000} unit="$" />
+        <Field name="fee" label="Evaluation fee" hint="Upfront challenge cost" value={500} unit="$" />
+      </div>
+    </form>
+    <div class="ev-res cut" id="result" data-kind="pos" data-loop data-first data-glass-area role="region" aria-label="Result">
+      <StripesHero sizes="(max-width: 1099px) 92vw, 528px" />
+      <div class="ev-in">
+        <div class="ev-top">
+          <div class="ev-glass" data-glass="20" aria-hidden="true"><Glass src="glass-calc" w={350} h={365} sizes="(max-width: 700px) 172px, 249px" eager /></div>
+          <div class="ev-main">
+            <p class="ev-lbl">Expected Value (EV) <span class="ev-pill" data-o="verdict">Positive EV</span></p>
+            <p class="ev-val"><span class="tnum" data-o="ev" style="--len:8">+$100.00</span></p>
+            <p class="sr" data-o="live" aria-live="polite"></p>
+            <p class="ev-sub" data-o="sub">Expected payout $600.00 − Fee $500.00</p>
+          </div>
+        </div>
+        <dl class="ev-rows">{rows.map(([t, s, k, v]) => <div><dt>{t}<small>{s}</small></dt><dd class="tnum" data-o={k}>{v}</dd></div>)}</dl>
+        <p class="ev-formula" data-o="formula">EV = 25.00% × 60% × $4,000 − $500 = +$100.00</p>
+        <div class="btns"><button class="btn btn-teal ev-copy" type="button">Copy shareable link</button><button class="btn btn-ghost ev-reset" type="button">Reset defaults</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="ev-how" aria-labelledby="how-h">
+  <div class="wrap" data-reveal-group>
+    <h2 class="h3" id="how-h" data-reveal="line">How it's calculated</h2>
+    <div class="ev-how-text">
+      <blockquote class="quote prose-q" data-reveal style="--i:1">EV = (Pass Rate × Payout Probability given Pass × Expected Payout) − Eval Fee</blockquote>
+      <p class="t-xl" data-reveal style="--i:2">Each attempt costs the evaluation fee upfront. Only the fraction of attempts that both pass the evaluation and reach a funded payout generate the expected payout. Subtracting the fee gives the average gain or loss per attempt.</p>
+      <p class="t-xl" data-reveal style="--i:3">Assumptions: Assumes fixed risk per trade, independent trades, no fees or slippage, and no daily‑loss, consistency or minimum‑day rules. Those rules usually lower the real pass rate.</p>
+    </div>
+  </div>
+</section>
+<Alerts kind="light" lines={['Know when a firm', '<em>stops paying</em>, before', 'you buy the eval.']} text={'A short weekly email tracking payout delays, rule changes and new onchain firms. No\u00a0shilling, one email a\u00a0week at most.'} />
+<div class="ev-bar">
+  <StripesHero lazy sizes="366px" />
+  <div class="ev-bar-in"><p><small>Expected Value (EV)</small><b class="tnum" data-o="bar">+$100.00</b></p><a class="btn btn-teal" href="#result">See result</a></div>
+</div>
+</Base>
+<script>
+  import '../scripts/calc.js';
+</script>

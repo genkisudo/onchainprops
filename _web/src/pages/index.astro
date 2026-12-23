@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import Stats from '../components/Stats.astro';
+import FirmsTable from '../components/FirmsTable.astro';
+import Alerts from '../components/Alerts.astro';
+import Resources from '../components/Resources.astro';
+import Faq from '../components/Faq.astro';
+import { firms, payouts, paidTotal, faq, links, codes } from '../data.js';
+
+const verified = firms.filter((f) => f.verified).length;
+const instant = firms.filter((f) => f.speed === 'Instant').length;
+const title = 'OnchainProps: compare onchain prop firms that actually pay';
+const desc = 'Independent comparison of onchain crypto prop firms. We verify payouts onchain and compare firms on rules, profit splits and price, so you know where you will get paid before you buy.';
+const unesc = (s) => s.replace(/&lt;/g, '<').replace(/&amp;/g, '&');
+const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: unesc(a.join(' ')) } })) };
+---
+<Base title={title} desc={desc} ld={[faqLd]}>
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <p class="pill"><span class="pill-long">Verified onchain data across Hyperliquid, Solana, Base and more</span><span class="pill-short">Verified onchain data on Hyperliquid, Solana, Base</span></p>
+      <h1 class="h1 lines"><span class="line">Get funded by</span> <span class="line">a prop firm that</span> <span class="line"><em>actually pays.</em></span></h1>
+      <p class="sub t-xl gray">Trade stocks, crypto, forex and prediction markets. We verify payouts onchain and compare firms on rules, splits and price, so you know where you'll get paid before you buy.</p>
+      <div class="btns">
+        <a class="btn btn-dark" href={links.compare}>Compare firms</a>
+        <a class="btn btn-light" href={links.discounts}>Get discount codes</a>
+      </div>
+    </div>
+    <div class="payout cut" data-loop data-first aria-label="Verified payouts">
+      <picture>
+        <source type="image/avif" srcset="/img/stripes-hero-528.avif 528w, /img/stripes-hero-1056.avif 1056w" sizes="(max-width: 700px) 92vw, (max-width: 1099px) 46vw, 560px" />
+        <img class="stripes" src="/img/stripes-hero-528.webp" srcset="/img/stripes-hero-528.webp 528w, /img/stripes-hero-1056.webp 1056w" sizes="(max-width: 700px) 92vw, (max-width: 1099px) 46vw, 560px" alt="" width="1056" height="1200" fetchpriority="high" decoding="async" />
+      </picture>
+      <div class="payout-in">
+        <p class="payout-sum tnum" data-count={(paidTotal / 1e6).toFixed(2)} data-fmt="m">${(paidTotal / 1e6).toFixed(2)}M</p>
+        <ul class="bars">
+          {payouts.map((p, i) => (
+            <li class="bar-row" style={`--i:${i}`}>
+              <span class="n">{p.name}</span>
+              <span class="bar"><i style={`--s:${p.share.toFixed(4)}`}></i></span>
+              <span class="v tnum">{p.value}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<Stats label="Key numbers" items={[
+  { v: String(firms.length), n: firms.length, t: 'firms tracked' },
+  { v: String(verified), n: verified, t: 'with verified payouts' },
+  { v: String(instant), n: instant, t: 'pay out instantly' },
+  { v: String(codes.length), n: codes.length, t: 'with discount codes' },
+]} />
+
+<FirmsTable />
+
+<Alerts
+  lines={['Know when a firm', '<em>stops paying</em>, before', 'you buy the eval.']}
+  text="A short weekly email about payout delays, rule changes and new onchain firms. No shilling, one email a week at most."
+/>
+
+<Resources />
+
+<Faq />
+</Base>

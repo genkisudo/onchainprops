@@ -1,0 +1,21 @@
+---
+const { paid } = Astro.props;
+---
+<div class="paid cut-tr" data-loop data-first>
+  <picture>
+    <source type="image/avif" srcset="/img/stripes-hero-528.avif 528w, /img/stripes-hero-1056.avif 1056w" sizes="(max-width: 700px) 92vw, (max-width: 1099px) 46vw, 520px" />
+    <img class="stripes" src="/img/stripes-hero-528.webp" srcset="/img/stripes-hero-528.webp 528w, /img/stripes-hero-1056.webp 1056w" sizes="(max-width: 700px) 92vw, (max-width: 1099px) 46vw, 520px" alt="" width="1056" height="1200" fetchpriority="high" decoding="async" />
+  </picture>
+  <div class="paid-in">
+    <div class="paid-top">
+      <p class="paid-lbl">{paid.label || 'Paid in the last 30 days'}</p>
+      <p class="paid-row"><span class="payout-sum" {...(paid.n ? { 'data-count': paid.n, 'data-lock': '', ...(paid.pre ? { 'data-pre': paid.pre, 'data-suf': paid.suf } : { 'data-fmt': 'm' }) } : {})}>{paid.sum}</span>{paid.unit && <span class="paid-unit">{paid.unit}</span>}</p>
+    </div>
+    <dl class="paid-stats">
+      {paid.stats.map(([t, v, s, href], i) => (
+        <div style={`--i:${i}`}><dt>{t}</dt><dd>{href ? <a href={href} target="_blank" rel="noopener">{v}</a> : v}{s && <small>{s}</small>}</dd></div>
+      ))}
+    </dl>
+    <p class="paid-note">{paid.note}</p>
+  </div>
+</div>

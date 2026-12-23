@@ -1,0 +1,31 @@
+---
+import SectionHead from './SectionHead.astro';
+import TextLink from './TextLink.astro';
+const { data } = Astro.props;
+const top = data.funnel[0].n;
+---
+<section class="proof" aria-labelledby="proof-h">
+  <div class="wrap">
+    <SectionHead title="Verified onchain" id="proof-h"><p>{data.note}</p></SectionHead>
+    <div class="proof-grid" data-reveal-group>
+      <div class="box" data-reveal>
+        <div class="box-head"><h3 class="h4">Recent payouts</h3><TextLink href={data.explorer[1]} out>{data.explorer[0]}</TextLink></div>
+        <ul class="tx">
+          {data.recent.map(([a, w, v], i) => <li data-reveal="row" style={`--i:${i};--d:.15s;--stagger:var(--stagger-list)`}><b>{a}</b><time>{w.includes(', ') ? <><span class="day">{w.split(', ')[0]}, </span>{w.split(', ')[1]}</> : w}</time><strong class="tnum">{v}</strong></li>)}
+        </ul>
+      </div>
+      <div class="box funnel" data-reveal style="--i:1">
+        <h3 class="h4">From evaluation to payout</h3>
+        {data.funnel.map((f, i) => (
+          <div class="fun">
+            <p><span>{f.t}</span><b class="h4 tnum" data-count={f.n}>{f.n.toLocaleString('en-US')}</b></p>
+            <span class="scale"><i style={`--s:${(f.n / top).toFixed(4)};--i:${i}`}></i></span>
+            {f.note && <small>{f.note}</small>}
+          </div>
+        ))}
+        {data.foot && <p class="fun-foot" set:html={data.foot} />}
+        <p class="fun-links">{data.links.map(([t, h]) => <TextLink href={h} out>{t}</TextLink>)}</p>
+      </div>
+    </div>
+  </div>
+</section>

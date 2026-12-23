@@ -1,0 +1,13 @@
+---
+import { faq } from '../data.js';
+import Qa from './Qa.astro';
+---
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="faq-head" data-reveal-group>
+      <h2 class="h3" data-reveal="line">Frequently asked questions</h2>
+      <p class="t-xl gray" data-reveal style="--i:1">Everything you need to know before risking evaluation fees.</p>
+    </div>
+    <Qa items={faq} />
+  </div>
+</section>

@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import Glass from './Glass.astro';
+import Socials from './Socials.astro';
+import Ojo from './Ojo.astro';
+const { code = '404', title, desc, h1, text } = Astro.props;
+const bubbles = code[2] === '4';
+const sizes = '(max-width: 1099px) 27vw, 390px';
+---
+<Base title={title} desc={desc} path={`/${code}`} noindex bare>
+<section class="nf" data-loop data-first data-glass-area>
+  <picture>
+    <source type="image/avif" srcset="/img/stripes-foot-960.avif 960w, /img/stripes-foot-1872.avif 1872w" sizes="100vw" />
+    <img class="stripes" src="/img/stripes-foot-960.webp" srcset="/img/stripes-foot-960.webp 960w, /img/stripes-foot-1872.webp 1872w" sizes="100vw" alt="" width="1872" height="909" fetchpriority="high" decoding="async" />
+  </picture>
+  <div class="nf-shade" aria-hidden="true"></div>
+  <div class="wrap nf-in">
+    <div class="nf-mid" aria-hidden="true">
+      {code === '500'
+        ? <div class="nf-num is-500">
+            <span class="nf-4">5</span>
+            <div class="nf-link nf-link-a" data-glass="0"><Glass src="glass-zero" w={290} h={664} sizes={sizes} eager /></div>
+            <div class="nf-link nf-link-b" data-glass="0"><Glass src="glass-link" w={390} h={664} sizes={sizes} eager /></div>
+          </div>
+        : <div class:list={['nf-num', `is-${code}`]}>
+            <span class="nf-4">{code[0]}</span><span class="nf-4 nf-4r">{code[2]}</span>
+            {bubbles
+              ? <div class="nf-link" data-glass="0"><Glass src="glass-link" w={390} h={664} sizes={sizes} eager /></div>
+              : <div class="nf-link is-zero" data-glass="0"><Glass src="glass-zero" w={290} h={664} sizes={sizes} eager /></div>}
+          </div>}
+    </div>
+    <div class="nf-msg">
+      <div><h1>{h1}</h1><p>{text}</p></div>
+      <div class="btns"><slot /></div>
+    </div>
+    <div class="nf-bottom"><span>© 2026 OnchainProps</span><Socials /><div class="ojo"><Ojo /></div></div>
+  </div>
+</section>
+</Base>
