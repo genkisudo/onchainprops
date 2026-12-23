@@ -60,6 +60,10 @@ A picture is optional: add the article to `blogArt` in `_web/src/data.js` with t
 
 `subscribeUrl` in the same file: the address of the Kit form. While it is empty, the form tells visitors that sign-up is not open yet.
 
+### Report incorrect data
+
+The button on firm pages and under the homepage table (`_web/src/components/Report.astro`). Telegram reports go to `links.contact` in `_web/src/data.js`, GitHub reports use `.github/ISSUE_TEMPLATE/data-correction.yml`.
+
 ### Links to a filtered table
 
 The table on the homepage keeps its tab, filters, sort and search in the address, so you can filter it and copy the link, for example `/?type=onchain&filter=verified&sort=price`.
