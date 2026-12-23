@@ -3,9 +3,10 @@
 @font-face { font-family: 'Geist'; src: url('/fonts/geist-var.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
 
 :root {
-  --teal: #14d8c6; --teal-text: #0b9e91; --teal-dark: #03393c; --teal-hover: #14d8c6;
-  --ink: #0d1f23; --gray: #5a6b70; --light: #8a989c; --line: #e4eaeb; --bg: #f2f5f5; --white: #fff;
-  --coral: #d9573c; --coral-dark: #e8664a; --amber: #e8a33a; --head: #f7f9f9;
+  --teal: #14d8c6; --teal-text: #08756c; --teal-dark: #03393c; --teal-hover: #14d8c6;
+  --ink: #0d1f23; --gray: #5a6b70; --light: #677174; --soft: #8a989c; --line: #e4eaeb; --bg: #f2f5f5; --white: #fff;
+  /* --light, --teal-text and --coral are text colours, at least 4.5:1 on every light background here. --soft is for decoration only */
+  --coral: #bc4b34; --coral-dark: #e8664a; --amber: #e8a33a; --head: #f7f9f9;
   --w85: rgba(255,255,255,.85); --w70: rgba(255,255,255,.7); --w50: rgba(255,255,255,.5);
   --wl24: rgba(255,255,255,.24); --wl14: rgba(255,255,255,.14); --wp8: rgba(255,255,255,.08);
   --fh: 'Host Grotesk', 'Helvetica Neue', Arial, sans-serif;
@@ -291,7 +292,7 @@ em { font-style: normal; color: var(--teal-text); }
 .c-split { text-align: right; }
 .dim { color: var(--light); font-weight: 400; }
 .speed { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; }
-.speed::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--light); }
+.speed::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--soft); }
 .speed.instant::before { background: var(--teal); }
 .speed.scheduled::before { background: var(--amber); }
 .speed.none { color: var(--light); font-weight: 400; }
@@ -384,7 +385,7 @@ em { font-style: normal; color: var(--teal-text); }
 @media (max-width: 700px) {
   .show-sel { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; font-size: 14px; color: var(--light); }
   .seg { display: flex; gap: 2px; padding: 3px; border-radius: 12px; background: rgba(13,31,35,.1); }
-  .seg button { padding: 7px 12px; border-radius: 9px; font-size: 14px; font-weight: 500; color: var(--gray); transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
+  .seg button { padding: 7px 12px; border-radius: 9px; font-size: 14px; font-weight: 500; color: #55656a; transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
   .seg button[aria-pressed='true'] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(13,31,35,.12); }
   .thead, .f-main { grid-template-columns: minmax(0, 1fr) 76px 16px; }
   .th-price, .th-speed, .c-price, .c-speed { display: none; }
@@ -940,7 +941,7 @@ html:not(.header-off) .toc { top: 140px; }
   .toc-ink { top: auto; bottom: 0; width: 0; height: 2px; background: var(--teal); }
   .toc-track { display: block; height: 3px; margin-top: 12px; border-radius: 2px; background: var(--line); overflow: hidden; }
   .toc-track.is-none { display: none; }
-  .toc-track i { display: block; height: 100%; border-radius: 2px; background: var(--light); }
+  .toc-track i { display: block; height: 100%; border-radius: 2px; background: var(--soft); }
   .prose { gap: 48px; }
   .prose > section { gap: 16px; scroll-margin-top: 80px; }
   .dt th, .dt td { padding-block: 14px; }
@@ -1100,7 +1101,7 @@ html:not(.header-off) .toc { top: 140px; }
 .steps li::before { content: ''; position: absolute; inset: 0 0 auto; height: 1px; background: var(--line); transform-origin: left; transition: transform var(--dur-reveal) var(--ease); transition-delay: calc(var(--i, 0) * var(--stagger)); }
 .js .steps li::before { transform: scaleX(0); }
 .js .is-in > li::before { transform: none; }
-.step-n { font: 500 96px/1 var(--fh); letter-spacing: -.03em; color: var(--light); }
+.step-n { font: 500 96px/1 var(--fh); letter-spacing: -.03em; color: var(--soft); }
 .steps li:last-child .step-n { color: var(--teal-text); }
 .steps h3 { font: 500 clamp(32px, 3.6vw - 6px, 48px)/1.05 var(--fh); letter-spacing: -.03em; white-space: nowrap; }
 .steps li p { max-width: 360px; color: var(--gray); }
