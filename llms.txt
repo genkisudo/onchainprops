@@ -39,7 +39,7 @@ The following table lists all tracked onchain prop firms:
 | Firm | Country | Profit Split | Max Account | Payout Frequency | Chain(s) | Website | Review |
 |------|---------|--------------|-------------|-------------------|----------|---------|--------|
 | Breakout | TBC | 80% (90% add-on) | $200,000 | On demand (24/7 requests) |  | https://www.breakoutprop.com/ | https://onchainprops.xyz/firms/breakout |
-| SizeProp | TBC | Up to 95% | $100,000 | On demand (24/7; KYC, positions closed) |  | https://www.sizeprop.com/ | https://onchainprops.xyz/firms/sizeprop |
+| SizeProp | Cayman Islands | Up to 95% | $200,000 | On demand (24/7; KYC, positions closed) |  | https://www.sizeprop.com/ | https://onchainprops.xyz/firms/sizeprop |
 | HyroTrader | UAE / BVI | Up to 90% | $200,000 | On demand ($25 min after split) |  | https://www.hyrotrader.com/ | https://onchainprops.xyz/firms/hyrotrader |
 
 ### Payout frequency sources
