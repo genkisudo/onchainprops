@@ -5,6 +5,7 @@ seoTitle: Are Onchain Prop Firms Legit? Verify Payouts (2026)
 category: payout-safety
 howtoSection: "6-Step Checklist: How to Verify an Onchain Prop Firm"
 date: 2026-11-01
+updated: 2026-12-23
 tldr: Some onchain prop firms are legit and some aren't, and you can check before you pay. Look for payouts with public transaction hashes, a visible treasury or reserve, rules enforced by smart contracts, public hedging, and a named team. The fewer of these a firm can show, the more you are taking its word for it.
 ---
 
@@ -53,7 +54,6 @@ Our [comparison table](https://onchainprops.xyz/#firms) marks each firm's payout
 | [DojiFunded](../firms/dojifunded) | Yes | No (evaluation data onchain) |
 | [Carrot Funding](../firms/carrot-funding) | Yes | No |
 | [Vanta Trading](../firms/vanta-trading) | Work in progress | No |
-| [Cashed](../firms/cashed) | No | No |
 
 A "Yes" means we found payouts we could verify. It is not a safety guarantee, and a "No" does not mean a firm is a scam. It means we have not been able to verify its payouts yet, so you would be relying on trust. Statuses change, so check the live table before you buy.
 

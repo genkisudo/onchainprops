@@ -95,7 +95,7 @@ An onchain prop firm funds traders who prove their skill. You pay for an evaluat
 - [What Is Vanta Trading?](https://onchainprops.xyz/blog/what-is-vanta-trading) — Vanta Trading is a prop trading evaluation platform built on Bittensor Subnet 8 (Vanta Network). You pay a one-time fee, pass a one-step challenge with a 10% profit target on a simulated account, and earn weekly rewards in USD or stablecoins, with a 100% profit split by default.
 - [How Do Crypto Prop Firms Make Money? A-Book vs B-Book Explained](https://onchainprops.xyz/blog/how-do-prop-firms-make-money) — Prop firms make money from evaluation fees, their share of the profit split on funded accounts, and extras like resets. On a B-book, traders sit on simulated accounts and the firm takes the other side, so trader losses are firm revenue. On an A-book, trader flow is hedged in the market and the firm earns when traders do.
 - [Onchain Prop Trading: Why the Books Are Finally Opening](https://onchainprops.xyz/blog/onchain-prop-trading) — Onchain prop trading means anyone can audit the code and check the data themselves. Onchain prop firms move hedging, account rules, payouts and revenue onto the blockchain, so traders verify the firm instead of taking its word for it.
-- [Polymarket Prop Firms: Funded Prediction Market Trading Compared](https://onchainprops.xyz/blog/polymarket-prop-firms) — Polymarket prop firms sell a one-time evaluation on simulated event-contract accounts priced off live Polymarket order books, then pay 70–90% of profits on funded accounts. Live today are Funding Predicts, PolyFundr, PropMarket, FundMyPrediction and Cashed. None publishes a treasury or payout wallet, so onchain verification is limited to your own payout transfer.
+- [Polymarket Prop Firms: Funded Prediction Market Trading Compared](https://onchainprops.xyz/blog/polymarket-prop-firms) — Polymarket prop firms sell a one-time evaluation on simulated event-contract accounts priced off live Polymarket order books, then pay 70–90% of profits on funded accounts. Live today are Funding Predicts, PolyFundr, PropMarket and FundMyPrediction. None publishes a treasury or payout wallet, so onchain verification is limited to your own payout transfer.
 - [What Is Hyperliquid?](https://onchainprops.xyz/blog/what-is-hyperliquid) — Hyperliquid is a layer-1 blockchain built around an onchain exchange. Its core, HyperCore, runs perpetual futures and spot order books with one-block finality, and HyperEVM adds smart contracts on the same chain. HIP-3 lets anyone deploy perp markets, builder codes let apps earn fees on the trades they route, and HIP-4 adds outcome markets.
 
 ## Content Sections
@@ -1268,7 +1268,7 @@ Mostly, yes. Small position limits, checking your fills and knowing the liquidat
 ### Are Onchain Prop Firms Legit? How to Verify a Payout Before You Buy a Challenge
 - URL: https://onchainprops.xyz/blog/are-onchain-prop-firms-legit
 - Category: Payout Safety
-- Published: 2026-11-01
+- Published: 2026-11-01 (Updated: 2026-12-23)
 - TL;DR: Some onchain prop firms are legit and some aren't, and you can check before you pay. Look for payouts with public transaction hashes, a visible treasury or reserve, rules enforced by smart contracts, public hedging, and a named team. The fewer of these a firm can show, the more you are taking its word for it.
 
 Before you pay for a challenge, ask one question: are onchain prop firms legit, and can I prove it before I pay? Profit split and account size are easy to compare. Whether the firm actually pays out is the part that costs traders money, and onchain it is something you can check.
@@ -1316,7 +1316,6 @@ Our [comparison table](https://onchainprops.xyz/#firms) marks each firm's payout
 | [DojiFunded](https://onchainprops.xyz/firms/dojifunded) | Yes | No (evaluation data onchain) |
 | [Carrot Funding](https://onchainprops.xyz/firms/carrot-funding) | Yes | No |
 | [Vanta Trading](https://onchainprops.xyz/firms/vanta-trading) | Work in progress | No |
-| [Cashed](https://onchainprops.xyz/firms/cashed) | No | No |
 
 A "Yes" means we found payouts we could verify. It is not a safety guarantee, and a "No" does not mean a firm is a scam. It means we have not been able to verify its payouts yet, so you would be relying on trust. Statuses change, so check the live table before you buy.
 
@@ -1719,8 +1718,8 @@ Propr makes its hedging public, with onchain hedging on Hyperliquid, payouts and
 ### Polymarket Prop Firms: Funded Prediction Market Trading Compared
 - URL: https://onchainprops.xyz/blog/polymarket-prop-firms
 - Category: Guides
-- Published: 2026-10-29 (Updated: 2026-12-03)
-- TL;DR: Polymarket prop firms sell a one-time evaluation on simulated event-contract accounts priced off live Polymarket order books, then pay 70–90% of profits on funded accounts. Live today are Funding Predicts, PolyFundr, PropMarket, FundMyPrediction and Cashed. None publishes a treasury or payout wallet, so onchain verification is limited to your own payout transfer.
+- Published: 2026-10-29 (Updated: 2026-12-23)
+- TL;DR: Polymarket prop firms sell a one-time evaluation on simulated event-contract accounts priced off live Polymarket order books, then pay 70–90% of profits on funded accounts. Live today are Funding Predicts, PolyFundr, PropMarket and FundMyPrediction. None publishes a treasury or payout wallet, so onchain verification is limited to your own payout transfer.
 
 Every week someone slides into my DMs with the same question: which Polymarket prop firm actually pays? Fair. A year ago this category barely existed. Now a handful of firms sell funded accounts on event contracts. I read every firm's site and docs so you don't have to. Here's what's live, what the rules say, and what you can check onchain.
 
@@ -1764,21 +1763,13 @@ Our review: [Funding Predicts](https://onchainprops.xyz/firms/funding-predicts) 
 - **Payouts:** 80% split, 90% as an add-on. $10 minimum. Decisions "within 24 hours." One-time KYC before your first payout. Payout method: not disclosed.
 - **Onchain:** nothing disclosed. Status is mixed. The homepage says "Now open." The FAQ banner still says "launching soon." Schrödinger's prop firm.
 
-### Cashed
-
-- **Evaluation:** no fixed account size. You pay a deposit of $5–$1,500 and it gets multiplied into "Trading Power." The Standard plan is 115×, with a 10% target, 3% daily loss and 6% static drawdown. One account covers Hyperliquid perps and Polymarket markets ([rulebook](https://cashed.fun/rulebook)).
-- **Payouts:** 80% starting split. $20 USDC minimum. One payout per 24h, max $10,000 per trader per rolling 24h. New payouts go out in USDC on BNB Smart Chain.
-- **Onchain:** the payout feed lives on Discord and the firm wallet isn't disclosed. We haven't verified payouts onchain yet.
-
-Our review: [Cashed](https://onchainprops.xyz/firms/cashed) · [Open an account](https://cashed.fun/join?ref=GENKISUD-209C78)
-
-**Not included:** Propr's Polymarket product. It's still only on Propr's [roadmap](https://www.propr.xyz/roadmap), and its old prediction-market page now returns a 404. FundedPoly is winding down. PolyFunded's site is under maintenance.
+**Not included:** Propr, a perps firm that now also sells a Predictions challenge on Polymarket Up/Down markets ([rulebook](https://www.propr.xyz/rules), [our review](https://onchainprops.xyz/firms/propr)). FundedPoly is winding down. PolyFunded's site is under maintenance.
 
 ## Risks I'd Weigh First
 
 - **It's all simulated.** Payouts come from the firm's revenue. Your real counterparty is the firm's balance sheet. Firm solvency is the risk that matters.
 - **Little is verifiable onchain.** No firm here publishes a treasury or payout wallet. PolyFundr's Polygon USDC payouts come closest.
-- **Rules change fast.** Cashed amended its payout limits on October 20, 2026. Re-read the rulebook before every purchase. Yes, every one.
+- **Rules change fast.** Re-read the rulebook before every purchase. Yes, every one.
 - **Resolution edge cases** are undocumented everywhere. Hope is not a risk model.
 
 ## FAQ
@@ -1793,7 +1784,7 @@ At the firms above, no. Trades are simulated against live prices. The payouts ar
 
 ### Which prediction market prop firm pays in USDC?
 
-PolyFundr pays in USDC on Polygon. Cashed pays in USDC on BNB Chain. Funding Predicts pays through Rise.
+PolyFundr pays in USDC on Polygon. Funding Predicts pays through Rise.
 
 ### Can I verify a prediction market funded trader's payouts onchain?
 

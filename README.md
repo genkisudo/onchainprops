@@ -74,7 +74,6 @@ Funded firms that trade prediction markets (Polymarket), alone or alongside perp
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [Funding Predicts](https://onchainprops.xyz/firms/funding-predicts) | Polymarket traders | Polymarket | — | Up to 90% | $359 | Scheduled | 6% | 3.7-5% |
 | [Catalyst](https://onchainprops.xyz/firms/catalyst) | Low-cost entry | Kalshi / Polymarket | — | Fixed payout | $389 | — | 12% | 4-5% trailing |
-| [Cashed](https://onchainprops.xyz/firms/cashed) | Perps + prediction markets | Hyperliquid / Polymarket | — | 80% (90% on Futures) | — | — | 3% | 3-7% |
 
 On the site, filter pills narrow the table to firms with **verified payouts** (currently Hypernova, Propr, Carrot Funding and HyroTrader), instant payouts, payouts within 24h, rules onchain, Hyperliquid, a $100k plan, or a discount. Current discount codes are on [the discount codes page](https://onchainprops.xyz/discount-codes.html). “Best for” labels are editorial picks, not rankings.
 

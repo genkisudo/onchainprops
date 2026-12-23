@@ -4,8 +4,8 @@ description: "Polymarket prop firms compared: evaluation rules, payout methods a
 seoTitle: "Polymarket Prop Firms Compared: Funded Accounts 2026"
 category: guides
 date: 2026-10-29
-updated: 2026-12-03
-tldr: Polymarket prop firms sell a one-time evaluation on simulated event-contract accounts priced off live Polymarket order books, then pay 70–90% of profits on funded accounts. Live today are Funding Predicts, PolyFundr, PropMarket, FundMyPrediction and Cashed. None publishes a treasury or payout wallet, so onchain verification is limited to your own payout transfer.
+updated: 2026-12-23
+tldr: Polymarket prop firms sell a one-time evaluation on simulated event-contract accounts priced off live Polymarket order books, then pay 70–90% of profits on funded accounts. Live today are Funding Predicts, PolyFundr, PropMarket and FundMyPrediction. None publishes a treasury or payout wallet, so onchain verification is limited to your own payout transfer.
 ---
 
 Every week someone slides into my DMs with the same question: which Polymarket prop firm actually pays? Fair. A year ago this category barely existed. Now a handful of firms sell funded accounts on event contracts. I read every firm's site and docs so you don't have to. Here's what's live, what the rules say, and what you can check onchain.
@@ -50,21 +50,13 @@ Our review: [Funding Predicts](https://onchainprops.xyz/firms/funding-predicts) 
 - **Payouts:** 80% split, 90% as an add-on. $10 minimum. Decisions "within 24 hours." One-time KYC before your first payout. Payout method: not disclosed.
 - **Onchain:** nothing disclosed. Status is mixed. The homepage says "Now open." The FAQ banner still says "launching soon." Schrödinger's prop firm.
 
-### Cashed
-
-- **Evaluation:** no fixed account size. You pay a deposit of $5–$1,500 and it gets multiplied into "Trading Power." The Standard plan is 115×, with a 10% target, 3% daily loss and 6% static drawdown. One account covers Hyperliquid perps and Polymarket markets ([rulebook](https://cashed.fun/rulebook)).
-- **Payouts:** 80% starting split. $20 USDC minimum. One payout per 24h, max $10,000 per trader per rolling 24h. New payouts go out in USDC on BNB Smart Chain.
-- **Onchain:** the payout feed lives on Discord and the firm wallet isn't disclosed. We haven't verified payouts onchain yet.
-
-Our review: [Cashed](https://onchainprops.xyz/firms/cashed) · [Open an account](https://cashed.fun/join?ref=GENKISUD-209C78)
-
-**Not included:** Propr's Polymarket product. It's still only on Propr's [roadmap](https://www.propr.xyz/roadmap), and its old prediction-market page now returns a 404. FundedPoly is winding down. PolyFunded's site is under maintenance.
+**Not included:** Propr, a perps firm that now also sells a Predictions challenge on Polymarket Up/Down markets ([rulebook](https://www.propr.xyz/rules), [our review](https://onchainprops.xyz/firms/propr)). FundedPoly is winding down. PolyFunded's site is under maintenance.
 
 ## Risks I'd Weigh First
 
 - **It's all simulated.** Payouts come from the firm's revenue. Your real counterparty is the firm's balance sheet. Firm solvency is the risk that matters.
 - **Little is verifiable onchain.** No firm here publishes a treasury or payout wallet. PolyFundr's Polygon USDC payouts come closest.
-- **Rules change fast.** Cashed amended its payout limits on October 20, 2026. Re-read the rulebook before every purchase. Yes, every one.
+- **Rules change fast.** Re-read the rulebook before every purchase. Yes, every one.
 - **Resolution edge cases** are undocumented everywhere. Hope is not a risk model.
 
 ## FAQ
@@ -79,7 +71,7 @@ At the firms above, no. Trades are simulated against live prices. The payouts ar
 
 ### Which prediction market prop firm pays in USDC?
 
-PolyFundr pays in USDC on Polygon. Cashed pays in USDC on BNB Chain. Funding Predicts pays through Rise.
+PolyFundr pays in USDC on Polygon. Funding Predicts pays through Rise.
 
 ### Can I verify a prediction market funded trader's payouts onchain?
 

@@ -50,7 +50,6 @@ Notes:
 - **Foxify:** the docs show only the FOX token contract on Sonic (`0x261d…0eb6`), which is not a payout wallet. They claim smart-contract USDC payouts but name no address.
 - **Northbook:** claims a public on-chain USDC vault held at 15-20% or more of funded capital, but I found no address.
 - **o2 Turbo:** nothing on docs.o2.app.
-- **Cashed:** the rulebook has no address. A third-party review (roya-trading.com) says it pays by smart contract in USDC on Arbitrum.
 - **Funding Predicts:** nothing on the site.
 - **Catalyst:** pays into an in-platform wallet.
 - **Breakout:** pays USDC on Ethereum through RiseWorks, with no wallet published.
