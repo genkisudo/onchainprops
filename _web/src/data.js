@@ -33,11 +33,15 @@ export const links = {
 export const repo = 'https://github.com/genkisudo/onchainprops';
 export const nav = [
   ['Prop Firms', links.firms], ['Discounts', links.discounts], ['Blog', links.blog],
-  ['Resources', links.resources], ['FAQ', links.faq], ['About', links.about],
+  ['Resources', links.resources], ['FAQ', links.faq], ['Grow your firm', 'https://onchainprops.xyz/growth'], ['About', links.about],
 ];
 
-const inside = { [links.blog]: /^\/blog\/./, [links.firms]: /^\/firms\//, [links.resources]: /^\/(tools\/|ev-calculator\/)/ };
-export const menuItem = (href, path) => (path.replace(/\/?$/, '/') === href ? { 'aria-current': 'page' } : { href, 'aria-current': inside[href]?.test(path) ? 'true' : undefined });
+const inside = { [links.blog]: /^\/blog\/./, [links.firms]: /^\/firms\//, [links.resources]: /^\/(tools\/|ev-calculator\/)/, 'https://onchainprops.xyz/growth': /^\/growth\/?$/ };
+export const menuItem = (href, path) => {
+  const here = path.replace(/\/?$/, '/');
+  const on = here === href || (href === 'https://onchainprops.xyz/growth' && here === '/growth/');
+  return on ? { 'aria-current': 'page' } : { href, 'aria-current': inside[href]?.test(path) ? 'true' : undefined };
+};
 
 export const slug = (f) => f.name.toLowerCase().replace(/[\s/]+/g, '-').replace(/[^a-z0-9-]/g, '');
 export const firmUrl = (f) => `/firms/${slug(f)}/`;
