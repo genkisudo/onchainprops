@@ -33,6 +33,15 @@ To hide a firm, set `"hidden": true` in `firms.json`.
 
 Discounts, codes, links, splits, prices and limits are edited only in `firms.json`. Payout figures inside reviews are filled in from `payouts.json` and the other snapshots. The text of a review is edited in `_web/src/firms/<name>.js`; the old `firms/<name>.html` no longer changes what visitors read.
 
+### Length of a review
+
+Keep firm pages short. Aim for about 1,100 words or fewer for the whole review, with tables and FAQ (`northbook.js` is the example).
+
+- State each fact once. The hero cards and tables already show the split, sizes, prices and limits, so do not repeat them in prose.
+- Keep what changes a trader's decision: costs, limits, bans, payout conditions, what we could not verify. Cut background and worked examples the rule does not need.
+- Use one to three sentences per paragraph, and a list for rules. FAQ answers are one to three sentences.
+- When you shorten a page, keep every number, caveat and "not verified" statement that still matters.
+
 ### New article
 
 Add `posts/<address>.md`, as before (`posts/_template.md`). It appears on `/blog` and in the feed.
