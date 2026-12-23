@@ -33,7 +33,7 @@ const setMenu = (open) => {
   burger.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
 };
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && header.classList.contains('is-open')) { setMenu(false); burger.focus(); } });
-matchMedia('(min-width: 701px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
+matchMedia('(min-width: 740px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
 burger.addEventListener('click', () => setMenu(!header.classList.contains('is-open')));
 $$('.menu a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
 
