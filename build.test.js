@@ -20,7 +20,7 @@ const { parseFrontmatter } = require('./_lib/blog');
 
 const ROOT = __dirname;
 const SITE = 'https://onchainprops.xyz';
-const SKIP_DIRS = new Set(['.git', 'node_modules', 'onchainprops', 'onchainprops-1']);
+const SKIP_DIRS = new Set(['.git', 'node_modules', 'dist', '.astro', 'onchainprops', 'onchainprops-1']);
 // Files build.js reads or writes, compared before and after a build.
 const OUTPUT_EXT = /\.(html|js|txt|xml|json)$/;
 
