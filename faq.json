@@ -30,7 +30,7 @@
     "question": "How do crypto payouts work?",
     "answerHtml": [
       "Most onchain prop firms pay directly to your non-custodial wallet via stablecoins (like USDC or USDT) on networks such as Arbitrum, Optimism, or Solana — offering fast settlement without traditional bank delays and public transfer data that can be tracked via onchain analytics.",
-      "A minority of firms pay differently: Vanta Trading, for example, pays rewards in <strong>USD or stablecoins</strong>: stablecoin payouts (USDC on Base) leave public transaction hashes, while USD <strong>bank transfers via Stripe</strong> are offchain. Always check a firm's payout method before signing up if self-custody settlement matters to you."
+      "A minority of firms pay differently: Vanta Trading, for example, pays rewards in <strong>USDC or its own Vanta Network alpha token</strong>: USDC payouts on Base leave public transaction hashes, while any <strong>bank transfers</strong> are offchain. Always check a firm's payout method before signing up if self-custody settlement matters to you."
     ]
   },
   {

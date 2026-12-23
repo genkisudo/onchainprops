@@ -64,7 +64,7 @@ Crypto-focused funded trading firms whose trading and payouts are not onchain. K
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | [Breakout](https://onchainprops.xyz/firms/breakout) | Static drawdowns | — | Up to 90% | — | Within 24h | 9% | 3-6% |
 | [SizeProp](https://onchainprops.xyz/firms/sizeprop) | High splits | — | Up to 95% | $521 | Within 24h | 6.5% | 3-3.5% |
-| [HyroTrader](https://onchainprops.xyz/firms/hyrotrader) | Flexible plan types | $313K | Up to 90% | — | Within 24h | 10% | 5-10% |
+| [HyroTrader](https://onchainprops.xyz/firms/hyrotrader) | Flexible plan types | $313K | Up to 90% | — | Within 24h | None | 5-10% |
 
 ### Prediction markets
 
@@ -74,7 +74,7 @@ Funded firms that trade prediction markets (Polymarket), alone or alongside perp
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [Funding Predicts](https://onchainprops.xyz/firms/funding-predicts) | Polymarket traders | Polymarket | — | Up to 90% | $359 | Scheduled | 6% | 3.7-5% |
 | [Catalyst](https://onchainprops.xyz/firms/catalyst) | Low-cost entry | Kalshi / Polymarket | — | Fixed payout | $389 | — | 12% | 4-5% trailing |
-| [Cashed](https://onchainprops.xyz/firms/cashed) | Perps + prediction markets | Hyperliquid / Polymarket | — | Up to 90% | $466 | Within 24h | None | 3-8% |
+| [Cashed](https://onchainprops.xyz/firms/cashed) | Perps + prediction markets | Hyperliquid / Polymarket | — | 80% (90% on Futures) | — | — | 3% | 3-7% |
 
 On the site, filter pills narrow the table to firms with **verified payouts** (currently Hypernova, Propr, Carrot Funding and HyroTrader), instant payouts, payouts within 24h, rules onchain, Hyperliquid, a $100k plan, or a discount. Current discount codes are on [the discount codes page](https://onchainprops.xyz/discount-codes.html). “Best for” labels are editorial picks, not rankings.
 
