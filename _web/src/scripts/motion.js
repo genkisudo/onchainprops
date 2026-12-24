@@ -684,7 +684,7 @@ if (fine && !reduce) {
     if (!raf) last = 0;
   };
   addEventListener('wheel', (e) => {
-    if (e.ctrlKey || doc.classList.contains('menu-open') || document.querySelector('dialog[open]') || scrollable(e.target)) return;
+    if (e.ctrlKey || doc.classList.contains('menu-open') || scrollable(e.target)) return;
     e.preventDefault();
     if (!raf) { cur = target = scrollY; }
     const d = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;

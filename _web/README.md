@@ -63,16 +63,9 @@ A picture is optional: add the article to `blogArt` in `_web/src/data.js` with t
 
 `subscribeUrl` in the same file: the address of the Kit form. While it is empty, the form tells visitors that sign-up is not open yet.
 
-### Free AI audit form
+### Free AI audit
 
-The pop-up on `/growth` (`src/components/AuditForm.astro`, `src/scripts/audit.js`); `/growth#audit` opens it directly. Requests go to a Cloudflare Worker (`worker/audit.js`), which sends them to Telegram. The site is static, so the bot token must stay in the Worker: never put it in this repository.
-
-1. In Telegram, message @BotFather, send `/newbot` and keep the token.
-2. Everyone who should get requests opens the new bot and presses **Start**: a bot cannot write to a person first. Then open `https://api.telegram.org/bot<token>/getUpdates` and copy each `chat.id`. A group with the bot in it works too, with one id.
-3. In Cloudflare, **Workers & Pages → Create Worker**, paste `worker/audit.js`, deploy. Under **Settings → Variables and Secrets** add two secrets: `TELEGRAM_BOT_TOKEN`, and `TELEGRAM_CHAT_IDS` with the ids separated by commas.
-4. Put the Worker's address into `auditUrl` in `src/data.js`. While it is empty, the button is not shown.
-
-If a request reaches some of the chats but not all, the visitor sees success and the failure is in the Worker's logs.
+The audit links on `/growth` open a Telegram message with a draft: website, company name, one line about the firm. The accounts and the draft are `auditChats` in `_web/src/data.js`: the first gets the messages, the second is shown as a backup.
 
 ### Report incorrect data
 

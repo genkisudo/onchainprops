@@ -2145,40 +2145,11 @@ html:has(.bare) { scrollbar-gutter: auto; }
 
 @media (min-width: 1100px) { .ghero { --c: clamp(116px, 50vw - 600px, 224px); } }
 
-/* Free AI audit: pop-up form on /growth */
+/* Free AI audit on /growth */
 #edge-h a { transition: color var(--dur-hover) var(--ease); }
 @media (hover: hover) and (pointer: fine) { #edge-h a:hover { color: var(--teal); } }
-.edge-text { position: relative; display: grid; gap: 28px; justify-items: start; }
-.audit { position: fixed; inset: 0; margin: auto; width: min(520px, 100vw - 32px); height: fit-content; max-height: calc(100dvh - 32px); overflow-y: auto; overscroll-behavior: contain; padding: 40px; border: 0; border-radius: 32px; background: #fff; color: var(--ink); }
-.audit::backdrop { background: rgb(3 57 60 / .6); }
-.audit[open] { animation: audit-in var(--dur-ui) var(--ease); }
-@keyframes audit-in { from { opacity: 0; transform: translateY(12px); } }
-html:has(.audit[open]) { overflow: hidden; background: rgb(99 132 134); } /* the colour of the page under the backdrop, for the space the scrollbar leaves */
-.audit h2 { padding-right: 40px; font: 500 34px/1.06 var(--fh); letter-spacing: -.02em; }
-.audit h2:focus { outline: none; }
-.audit-sub { margin-top: 12px; font-size: 15px; }
-.audit form { display: grid; gap: 18px; margin-top: 28px; }
-.audit-f { display: grid; gap: 8px; }
-.audit-f label { font-size: 14px; font-weight: 500; line-height: 1.3; }
-.audit-f label span { font-weight: 400; color: var(--light); }
-.audit-f :is(input, textarea) { width: 100%; padding: 13px 16px; border: 1px solid transparent; border-radius: 14px; background: var(--bg); color: var(--ink); font: 400 16px/1.4 var(--ft); outline: none; transition: border-color var(--dur-fast) var(--ease); }
-.audit-f textarea { display: block; min-height: 88px; resize: vertical; }
-.audit-f :is(input, textarea)::placeholder { color: var(--light); }
-.audit-f :is(input, textarea):focus { border-color: var(--teal-text); }
-.audit-f :is(input, textarea)[aria-invalid] { border-color: var(--coral); }
-.audit-err { font-size: 13px; font-weight: 500; line-height: 1.4; color: var(--coral); }
-.audit-err a { text-decoration: underline; text-underline-offset: 2px; }
-.audit-err:empty { display: none; }
-.audit .btn { width: 100%; }
-.audit .btn[aria-disabled='true'] { opacity: .7; }
-.audit-hp { position: absolute; left: -9999px; }
-.audit-done .btn { margin-top: 28px; }
-@media (max-width: 700px) {
-  .edge-text { gap: 20px; }
-  .edge-text > div, .edge-text .btn { width: 100%; }
-  .audit { padding: 28px 20px 20px; border-radius: 24px; }
-  .audit h2 { font-size: 28px; }
-  .audit form { gap: 14px; margin-top: 20px; }
-  .audit .report-x { top: 14px; right: 12px; }
-}
-@media (prefers-reduced-motion: reduce) { .audit[open] { animation: none; } }
+.edge-text { position: relative; display: grid; gap: 28px; }
+.edge-go { display: grid; gap: 14px; justify-items: start; }
+.edge-go p { font-size: 14px; line-height: 20px; }
+.edge-go p a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 700px) { .edge-text { gap: 20px; } .edge-go .btn { width: 100%; } }

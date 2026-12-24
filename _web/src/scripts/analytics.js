@@ -79,7 +79,6 @@ document.addEventListener('click', (e) => {
   if (n || isAffiliate) track('Firm Link Opened', { 'firm id': n ? idOf(n) : null, 'firm name': n, 'affiliate link': isAffiliate, placement: place(a), 'page path': location.pathname, 'destination domain': url.hostname });
   return undefined;
 }, true);
-document.addEventListener('audit-requested', () => track('Audit Requested', { 'page path': location.pathname }));
 document.addEventListener('subscribed', () => track('Newsletter Subscribed', { placement: location.pathname === '/' ? 'home' : location.pathname.slice(1) }));
 
 // old links to separate tables open the matching tab
