@@ -1,0 +1,37 @@
+---
+// "Get a free AI audit": pop-up form on /growth. src/scripts/audit.js sends it to worker/audit.js, which writes to Telegram
+import { reportChat } from '../data.js';
+const { url } = Astro.props;
+---
+<dialog class="audit" id="audit-form" aria-labelledby="audit-h" data-chat={reportChat}>
+  <div class="audit-ask">
+    <h2 id="audit-h">Get a free AI audit</h2>
+    <p class="audit-sub gray">See what ChatGPT, Perplexity, Claude and Gemini say about firms like yours. Ready within 48&nbsp;hours.</p>
+    <form action={url} method="post" novalidate>
+      <div class="audit-f">
+        <label for="audit-site">Company website</label>
+        <input id="audit-site" name="website" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" maxlength="200" placeholder="yourfirm.com" required aria-describedby="audit-site-e" />
+        <p class="audit-err" id="audit-site-e" role="alert"></p>
+      </div>
+      <div class="audit-f">
+        <label for="audit-contact">Email or Telegram</label>
+        <input id="audit-contact" name="contact" type="text" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="200" placeholder="you@yourfirm.com or @username" required aria-describedby="audit-contact-e" />
+        <p class="audit-err" id="audit-contact-e" role="alert"></p>
+      </div>
+      <div class="audit-f">
+        <label for="audit-notes">Competitors or questions you care about <span>(optional)</span></label>
+        <textarea id="audit-notes" name="notes" rows="3" maxlength="1500"></textarea>
+      </div>
+      <div class="audit-hp" aria-hidden="true"><label>Leave this empty <input name="company_fax" type="text" tabindex="-1" autocomplete="off" /></label></div>
+      <p class="audit-err" data-audit-fail role="alert"></p>
+      <button class="btn btn-dark" type="submit">Get your free audit</button>
+    </form>
+  </div>
+  <div class="audit-done" hidden>
+    <h2 tabindex="-1">Request received</h2>
+    <p class="audit-sub gray">We’ll send your audit to <b class="med" data-audit-to></b> within 48&nbsp;hours.</p>
+    <button class="btn btn-dark" type="button" data-audit-close>Done</button>
+  </div>
+  <button class="report-x" type="button" data-audit-close aria-label="Close"><svg width="16" height="16" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></button>
+</dialog>
+<script>import '../scripts/audit.js';</script>

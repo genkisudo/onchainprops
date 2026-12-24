@@ -33,6 +33,9 @@ export const links = {
 export const repo = 'https://github.com/genkisudo/onchainprops';
 // Telegram account that gets the "Report incorrect data" messages. A person, not the channel: nobody can write to a channel
 export const reportChat = 'https://t.me/genki1322';
+// FREE AI AUDIT: address of the Cloudflare Worker that passes the form on /growth to Telegram (worker/audit.js, setup in README.md).
+// While it is empty, the "Get your free audit" button is not shown
+export const auditUrl = '';
 export const nav = [
   ['Prop Firms', links.firms], ['Discounts', links.discounts], ['Blog', links.blog],
   ['Resources', links.resources], ['FAQ', links.faq], ['Grow Your Firm', 'https://onchainprops.xyz/growth'], ['About', links.about],
