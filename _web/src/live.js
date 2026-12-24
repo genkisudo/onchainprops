@@ -175,12 +175,13 @@ const own = {
   },
   'Vanta Trading'(p) {
     const usdExact = (n) => `$${n0(n)}`, neg = (n) => (n < 0 ? '−' : '') + usdExact(Math.abs(n));
-    const { onchain: o, allRails } = vanta, t = balance.treasury, acct = (a) => `https://taostats.io/account/${a}`;
+    const { onchain: o, allRails } = vanta, t = balance.treasury;
     const li = (s) => {
       const at = (t) => mark(t, s.startsWith(t));
       if (at('<strong>Reserve:')) return swap(s, /<\/strong> .*? UTC,/, `</strong> ${usdExact(+balance.totalUsd)}, or ${(+balance.totalTao).toFixed(2)} TAO at $${balance.taoUsd} per TAO. As of ${time(balance.updatedAt)},`);
       if (at('<strong>Onchain payouts:')) return `<strong>Onchain payouts:</strong> ${usdExact(o['7d'].usd)} in 7 days (${n0(o['7d'].count)} payouts), ${usdExact(o['30d'].usd)} in 30 days (${n0(o['30d'].count)}) and ${usdExact(o.lifetime.usd)} since ${full(vanta.firstPayout)} (${n0(o.lifetime.count)}). As of ${time(vanta.updatedAt)}, ${ext('https://www.vantatrading.io/rewards', 'Vanta’s ledger')}`;
       if (at('<strong>With bank payouts:')) return swap(s, /<\/strong> .*?, 20\d\d,/, `</strong> ${usdExact(allRails.usd)} all time as of ${full(vanta.updatedAt)},`);
+      if (at('<strong>Treasury:')) return t ? swap(s, /<\/strong> balance on /, `</strong> ${usdExact(+t.totalUsd)} as of ${full(t.updatedAt)}, ${usdExact(+t.sn8AlphaUsd)} of it in Vanta’s own alpha token, `) : s;
       if (at('<strong>Lifetime buybacks:')) return swap(s, /<\/strong> .*?, 20\d\d,/, `</strong> ${usdExact(buyback.buybackValueUsd)} as of ${full(buyback.updatedAt)},`);
       if (at('<strong>Vault value:')) return swap(s, /<\/strong> .*?, 20\d\d,/, `</strong> ${usdExact(vault.accountValueUsd)} as of ${full(vault.asOf)},`);
       if (at('<strong>Vault PnL:')) return `<strong>Vault PnL:</strong> ${neg(vault.pnlAllTimeUsd)} all time, ${neg(vault.pnl30dUsd)} in 30 days. Leader commission is ${Math.round(vault.leaderCommission * 100)}%`;
@@ -192,11 +193,10 @@ const own = {
         'All time': (s) => [s[0], usd(o.lifetime.usd), `${n0(o.lifetime.count)} payouts`],
         'With bank payouts': (s) => [s[0], usd(allRails.usd), 'all time'],
         Reserve: (s) => [s[0], usd(+balance.totalUsd), `${n0(+balance.totalTao)} TAO`, s[3]],
-        // no treasury figure until the first refresh that reads it
-        Treasury: (s) => (t ? [s[0], usd(+t.totalUsd), `${Math.round(t.sn8AlphaUsd / t.totalUsd * 100)}% own token`, s[3]] : ['Lifetime buybacks', usd(buyback.buybackValueUsd), '', 'https://www.vantanetwork.io/tokenomics']),
+        // links to the wallet until the first refresh that reads its balance
+        Treasury: (s) => (t ? [s[0], usd(+t.totalUsd), `${Math.round(t.sn8AlphaUsd / t.totalUsd * 100)}% Vanta alpha`, s[3]] : s),
       }) },
-      sections: inSection(inSection(p.sections, 'figures', (b) => (b.ul ? { ul: b.ul.map(li) }
-        : has(b, 'owner wallet holds') ? (t ? { html: swap(b.html, /It is not payout cover/, `It held ${usdExact(+t.totalUsd)} on ${full(t.updatedAt)}, ${usdExact(+t.sn8AlphaUsd)} of it in Vanta’s own alpha token. It is not payout cover`) } : b) : b)),
+      sections: inSection(inSection(p.sections, 'figures', (b) => (b.ul ? { ul: b.ul.map(li) } : b)),
       'payouts', (b) => (has(b, 'Vanta reported') ? { html: swap(b.html, /Vanta reported .*?, 20\d\d/, `Vanta reported ${usd(allRails.usd)} paid as of ${full(vanta.updatedAt)}`) } : b)),
     };
   },
