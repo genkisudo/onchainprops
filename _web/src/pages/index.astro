@@ -42,13 +42,12 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
         <ul class="bars" aria-label="Payouts by firm, last 30 days">
           {payouts.map((p, i) => (
             <li class="bar-row" style={`--i:${i}`}>
-              <span class="n">{p.name}{p.ledger && '*'}</span>
+              <span class="n">{p.name}</span>
               <span class="bar"><i style={`--s:${p.share.toFixed(4)}`}></i></span>
               <span class="v tnum">{p.value}</span>
             </li>
           ))}
         </ul>
-        {payouts.some((p) => p.ledger) && <p class="bars-note">* From Vanta’s own ledger, without bank payouts. Other firms: wallets we track.</p>}
       </div>
     </div>
   </div>

@@ -65,10 +65,10 @@ export const review = (f) => {
 };
 
 const paidList = firms.filter((f) => f.verified && pay.firms[f.name]).map((f) => ({ name: f.name, sum: pay.firms[f.name].totals.paidOut['30d'] })).filter((x) => x.sum > 0).sort((a, b) => b.sum - a.sum);
-// Vanta's 30 days come from its own ledger, not from a wallet we index, so the row is marked and never the big number.
+// Vanta's 30 days come from its own ledger, not from a wallet we index, so it is never the big number.
 // Old data leaves the list, or it would stand next to newer figures for the same 30 days
-const ledger = Date.parse(till) - Date.parse(vanta.updatedAt) < 3 * 864e5 ? [{ name: 'Vanta Trading', sum: vanta.onchain['30d'].usd, ledger: true }] : [];
-export const payouts = [...paidList, ...ledger.filter((x) => firms.some((f) => f.name === x.name) && !paidList.some((p) => p.name === x.name))].sort((a, b) => b.sum - a.sum).map((x) => ({ name: x.name, value: big(x.sum), share: Math.min(1, Math.max(x.sum / paidList[0].sum, 6 / 216)), ledger: x.ledger }));
+const ledger = Date.parse(till) - Date.parse(vanta.updatedAt) < 3 * 864e5 ? [{ name: 'Vanta Trading', sum: vanta.onchain['30d'].usd }] : [];
+export const payouts = [...paidList, ...ledger.filter((x) => firms.some((f) => f.name === x.name) && !paidList.some((p) => p.name === x.name))].sort((a, b) => b.sum - a.sum).map((x) => ({ name: x.name, value: big(x.sum), share: Math.min(1, Math.max(x.sum / paidList[0].sum, 6 / 216)) }));
 
 export const faq = faqLive;
 export const updated = new Date(till).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
