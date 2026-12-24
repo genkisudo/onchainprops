@@ -113,7 +113,7 @@ const services = [
       <source type="image/avif" srcset="/img/stripes-foot-960.avif 960w, /img/stripes-foot-1872.avif 1872w" sizes="(max-width: 700px) 92vw, 1312px" />
       <img class="stripes" src="/img/stripes-foot-960.webp" srcset="/img/stripes-foot-960.webp 960w, /img/stripes-foot-1872.webp 1872w" sizes="(max-width: 700px) 92vw, 1312px" alt="" width="1872" height="909" loading="lazy" decoding="async" />
     </picture>
-    <h2 class="h2" id="edge-h" data-reveal="line">Get a free AI audit</h2>
+    <h2 class="h2" id="edge-h" data-reveal="line">{auditUrl ? <a href="#audit" aria-haspopup="dialog" data-audit-open>Get a free AI audit</a> : 'Get a free AI audit'}</h2>
     <div class="edge-text">
       <p class="t-xl" data-reveal style="--i:1">We'll check what ChatGPT, Perplexity, Claude and Gemini say when traders ask for a firm like yours, and who gets recommended instead. Free, in your inbox within 48&nbsp;hours.</p>
       {auditUrl && <div data-reveal style="--i:2"><button class="btn btn-teal" type="button" aria-haspopup="dialog" data-audit-open>Get your free audit</button></div>}

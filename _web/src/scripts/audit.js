@@ -20,7 +20,7 @@ if (box) {
     if (ask.hidden) { ask.hidden = false; done.hidden = true; }
     box.showModal();
   };
-  $$('[data-audit-open]').forEach((b) => b.addEventListener('click', open));
+  $$('[data-audit-open]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); open(); }));
   $$('[data-audit-close]', box).forEach((b) => b.addEventListener('click', () => box.close()));
   // a press that starts and ends outside the card closes it; what was typed stays
   let outside = false;
