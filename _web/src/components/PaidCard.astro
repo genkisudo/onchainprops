@@ -1,5 +1,6 @@
 ---
 const { paid } = Astro.props;
+// A stat is [label, value, small text, link, link the small text instead of the value]
 ---
 <div class="paid cut-tr" data-loop data-first>
   <picture>
@@ -12,8 +13,8 @@ const { paid } = Astro.props;
       <p class="paid-row"><span class="payout-sum" {...(paid.n ? { 'data-count': paid.n, 'data-lock': '', ...(paid.pre ? { 'data-pre': paid.pre, 'data-suf': paid.suf } : { 'data-fmt': 'm' }) } : {})}>{paid.sum}</span>{paid.unit && <span class="paid-unit">{paid.unit}</span>}</p>
     </div>
     <dl class="paid-stats">
-      {paid.stats.map(([t, v, s, href], i) => (
-        <div style={`--i:${i}`}><dt>{t}</dt><dd>{href ? <a href={href} target="_blank" rel="noopener">{v}</a> : v}{s && <small>{s}</small>}</dd></div>
+      {paid.stats.map(([t, v, s, href, below], i) => (
+        <div style={`--i:${i}`}><dt>{t}</dt><dd>{href && !below ? <a href={href} target="_blank" rel="noopener">{v}</a> : v}{s && <small>{below ? <a href={href} target="_blank" rel="noopener">{s}</a> : s}</small>}</dd></div>
       ))}
     </dl>
     <p class="paid-note">{paid.note}</p>

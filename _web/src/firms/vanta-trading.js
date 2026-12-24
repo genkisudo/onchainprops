@@ -7,7 +7,7 @@ export default {
   lead: "Prop firm built on Bittensor Subnet 8, with $5K to $100K one‑step evaluations, a split of up to 100%, weekly rewards and automatic promotion to Pro accounts of up to $1M in demo capital.",
   cta: "Visit Vanta Trading",
   small: "5% extra off with code ONCHAINPROPS",
-  paid: {"label": "Onchain payouts, last 30 days", "sum": "$345K", "n": 345, "pre": "$", "suf": "K", "stats": [["Last 7 days", "$111K", "50 payouts"], ["All time", "$1.34M", "538 payouts"], ["With bank payouts", "$1.56M", "all time"], ["Reserve", "$116K", "683 TAO", "https://taostats.io/account/5EBzTWPQxHR1f4fYMTvz1ohtworfFJvYgd5YXZofiQrEmuYn"], ["Treasury", "See wallet", "on Taostats", "https://taostats.io/account/5F6tnxzAAxbhaWRmeUmB63JEM3VXBNSmqb3AwYJVDStQjw8y"], ["Rules onchain", "No"]], "note": "Payouts from Vanta’s own ledger, Dec 24, 2026. Balances from Taostats, Dec 24, 2026, not a payout guarantee."},
+  paid: {"label": "Onchain payouts, last 30 days", "sum": "$345K", "n": 345, "pre": "$", "suf": "K", "stats": [["Last 7 days", "$111K", "50 payouts"], ["All time", "$1.34M", "538 payouts"], ["With bank payouts", "$1.56M", "all time"], ["Reserve", "$116K", "683 TAO", "https://taostats.io/account/5EBzTWPQxHR1f4fYMTvz1ohtworfFJvYgd5YXZofiQrEmuYn"], ["Treasury", "See wallet", "on Taostats", "https://taostats.io/account/5F6tnxzAAxbhaWRmeUmB63JEM3VXBNSmqb3AwYJVDStQjw8y"], ["Open-source code", "Yes"]], "note": "Payouts from Vanta’s own ledger, Dec 24, 2026. Balances from Taostats, Dec 24, 2026, not a payout guarantee."},
   terms: [
     {"v": "100%", "t": "profit split", "n": 100, "suf": "%", "note": "or 60/40 to 90/10, cheaper"},
     {"v": "$1M", "t": "max demo capital", "n": 1, "pre": "$", "suf": "M", "note": "on Pro accounts"},

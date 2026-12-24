@@ -819,6 +819,7 @@ html:not(.js) .show-all, html:not(.js) .res-more, html:not(.js) .burger, html:no
 .paid-stats dd { margin-top: 4px; font: 500 22px/1.25 var(--fh); letter-spacing: -.015em; white-space: nowrap; }
 .paid-stats dd a { transition: color var(--dur-hover) var(--ease); }
 .paid-stats small { display: block; margin-top: 4px; font: 400 13px/1.4 var(--ft); letter-spacing: 0; color: var(--w50); }
+.paid-stats small a { display: inline-block; margin: -6px 0; padding: 6px 0; text-decoration: underline; text-underline-offset: 3px; }
 .paid-note { margin-top: auto; font-size: 13px; line-height: 1.4; color: var(--w50); }
 
 .stats-terms ul { grid-template-columns: repeat(5, minmax(0, 1fr)); }
