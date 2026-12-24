@@ -74,8 +74,10 @@ firm page, the cross-check warnings and `llms-full.txt`. Nothing is fetched in t
 ## GitHub Actions
 
 `.github/workflows/onchain-refresh.yml` runs every 6 hours and on demand. It fetches `carrot.json`, then
-indexes payout wallets. Default mode opens or updates one PR (`bot/onchain-refresh`). Runs that only move
-timestamps are skipped. `refresh.yml` does not index payouts.
+indexes payout wallets. It then rebuilds, runs the tests and commits
+to `main`, which publishes the site. `payout-guard.js` holds back data that looks wrong (totals that fall or jump, a
+firm that appears or disappears): it waits in one PR (`bot/onchain-refresh`) until a person merges or closes it.
+Expect that PR after changing a wallet's config. Runs that only move timestamps are skipped. `refresh.yml` does not index payouts.
 
 ## Carrot Funding (HyperEVM and Arbitrum)
 
