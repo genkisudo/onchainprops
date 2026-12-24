@@ -31,6 +31,8 @@ export const links = {
   call: 'https://calendly.com/alextopchishvili/30min',
 };
 export const repo = 'https://github.com/genkisudo/onchainprops';
+// Telegram account that gets the "Report incorrect data" messages. A person, not the channel: nobody can write to a channel
+export const reportChat = 'https://t.me/genki1322';
 export const nav = [
   ['Prop Firms', links.firms], ['Discounts', links.discounts], ['Blog', links.blog],
   ['Resources', links.resources], ['FAQ', links.faq], ['Grow your firm', 'https://onchainprops.xyz/growth'], ['About', links.about],
