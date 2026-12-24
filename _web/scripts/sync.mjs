@@ -7,7 +7,7 @@ import { factProblems } from '../src/facts.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(HERE, '../..'), OUT = path.join(HERE, '../src/client');
-const JSONS = ['firms', 'payouts', 'chains', 'hypernova', 'dune', 'propr', 'foxify', 'balance', 'buyback', 'vault'];
+const JSONS = ['firms', 'payouts', 'chains', 'hypernova', 'dune', 'propr', 'foxify', 'balance', 'buyback', 'vanta', 'vault'];
 const must = (ok, msg) => { if (!ok) throw new Error(msg); };
 const num = (v) => typeof v === 'number' && Number.isFinite(v) && v >= 0;
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
@@ -58,7 +58,8 @@ const check = (d) => {
     must(num(p.totals.paidOut['30d']) && num(p.totals.paidOut.lifetime) && num(p.totals.payoutCount['30d']) && num(p.totals.uniqueRecipients['30d']), `${f.name}: payouts.json has no totals`);
     for (const w of p.wallets) must(/^(0x[0-9a-fA-F]{40}|[1-9A-HJ-NP-Za-km-z]{32,44})$/.test(w.address) && d.chains[w.chain], `${f.name}: unexpected wallet address or chain`);
   }
-  must([d.dune.evalAccounts, d.dune.passedEvals, d.dune.funnel.paidFundedAccounts, d.hypernova.lifetime.payoutsUsd, d.foxify.month.volumeUsd, +d.balance.totalUsd, d.buyback.buybackValueUsd, d.vault.accountValueUsd].every(num), 'a stats snapshot has something other than numbers');
+  must([d.dune.evalAccounts, d.dune.passedEvals, d.dune.funnel.paidFundedAccounts, d.hypernova.lifetime.payoutsUsd, d.foxify.month.volumeUsd, +d.balance.totalUsd, d.buyback.buybackValueUsd, d.vault.accountValueUsd,
+    ...['7d', '30d', 'lifetime'].map((w) => d.vanta.onchain[w].usd), d.vanta.allRails.usd, ...(d.balance.treasury ? [+d.balance.treasury.totalUsd, +d.balance.treasury.sn8AlphaUsd] : [])].every(num), 'a stats snapshot has something other than numbers');
   return shown;
 };
 

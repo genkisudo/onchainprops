@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/** Fetches the Vanta Trading Bittensor reserve wallet from Taostats → balance.json. */
+/** Fetches Vanta's Bittensor reserve and treasury wallets from Taostats → balance.json. */
 'use strict';
 
 const fs = require('fs');
@@ -7,6 +7,9 @@ const path = require('path');
 const { fetchJson } = require('./fetch-util');
 
 const ADDRESS = '5EBzTWPQxHR1f4fYMTvz1ohtworfFJvYgd5YXZofiQrEmuYn';
+// SN8 owner wallet. Kept apart from the reserve: most of it is Vanta's own alpha token
+const TREASURY = '5F6tnxzAAxbhaWRmeUmB63JEM3VXBNSmqb3AwYJVDStQjw8y';
+const SN8 = 8;
 const API = 'https://api.taostats.io/v1';
 const OUT = path.join(__dirname, 'balance.json');
 const RAO = 1_000_000_000n;
@@ -79,6 +82,21 @@ const compute = (account, positions, prices, tao) => {
     };
 };
 
+/** Taostats values each alpha balance in TAO itself, so this needs no pool price per subnet. */
+const treasury = (account, tao, updatedAt = new Date().toISOString()) => {
+    const taoUsd = toScaled(tao.price, PRICE_SCALE);
+    if (!Array.isArray(account?.alpha_balances) || !account.alpha_balances.length) throw new Error('alpha_balances are empty');
+    const worth = (list) => list.reduce((sum, p) => sum + toRao(String(p.balance_as_tao).split('.')[0]), 0n);
+    const sn8 = worth(account.alpha_balances.filter((p) => p.netuid === SN8));
+    const total = toRao(account.balance_free) + toRao(account.balance_reserved ?? 0) + worth(account.alpha_balances);
+    if (total === 0n) throw new Error('balance is zero');
+    const usd = (rao) => fmt((rao * taoUsd) / SCALE_UNIT, 9, 2);
+    return {
+        address: TREASURY, updatedAt, totalTao: fmt(total, 9, 4), totalUsd: usd(total),
+        sn8AlphaTao: fmt(sn8, 9, 4), sn8AlphaUsd: usd(sn8)
+    };
+};
+
 const main = async () => {
     if (!process.env.TAOSTATS_API_KEY) { console.error('TAOSTATS_API_KEY is not set.'); process.exit(1); }
     const account = (await get(`/accounts/${ADDRESS}`))?.data?.[0];
@@ -93,9 +111,15 @@ const main = async () => {
         prices.set(netuid, pool.price);
     }
     const out = compute(account, account.alpha_balances, prices, tao);
+    // The treasury must not hold back the reserve: on failure keep its last good values, which carry their own date
+    try { out.treasury = treasury((await get(`/accounts/${TREASURY}`))?.data?.[0], tao); }
+    catch (e) {
+        console.error(`::warning::treasury not updated: ${e.message}`);
+        try { out.treasury = JSON.parse(fs.readFileSync(OUT, 'utf8')).treasury; } catch { /* no earlier file */ }
+    }
     fs.writeFileSync(OUT, JSON.stringify(out, null, 2) + '\n');
-    console.log(`balance.json: ${out.totalTao} TAO = $${out.totalUsd} (TAO $${out.taoUsd}, ${out.positions.length} alpha positions)`);
+    console.log(`balance.json: ${out.totalTao} TAO = $${out.totalUsd} (TAO $${out.taoUsd}, ${out.positions.length} alpha positions), treasury $${out.treasury?.totalUsd ?? 'n/a'}`);
 };
 
 if (require.main === module) main().catch((e) => { console.error(`balance.js failed: ${e.message}`); process.exit(1); });
-module.exports = { compute, toScaled, fmt };
+module.exports = { compute, treasury, toScaled, fmt };
