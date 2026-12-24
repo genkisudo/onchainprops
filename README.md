@@ -28,7 +28,7 @@ Individual firm reviews are linked from the firm names in the tables below.
 
 ## Firms covered
 
-The directory currently lists **15 firms** in one comparison table on [the homepage](https://onchainprops.xyz/#firms), with tabs for **All**, **Crypto (onchain)**, **Crypto (offchain)** and **Prediction markets**. The snapshot below mirrors that table, grouped by tab. Firm data comes from [`firms.json`](https://onchainprops.xyz/firms.json) (last updated **14 December 2026**). Paid (30d) figures other than Carrot Funding are as of **8 December 2026**; Carrot’s figure is as of **14 December 2026**. They refresh on the site when a payout-data pull request is merged. Terms change often, so check the live table and the firm’s review page before relying on a number.
+The directory currently lists **15 firms** in one comparison table on [the homepage](https://onchainprops.xyz/#firms), with tabs for **All**, **Crypto (onchain)**, **Crypto (offchain)** and **Prediction markets**. The snapshot below mirrors that table, grouped by tab. Firm data comes from [`firms.json`](https://onchainprops.xyz/firms.json) (last updated **14 December 2026**). Paid (30d) figures other than Carrot Funding are as of **8 December 2026**; Carrot’s figure is as of **14 December 2026**. They refresh on the site every 6 hours. Terms change often, so check the live table and the firm’s review page before relying on a number.
 
 How to read the columns (the same rules the site uses):
 
@@ -140,7 +140,7 @@ A GitHub Actions workflow runs the same script on every push to `main` and commi
 
 Carrot Funding is indexed on both HyperEVM and Arbitrum. The payout sender `0x4aab…2571` and the payout executor `0x77f2…c85e` are counted on each chain. Transfers between Carrot's own wallets, including its treasury address, and deposits into Felix, HyperLend, Across or Circle, are not trader payouts. `carrot.js` reads Carrot's public payout list (no API key) into `carrot.json`, and the indexer compares those days with the on-chain totals. Details are in [onchain-fetcher.md](onchain-fetcher.md).
 
-`.github/workflows/onchain-refresh.yml` runs that indexer every 6 hours and on demand. The default opens or updates one pull request (`bot/onchain-refresh`) instead of pushing to `main`, so a person reviews the new JSON before GitHub Pages redeploys. A run that only moves timestamps does not open a PR. The daily `refresh.yml` workflow fetches the other stats feeds and does not index payouts.
+`.github/workflows/onchain-refresh.yml` runs that indexer every 6 hours and on demand. It tests and publishes the new data itself. Data that looks wrong, such as a total that falls or jumps, waits in one pull request (`bot/onchain-refresh`) for a person to check. A run that only moves timestamps publishes nothing. The daily `refresh.yml` workflow fetches the other stats feeds and does not index payouts.
 
 **Run locally:**
 
