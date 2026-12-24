@@ -62,7 +62,7 @@ A picture is optional: add the article to `blogArt` in `_web/src/data.js` with t
 
 ### Report incorrect data
 
-The button on firm pages and under the homepage table (`_web/src/components/Report.astro`). It opens the GitHub form `.github/ISSUE_TEMPLATE/data-correction.yml`, or a post on X that mentions @onchain_props. Not Telegram: t.me/wtfonchain is a channel, so visitors cannot write there.
+The button on firm pages and under the homepage table (`_web/src/components/Report.astro`). It opens a Telegram message to `reportChat` in `_web/src/data.js`, or the GitHub form `.github/ISSUE_TEMPLATE/data-correction.yml`.
 
 ### Links to a filtered table
 
