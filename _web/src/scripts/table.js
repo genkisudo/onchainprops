@@ -19,14 +19,16 @@ function render(anim) {
     const f = r.dataset.flags.split(' ');
     const ok = (state.cat === 'all' || r.dataset.cat === state.cat)
       && [...state.flags].every((x) => f.includes(x))
-      && (!state.q || r.dataset.name.includes(state.q));
+      && (!state.q || r.dataset.find.includes(state.q));
     r.hidden = !ok;
     list.appendChild(r);
-    if (ok) { r.classList.toggle('is-extra', n >= 5); if (!anim) fadeIn(r, n); n++; }
+    r.classList.toggle('is-extra', ok && n >= 5); // phones hide these until "Show all", which must not bring back filtered rows
+    if (ok) { if (!anim) fadeIn(r, n); n++; }
   });
   shown.textContent = n;
+  $('[data-matches]').textContent = n;
   table.classList.toggle('is-empty', n === 0);
-  $('.compare').classList.toggle('is-all', n <= 5);
+  $('.compare').classList.toggle('is-all', n <= 5 || table.classList.contains('is-all'));
   table.classList.add('is-in');
 }
 

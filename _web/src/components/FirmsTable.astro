@@ -78,7 +78,7 @@ const flags = (f) => chips.filter((c) => c[2](f)).map((c) => c[0]).join(' ');
       </div>
       <ul class="firms">
         {firms.map((f, i) => (
-          <li class={`firm${i >= 5 ? ' is-extra' : ''}`} data-reveal="row" style={`--i:${Math.min(i, 8)};--stagger:var(--stagger-list)`} data-cat={f.cat} data-flags={flags(f)} data-name={f.name.toLowerCase()} data-split={splitNum(f)} data-price={parseFloat(f.price.slice(1).replace(/,/g, '')) || 99999} data-order={i}>
+          <li class={`firm${i >= 5 ? ' is-extra' : ''}`} data-reveal="row" style={`--i:${Math.min(i, 8)};--stagger:var(--stagger-list)`} data-cat={f.cat} data-flags={flags(f)} data-name={f.name.toLowerCase()} data-find={`${f.name} ${f.chain}`.toLowerCase()} data-split={splitNum(f)} data-price={parseFloat(f.price.slice(1).replace(/,/g, '')) || 99999} data-order={i}>
             <div class="f-main">
               <div class="f-id">
                 <FirmSign firm={f} size={36} />
@@ -114,7 +114,7 @@ const flags = (f) => chips.filter((c) => c[2](f)).map((c) => c[0]).join(' ');
       </ul>
       <p class="empty">No firms match these filters.</p>
     </div>
-    <button class="btn btn-light show-all" data-show-all>Show all {firms.length} firms</button>
+    <button class="btn btn-light show-all" data-show-all>Show all <span data-matches>{firms.length}</span> firms</button>
     <Report />
   </div>
 </section>
