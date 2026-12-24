@@ -211,9 +211,9 @@ test('sitemap dates for hand-edited pages are not older than their last edit', (
     const sitemap = readTmp('sitemap.xml');
     const lastmodOf = (loc) => new RegExp(`<loc>${loc.replace(/[.]/g, '\\.')}</loc>\\s*<lastmod>([^<]+)</lastmod>`).exec(sitemap)?.[1];
     // Floors, not exact dates: bump the constants in build.js when you edit these pages by hand.
-    assert.ok(lastmodOf(`${SITE}/ev-calculator.html`) >= '2026-12-20', 'ev-calculator.html lastmod predates the page');
+    assert.ok(lastmodOf(`${SITE}/ev-calculator.html`) >= '2026-12-24', 'ev-calculator.html lastmod predates the page');
     assert.ok(lastmodOf(`${SITE}/resources`) >= '2026-12-09', 'resources lastmod predates the Trading Tools move');
-    assert.ok(lastmodOf(`${SITE}/compare.html`) >= '2026-12-13', 'compare.html lastmod predates the Catalyst badge edit');
+    assert.ok(lastmodOf(`${SITE}/compare.html`) >= '2026-12-24', 'compare.html lastmod predates the Catalyst badge edit');
     assert.ok(lastmodOf(`${SITE}/discount-codes`) >= '2026-12-22', 'discount-codes lastmod predates the Carrot Funding code');
     assert.ok(lastmodOf(`${SITE}/firms/breakout`) >= '2026-12-20', 'breakout lastmod predates its discount badge');
     assert.ok(lastmodOf(`${SITE}/firms/funding-predicts`) >= '2026-12-22', 'funding-predicts lastmod predates the rules fix');

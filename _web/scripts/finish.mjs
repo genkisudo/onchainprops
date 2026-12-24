@@ -90,8 +90,13 @@ export default function finish(dist) {
     have.add(key(p));
     return u;
   });
+  // pages that exist only in _web: last real edit of the page itself
+  const ASTRO_ONLY = {
+    '/faq': { lastmod: '2026-12-23', changefreq: 'monthly', priority: '0.6' },
+    '/growth': { lastmod: '2026-12-24', changefreq: 'monthly', priority: '0.7' },
+  };
   const extra = Object.keys(hashes).filter((p) => !have.has(key(p)) && !hidden.has(key(p)));
-  map = map.replace('</urlset>', () => extra.map((p) => `  <url>\n    <loc>${SITE}${p}</loc>\n  </url>\n`).join('') + '</urlset>');
+  map = map.replace('</urlset>', () => extra.map((p) => { const m = ASTRO_ONLY[key(p)]; return m ? `  <url>\n    <loc>${SITE}${p}</loc>\n    <lastmod>${m.lastmod}</lastmod>\n    <changefreq>${m.changefreq}</changefreq>\n    <priority>${m.priority}</priority>\n  </url>\n` : `  <url>\n    <loc>${SITE}${p}</loc>\n  </url>\n`; }).join('') + '</urlset>');
   fs.writeFileSync(path.join(dist, 'sitemap.xml'), map);
   // what is published: indexnow.mjs compares it with the previous version
   fs.writeFileSync(path.join(dist, 'pages.json'), JSON.stringify({ build: process.env.GITHUB_RUN_ID ?? 'local', pages: hashes }, null, 1));
