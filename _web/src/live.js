@@ -9,6 +9,7 @@ import buyback from './client/buyback.json';
 import vault from './client/vault.json';
 import recent from './client/recent.json';
 import faqLive from './client/faq.json';
+import { baseSplit, tracking, factTags } from './facts.js';
 
 const n0 = (n) => Math.round(n).toLocaleString('en-US');
 const usd = (n) => (n >= 1e9 ? `$${(n / 1e9).toFixed(2)}B` : n >= 1e6 ? `$${(n / 1e6).toFixed(2)}M` : n >= 1e4 ? `$${Math.round(n / 1e3)}K` : `$${n0(n)}`);
@@ -42,6 +43,7 @@ const initials = (n) => n.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toU
 const row = (cat) => (f) => ({
   name: f.name, ini: initials(f.name), badge: f.discount || '', best: f.bestFor?.label || '', chain: f.chain || '', ...split(f.split),
   price: price(f.price100k), speed: speed(f.payoutSpeed), target: target(f.profitTarget), dd: f.maxDrawdown || '', cat,
+  baseSplit: baseSplit(f.split), tracking: tracking(f),
   verified: f.payoutsVerified === 'Yes', url: f.website, max: f.maxAccount, hidden: !!f.hidden, code: f.discountCode || undefined,
 });
 const all = [...db.propFirms.map(row('onchain')), ...db.cryptoPropFirms.map(row('offchain')), ...db.predictionMarketFirms.map(row('prediction'))];
@@ -57,7 +59,8 @@ const offer = (f) => (f.code ? `${f.badge} with code ${f.code}` : `${f.badge} th
 export const review = (f) => {
   const x = anyFirm(f.name);
   if (!x) return f;
-  return { ...f, url: x.url, offer: x.badge && (x.code ? `${x.badge} with code` : `${x.badge} through our link`), code: x.code };
+  const raw = [...db.propFirms, ...db.cryptoPropFirms, ...db.predictionMarketFirms].find((r) => r.name === f.name);
+  return { ...f, tags: factTags(f.tags, raw), text: f.text.replace('{lifetime}', () => usd(hyper.lifetime.payoutsUsd)), url: x.url, offer: x.badge && (x.code ? `${x.badge} with code` : `${x.badge} through our link`), code: x.code };
 };
 
 const paidList = firms.filter((f) => f.verified && pay.firms[f.name]).map((f) => ({ name: f.name, sum: pay.firms[f.name].totals.paidOut['30d'] })).filter((x) => x.sum > 0).sort((a, b) => b.sum - a.sum);

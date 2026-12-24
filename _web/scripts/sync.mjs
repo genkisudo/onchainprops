@@ -2,7 +2,8 @@
 // Runs before every build (npm run build). A file that fails a check stops the build, so the live site keeps its last good version.
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { factProblems } from '../src/facts.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(HERE, '../..'), OUT = path.join(HERE, '../src/client');
@@ -64,6 +65,14 @@ const check = (d) => {
 try {
   const d = Object.fromEntries(JSONS.map((n) => { try { return [n, JSON.parse(read(n + '.json'))]; } catch (e) { throw new Error(`${n}.json: ${e.message}`); } }));
   const shown = check(d);
+  // a review that disagrees with firms.json stops a pull request (STRICT=1), but never holds back a payout update
+  const wrong = [];
+  for (const f of shown) {
+    const file = path.join(HERE, `../src/firms/${slugOf(f.name)}.js`);
+    if (fs.existsSync(file)) wrong.push(...factProblems(f, (await import(pathToFileURL(file))).default));
+  }
+  for (const w of wrong) console.warn(`! ${w}`);
+  must(!process.env.STRICT || !wrong.length, `${wrong.length} terms differ between firms.json and the reviews, see above. Check the firm's own site, then correct the wrong side`);
   d.faq = readFaq(read('index.html'));
   d.recent = readRecent(read('firms/hypernova.html'));
   fs.mkdirSync(OUT, { recursive: true });

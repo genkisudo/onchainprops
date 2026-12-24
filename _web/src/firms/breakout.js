@@ -29,6 +29,5 @@ export default {
     ["verdict", "The verdict", [{"verdict": {"t": "Institutionally backed, centralized.<br>Check payouts yourself", "html": "The most institutionally backed crypto firm on our list, with static drawdowns, no time limit and payouts on request. A strong choice if you want a well-known name. If you need onchain rules and payouts you can see onchain, choose from the onchain firms.", "cta": "Visit Breakout", "url": "https://portal.breakoutprop.com/buy‑evaluation?ref=C808658"}}]],
     ["faq", "FAQ", [{"faq": [["Is Breakout an onchain prop firm?", ["No. Trading is simulated and Breakout enforces the rules. Only the payout is onchain, in USDC on Ethereum."]], ["How do Breakout payouts work?", ["Request one any time with no open positions, from $50 after the split. POL usually reviews it in 12⁠–⁠24 hours, then sends USDC."]], ["What is Breakout’s profit split?", ["80%, or 90% for about 20% more at checkout. The upgrade lasts for the life of the account."]], ["Does Breakout have a time limit or refunds?", ["There is no time limit. Evaluation fees are non‑refundable."]], ["Who owns Breakout?", ["Kraken, since 2025. Funded accounts and payouts are handled by Payward Oceanic, Ltd (POL)."]]]}]],
   ],
-  altLabel: 'Onchain analytics',
-  alternatives: [['HyroTrader', '$200,000', 'Live'], ['SizeProp', '$200,000', 'None yet'], ['Hypernova', '$500,000', 'Live', '80%']],
+  alternatives: ['HyroTrader', 'SizeProp', 'Hypernova'],
 };
