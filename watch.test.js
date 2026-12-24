@@ -33,6 +33,7 @@ test('wallet error flags wallet_stale', () => assert.deepStrictEqual(run(firm({ 
 
 test('payout_drop and hot_balance_low', () => {
   assert.ok(run(firm({ totals: { paidOut: { '24h': 1000, '7d': 70000 } } })).includes('payout_drop'));
+  assert.ok(!run(firm({ totals: { paidOut: { '24h': 0, '7d': 65 }, payoutCount: { '30d': 7 } } })).includes('payout_drop'), 'a day without payouts is normal for a firm that pays weekly');
   assert.ok(run(firm({ totals: { reserves: 15000 } })).includes('hot_balance_low'));
   assert.ok(!run(firm({ totals: { reserves: 0 }, wallet: { balances: null } })).includes('hot_balance_low'), 'no balance data is not $0');
 });

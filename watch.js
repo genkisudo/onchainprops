@@ -12,7 +12,7 @@
  * Checks (deterministic, from the committed snapshots only):
  *  - wallet_stale: a wallet's last successful index is over STALE_H old, or it errored
  *  - payout_pause: no trader payout for longer than the firm's usual gap allows
- *  - payout_drop:  last 24h paid is under DROP_RATIO of the 7-day daily average
+ *  - payout_drop:  last 24h paid is under DROP_RATIO of the 7-day daily average (firms with DROP_MIN_30D+ payouts in 30 days)
  *  - hot_balance_low: tracked wallets hold under LOW_DAYS days of 7d-average payouts
  *    (hot wallets only; not a solvency measure, cold reserves are not indexed)
  *  - reconciliation_mismatch: a payoutChecks comparison failed (over 3% off)
@@ -27,6 +27,7 @@ const STALE_H = 36;
 const PAUSE_MIN_H = 24;   // never alert on a pause shorter than this
 const PAUSE_GAPS = 4;     // ...or shorter than 4 average gaps between payouts
 const DROP_RATIO = 0.25;
+const DROP_MIN_30D = 90; // ...only for firms with 3+ payouts a day: for the rest a quiet day is normal
 const LOW_DAYS = 2;
 const FEED_STALE_H = 48;  // refreshed daily: two missed runs in a row
 // Snapshots written by refresh.yml -> field that says when the data was read (payouts have wallet_stale)
@@ -76,7 +77,7 @@ function detect(payouts, now, hidden = new Set()) {
         add('payout_pause', 'high', `No trader payout for ${hours(seen - last)} (usual gap ${hours((30 * 24 * H) / count30)}, ${count30} payouts in 30d)`);
     }
 
-    if (avg7 > 0 && (paid['24h'] ?? 0) < DROP_RATIO * avg7)
+    if (avg7 > 0 && count30 >= DROP_MIN_30D && (paid['24h'] ?? 0) < DROP_RATIO * avg7)
       add('payout_drop', 'medium', `Paid ${usd(paid['24h'] || 0)} in 24h vs ${usd(avg7)}/day 7d average`);
 
     const hasBalances = wallets.some((w) => w.balances && Object.keys(w.balances).length);

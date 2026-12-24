@@ -2,7 +2,7 @@
 const { kind, head, rows, label } = Astro.props;
 ---
 <table class:list={['tt', kind && `tt-${kind}`, { 'tt-wide': head.length > 5 }]} role="table" aria-label={label} style={`--n:${head.length}`}>
-  <thead role="rowgroup"><tr role="row">{head.map((h) => <th scope="col" role="columnheader" set:html={h} />)}</tr></thead>
+  <thead role="rowgroup"><tr role="row">{head.map((h) => <th scope="col" role="columnheader" set:html={h || '<span class="sr-only">Detail</span>'} />)}</tr></thead>
   <tbody role="rowgroup">
     {rows.map((r) => <tr role="row">{r.map((c, i) => (i ? <td role="cell"><small aria-hidden="true" set:html={head[i]} /><span set:html={c} /></td> : <th scope="row" role="rowheader" set:html={c} />))}</tr>)}
   </tbody>

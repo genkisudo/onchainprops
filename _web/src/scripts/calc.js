@@ -1,5 +1,6 @@
 import { $, $$ } from './dom.js';
 import { ease } from './ease.js';
+import { readNumber } from './ev-input.js';
 import { estimatePassRate, clamp } from './ev-solver.js';
 
 const form = $('[data-ev]');
@@ -15,7 +16,7 @@ if (form) {
   const toggle = $('.ev-more'), apply = $('.ev-use'), dds = $$('[data-dd]'), res = $('.ev-res'), copy = $('.ev-copy'), bar = $('.ev-bar');
   let dd = 'static', fromEst = false, approx = false, calcStr = null;
 
-  const num = (i) => { const s = i.value.replace(',', '.'); return s.trim() === '' || !Number.isFinite(+s) ? null : +s; };
+  const num = (i) => readNumber(i.value, i.name === 'fee' || i.name === 'payout');
   const f = (v, a, b) => Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: a, maximumFractionDigits: b });
   const sgn = (v, plus) => (v < 0 ? '\u2212' : plus && v > 0 ? '+' : '');
   const money = (v, plus) => (Math.abs(v) < 0.005 ? '$0.00' : sgn(v, plus) + '$' + f(v, 2, 2));
