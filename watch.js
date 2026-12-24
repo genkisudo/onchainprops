@@ -32,7 +32,7 @@ const LOW_DAYS = 2;
 const FEED_STALE_H = 48;  // refreshed daily: two missed runs in a row
 // Snapshots written by refresh.yml -> field that says when the data was read (payouts have wallet_stale)
 const FEEDS = { 'balance.json': 'updatedAt', 'buyback.json': 'updatedAt', 'dune.json': 'updatedAt', 'foxify.json': 'updatedAt',
-  'hypernova.json': 'updatedAt', 'propr.json': 'updatedAt', 'vault.json': 'asOf' };
+  'hypernova.json': 'updatedAt', 'propr.json': 'updatedAt', 'vanta.json': 'updatedAt', 'vault.json': 'asOf' };
 const H = 3600e3;
 
 const usd = (n) => '$' + Math.round(n).toLocaleString('en-US');

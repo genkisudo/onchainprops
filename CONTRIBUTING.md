@@ -29,6 +29,7 @@ These snapshot files belong to `.github/workflows/refresh.yml`. Leave them alone
 - `propr.json` (`propr.js`)
 - `buyback.json` (`buyback.js`)
 - `balance.json` (`balance.js`)
+- `vanta.json` (`vanta.js`)
 - `vault.json` (`vault.js`)
 
 `node build.js` warns when `payouts.json`, `hypernova.json`, `propr.json`, or `buyback.json` is stale and names the fetch script. Ignore that warning. The scheduled job refreshes the file.
