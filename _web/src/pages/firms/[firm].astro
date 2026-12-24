@@ -55,7 +55,7 @@ const faqLd = qa && { '@context': 'https://schema.org', '@type': 'FAQPage', main
 {p.onchain && <OnchainProof data={p.onchain} />}
 {p.charts && <HypernovaCharts data={p.charts} />}
 <Article sections={p.sections} />
-<Alternatives items={p.alternatives} label={p.altLabel} />
+<Alternatives items={p.alternatives} />
 <Alerts
   kind="light"
   lines={['Rule changes and payouts at', `<em>${p.name}</em> and other firms, in one weekly email`]}

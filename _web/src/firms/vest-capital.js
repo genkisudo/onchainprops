@@ -22,6 +22,5 @@ export default {
     ["payouts", "Payouts", [{"html": "Close your positions and request on demand, from <strong>$1</strong> with no maximum. Your share reaches your Vest Payout Balance in about <strong>24 hours</strong>; larger amounts may be reviewed manually. Requests cannot be cancelled. We do not track its payouts onchain."}]],
     ["limits", "Limits", [{"html": "You can hold up to 10 funded and 100 evaluation accounts. API trading is not available. Refunds are possible within 3 days if you have not traded."}]],
   ],
-  altLabel: 'Onchain analytics',
-  alternatives: [["Hypernova", "$500,000", "Live", "80%"], ["Propr", "$300,000", "Live"], ["Carrot Funding", "$100,000", "Live"]],
+  alternatives: ['Hypernova', 'Propr', 'Carrot Funding'],
 };

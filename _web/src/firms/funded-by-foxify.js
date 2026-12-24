@@ -22,6 +22,5 @@ export default {
     ["payouts", "Payouts", [{"html": "Foxify says your share is paid instantly in USDC, with no manual review, once you hit a level’s points and profit target. It names no payout wallet or contract, so <strong>we cannot check payouts onchain</strong>. It also promises $50,000 to any trader whose valid payout it denies without cause. We have not tested that guarantee."}]],
     ["conditions", "Trading conditions", [{"ul": ["<strong>Platforms:</strong> Kodiak on Berachain, What Exchange and PERPTools on Arbitrum.", "<strong>Automated venues:</strong> Hyperliquid, Decibel, Ondo, GMX and KuCoin. KuCoin trades do not settle onchain.", "<strong>Markets:</strong> 125+, with up to 100x on crypto, 20x on commodities, indices and forex, and 10x on stocks.", "<strong>Fees:</strong> 0.075%, or 0.09% on PERPTools, plus funding.", "<strong>Allowed:</strong> bots, copy trading, news trading and weekend holding. There is no consistency rule.", "<strong>Time limits:</strong> the docs list a one-day minimum and a “dynamic timer” they do not explain."]}, {"html": "Source: <a href=\"https://docs.foxify.trade/\" target=\"_blank\" rel=\"noopener\">Foxify docs</a>, checked Dec 24, 2026."}]],
   ],
-  altLabel: 'Onchain analytics',
-  alternatives: [["Hypernova", "$500,000", "Live", "80%"], ["Propr", "$300,000", "Live"], ["Carrot Funding", "$100,000", "Live"]],
+  alternatives: ['Hypernova', 'Propr', 'Carrot Funding'],
 };

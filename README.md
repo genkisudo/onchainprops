@@ -46,7 +46,7 @@ Firms whose trading runs on a blockchain venue, mostly Hyperliquid, with some on
 
 | Firm | Best for | Chain | Paid (30d) | Split | $100k price | Payout speed | Profit target | Max drawdown |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [Hypernova](https://onchainprops.xyz/firms/hypernova) | Instant payouts | Hyperliquid / Arbitrum | $2.17M | Up to 90% | $400 | Instant | 9% | 3-8% |
+| [Hypernova](https://onchainprops.xyz/firms/hypernova) | Instant payouts | Hyperliquid / Arbitrum | $2.17M | Up to 90% | $400 | Instant | 9% | 3-7% |
 | [Vanta Trading](https://onchainprops.xyz/firms/vanta-trading) | Large accounts | Bittensor / Hyperliquid | — | Up to 100% | $549 | Scheduled | 10% | 5% |
 | [Propr](https://onchainprops.xyz/firms/propr) | API trading | Hyperliquid | $1.11M | 80% | $450 | Within 24h | 9% | 3-8% |
 | [Bungee Funded Perps](https://onchainprops.xyz/firms/bungee-funded-perps) | Base traders | Base / Hyperliquid | — | 80% | $360 | Within 24h | 9% | 3-6% |

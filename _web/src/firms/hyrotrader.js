@@ -24,6 +24,5 @@ export default {
     ["verdict", "The verdict", [{"verdict": {"t": "Established, centralized.<br>Check payouts yourself", "html": "Live since 2023, with cheap entry, no deadline and quick stablecoin payouts. Worth a look if you want a Bybit or BloFin workflow. If you need onchain rules, choose from the onchain firms.", "cta": "Visit HyroTrader", "url": "https://www.hyrotrader.com/"}}]],
     ["faq", "FAQ", [{"faq": [["Is HyroTrader an onchain prop firm?", ["No. Accounts are simulated and the rules are not enforced by smart contracts. Payouts are made in USDT or USDC."]], ["What are HyroTrader’s payout terms?", ["On demand, usually within 24 hours, from $25 after the split, with no fees."]], ["Is the HyroTrader challenge fee refundable?", ["On One‑Step and Two‑Step, the deposit comes back with your first payout. Hyro Core and Hyro Instant fees are non‑refundable."]], ["What happens if my HyroTrader account is inactive?", ["It closes after 30 days without a trade."]], ["Is there a discount code for HyroTrader?", ["Yes. DED5IJB gives 5% off."]]]}]],
   ],
-  altLabel: 'Onchain analytics',
-  alternatives: [["Breakout", "$200,000", "None yet", "80%"], ["SizeProp", "$200,000", "None yet"], ["Hypernova", "$500,000", "Live", "80%"]],
+  alternatives: ['Breakout', 'SizeProp', 'Hypernova'],
 };

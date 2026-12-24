@@ -23,6 +23,5 @@ export default {
     ["pro", "From Classic to Pro", [{"html": "After you pass, your account earns weekly rewards and can be promoted automatically, at no extra cost:"}, {"ul": ["<strong>Fast track:</strong> 3x size if you are up 3% in the first week, 5% in the second, or 10% later.", "<strong>Steady track:</strong> 5x or 10x size after 60+ days with 3%+ profit and a Calmar ratio (return against drawdown) of 1.5, or 2.0 for 10x.", "<strong>Grow:</strong> at least 90 days with a 6% target and a Calmar of 1.75. Rewards are multiplied by 1.3x to 2x.", "<strong>Pro:</strong> up to $1,000,000 in demo capital, with your split unchanged."]}, {"html": "Grow and Pro use a 5% daily and an 8% trailing loss limit, plus a martingale check. Accounts opened before November 14, 2026 keep the old Grow terms."}]],
     ["instant", "Instant Funded accounts", [{"html": "These skip the evaluation: $25,000, $50,000 or $100,000 at a fixed 80/20 split, from $750 at list price. They carry a 3% daily limit and a 5% or 8% trailing limit. Each person can hold one, paid in crypto. An optional Pro challenge can take you to 2.5x, 5x or 10x size."}]],
   ],
-  altLabel: 'Onchain analytics',
-  alternatives: [["Hypernova", "$500,000", "Live", "80%"], ["Propr", "$300,000", "Live"], ["Carrot Funding", "$100,000", "Live"]],
+  alternatives: ['Hypernova', 'Propr', 'Carrot Funding'],
 };

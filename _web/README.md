@@ -33,6 +33,8 @@ To hide a firm, set `"hidden": true` in `firms.json`.
 
 Discounts, codes, links, splits, prices and limits are edited only in `firms.json`. Payout figures inside reviews are filled in from `payouts.json` and the other snapshots. The text of a review is edited in `_web/src/firms/<name>.js`; the old `firms/<name>.html` no longer changes what visitors read.
 
+Some terms are also written in the review text. When the split, max account, $100K price, profit target, drawdowns or payout time in a review differ from `firms.json`, the build lists them, and a pull request fails (`src/facts.js`). Check the firm's own site, then correct whichever side is wrong. The cards under a review and the tags in the comparison guide are built from `firms.json`, so `alternatives` holds only names.
+
 ### Length of a review
 
 Keep firm pages short. Aim for about 1,100 words or fewer for the whole review, with tables and FAQ (`northbook.js` is the example).

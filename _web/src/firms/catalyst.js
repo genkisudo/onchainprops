@@ -24,6 +24,5 @@ export default {
     ["verdict", "The verdict", [{"verdict": {"t": "Cheap to try,<br>payouts not tracked", "html": "The cheapest way on this list to test a prediction-market edge, with no daily loss limit and an instant payout on pass. Treat it as a paid skill contest rather than a funded account.", "cta": "Visit Catalyst", "url": "https://tradecatalyst.com/?ref=ONCHAINPROPS"}}]],
     ["faq", "FAQ", [{"faq": [["How much does a Catalyst challenge cost?", ["From $35 for a $5,000 account to $389 for $100,000, paid once. Catalyst often runs promos."]], ["Does Catalyst have a profit split?", ["No. You get a fixed payout of $350 to $6,000, depending on account size."]], ["What are the Catalyst challenge rules?", ["Hit the target within 50 trades and 90 days without breaking the trailing drawdown. A best day above 35% of total profit raises the target."]], ["Is Catalyst trading onchain?", ["No. Accounts are simulated and priced from live Kalshi and Polymarket markets. Awards are paid in U.S. dollars."]], ["Are there withdrawal fees on Catalyst?", ["No. The minimum is $10, after a one‑time tax form and ID check."]]]}]],
   ],
-  altLabel: 'Onchain analytics',
-  alternatives: [["Funding Predicts", "$150,000", "None yet"], ["Hypernova", "$500,000", "Live", "80%"], ["Propr", "$300,000", "Live"]],
+  alternatives: ['Funding Predicts', 'Hypernova', 'Propr'],
 };
