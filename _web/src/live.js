@@ -193,8 +193,8 @@ const own = {
         'All time': (s) => [s[0], usd(o.lifetime.usd), `${n0(o.lifetime.count)} payouts`],
         'With bank payouts': (s) => [s[0], usd(allRails.usd), 'all time'],
         Reserve: (s) => [s[0], usd(+balance.totalUsd), `${n0(+balance.totalTao)} TAO`, s[3]],
-        // links to the wallet until the first refresh that reads its balance
-        Treasury: (s) => (t ? [s[0], usd(+t.totalUsd), `${Math.round(t.sn8AlphaUsd / t.totalUsd * 100)}% Vanta alpha`, s[3]] : s),
+        // links to the wallet until the first refresh that reads its balance, then the link moves under the value
+        Treasury: (s) => (t ? [s[0], usd(+t.totalUsd), 'See wallet', s[3], true] : s),
       }) },
       sections: inSection(inSection(p.sections, 'figures', (b) => (b.ul ? { ul: b.ul.map(li) } : b)),
       'payouts', (b) => (has(b, 'Vanta reported') ? { html: swap(b.html, /Vanta reported .*?, 20\d\d/, `Vanta reported ${usd(allRails.usd)} paid as of ${full(vanta.updatedAt)}`) } : b)),
