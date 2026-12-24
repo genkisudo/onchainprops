@@ -9,8 +9,8 @@ import { blogCats, blogArt } from '../../data.js';
 import { layout, CYCLE } from '../../scripts/blog-layout.js';
 const l = layout(posts.map((p) => blogArt[p.slug]));
 const card = (p, i) => ({ p, ...l[i], i: i % 3 });
-const cats = Object.entries(blogCats);
-const tabs = [['all', 'All'], ...['general', 'payout-safety', 'guides', 'firm-reviews'].map((k) => [k, blogCats[k]])];
+const cats = Object.entries(blogCats).filter(([k]) => posts.some((p) => p.cat === k)); // a topic appears with its first article
+const tabs = [['all', 'All'], ...['general', 'payout-safety', 'guides', 'firm-reviews'].filter((k) => cats.some(([c]) => c === k)).map((k) => [k, blogCats[k]])];
 ---
 <Base title="Blog — Payout Safety & Onchain Prop Trading Guides | OnchainProps" desc="Payout tracking, profit-split breakdowns, and firm-by-firm guides, written for traders who check the contract before they check the marketing." path="/blog">
 <PageHero pill="Read Before You Deposit" lines={['The OnchainProps', '<em>Blog</em>']} fit={8.05} sub="Payout tracking, profit-split breakdowns, and firm-by-firm guides — written for traders who check the contract before they check the marketing.">

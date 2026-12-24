@@ -65,7 +65,7 @@ jobs:
             echo "::notice::Built, not published: Settings → Pages → Source is not GitHub Actions"
           fi
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         if: steps.source.outputs.publish == 'yes'
         with:
           path: _web/dist
@@ -94,7 +94,7 @@ jobs:
       - name: Remember what is live now
         run: node _web/scripts/indexnow.mjs before "$RUNNER_TEMP/old.json"
 
-      - uses: actions/deploy-pages@v4
+      - uses: actions/deploy-pages@v5
         id: deploy
 
       - name: Submit changed pages to IndexNow
