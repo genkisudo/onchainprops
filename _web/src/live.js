@@ -96,8 +96,12 @@ const agree = (name) => {
   if (a.ok) return `${head}matches ${who}${plus} within ${pct(a.diffPct)}${b?.ok ? ` and DefiLlama${plus} within ${pct(b.diffPct)}` : ''}.`;
   return `${head}differs from ${who} ($${n0(a.reported)} listed, $${n0(a.ours)} onchain, ${a.diffPct > 0 ? '+' : '−'}${pct(a.diffPct)}).`;
 };
-const inSection = (sections, id, fn) => sections.map((s) => (s[0] === id ? [s[0], s[1], s[2].map(fn)] : s));
-const has = (b, t) => b.html?.replace(/\u2011/g, '-').includes(t);
+// Live figures replace review text found by its wording. `found` records which wordings are still there, see firmPage
+const found = new Map();
+const mark = (t, ok) => { found.set(t, found.get(t) || ok); return ok; };
+const inSection = (sections, id, fn) => mark(`section ${id}`, sections.some((s) => s[0] === id)) ? sections.map((s) => (s[0] === id ? [s[0], s[1], s[2].map(fn)] : s)) : sections;
+const has = (b, t) => mark(t, !!b.html?.replace(/\u2011/g, '-').includes(t));
+const swap = (s, re, to) => { mark(`${re} in "${s.slice(0, 40)}"`, re.test(s)); return s.replace(re, to); };
 
 // the charts on the Hypernova page, all from Hypernova's public stats so fees and payouts share one source
 const MARKET = { XYZ100: 'Nasdaq 100 (XYZ100)', GOLD: 'Gold', SILVER: 'Silver', CL: 'Crude oil (CL)' };
@@ -159,16 +163,17 @@ const own = {
       line('Largest, 30 days', (x) => (x.largestPayout30d ? ext(txUrl(x, x.largestPayout30d.hash), usd(x.largestPayout30d.amount)) : '—')),
     ];
     return { sections: inSection(p.sections, 'transparency', (b) => (b.table ? { table: { ...b.table, rows } }
-      : has(b, 'Rolling 30 days') ? { html: b.html.replace(/^Rolling 30 days, .*?\. Wallets/, `Rolling 30 days, ${period}. Wallets`) }
+      : has(b, 'Rolling 30 days') ? { html: swap(b.html, /^Rolling 30 days, .*?\. Wallets/, `Rolling 30 days, ${period}. Wallets`) }
         : has(b, 'Cross-checked') ? { html: agree('Carrot Funding') } : b)) };
   },
   'Vanta Trading'(p) {
     const usdExact = (n) => `$${n0(n)}`, neg = (n) => (n < 0 ? '−' : '') + usdExact(Math.abs(n));
     const li = (s) => {
-      if (s.startsWith('<strong>Reserve:')) return s.replace(/<\/strong> .*? UTC,/, `</strong> ${usdExact(+balance.totalUsd)}, or ${(+balance.totalTao).toFixed(2)} TAO at $${balance.taoUsd} per TAO. As of ${time(balance.updatedAt)},`);
-      if (s.startsWith('<strong>Lifetime buybacks:')) return s.replace(/<\/strong> .*?, 20\d\d,/, `</strong> ${usdExact(buyback.buybackValueUsd)} as of ${full(buyback.updatedAt)},`);
-      if (s.startsWith('<strong>Vault value:')) return s.replace(/<\/strong> .*?, 20\d\d,/, `</strong> ${usdExact(vault.accountValueUsd)} as of ${full(vault.asOf)},`);
-      if (s.startsWith('<strong>Vault PnL:')) return `<strong>Vault PnL:</strong> ${neg(vault.pnlAllTimeUsd)} all time, ${neg(vault.pnl30dUsd)} in 30 days. Leader commission is ${Math.round(vault.leaderCommission * 100)}%`;
+      const at = (t) => mark(t, s.startsWith(t));
+      if (at('<strong>Reserve:')) return swap(s, /<\/strong> .*? UTC,/, `</strong> ${usdExact(+balance.totalUsd)}, or ${(+balance.totalTao).toFixed(2)} TAO at $${balance.taoUsd} per TAO. As of ${time(balance.updatedAt)},`);
+      if (at('<strong>Lifetime buybacks:')) return swap(s, /<\/strong> .*?, 20\d\d,/, `</strong> ${usdExact(buyback.buybackValueUsd)} as of ${full(buyback.updatedAt)},`);
+      if (at('<strong>Vault value:')) return swap(s, /<\/strong> .*?, 20\d\d,/, `</strong> ${usdExact(vault.accountValueUsd)} as of ${full(vault.asOf)},`);
+      if (at('<strong>Vault PnL:')) return `<strong>Vault PnL:</strong> ${neg(vault.pnlAllTimeUsd)} all time, ${neg(vault.pnl30dUsd)} in 30 days. Leader commission is ${Math.round(vault.leaderCommission * 100)}%`;
       return s;
     };
     return {
@@ -183,7 +188,7 @@ const own = {
   'FUNDED by FOXIFY'(p) {
     const { month: m, lifetime: l } = foxify;
     const rows = [['Trading volume', usd(m.volumeUsd), usd(l.volumeUsd)], ['Trading fees', usd(m.feesUsd), usd(l.feesUsd)], ['Trades', n0(m.trades), n0(l.trades)], ['Funded journeys', n0(m.journeys), n0(l.journeys)]];
-    return { sections: inSection(p.sections, 'activity', (b) => (b.table ? { table: { ...b.table, rows } } : has(b, 'public stats API') ? { html: b.html.replace(/Updated [A-Z][a-z]{2} \d+, \d{4}/, `Updated ${full(foxify.updatedAt)}`) } : b)) };
+    return { sections: inSection(p.sections, 'activity', (b) => (b.table ? { table: { ...b.table, rows } } : has(b, 'public stats API') ? { html: swap(b.html, /Updated [A-Z][a-z]{2} \d+, \d{4}/, `Updated ${full(foxify.updatedAt)}`) } : b)) };
   },
 };
 
@@ -192,5 +197,10 @@ export const firmPage = (p) => {
   if (!f) return p;
   const o = { ...p, small: f.badge ? offer(f) : /^\d+%/.test(p.small || '') ? undefined : p.small };
   if (f.verified && pay.firms[p.name] && p.paid.stats.some((s) => s[0] === 'Lifetime paid')) o.paid = paid(p);
-  return own[p.name] ? { ...o, ...own[p.name](o) } : o;
+  if (!own[p.name]) return o;
+  found.clear();
+  const out = { ...o, ...own[p.name](o) };
+  const lost = [...found].filter(([, ok]) => !ok).map(([t]) => t);
+  if (lost.length) throw new Error(`${p.name}: the review no longer has the text that live figures replace: ${lost.join(' | ')}. Put it back or update src/live.js, or old figures stay on the page`);
+  return out;
 };

@@ -41,6 +41,7 @@ Keep firm pages short. Aim for about 1,100 words or fewer for the whole review, 
 - Keep what changes a trader's decision: costs, limits, bans, payout conditions, what we could not check. Cut background and worked examples the rule does not need.
 - Use one to three sentences per paragraph, and a list for rules. FAQ answers are one to three sentences.
 - When you shorten a page, keep every number, caveat and "not tracked" or "could not check" statement that still matters.
+- Some sentences carry live figures: `src/live.js` finds them by their wording and replaces them. If you reword one, the build stops and names the text it missed.
 
 ### New article
 
