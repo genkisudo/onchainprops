@@ -35,7 +35,7 @@ export const repo = 'https://github.com/genkisudo/onchainprops';
 export const reportChat = 'https://t.me/genki1322';
 export const nav = [
   ['Prop Firms', links.firms], ['Discounts', links.discounts], ['Blog', links.blog],
-  ['Resources', links.resources], ['FAQ', links.faq], ['Grow your firm', 'https://onchainprops.xyz/growth'], ['About', links.about],
+  ['Resources', links.resources], ['FAQ', links.faq], ['Grow Your Firm', 'https://onchainprops.xyz/growth'], ['About', links.about],
 ];
 
 const inside = { [links.blog]: /^\/blog\/./, [links.firms]: /^\/firms\//, [links.resources]: /^\/(tools\/|ev-calculator\/)/, 'https://onchainprops.xyz/growth': /^\/growth\/?$/ };
