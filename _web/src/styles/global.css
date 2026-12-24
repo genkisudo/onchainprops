@@ -2144,3 +2144,12 @@ html:has(.bare) { scrollbar-gutter: auto; }
 }
 
 @media (min-width: 1100px) { .ghero { --c: clamp(116px, 50vw - 600px, 224px); } }
+
+/* Free AI audit on /growth */
+#edge-h a { transition: color var(--dur-hover) var(--ease); }
+@media (hover: hover) and (pointer: fine) { #edge-h a:hover { color: var(--teal); } }
+.edge-text { position: relative; display: grid; gap: 28px; }
+.edge-go { display: grid; gap: 14px; justify-items: start; }
+.edge-go p { font-size: 14px; line-height: 20px; }
+.edge-go p a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 700px) { .edge-text { gap: 20px; } .edge-go .btn { width: 100%; } }

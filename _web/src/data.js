@@ -33,6 +33,9 @@ export const links = {
 export const repo = 'https://github.com/genkisudo/onchainprops';
 // Telegram account that gets the "Report incorrect data" messages. A person, not the channel: nobody can write to a channel
 export const reportChat = 'https://t.me/genki1322';
+// "Get a free AI audit" on /growth opens a Telegram message to the first account; the second is shown as a backup
+const auditText = '?text=' + encodeURIComponent('Hi! I’d like a free AI audit.\nWebsite: \nCompany name: \nWhat we do, in one line: ');
+export const auditChats = ['alextops', 'genki1322'].map((name) => ({ name: '@' + name, url: `https://t.me/${name}${auditText}` }));
 export const nav = [
   ['Prop Firms', links.firms], ['Discounts', links.discounts], ['Blog', links.blog],
   ['Resources', links.resources], ['FAQ', links.faq], ['Grow Your Firm', 'https://onchainprops.xyz/growth'], ['About', links.about],

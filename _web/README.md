@@ -63,6 +63,10 @@ A picture is optional: add the article to `blogArt` in `_web/src/data.js` with t
 
 `subscribeUrl` in the same file: the address of the Kit form. While it is empty, the form tells visitors that sign-up is not open yet.
 
+### Free AI audit
+
+The audit links on `/growth` open a Telegram message with a draft: website, company name, one line about the firm. The accounts and the draft are `auditChats` in `_web/src/data.js`: the first gets the messages, the second is shown as a backup.
+
 ### Report incorrect data
 
 The button on firm pages and under the homepage table (`_web/src/components/Report.astro`). It opens a Telegram message to `reportChat` in `_web/src/data.js`, or the GitHub form `.github/ISSUE_TEMPLATE/data-correction.yml`.

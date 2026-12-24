@@ -3,9 +3,10 @@ import Base from '../layouts/Base.astro';
 import Chain from '../components/Chain.astro';
 import GrowthCard from '../components/GrowthCard.astro';
 import ServiceCard from '../components/ServiceCard.astro';
-import { links } from '../data.js';
+import { links, auditChats } from '../data.js';
 import { clients } from '../clients.js';
 
+const [audit, backup] = auditChats;
 const title = 'OnchainProps Growth: user acquisition for prop firms';
 const desc = 'We put prop firms in front of traders through 200+ trading creators and top trading media in 8 languages, and track every campaign to real signups and revenue.';
 const path = '/growth';
@@ -106,14 +107,20 @@ const services = [
   </div>
 </section>
 
-<section class="edge" data-loop aria-labelledby="edge-h">
+<section class="edge" id="audit" data-loop aria-labelledby="edge-h">
   <div class="wrap"><div class="edge-card dark" data-reveal-group>
     <picture>
       <source type="image/avif" srcset="/img/stripes-foot-960.avif 960w, /img/stripes-foot-1872.avif 1872w" sizes="(max-width: 700px) 92vw, 1312px" />
       <img class="stripes" src="/img/stripes-foot-960.webp" srcset="/img/stripes-foot-960.webp 960w, /img/stripes-foot-1872.webp 1872w" sizes="(max-width: 700px) 92vw, 1312px" alt="" width="1872" height="909" loading="lazy" decoding="async" />
     </picture>
-    <h2 class="h2" id="edge-h" data-reveal="line">Get a free AI audit</h2>
-    <p class="t-xl" data-reveal style="--i:1">We'll check what ChatGPT, Perplexity, Claude and Gemini say when traders ask for a firm like yours, and who gets recommended instead. Free, in your inbox within 48&nbsp;hours.</p>
+    <h2 class="h2" id="edge-h" data-reveal="line"><a href={audit.url} target="_blank" rel="noopener">Get a free AI audit</a></h2>
+    <div class="edge-text">
+      <p class="t-xl" data-reveal style="--i:1">We'll check what ChatGPT, Perplexity, Claude and Gemini say when traders ask for a firm like yours, and who gets recommended instead. Free, in your inbox within 48&nbsp;hours.</p>
+      <div class="edge-go" data-reveal style="--i:2">
+        <a class="btn btn-teal" href={audit.url} target="_blank" rel="noopener">Get your free audit</a>
+        <p>Opens Telegram. Send {audit.name} your website, company name and one line on what you do. No reply? Message <a href={backup.url} target="_blank" rel="noopener">{backup.name}</a>.</p>
+      </div>
+    </div>
   </div></div>
 </section>
 
