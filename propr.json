@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T14:12:33.340Z",
+  "updatedAt": "2026-12-24T21:28:53.549Z",
   "days": [
     {
       "date": "2026-11-24",
@@ -214,9 +214,9 @@
   ],
   "uniqueTraders": 404,
   "lifetime": {
-    "payoutsUsd": 5707486.74,
-    "payoutCount": 11907,
-    "revenueUsd": 7799272.35,
-    "fundedTraders": 2470
+    "payoutsUsd": 5707611.74,
+    "payoutCount": 11908,
+    "revenueUsd": 7802133.55,
+    "fundedTraders": 2471
   }
 }

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T13:59:15.157Z",
+  "updatedAt": "2026-12-24T21:18:43.999Z",
   "days": [
     {
       "date": "2026-11-24",
@@ -344,7 +344,7 @@
   "topMarkets": [
     {
       "symbol": "BTC",
-      "sharePct": 32.7
+      "sharePct": 32.8
     },
     {
       "symbol": "ETH",
@@ -360,7 +360,7 @@
     },
     {
       "symbol": "CL",
-      "sharePct": 8.5
+      "sharePct": 8.4
     }
   ]
 }

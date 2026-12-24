@@ -1,15 +1,15 @@
 {
-  "updatedAt": "2026-12-24T14:12:25.908Z",
+  "updatedAt": "2026-12-24T21:28:40.856Z",
   "month": {
-    "volumeUsd": 10582929,
-    "feesUsd": 2782,
-    "trades": 7068,
+    "volumeUsd": 10463448,
+    "feesUsd": 2708,
+    "trades": 7027,
     "journeys": 41
   },
   "lifetime": {
-    "volumeUsd": 1179657606,
-    "feesUsd": 788230,
-    "trades": 625451,
+    "volumeUsd": 1179681083,
+    "feesUsd": 788235,
+    "trades": 625523,
     "journeys": 2022
   }
 }
