@@ -1,13 +1,6 @@
 {
-  "updatedAt": "2026-12-24T21:28:53.549Z",
+  "updatedAt": "2026-12-25T14:10:03.527Z",
   "days": [
-    {
-      "date": "2026-11-24",
-      "payoutUsd": 29187.98,
-      "payoutCount": 43,
-      "revenueUsd": 32834.05,
-      "fundedTraders": 2087
-    },
     {
       "date": "2026-11-25",
       "payoutUsd": 36445.4,
@@ -210,13 +203,20 @@
       "payoutCount": 51,
       "revenueUsd": 26607.8,
       "fundedTraders": 2460
+    },
+    {
+      "date": "2026-12-24",
+      "payoutUsd": 19064.17,
+      "payoutCount": 47,
+      "revenueUsd": 6906.9,
+      "fundedTraders": 2471
     }
   ],
-  "uniqueTraders": 404,
+  "uniqueTraders": 403,
   "lifetime": {
-    "payoutsUsd": 5707611.74,
-    "payoutCount": 11908,
-    "revenueUsd": 7802133.55,
-    "fundedTraders": 2471
+    "payoutsUsd": 5733431.33,
+    "payoutCount": 11945,
+    "revenueUsd": 7808369.35,
+    "fundedTraders": 2485
   }
 }
