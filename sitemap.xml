@@ -37,16 +37,16 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
-  <!-- Bungee Funded Perps — firm review & evaluation details -->
+  <!-- Vest Capital — firm review & evaluation details -->
   <url>
-    <loc>https://onchainprops.xyz/firms/bungee-funded-perps</loc>
+    <loc>https://onchainprops.xyz/firms/vest-capital</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
-  <!-- Vest Capital — firm review & evaluation details -->
+  <!-- Bungee Funded Perps — firm review & evaluation details -->
   <url>
-    <loc>https://onchainprops.xyz/firms/vest-capital</loc>
+    <loc>https://onchainprops.xyz/firms/bungee-funded-perps</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
