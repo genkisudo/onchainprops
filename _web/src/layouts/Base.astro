@@ -13,6 +13,7 @@ const url = 'https://onchainprops.xyz' + path;
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; connect-src https://api.amplitude.com https://api2.amplitude.com https://analytics.eu.amplitude.com https://app.kit.com; object-src 'none'; base-uri 'self'; form-action https://app.kit.com; upgrade-insecure-requests;" />
   <title>{title}</title>
   <meta name="description" content={desc} />
   {noindex ? <meta name="robots" content="noindex" /> : <><link rel="canonical" href={url} /><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" /></>}
@@ -52,6 +53,7 @@ const url = 'https://onchainprops.xyz' + path;
   import '../scripts/analytics.js';
   import '../scripts/motion.js';
   import '../scripts/ui.js';
+  import '../scripts/copy.js';
 </script>
 </body>
 </html>

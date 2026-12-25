@@ -261,7 +261,7 @@ const blogPosting = (p) => {
         datePublished: p.date,
         dateModified: p.updated,
         mainEntityOfPage: url,
-        image: `${SITE}/og-image.png`,
+        image: `${SITE}/og-image.jpg`,
         isPartOf: { '@type': 'Blog', '@id': BLOG_ID },
         author: { '@type': 'Organization', '@id': ORG_ID, name: BRAND, url: `${SITE}/` },
         publisher: { '@type': 'Organization', '@id': ORG_ID, name: BRAND, url: `${SITE}/` }
@@ -324,14 +324,14 @@ const postPage = (p, posts, year) => {
     <meta property="og:url" content="${url}">
     <meta property="og:title" content="${escAttr(title)}">
     <meta property="og:description" content="${escAttr(p.description)}">
-    <meta property="og:image" content="${SITE}/og-image.png">
+    <meta property="og:image" content="${SITE}/og-image.jpg">
     <meta property="article:published_time" content="${p.date}">
     <meta property="article:modified_time" content="${p.updated}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="${TWITTER_SITE}">
     <meta name="twitter:title" content="${escAttr(title)}">
     <meta name="twitter:description" content="${escAttr(p.description)}">
-    <meta name="twitter:image" content="${SITE}/og-image.png">
+    <meta name="twitter:image" content="${SITE}/og-image.jpg">
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; manifest-src 'self'; connect-src https://api.amplitude.com https://api2.amplitude.com https://analytics.eu.amplitude.com https://app.kit.com; object-src 'none'; base-uri 'self'; form-action https://app.kit.com; upgrade-insecure-requests;">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="theme-color" content="#14161b">
@@ -427,7 +427,7 @@ const feedXml = (posts, lastUpdated) => `<?xml version="1.0" encoding="UTF-8"?>
   <description>Payout safety, profit-split breakdowns, and guides for onchain and Hyperliquid prop trading firms.</description>
   <language>en</language>
   <lastBuildDate>${rfc822(posts.reduce((m, p) => (p.updated > m ? p.updated : m), lastUpdated))}</lastBuildDate>
-  <image><url>${SITE}/og-image.png</url><title>${BRAND} Blog</title><link>${SITE}/blog.html</link></image>
+  <image><url>${SITE}/og-image.jpg</url><title>${BRAND} Blog</title><link>${SITE}/blog.html</link></image>
 ${posts.map((p) => `  <item>
     <title>${escHtml(p.title)}</title>
     <link>${SITE}/blog/${p.slug}</link>
