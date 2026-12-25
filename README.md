@@ -49,8 +49,8 @@ Firms whose trading runs on a blockchain venue, mostly Hyperliquid, with some on
 | [Hypernova](https://onchainprops.xyz/firms/hypernova) | Instant payouts | Hyperliquid / Arbitrum | $2.17M | Up to 90% | $400 | Instant | 9% | 3-7% |
 | [Vanta Trading](https://onchainprops.xyz/firms/vanta-trading) | Large accounts | Bittensor / Hyperliquid | — | Up to 100% | $549 | Scheduled | 10% | 5% |
 | [Propr](https://onchainprops.xyz/firms/propr) | API trading | Hyperliquid | $1.11M | 80% | $450 | Within 24h | 9% | 3-8% |
-| [Bungee Funded Perps](https://onchainprops.xyz/firms/bungee-funded-perps) | Base traders | Base / Hyperliquid | — | 80% | $360 | Within 24h | 9% | 3-6% |
 | [Vest Capital](https://onchainprops.xyz/firms/vest-capital) | Multi-asset trading | Arbitrum / Base | — | Up to 95% | — | Within 24h | None | 2-8% |
+| [Bungee Funded Perps](https://onchainprops.xyz/firms/bungee-funded-perps) | Base traders | Base / Hyperliquid | — | 80% | $360 | Within 24h | 9% | 3-6% |
 | [Carrot Funding](https://onchainprops.xyz/firms/carrot-funding) | Best price for $100k account | Hyperliquid | $8,417 | Up to 90% | $309 | Within 24h | 5% | 3-8% |
 | [Northbook](https://onchainprops.xyz/firms/northbook) | Early access | Hyperliquid (prices only) | — | Up to 90% | $425 | Instant | 9% | 3-8% |
 | [o2 Turbo](https://onchainprops.xyz/firms/o2-turbo) | Keeping 100% | Fuel | — | Up to 100% | — | Instant | 9% | 4-6% |
