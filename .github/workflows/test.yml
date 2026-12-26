@@ -1,4 +1,4 @@
-# Runs the Node test suite (node --test: build.test.js, indexnow.test.js) on
+# Runs scripts/check.sh (all Node tests and the strict site build) on
 # every pull request, so a PR can't merge with stale generated files, broken
 # internal links, unparseable JSON-LD, unpaired GEN markers or affiliate links
 # missing rel="sponsored". It also fails a PR that edits a data file the scheduled
@@ -29,8 +29,8 @@ jobs:
         with:
           node-version: 22
 
-      - name: Run tests
-        run: node --test
+      - name: Run tests and the strict site build
+        run: bash scripts/check.sh
 
       # The data files belong to the scheduled jobs. For a change made on purpose, add the label data-change to the PR
       - name: Check that no data file was edited
