@@ -64,7 +64,9 @@ export const review = (f) => {
   return { ...f, tags: factTags(f.tags, raw), text: f.text.replace('{lifetime}', () => usd(hyper.lifetime.payoutsUsd)), url: x.url, offer: x.badge && (x.code ? `${x.badge} with code` : `${x.badge} through our link`), code: x.code };
 };
 
-const paidList = firms.filter((f) => f.verified && pay.firms[f.name]).map((f) => ({ name: f.name, sum: pay.firms[f.name].totals.paidOut['30d'] })).filter((x) => x.sum > 0).sort((a, b) => b.sum - a.sum);
+// left off the homepage payout card by the owner's choice; the firm table and review still show their payouts
+const offCard = ['HyroTrader'];
+const paidList = firms.filter((f) => f.verified && !offCard.includes(f.name) && pay.firms[f.name]).map((f) => ({ name: f.name, sum: pay.firms[f.name].totals.paidOut['30d'] })).filter((x) => x.sum > 0).sort((a, b) => b.sum - a.sum);
 // Vanta's 30 days come from its own ledger, not from a wallet we index, so it is never the big number.
 // Old data leaves the list, or it would stand next to newer figures for the same 30 days
 const ledger = Date.parse(till) - Date.parse(vanta.updatedAt) < 3 * 864e5 ? [{ name: 'Vanta Trading', sum: vanta.onchain['30d'].usd }] : [];
