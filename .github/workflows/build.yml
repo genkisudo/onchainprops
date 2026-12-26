@@ -23,10 +23,12 @@ jobs:
   build:
     if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
+    environment: main-push  # limited to main in the settings, so no other branch can read MAIN_PUSH_KEY
     steps:
       - uses: actions/checkout@v6
         with:
-          # Deploy key on the bypass list of the main ruleset. Without the secret this is the normal token
+          # Deploy key on the bypass list of the main ruleset, a secret of the main-push environment (never of the
+          # repository). Without it this is the normal token
           ssh-key: ${{ secrets.MAIN_PUSH_KEY }}
 
       - uses: actions/setup-node@v6
