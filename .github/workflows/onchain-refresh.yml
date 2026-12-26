@@ -42,6 +42,9 @@ env:
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    environment:  # Holds the secrets. Only main may use it, so a workflow on another branch cannot read them
+      name: main-only
+      deployment: false
     timeout-minutes: 60  # first HyperEVM backfill: ~110 bulk windows per wallet + receipt checks (minutes), then incremental
     steps:
       - uses: actions/checkout@v6

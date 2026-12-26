@@ -14,6 +14,9 @@ permissions:
 jobs:
   sync:
     runs-on: ubuntu-latest
+    environment:  # Holds the secrets. Only main may use it, so a workflow on another branch cannot read them
+      name: main-only
+      deployment: false
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v6

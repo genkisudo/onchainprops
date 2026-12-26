@@ -23,6 +23,9 @@ jobs:
   build:
     if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
+    environment:  # Holds the secrets. Only main may use it, so a workflow on another branch cannot read them
+      name: main-only
+      deployment: false
     steps:
       - uses: actions/checkout@v6
         with:
