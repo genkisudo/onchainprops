@@ -25,7 +25,8 @@ wrangler.toml
 .wrangler/
 
 # Local-only tooling, drafts, and artifacts (not for the static site)
-scripts/
+/scripts/*
+!/scripts/check.sh
 .github/workflows/doc_checker.yml
 campaign/
 test-results/
