@@ -2,6 +2,8 @@
 
 Status: planned. Tracking issue: [#96](https://github.com/genkisudo/onchainprops/issues/96). Builds on `payout-wallets-spec.md` (Phase 4).
 
+**Build only the first version for now, as defined by [`acceptance/payouts-page.mjs`](../acceptance/payouts-page.mjs):** a page in `_web/src/pages/` made from the committed `payouts.json`. The rest of this spec was written for the previous site, so its file names and its use of "verified" are out of date. The recent payouts feed, daily charts, alerts and changes to `payouts.js` come later.
+
 ## 1. Goal
 
 Turn OnchainProps's existing on-chain payout indexer (`payouts.js` → `payouts.json`) into a flagship `/payouts.html` leaderboard and monitoring page, plus automated anomaly detection to feed the **Payout Watch** newsletter and status alerts.
