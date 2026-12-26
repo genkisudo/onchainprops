@@ -4,7 +4,7 @@ Pages of [onchainprops.xyz](https://onchainprops.xyz): Astro, static, no server.
 
 ## Everyday changes
 
-Commit to `main`. The site rebuilds and publishes itself in a few minutes (Actions → **Publish site**).
+Open a pull request and merge it when its checks pass. The site rebuilds and publishes itself in a few minutes (Actions → **Publish site**).
 
 ### Logo of a firm
 
@@ -19,7 +19,7 @@ Put a square image into `_web/public/img/firms-bw/`. The file name is the addres
 - Fill the background up to the edges, the site rounds the corners.
 - The logo appears everywhere at once: the table on the homepage, the review, discount codes, alternatives. Without a file the site shows initials.
 
-On GitHub: open the folder, **Add file → Upload files**, commit.
+On GitHub: open the folder, **Add file → Upload files**, then choose to start a pull request.
 
 ### New firm
 
@@ -27,7 +27,7 @@ On GitHub: open the folder, **Add file → Upload files**, commit.
 2. Add the logo.
 3. Its page `/firms/<name>` opens right away with the facts from `firms.json`. For a full review add `_web/src/firms/<name>.js`: copy a similar firm, for example `northbook.js`, and change the text. `name` must be the same as in `firms.json`.
 
-In a pull request the older **Tests** check also asks for `firms/<name>.html` in the root. A commit straight to `main` does not need it.
+In a pull request the older **Tests** check also asks for `firms/<name>.html` in the root.
 
 To hide a firm, set `"hidden": true` in `firms.json`.
 

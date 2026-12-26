@@ -26,6 +26,8 @@ Then navigate to `http://localhost:8000`.
 
 The site is entirely static and renders immediately—no build step required to view it.
 
+**Never edit the data files that the scheduled jobs write** (`payouts.json`, `hypernova.json` and the others listed in `feed-guard.js`). `test.yml` fails a PR that changes one. If the owner asked for the change, they add the label `data-change` to the PR; never add it yourself.
+
 **After changing firm data, FAQ content, or blog posts** (`firms.json` / `faq.json` / `posts/*.md`), regenerate the derived files:
 ```bash
 node build.js   # or: npm run build
@@ -121,7 +123,7 @@ node --test
 - **Data fetchers** – `balance.js`, `buyback.js`, `carrot.js`, `dune.js`, `dune-sync.js`, `foxify.js`, `hypernova.js`, `payouts.js`, `propr.js`, `vanta.js`, `vault.js`, `watch.js`, `fetch-util.js`, `indexnow.js`
 - **`_web/`** – The live site (Astro); see `_web/README.md`
 - **`.github/workflows/`** – `build.yml` (regenerate on push), `pages.yml` (build and publish `_web/`), `test.yml` (run `node --test` on PRs), `refresh.yml` (daily external stats + Payout Watch), `onchain-refresh.yml` (6h payout wallet indexing), `dune-sync.yml` (sync SQL to Dune), `indexnow.yml` (ping IndexNow after Pages deploy)
-- **Tests** – `build.test.js`, `carrot.test.js`, `dune.test.js`, `foxify.test.js`, `indexnow.test.js`, `payout-guard.test.js`, `payouts.test.js`, `vanta.test.js`, `vault.test.js`, `watch.test.js`
+- **Tests** – `build.test.js`, `carrot.test.js`, `dune.test.js`, `foxify.test.js`, `indexnow.test.js`, `feed-guard.test.js`, `payout-guard.test.js`, `payouts.test.js`, `vanta.test.js`, `vault.test.js`, `watch.test.js`
 - **`README.md`** – User-facing overview of the project and its design principles
 
 ## Development Guidelines
