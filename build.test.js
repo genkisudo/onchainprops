@@ -260,8 +260,8 @@ test('post-merge health-check corrections stay in source and generated copies', 
     }
 
     const readme = readRoot('README.md');
-    assert.match(readme, /\| \[Funding Predicts\]\([^)]+\) \| Polymarket traders \| Polymarket \| — \| Up to 90% \| \$359 \| Scheduled \| 6% \| 3\.7-5% \|/);
-    assert.match(readme, /\| \[Catalyst\]\([^)]+\) \| Low-cost entry \| Kalshi \/ Polymarket \| — \| Fixed payout \| \$389 \| — \| 12% \| 4-5% trailing \|/);
+    assert.match(readme, /\| \[Funding Predicts\]\([^)]+\) \| Polymarket traders \| Polymarket \| Up to 90% \| \$359 \| Scheduled \| 6% \| 3\.7-5% \|/);
+    assert.match(readme, /\| \[Catalyst\]\([^)]+\) \| Low-cost entry \| Kalshi \/ Polymarket \| Fixed payout \| \$389 \| — \| 12% \| 4-5% trailing \|/);
 
     const carrot = readRoot('firms/carrot-funding.html');
     assert.doesNotMatch(carrot, /<\/a>,\./);
