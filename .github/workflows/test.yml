@@ -1,11 +1,13 @@
 # Runs the Node test suite (node --test: build.test.js, indexnow.test.js) on
 # every pull request, so a PR can't merge with stale generated files, broken
 # internal links, unparseable JSON-LD, unpaired GEN markers or affiliate links
-# missing rel="sponsored". Read-only: it never commits.
+# missing rel="sponsored". It also fails a PR that edits a data file the scheduled
+# jobs write (feed-guard.js). Read-only: it never commits.
 name: Tests
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
   workflow_dispatch:
 
 permissions:
@@ -20,6 +22,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2  # the merge commit and the main it merges into, for feed-guard.js
 
       - uses: actions/setup-node@v6
         with:
@@ -27,3 +31,11 @@ jobs:
 
       - name: Run tests
         run: node --test
+
+      # The data files belong to the scheduled jobs. For a change made on purpose, add the label data-change to the PR
+      - name: Check that no data file was edited
+        if: >-
+          !cancelled() && github.event_name == 'pull_request' &&
+          !contains(github.event.pull_request.labels.*.name, 'data-change') &&
+          !(github.head_ref == 'bot/onchain-refresh' && github.event.pull_request.head.repo.full_name == github.repository)
+        run: node feed-guard.js HEAD^1 HEAD

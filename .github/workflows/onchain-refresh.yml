@@ -45,6 +45,9 @@ jobs:
     timeout-minutes: 60  # first HyperEVM backfill: ~110 bulk windows per wallet + receipt checks (minutes), then incremental
     steps:
       - uses: actions/checkout@v6
+        with:
+          # Deploy key on the bypass list of the main ruleset. Without the secret this is the normal token
+          ssh-key: ${{ secrets.MAIN_PUSH_KEY }}
       - uses: actions/setup-node@v6
         with:
           node-version: 22
