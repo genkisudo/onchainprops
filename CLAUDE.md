@@ -14,6 +14,8 @@ A static site comparing onchain prop trading firms, at onchainprops.xyz. Merging
 bash scripts/check.sh    # everything a PR has to pass: all tests and the strict site build, about 15 seconds
 node build.js            # after changing firms.json, faq.json or posts/*.md; commit what it writes
 node --test              # the tests alone; they need no network and no keys
+node --test payouts.test.js    # one test file
+cd _web && npm ci        # install, only needed for the site build; check.sh does it for you
 ```
 
 Read what `build.js` prints. Its warnings about old prices, beaten "Best for" claims and drifted titles ask for a decision, so it never fixes them itself. Ignore a warning that a payout or stats snapshot is old: a scheduled job refreshes it.
