@@ -60,7 +60,7 @@ export default function finish(dist) {
       if (gen.length) {
         // questions are the ones shown on this page
         const faq = mine.find((x) => x['@type'] === 'FAQPage');
-        const out = [...gen.filter((x) => x['@type'] !== 'FAQPage' || !faq), ...(faq ? [faq] : [])];
+        const out = [...gen.filter((x) => x['@type'] !== 'FAQPage'), ...(faq ? [faq] : [])];
         s = s.replace(LD, '').replace('</head>', () => `${out.map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`).join('')}</head>`);
       }
     }
@@ -74,6 +74,31 @@ export default function finish(dist) {
     html[f] = s;
     const body = s.slice(s.indexOf('<main'), s.indexOf('</main>')).replace(/<(script|style|svg)\b[\s\S]*?<\/\1>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
     if (f !== '404.html') hashes[canon[key('/' + f)]] = crypto.createHash('sha1').update(body + s.match(/<title>.*?<\/title>/s)[0]).digest('hex').slice(0, 12);
+  }
+  // security & structured-data checks
+  for (const f of pages) {
+    const s = html[f];
+    const csp = s.match(/<meta\s+http-equiv="Content-Security-Policy"\s+content="([^"]+)"/i)?.[1];
+    if (!csp) problems.push(`${f}: missing CSP meta`);
+    for (const m of s.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+      const attrs = m[1], body = m[2];
+      const type = (attrs.match(/\btype="([^"]+)"/i)?.[1] ?? '').toLowerCase();
+      if (type && type !== 'module' && type !== 'text/javascript' && type !== 'application/javascript') continue;
+      if (/\bsrc=/i.test(attrs)) continue;
+      const hash = 'sha256-' + crypto.createHash('sha256').update(body, 'utf8').digest('base64');
+      if (!csp || !csp.includes(`'${hash}'`)) problems.push(`${f}: unhashed inline script (${hash})`);
+    }
+    const mainText = s.slice(s.indexOf('<main'), s.indexOf('</main>'))
+      .replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;|&#x27;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ')
+      .replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+    for (const m of s.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+      const j = JSON.parse(m[1]);
+      if (j['@type'] !== 'FAQPage') continue;
+      for (const q of (j.mainEntity || [])) {
+        const qText = String(q.name || '').replace(/\s+/g, ' ').trim().toLowerCase();
+        if (qText && !mainText.includes(qText)) problems.push(`${f}: FAQPage question not visible in <main> (${q.name})`);
+      }
+    }
   }
   // links to a place on a page
   for (const f of pages) for (const [, h] of html[f].matchAll(/<a\b[^>]*?\shref="((?:\/[^"]*)?#[^"]+)"/g)) {

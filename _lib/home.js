@@ -319,7 +319,7 @@ ${item.paragraphs.map((p) => `        <p>${p}</p>`).join('\n')}
         'organization-schema': {
             '@context': 'https://schema.org', '@type': 'Organization', '@id': ORG_ID,
             name: SCHEMA_NAME, alternateName: SCHEMA_ALTERNATE_NAMES, url: SITE,
-            logo: { '@type': 'ImageObject', url: `${SITE}/og-image.png` },
+            logo: { '@type': 'ImageObject', url: `${SITE}/og-image.jpg` },
             description: SCHEMA_DESCRIPTION, sameAs: SAME_AS
         },
         'website-schema': {
