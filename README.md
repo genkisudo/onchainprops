@@ -33,11 +33,12 @@ Individual firm reviews are linked from the firm names in the tables below.
 
 ## Firms covered
 
-The directory currently lists **14 firms** in one comparison table on [the homepage](https://onchainprops.xyz/#firms), with tabs for **All**, **Crypto onchain**, **Crypto offchain** and **Prediction markets**. The snapshot below lists the same firms, grouped by tab. It was last updated on **26 December 2026** from [`firms.json`](https://onchainprops.xyz/firms.json) and [`payouts.json`](https://onchainprops.xyz/payouts.json). Payout figures on the site refresh every 6 hours and terms change often, so check the live table and the firm’s review page before relying on a number.
+The directory currently lists **14 firms** in one comparison table on [the homepage](https://onchainprops.xyz/#firms), with tabs for **All**, **Crypto onchain**, **Crypto offchain** and **Prediction markets**. The snapshot below lists the same firms, grouped by tab. It was last updated on **26 December 2026** from [`firms.json`](https://onchainprops.xyz/firms.json). Terms change often, so check the live table and the firm’s review page before relying on a number.
+
+Payout totals are not listed here because they refresh every 6 hours. See the payout card on [the homepage](https://onchainprops.xyz/), the firm’s review page, or [`payouts.json`](https://onchainprops.xyz/payouts.json).
 
 How to read the columns:
 
-- **Paid (30d):** trader payouts sent from the firm’s known payout wallets over the last 30 days, read from the chain. The site shows these on the homepage payout card and the review pages, not in the table. `—` means we don’t track the firm’s payout wallets yet, not that the firm doesn’t pay. Vanta Trading is `—` because its figure on the site comes from Vanta’s own ledger, not from a wallet we track.
 - **Split:** the maximum profit split. “Up to” means the top split depends on plan, add-ons or history.
 - **$100k price:** the cheapest $100k plan at list price, without promos. `—` means no $100k plan, or not launched yet.
 - **Payout speed:** *Instant* (automatic, under a minute), *Within 24h*, or *Scheduled* (slower than a day).
@@ -49,36 +50,36 @@ How to read the columns:
 
 Firms whose trading runs on a blockchain venue, mostly Hyperliquid, with some on Arbitrum, Base or Fuel.
 
-| Firm | Best for | Chain | Paid (30d) | Split | $100k price | Payout speed | Profit target | Max drawdown |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [Hypernova](https://onchainprops.xyz/firms/hypernova) | Instant payouts | Hyperliquid / Arbitrum | $2.02M | Up to 90% | $400 | Instant | 9% | 3-7% |
-| [Vanta Trading](https://onchainprops.xyz/firms/vanta-trading) | Large accounts | Bittensor / Hyperliquid | — | Up to 100% | $549 | Scheduled | 10% | 5% |
-| [Propr](https://onchainprops.xyz/firms/propr) | API trading | Hyperliquid | $910K | 80% | $450 | Within 24h | 9% | 3-8% |
-| [Vest Capital](https://onchainprops.xyz/firms/vest-capital) | Multi-asset trading | Arbitrum / Base | — | Up to 95% | — | Within 24h | None | 2-8% |
-| [Bungee Funded Perps](https://onchainprops.xyz/firms/bungee-funded-perps) | Base traders | Base / Hyperliquid | — | 80% | $360 | Within 24h | 9% | 3-6% |
-| [Carrot Funding](https://onchainprops.xyz/firms/carrot-funding) | Best price for $100k account | Hyperliquid | $3,893 | Up to 90% | $309 | Within 24h | 5% | 3-8% |
-| [Northbook](https://onchainprops.xyz/firms/northbook) | Early access | Hyperliquid (prices only) | — | Up to 90% | $425 | Instant | 9% | 3-8% |
-| [o2 Turbo](https://onchainprops.xyz/firms/o2-turbo) | Keeping 100% | Fuel | — | Up to 100% | — | Instant | 9% | 4-6% |
-| [FUNDED by FOXIFY](https://onchainprops.xyz/firms/funded-by-foxify) | Small accounts | Arbitrum / Berachain / Hyperliquid | — | Up to 80% | — | Instant | 15% | 10-20% |
+| Firm | Best for | Chain | Split | $100k price | Payout speed | Profit target | Max drawdown |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| [Hypernova](https://onchainprops.xyz/firms/hypernova) | Instant payouts | Hyperliquid / Arbitrum | Up to 90% | $400 | Instant | 9% | 3-7% |
+| [Vanta Trading](https://onchainprops.xyz/firms/vanta-trading) | Large accounts | Bittensor / Hyperliquid | Up to 100% | $549 | Scheduled | 10% | 5% |
+| [Propr](https://onchainprops.xyz/firms/propr) | API trading | Hyperliquid | 80% | $450 | Within 24h | 9% | 3-8% |
+| [Vest Capital](https://onchainprops.xyz/firms/vest-capital) | Multi-asset trading | Arbitrum / Base | Up to 95% | — | Within 24h | None | 2-8% |
+| [Bungee Funded Perps](https://onchainprops.xyz/firms/bungee-funded-perps) | Base traders | Base / Hyperliquid | 80% | $360 | Within 24h | 9% | 3-6% |
+| [Carrot Funding](https://onchainprops.xyz/firms/carrot-funding) | Best price for $100k account | Hyperliquid | Up to 90% | $309 | Within 24h | 5% | 3-8% |
+| [Northbook](https://onchainprops.xyz/firms/northbook) | Early access | Hyperliquid (prices only) | Up to 90% | $425 | Instant | 9% | 3-8% |
+| [o2 Turbo](https://onchainprops.xyz/firms/o2-turbo) | Keeping 100% | Fuel | Up to 100% | — | Instant | 9% | 4-6% |
+| [FUNDED by FOXIFY](https://onchainprops.xyz/firms/funded-by-foxify) | Small accounts | Arbitrum / Berachain / Hyperliquid | Up to 80% | — | Instant | 15% | 10-20% |
 
 ### Crypto offchain
 
 Crypto-focused funded trading firms whose trading is not onchain. Kept apart from the onchain firms above. Some still pay from a public wallet: we track HyroTrader’s on Solana.
 
-| Firm | Best for | Paid (30d) | Split | $100k price | Payout speed | Profit target | Max drawdown |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| [Breakout](https://onchainprops.xyz/firms/breakout) | Static drawdowns | — | Up to 90% | — | Within 24h | 9% | 3-6% |
-| [SizeProp](https://onchainprops.xyz/firms/sizeprop) | High splits | — | Up to 95% | $521 | Within 24h | 6.5% | 3-3.5% |
-| [HyroTrader](https://onchainprops.xyz/firms/hyrotrader) | Flexible plan types | $289K | Up to 90% | — | Within 24h | None | 5-10% |
+| Firm | Best for | Split | $100k price | Payout speed | Profit target | Max drawdown |
+| --- | --- | --- | --- | --- | --- | --- |
+| [Breakout](https://onchainprops.xyz/firms/breakout) | Static drawdowns | Up to 90% | — | Within 24h | 9% | 3-6% |
+| [SizeProp](https://onchainprops.xyz/firms/sizeprop) | High splits | Up to 95% | $521 | Within 24h | 6.5% | 3-3.5% |
+| [HyroTrader](https://onchainprops.xyz/firms/hyrotrader) | Flexible plan types | Up to 90% | — | Within 24h | None | 5-10% |
 
 ### Prediction markets
 
 Funded firms that trade prediction markets (Polymarket and Kalshi), alone or alongside perps. A longer comparison is in [Polymarket Prop Firms](https://onchainprops.xyz/blog/polymarket-prop-firms).
 
-| Firm | Best for | Chain | Paid (30d) | Split | $100k price | Payout speed | Profit target | Max drawdown |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [Funding Predicts](https://onchainprops.xyz/firms/funding-predicts) | Polymarket traders | Polymarket | — | Up to 90% | $359 | Scheduled | 6% | 3.7-5% |
-| [Catalyst](https://onchainprops.xyz/firms/catalyst) | Low-cost entry | Kalshi / Polymarket | — | Fixed payout | $389 | — | 12% | 4-5% trailing |
+| Firm | Best for | Chain | Split | $100k price | Payout speed | Profit target | Max drawdown |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| [Funding Predicts](https://onchainprops.xyz/firms/funding-predicts) | Polymarket traders | Polymarket | Up to 90% | $359 | Scheduled | 6% | 3.7-5% |
+| [Catalyst](https://onchainprops.xyz/firms/catalyst) | Low-cost entry | Kalshi / Polymarket | Fixed payout | $389 | — | 12% | 4-5% trailing |
 
 On the site, filter pills narrow the table to firms whose **payouts are tracked onchain** (currently Hypernova, Propr, Carrot Funding and HyroTrader), instant payouts, payouts within 24h, Hyperliquid, a $100k plan, or a discount. Whether a firm’s rules are onchain is on its review page. Current discount codes are on [the discount codes page](https://onchainprops.xyz/discount-codes). “Best for” labels are editorial picks, not rankings.
 
