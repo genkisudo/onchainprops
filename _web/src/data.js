@@ -24,7 +24,7 @@ export const resTabs = [
 
 
 export const links = {
-  home: '/', firms: '/#firms', resources: '/resources/', faq: '/faq/',
+  home: '/', firms: '/#firms', allFirms: '/all-firms/', resources: '/resources/', faq: '/faq/',
   compare: '/compare/', discounts: '/discount-codes/', blog: '/blog/', about: '/about/',
   disclaimer: '/disclaimer/', privacy: '/privacy/', calc: '/ev-calculator/', glitch: '/tools/glitch/', suggest: 'https://t.me/wtfonchain', forFirms: '/growth/', contact: 'https://t.me/wtfonchain', x: 'https://x.com/onchain_props',
   // CALENDAR LINK: "Book a call" buttons on /growth take the address from here

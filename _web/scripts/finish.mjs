@@ -127,6 +127,11 @@ export default function finish(dist) {
       }
     }
   }
+  const listed = html['all-firms.html'] ?? '';
+  for (const [, u] of listed.slice(listed.indexOf('<main'), listed.indexOf('</main>')).matchAll(/<a\b[^>]*?\shref="(https?:[^"]*)"/g)) {
+    const h = u.replace(/&amp;|&#38;/g, '&');
+    if (sponsored.has(h) || /[?&]ref=/.test(h)) problems.push(`all-firms.html: affiliate link ${h}`);
+  }
   // links to a place on a page
   for (const f of pages) for (const [, h] of html[f].matchAll(/<a\b[^>]*?\shref="((?:\/[^"]*)?#[^"]+)"/g)) {
     const [p, id] = h.split('#'), to = p ? pages.find((x) => key('/' + x) === key(p)) : f;
@@ -144,6 +149,7 @@ export default function finish(dist) {
   });
   // pages that exist only in _web: last real edit of the page itself
   const ASTRO_ONLY = {
+    '/all-firms': { lastmod: '2026-12-28', changefreq: 'weekly', priority: '0.6' },
     '/faq': { lastmod: '2026-12-23', changefreq: 'monthly', priority: '0.6' },
     '/growth': { lastmod: '2026-12-24', changefreq: 'monthly', priority: '0.7' },
   };

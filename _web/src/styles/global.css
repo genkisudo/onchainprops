@@ -2154,3 +2154,42 @@ html:has(.bare) { scrollbar-gutter: auto; }
 .edge-go p { font-size: 14px; line-height: 20px; }
 .edge-go p a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
 @media (max-width: 700px) { .edge-text { gap: 20px; } .edge-go .btn { width: 100%; } }
+
+.af { padding-bottom: var(--sec); }
+.af-note { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 48px; padding: 24px; border-radius: 20px; background: #fff; }
+.af-note p, .af-how p { color: var(--gray); }
+.af-note strong { font-weight: 600; color: var(--ink); }
+.af-key { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; margin: 32px 0; }
+.af-key dt { font-size: 14px; font-weight: 600; }
+.af-key dd { margin-top: 8px; font-size: 14px; line-height: 20px; color: var(--gray); }
+.af-tag { display: inline-block; padding: 3px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; font-size: 13px; font-weight: 500; line-height: 18px; color: var(--gray); }
+.af-tracked { border-color: var(--teal-text); background: var(--teal-text); color: #fff; }
+.af-published { border-color: var(--teal-text); color: var(--teal-text); }
+.af-unchecked { border-style: dashed; border-color: var(--soft); }
+.af-t { width: 100%; border-collapse: separate; border-spacing: 0; border-radius: 24px; background: #fff; overflow: hidden; }
+.af-t :is(th, td) { padding: 16px 12px; text-align: left; vertical-align: middle; font-size: 14px; line-height: 20px; font-weight: 400; }
+.af-t :is(th, td):first-child { padding-left: 24px; }
+.af-t thead th { background: var(--head); font-size: 13px; font-weight: 600; color: var(--gray); }
+.af-t tbody :is(th, td) { border-top: 1px solid var(--line); }
+.af-firm { display: flex; align-items: center; gap: 12px; }
+.af-firm .sign { flex: none; }
+.af-n { display: block; font: 500 16px/21px var(--fh); }
+.af-t .tlink { font-size: 13px; color: var(--gray); }
+.af-t td .tlink { display: block; width: fit-content; margin-top: 4px; }
+.af-t small { display: block; font-size: 13px; line-height: 18px; color: var(--light); }
+.af-t .af-due { color: var(--coral); }
+.af-no { color: var(--light); }
+.af-t .af-go { padding-right: 16px; text-align: right; }
+.af-how { display: grid; gap: 12px; max-width: 720px; margin-top: 48px; }
+@media (max-width: 899px) {
+  .af-note { grid-template-columns: 1fr; }
+  .af-t, .af-t tbody { display: block; }
+  .af-t thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .af-t tbody tr { position: relative; display: grid; gap: 10px; padding: 20px 16px; }
+  .af-t tbody tr + tr { border-top: 1px solid var(--line); }
+  .af-t tbody :is(th, td), .af-t tbody :is(th, td):first-child { padding: 0; border: 0; }
+  .af-t tbody th { padding-right: 88px !important; }
+  .af-t td[data-l] { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 12px; }
+  .af-t td[data-l]::before { content: attr(data-l); color: var(--gray); }
+  .af-t .af-go { position: absolute; top: 22px; right: 8px; }
+}

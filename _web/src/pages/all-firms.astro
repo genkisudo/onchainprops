@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import ArticleHead from '../components/ArticleHead.astro';
+import FirmSign from '../components/FirmSign.astro';
+import db from '../client/firms.json';
+import pay from '../client/payouts.json';
+import chains from '../client/chains.json';
+import vanta from '../client/vanta.json';
+import { allFirms, EVIDENCE, STALE_DAYS } from '../all-firms.js';
+import { firmUrl, links } from '../data.js';
+import { arrow } from '../icons.js';
+const rows = allFirms({ db, pay, chains, vanta });
+const day = (v) => new Date(v).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const ini = (n) => n.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+const count = (s) => rows.filter((r) => r.status === s).length;
+const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+  { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://onchainprops.xyz/' },
+  { '@type': 'ListItem', position: 2, name: 'All Firms', item: 'https://onchainprops.xyz/all-firms' },
+] };
+---
+<Base title="All Crypto Perps Prop Firms and Their Payout Records | OnchainProps" desc={`${rows.length} crypto perps prop firms in one list: whether there is a public payout record, the last payout seen and how each firm pays.`} path="/all-firms" ld={[crumbs]}>
+<ArticleHead small crumb="All Firms" sub="Is there public evidence that a firm pays its traders? One list, including firms we don’t review.">All Crypto Perps Prop Firms</ArticleHead>
+<section class="af">
+  <div class="wrap">
+    <div class="af-note">
+      <p><strong>A listing is not an endorsement.</strong> We list crypto perps firms with a live program and public payout terms, including firms we wouldn’t pick ourselves. This table has no affiliate links or discount codes.</p>
+      <p>Past payouts don’t show that a firm will pay you, and a public record doesn’t show refused payouts. Start small and withdraw early.</p>
+    </div>
+    <dl class="af-key">
+      {Object.entries(EVIDENCE).filter(([k]) => count(k)).map(([k, e]) => <div><dt><span class={`af-tag af-${k}`}>{e.label}</span> <span class="tnum">{count(k)}</span></dt><dd>{e.text}</dd></div>)}
+    </dl>
+    <table class="af-t" role="table" aria-label="Crypto perps prop firms and their payout evidence">
+      <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Firm</th><th scope="col" role="columnheader">Payout evidence</th><th scope="col" role="columnheader">Last payout seen</th><th scope="col" role="columnheader">How it pays</th><th scope="col" role="columnheader">Last checked</th><th scope="col" role="columnheader"><span class="sr">Website</span></th></tr></thead>
+      <tbody role="rowgroup">
+        {rows.map((r) => (
+          <tr role="row" data-firm-row={r.name} data-evidence={r.status}>
+            <th scope="row" role="rowheader"><div class="af-firm"><FirmSign firm={{ name: r.name, ini: ini(r.name) }} size={36} /><div><span class="af-n">{r.name}</span>{r.reviewed && <a class="tlink" href={firmUrl(r)} aria-label={`Read our ${r.name} review`}>Our review</a>}</div></div></th>
+            <td role="cell" data-l="Payout evidence"><div><span class={`af-tag af-${r.status}`}>{EVIDENCE[r.status].label}</span>{r.record && <a class="tlink" href={r.record} target="_blank" rel="noopener" aria-label={`Open the payout record of ${r.name}`}>See record</a>}</div></td>
+            <td role="cell" data-l="Last payout seen">{r.last ? <div><time datetime={r.last}>{day(r.last)}</time>{r.status === 'published' && <small>From the firm’s record</small>}</div> : <span class="af-no">{r.record ? 'See the firm’s record' : r.status === 'unchecked' ? 'Not checked' : 'None seen'}</span>}</td>
+            <td role="cell" data-l="How it pays">{r.pays || <span class="af-no">Not checked</span>}</td>
+            <td role="cell" data-l="Last checked">{r.checked ? <div><time datetime={r.checked}>{day(r.checked)}</time>{r.due && <small class="af-due">Check due</small>}</div> : <span class="af-no">Not yet</span>}</td>
+            <td role="cell" class="af-go"><a class="visit" href={r.site} target="_blank" rel="noopener nofollow" aria-label={`Visit ${r.name}`}>Visit <Fragment set:html={arrow} /></a></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <div class="af-how">
+      <h2 class="h4">How this list works</h2>
+      <p>Firms are ordered by the evidence we found, then A to Z. It is not a ranking. A check older than {STALE_DAYS} days is marked “Check due”. Payment methods come from each firm’s own pages.</p>
+      <p>Missing a firm, or found a mistake? Message <a class="tlink" href={links.x} target="_blank" rel="noopener">@onchain_props</a> on X.</p>
+    </div>
+  </div>
+</section>
+</Base>
