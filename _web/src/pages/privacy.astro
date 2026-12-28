@@ -3,8 +3,12 @@ import Base from '../layouts/Base.astro';
 import ArticleHead from '../components/ArticleHead.astro';
 import Article from '../components/Article.astro';
 import { privacy as doc } from '../articles/legal.js';
+const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+  { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://onchainprops.xyz/' },
+  { '@type': 'ListItem', position: 2, name: 'Privacy Policy', item: 'https://onchainprops.xyz/privacy.html' },
+] };
 ---
-<Base title="Privacy Policy | OnchainProps" desc="What data onchainprops.xyz collects, which scripts send it and how the newsletter form works." path="/privacy">
+<Base title="Privacy Policy | OnchainProps" desc="What data onchainprops.xyz collects, which scripts send it and how the newsletter form works." path="/privacy" ld={[crumbs]}>
 <ArticleHead small crumb="Privacy Policy" sub={doc.sub}>Privacy Policy</ArticleHead>
 <Article sections={doc.sections} label="Contents" />
 </Base>

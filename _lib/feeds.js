@@ -16,7 +16,8 @@ const {
     COMPARE_LASTMOD,
     DISCOUNT_CODES_LASTMOD,
     RESOURCES_LASTMOD,
-    EV_CALCULATOR_LASTMOD
+    EV_CALCULATOR_LASTMOD,
+    GLITCH_LASTMOD
 } = require('./config');
 const {
     fmtMoney,
@@ -280,7 +281,7 @@ ${faqSec}${blogSec}
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${url(`${SITE}/`, 'weekly', '1.0', 'Main page — single-page app, all content lives here', siteContentDate)}
 ${url(`${SITE}/compare.html`, 'weekly', '0.8', 'Compare Firms — long-form comparison article', laterOf(lastUpdated, COMPARE_LASTMOD))}${firmUrls}
-${url(`${SITE}/tools/glitch`, 'monthly', '0.7', 'Glitch — trading tool review')}
+${url(`${SITE}/tools/glitch`, 'monthly', '0.7', 'Glitch — trading tool review', laterOf(lastUpdated, GLITCH_LASTMOD))}
 ${url(`${SITE}/ev-calculator.html`, 'monthly', '0.7', 'Prop Firm EV Calculator — expected value of a 1-step evaluation', laterOf(lastUpdated, EV_CALCULATOR_LASTMOD))}
 ${url(`${SITE}/discount-codes`, 'weekly', '0.7', 'Discount codes — current prop firm discount codes', laterOf(lastUpdated, DISCOUNT_CODES_LASTMOD))}
 ${url(`${SITE}/blog.html`, 'weekly', '0.7', 'Blog — payout safety and onchain prop trading guides', laterOf(lastUpdated, ...posts.flatMap((p) => [p.date, p.updated])))}${postUrls}

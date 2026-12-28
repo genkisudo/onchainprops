@@ -3,8 +3,12 @@ import Base from '../layouts/Base.astro';
 import ArticleHead from '../components/ArticleHead.astro';
 import Article from '../components/Article.astro';
 import { disclaimer as doc } from '../articles/legal.js';
+const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+  { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://onchainprops.xyz/' },
+  { '@type': 'ListItem', position: 2, name: 'Disclaimer', item: 'https://onchainprops.xyz/disclaimer.html' },
+] };
 ---
-<Base title="Disclaimer | OnchainProps" desc="OnchainProps is an independent information aggregator, not a prop firm, broker or financial advisor. Terms, risks and affiliate disclosure." path="/disclaimer">
+<Base title="Disclaimer | OnchainProps" desc="OnchainProps is an independent information aggregator, not a prop firm, broker or financial advisor. Terms, risks and affiliate disclosure." path="/disclaimer" ld={[crumbs]}>
 <ArticleHead small crumb="Disclaimer" sub={doc.sub}>Disclaimer</ArticleHead>
 <Article sections={doc.sections} label="Contents" />
 </Base>
