@@ -336,7 +336,7 @@ ${rows.map(([label, ...cells]) => `        <tr><th scope="row">${label}</th>${ce
         const updated = checkFeed(propr, 'Propr stats section', 'propr.json', 'updatedAt', 3, 'propr.js');
         if (!updated) return '';
         const { short, int, sum, bars, line, svg, tile, chip, first, last } = statsKit(propr.days);
-        const paid = sum('payoutUsd'), count = sum('payoutCount'), revenue = sum('revenueUsd');
+        const paid = sum('payoutUsd'), count = sum('payoutCount');
         const fundedPct = ((last.fundedTraders - first.fundedTraders) / first.fundedTraders) * 100;
         const range = `${short(first.date)} to ${short(last.date)}`;
         const tiles = [
@@ -348,7 +348,7 @@ ${rows.map(([label, ...cells]) => `        <tr><th scope="row">${label}</th>${ce
     <div class="hn-grid">
 ${tiles.replace(/^/gm, '        ')}
     </div>
-    <p class="hn-foot">Challenge revenue <strong>${fmtUsd(revenue)}</strong> · average payout <strong>${fmtUsd(paid / count)}</strong> · lifetime paid to traders <strong>${fmtUsd(propr.lifetime.payoutsUsd)}</strong></p>
+    <p class="hn-foot">Average payout <strong>${fmtUsd(paid / count)}</strong> · lifetime paid to traders <strong>${fmtUsd(propr.lifetime.payoutsUsd)}</strong></p>
     <p class="hn-source">Source: Propr public stats (<a href="https://www.propr.xyz/transparency" target="_blank" rel="noopener noreferrer">propr.xyz/transparency</a>), refreshed daily. Complete UTC days only. Paid to traders is the trader share (80%) of processed payouts; traders are counted by anonymised payout-feed username. Last updated <time datetime="${escAttr(propr.updatedAt)}">${fmtDate(updated)}</time>.</p>
     <p class="hn-source hn-powered">Powered by Etherscan.io APIs</p>
 </section>`;

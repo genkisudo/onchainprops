@@ -1,28 +1,29 @@
 #!/usr/bin/env node
-/** Fetches Propr's public 30-day stats (payouts, revenue, funded traders) → propr.json. */
+/**
+ * Fetches Propr's public 30-day stats (payouts, funded traders) → propr.json.
+ * No revenue: that address returns 404 since 2026-12-27, and DefiLlama's Propr fees stopped with it (same source).
+ */
 'use strict';
 
 const { isNum, isDate, isIso, num, fetchJson, runFeed } = require('./fetch-util');
 
 const BASE = 'https://www.propr.xyz/gateway/v1/stats';
 const WINDOW_DAYS = 30, PAGE = 100, PARALLEL = 5, TRADER_SHARE = 0.8;
-const DAY_KEYS = ['payoutUsd', 'payoutCount', 'revenueUsd', 'fundedTraders'];
+const DAY_KEYS = ['payoutUsd', 'payoutCount', 'fundedTraders'];
 
 const isValidPropr = (d) => Boolean(
     d && typeof d === 'object' && !Array.isArray(d) && isIso(d.updatedAt) &&
     Array.isArray(d.days) && d.days.length === WINDOW_DAYS &&
     d.days.every((x) => x && isDate(x.date) && DAY_KEYS.every((k) => isNum(x[k]))) &&
     isNum(d.uniqueTraders) && d.uniqueTraders > 0 &&
-    d.lifetime && ['payoutsUsd', 'payoutCount', 'revenueUsd', 'fundedTraders'].every((k) => isNum(d.lifetime[k]))
+    d.lifetime && ['payoutsUsd', 'payoutCount', 'fundedTraders'].every((k) => isNum(d.lifetime[k]))
 );
 
-const select = ({ payouts, total, revenue, funded, now }) => {
-    const today = now.toISOString().slice(0, 10);
+const select = ({ payouts, total, funded, now }) => {
     if (!Array.isArray(payouts) || !payouts.length) throw new Error('payouts is empty');
     if (payouts.length < total * 0.995) throw new Error(`payouts incomplete (${payouts.length}/${total})`);
-    if (!Array.isArray(revenue?.history) || !Array.isArray(funded?.history)) throw new Error('history is missing');
+    if (!Array.isArray(funded?.history)) throw new Error('funded-traders history is missing');
 
-    const rev = new Map(revenue.history.map((r) => [r.date, r]));
     const fund = new Map(funded.history.map((r) => [r.date, r]));
     const perDay = new Map(), tradersByDay = new Map();
     let lifeUsd = 0, lifeN = 0;
@@ -44,8 +45,8 @@ const select = ({ payouts, total, revenue, funded, now }) => {
         }
     }
 
-    const dates = [...rev.keys()].filter((d) => isDate(d) && d < today).sort().slice(-WINDOW_DAYS);
-    if (dates.length !== WINDOW_DAYS) throw new Error(`expected ${WINDOW_DAYS} complete revenue days, got ${dates.length}`);
+    // the last 30 complete UTC days, oldest first
+    const dates = Array.from({ length: WINDOW_DAYS }, (_, i) => new Date(now.getTime() - (WINDOW_DAYS - i) * 864e5).toISOString().slice(0, 10));
 
     const days = dates.map((date) => {
         const f = fund.get(date);
@@ -53,7 +54,6 @@ const select = ({ payouts, total, revenue, funded, now }) => {
         const p = perDay.get(date) ?? { usd: 0, n: 0 };
         return {
             date, payoutUsd: Number(p.usd.toFixed(2)), payoutCount: p.n,
-            revenueUsd: num(rev.get(date).dailyRevenue, 'dailyRevenue'),
             fundedTraders: num(f.totalFundedTraders, 'totalFundedTraders')
         };
     });
@@ -64,7 +64,6 @@ const select = ({ payouts, total, revenue, funded, now }) => {
         uniqueTraders: new Set(dates.flatMap((d) => [...(tradersByDay.get(d) ?? [])])).size,
         lifetime: {
             payoutsUsd: Number(lifeUsd.toFixed(2)), payoutCount: lifeN,
-            revenueUsd: num(revenue.totalRevenue, 'totalRevenue'),
             fundedTraders: num(funded.totalFundedTraders, 'totalFundedTraders')
         }
     };
@@ -89,12 +88,11 @@ if (require.main === module) {
     runFeed({
         name: 'propr.js', outFile: 'propr.json',
         load: async () => {
-            const [p, revenue, funded] = await Promise.all([
+            const [p, funded] = await Promise.all([
                 fetchPayouts(),
-                fetchJson(`${BASE}/revenue/history?days=${WINDOW_DAYS + 5}`),
                 fetchJson(`${BASE}/funded-traders/history?days=${WINDOW_DAYS + 5}`)
             ]);
-            return { ...p, revenue, funded, now: new Date() };
+            return { ...p, funded, now: new Date() };
         },
         select,
         summary: (out) => `${out.days[0].date} → ${out.days[out.days.length - 1].date}, as of ${out.updatedAt}`
