@@ -28,6 +28,8 @@ const fetchJson = async (url, {
     paceMs = 0,
     includeErrBody = false
 } = {}) => {
+    // Named in errors because one feed can call several addresses. No query string, it can hold a key
+    const { host, pathname } = new URL(url);
     let lastErr;
     for (let attempt = 1; attempt <= retries; attempt++) {
         if (paceMs) await sleep(paceMs);
@@ -49,15 +51,16 @@ const fetchJson = async (url, {
             clearTimeout(timer);
         }
     }
-    throw lastErr;
+    throw new Error(`${lastErr.message} from ${host}${pathname}`);
 };
 
+// A failed feed keeps its last good file and the job stays green, so warn on the run page (GitHub reads ::warning::)
 const runFeed = async ({ name, outFile, load, select, summary }) => {
     let raw, out;
     try { raw = await load(); }
-    catch (e) { console.error(`${name}: fetch failed (${e.message}). Keeping the existing ${outFile}.`); return; }
+    catch (e) { console.error(`::warning::${name}: fetch failed (${e.message}). Keeping the existing ${outFile}.`); return; }
     try { out = select(raw); }
-    catch (e) { console.error(`${name}: unexpected response (${e.message}). Keeping the existing ${outFile}.`); return; }
+    catch (e) { console.error(`::warning::${name}: unexpected response (${e.message}). Keeping the existing ${outFile}.`); return; }
     fs.writeFileSync(path.join(__dirname, outFile), JSON.stringify(out, null, 2) + '\n');
     console.log(`${outFile}: ${summary(out)}`);
 };
