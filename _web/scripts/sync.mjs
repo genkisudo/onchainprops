@@ -70,7 +70,19 @@ try {
   const wrong = [];
   for (const f of shown) {
     const file = path.join(HERE, `../src/firms/${slugOf(f.name)}.js`);
-    if (fs.existsSync(file)) wrong.push(...factProblems(f, (await import(pathToFileURL(file))).default));
+    if (fs.existsSync(file)) {
+      const page = (await import(pathToFileURL(file))).default;
+      wrong.push(...factProblems(f, page));
+      // a verdict link with a typographic hyphen or space leads to a different address than the firm's website
+      const typo = /[\u2010-\u2015\u00a0\u2060]/;
+      const ascii = (u) => String(u).replace(/[\u2010-\u2015]/g, '-').replace(/[\u00a0\u2060]/g, '');
+      for (const b of (page.sections || []).flatMap((sec) => sec[2] || [])) {
+        const u = b.verdict?.url;
+        if (typeof u !== 'string') continue;
+        if (typo.test(u)) wrong.push(`${f.name}: the verdict link "${u}" contains a typographic character`);
+        else if (u !== f.website && ascii(u) === ascii(f.website)) wrong.push(`${f.name}: the verdict link "${u}" differs from firms.json website "${f.website}"`);
+      }
+    }
   }
   for (const w of wrong) console.warn(`! ${w}`);
   must(!process.env.STRICT || !wrong.length, `${wrong.length} terms differ between firms.json and the reviews, see above. Check the firm's own site, then correct the wrong side`);
