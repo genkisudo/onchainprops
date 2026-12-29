@@ -60,7 +60,8 @@ export default function finish(dist) {
       if (gen.length) {
         // questions are the ones shown on this page
         const faq = mine.find((x) => x['@type'] === 'FAQPage');
-        const out = [...gen.filter((x) => x['@type'] !== 'FAQPage'), ...(faq ? [faq] : [])];
+        const crumbs = mine.find((x) => x['@type'] === 'BreadcrumbList');
+        const out = [...gen.filter((x) => x['@type'] !== 'FAQPage' && !(crumbs && x['@type'] === 'BreadcrumbList')), ...(crumbs ? [crumbs] : []), ...(faq ? [faq] : [])];
         s = s.replace(LD, '').replace('</head>', () => `${out.map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`).join('')}</head>`);
       }
     }
@@ -97,6 +98,32 @@ export default function finish(dist) {
       for (const q of (j.mainEntity || [])) {
         const qText = String(q.name || '').replace(/\s+/g, ' ').trim().toLowerCase();
         if (qText && !mainText.includes(qText)) problems.push(`${f}: FAQPage question not visible in <main> (${q.name})`);
+      }
+    }
+  }
+  // BreadcrumbList must match the visible breadcrumb
+  if (process.env.STRICT) for (const f of pages) {
+    const s = html[f];
+    const text = (x) => x.replace(/<[^>]+>/g, ' ')
+      .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+      .replace(/&#x([\da-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+      .replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')
+      .replace(/\s+/g, ' ').trim();
+    const nav = s.match(/<nav\b[^>]*\baria-label="Breadcrumb"[^>]*>([\s\S]*?)<\/nav>/);
+    const visible = nav ? [...nav[1].matchAll(/<(a|b)\b[^>]*>([\s\S]*?)<\/\1>/g)].map((m) => text(m[2])) : [];
+    const h1 = text(s.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? '');
+    const title = text(s.match(/<title>([\s\S]*?)<\/title>/)?.[1] ?? '');
+    for (const m of s.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+      const j = JSON.parse(m[1]);
+      for (const o of (j['@graph'] ?? [j])) {
+        if (o['@type'] !== 'BreadcrumbList') continue;
+        const names = (o.itemListElement ?? []).map((x) => x.name);
+        const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+        const last = names[names.length - 1];
+        if (!nav) continue; // about, blog index and resources show no breadcrumb
+        const norm = (x) => String(x).replace(/[\u2010\u2011]/g, '-');
+        const ok = same(names, visible) || (visible.length > 0 && names.length === visible.length + 1 && same(names.slice(0, -1), visible) && (norm(last) === norm(h1) || norm(last) === norm(title)));
+        if (!ok) problems.push(f + ': BreadcrumbList mismatch: JSON-LD ' + JSON.stringify(names) + ' vs visible ' + JSON.stringify(visible));
       }
     }
   }
