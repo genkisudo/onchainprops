@@ -62,7 +62,8 @@ Phase 0 is done (section 12). The status column reflects it.
 | Iceberg | arbitrum | internal | published | `0x1851…7354`, `0x0249…273C`, `0x3C0f…5140` (depositor, team, infra) |
 | ~~Carrot Funding~~ | — | out of MVP | published | `0x77f252b5a4c1192efe09fcd7f9934a39c62ec85e` (executor) and all Carrot wallets below |
 | HyroTrader | solana | payout (USDT), balance hidden (`showBalance: false`) | published, flows confirmed | `Gry8B7fxWo6qce15A1ULPM7bC8YSkWghNDWQgYMNPCsS` |
-| Vanta Trading | base | payout | inferred, flows confirmed | `0xDfBE85153CEfE647Fd3dfcC1273d2C6C062C1Ab3` |
+| Vanta Trading | base | payout | inferred, flows confirmed | `0xDfBE85153CEfE647Fd3dfcC1273d2C6C062C1Ab3` (primary) |
+| Vanta Trading | base | payout | confirmed by Vanta | `0x68F1E7e4f72fBB32b66E74A6f123a5ACbA2dbfA2` (secondary) |
 | Vanta Trading | bittensor | reserve | published | `5EBz…EmuYn` (shown from `balance.json`, not fetched by `payouts.js`) |
 | Bungee Funded Perps | base | payout | inferred, flows confirmed | `0xf0d112cAE1147Ec8AFcD09D83195625D30F172c0` |
 

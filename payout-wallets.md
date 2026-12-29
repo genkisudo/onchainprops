@@ -43,6 +43,7 @@ Notes:
 | Firm | Chain | Sender seen | Evidence | Confidence |
 |---|---|---|---|---|
 | **Vanta Trading** | Base | `0xDfBE85153CEfE647Fd3dfcC1273d2C6C062C1Ab3` | Sent USDC in 3 separate reward txs (Nov 17, Nov 23, Nov 25), listed on Vanta's ledger. It is a plain wallet with EIP-7702 delegation code. | Medium. Consistent across 3 txs, but Vanta does not publish it. |
+| **Vanta Trading** | Base | `0x68F1E7e4f72fBB32b66E74A6f123a5ACbA2dbfA2` | Secondary Base USDC rewards payout wallet (confirmed by Vanta team, Dec 2026). | High. Provided directly by Vanta. |
 | **Bungee Funded Perps** | Base | `0xf0d112cAE1147Ec8AFcD09D83195625D30F172c0` (contract) | Sent the 172.14 USDC payout shown on Bungee's funded-perps page. The tx was submitted by EOA `0x9486019cb42bBB69313f5cd0BC69625b9192e2e0`. | Low. One tx, and no other transfers from it in the last ~100 minutes of Base blocks. |
 
 ## 3. Nothing published that I could find
