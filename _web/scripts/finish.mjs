@@ -71,6 +71,9 @@ export default function finish(dist) {
       if (!(sponsored.has(h) || /[?&]ref=/.test(h)) || /\srel="[^"]*\bsponsored\b/.test(tag)) return tag;
       return /\srel="/.test(tag) ? tag.replace(/\srel="/, ' rel="sponsored ') : tag.replace('<a', '<a rel="sponsored noopener"');
     });
+    for (const [tag] of s.matchAll(/<a\b[^>]*>/g)) {
+      if (/\shref="https:\/\/www\.ether\.fi\/@327dc90e"/.test(tag) && !/\srel="[^"]*\bsponsored\b/.test(tag)) problems.push(f + ': ether.fi referral link without rel="sponsored"');
+    }
     fs.writeFileSync(path.join(dist, f), s);
     html[f] = s;
     const body = s.slice(s.indexOf('<main'), s.indexOf('</main>')).replace(/<(script|style|svg)\b[\s\S]*?<\/\1>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');

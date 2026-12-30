@@ -14,7 +14,7 @@ export const resources = [
   { tag: 'Data', cat: 'data', title: 'Hypearnings', text: 'Live calendar, listings & watchlist for HIP-3 equity', url: '/resources/#hypearnings' },
   { tag: 'Analytics', cat: 'analytics', title: 'HyperTracker', text: 'Hyperliquid wallets, cohorts, positions & order flow', url: '/resources/#hypertracker' },
   { tag: 'Data', cat: 'data', title: 'Hydromancer', text: 'Market data for builders and traders, orderbook streaming, free historical data on S3', url: '/resources/#hydromancer' },
-  { tag: 'Cashback', cat: 'tools', title: 'ether.fi Cash', text: 'Traders can earn cashback on every purchase made with ether.fi', url: 'https://www.ether.fi/@327dc90e' },
+  { tag: 'Cashback', cat: 'tools', title: 'ether.fi Cash', text: 'Traders can earn cashback on every purchase made with ether.fi', url: 'https://www.ether.fi/@327dc90e', sponsored: true },
 ];
 
 export const resTabs = [
