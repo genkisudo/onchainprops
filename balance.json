@@ -1,56 +1,56 @@
 {
   "address": "5EBzTWPQxHR1f4fYMTvz1ohtworfFJvYgd5YXZofiQrEmuYn",
-  "updatedAt": "2026-12-29T15:18:10.892Z",
-  "block": 9829417,
-  "taoUsd": "175.30",
-  "taoUsdAt": "2026-12-29T15:17:58.257Z",
-  "liquidTao": "2.2082",
-  "liquidUsd": "387.09",
+  "updatedAt": "2026-12-30T14:36:38.428Z",
+  "block": 9833941,
+  "taoUsd": "157.24",
+  "taoUsdAt": "2026-12-30T14:36:27.229Z",
+  "liquidTao": "2.2081",
+  "liquidUsd": "347.20",
   "reservedTao": "0.0000",
-  "stakedAlphaTao": "781.8744",
-  "stakedAlphaUsd": "137062.58",
-  "totalTao": "784.0826",
-  "totalUsd": "137449.68",
+  "stakedAlphaTao": "846.8555",
+  "stakedAlphaUsd": "133159.56",
+  "totalTao": "849.0636",
+  "totalUsd": "133506.76",
   "positions": [
     {
       "netuid": 8,
       "hotkey": "5FeNwZ5oAqcJMitNqGx71vxGRWJhsdTqxFGVwPRfg8h2UZmo",
-      "alpha": "11748.6921",
-      "priceTao": "0.037163",
-      "tao": "436.6127",
-      "usd": "76538.20"
+      "alpha": "11807.5123",
+      "priceTao": "0.038811",
+      "tao": "458.2672",
+      "usd": "72057.93"
     },
     {
       "netuid": 8,
       "hotkey": "5EPeU7Y8bqokEVf31ZWPZkP3F7Kv1v3ALuhnpp5T5Fvfjp85",
-      "alpha": "9241.3446",
-      "priceTao": "0.037163",
-      "tao": "343.4330",
-      "usd": "60203.80"
+      "alpha": "9962.8524",
+      "priceTao": "0.038811",
+      "tao": "386.6732",
+      "usd": "60800.49"
     },
     {
       "netuid": 8,
       "hotkey": "5ChvVnkWEcRhaW5pFNt3w5gq1KnJbTMseHwxba5JD3oGwRaw",
-      "alpha": "48.3929",
-      "priceTao": "0.037163",
-      "tao": "1.7984",
-      "usd": "315.26"
+      "alpha": "48.5282",
+      "priceTao": "0.038811",
+      "tao": "1.8835",
+      "usd": "296.15"
     },
     {
       "netuid": 8,
       "hotkey": "5DkVUF5APWRLLwLYJtZ48g71E4KyksaS2h6YC8LzrRSUR4s8",
-      "alpha": "0.8161",
-      "priceTao": "0.037163",
-      "tao": "0.0303",
-      "usd": "5.32"
+      "alpha": "0.8166",
+      "priceTao": "0.038811",
+      "tao": "0.0317",
+      "usd": "4.98"
     }
   ],
   "treasury": {
     "address": "5F6tnxzAAxbhaWRmeUmB63JEM3VXBNSmqb3AwYJVDStQjw8y",
-    "updatedAt": "2026-12-29T15:18:12.604Z",
-    "totalTao": "38844.0570",
-    "totalUsd": "6809363.19",
-    "sn8AlphaTao": "38842.0602",
-    "sn8AlphaUsd": "6809013.16"
+    "updatedAt": "2026-12-30T14:36:40.385Z",
+    "totalTao": "40597.8216",
+    "totalUsd": "6383601.46",
+    "sn8AlphaTao": "40595.8256",
+    "sn8AlphaUsd": "6383287.62"
   }
 }

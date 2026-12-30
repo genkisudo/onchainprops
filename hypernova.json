@@ -1,17 +1,6 @@
 {
-  "updatedAt": "2026-12-29T15:17:13.769Z",
+  "updatedAt": "2026-12-30T14:25:07.963Z",
   "days": [
-    {
-      "date": "2026-11-29",
-      "payoutUsd": 57451.82,
-      "payoutCount": 50,
-      "fundedAumUsd": 9654416.96,
-      "fundedTraders": 150,
-      "signups": 13700,
-      "paidUsers": 1944,
-      "fundedUsers": 659,
-      "revenueUsd": 46801.13
-    },
     {
       "date": "2026-11-30",
       "payoutUsd": 64355.68,
@@ -330,15 +319,26 @@
       "paidUsers": 2350,
       "fundedUsers": 832,
       "revenueUsd": 35722.5
+    },
+    {
+      "date": "2026-12-29",
+      "payoutUsd": 22010.19,
+      "payoutCount": 28,
+      "fundedAumUsd": 8761411.61,
+      "fundedTraders": 154,
+      "signups": 16535,
+      "paidUsers": 2357,
+      "fundedUsers": 835,
+      "revenueUsd": 20379.5
     }
   ],
   "lifetime": {
-    "payoutsUsd": 5827823.67,
-    "revenueUsd": 5924935.8,
-    "signups": 16460,
-    "paidUsers": 2350,
-    "fundedUsers": 832,
-    "payoutRecipients": 573
+    "payoutsUsd": 5849833.85,
+    "revenueUsd": 5945315.3,
+    "signups": 16535,
+    "paidUsers": 2357,
+    "fundedUsers": 835,
+    "payoutRecipients": 574
   },
   "passRatePct": 21,
   "topMarkets": [
@@ -356,7 +356,7 @@
     },
     {
       "symbol": "GOLD",
-      "sharePct": 9.9
+      "sharePct": 10
     },
     {
       "symbol": "CL",
