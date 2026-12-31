@@ -163,7 +163,27 @@ test('verify-payout-invariants: missing payout counts fail', () => {
   const card = { stats: { 'Lifetime paid': { value: '$1', small: null } } };
   const problems = payout.missingPayoutCountProblems('Northbook', card, { payoutCount: { lifetime: 3 }, uniqueRecipients: { lifetime: 2 } });
   assert.ok(problems.some((p) => /Payouts, 30 days/.test(p)));
-  assert.ok(problems.some((p) => /Recipients, 30 days/.test(p)));
+  const recipients = payout.recipientCountProblems('Northbook', card, '<p>no table</p>', { totals: { uniqueRecipients: { '30d': 1, lifetime: 2 } }, wallets: [] }, {});
+  assert.ok(recipients.some((p) => /Recipients, 30 days/.test(p)));
+});
+
+test('verify-payout-invariants: C5 reads Carrot recipient counts from the per-wallet table', () => {
+  const table = fs.readFileSync(path.join(__dirname, 'verify-skills-fixtures/carrot-wallet-table.html'), 'utf8');
+  const card = { stats: { 'Payouts, 30 days': { value: '7', small: '145 lifetime' } } };
+  const chains = { hyperevm: { name: 'HyperEVM' }, arbitrum: { name: 'Arbitrum' } };
+  const firm = {
+    totals: { uniqueRecipients: { '30d': 4, lifetime: 47 } },
+    wallets: [
+      { role: 'payout', chain: 'hyperevm', address: '0x4aab0001', uniqueRecipients: { '30d': 2, lifetime: 18 } },
+      { role: 'payout', chain: 'arbitrum', address: '0x4aab0001', uniqueRecipients: { '30d': 2, lifetime: 10 } },
+      { role: 'payout', chain: 'hyperevm', address: '0x77f20002', uniqueRecipients: { '30d': 0, lifetime: 11 } },
+      { role: 'payout', chain: 'arbitrum', address: '0x77f20002', uniqueRecipients: { '30d': 0, lifetime: 21 } },
+    ],
+  };
+  assert.equal(payout.recipientCountProblems('Carrot Funding', card, table, firm, chains).length, 0);
+  firm.wallets[0].uniqueRecipients['30d'] = 9;
+  const problems = payout.recipientCountProblems('Carrot Funding', card, table, firm, chains);
+  assert.ok(problems.some((p) => /0x4aab, HyperEVM/.test(p) && /Recipients, 30 days/.test(p) && /9/.test(p)));
 });
 
 test('verify-payout-invariants: an empty homepage payout chart is empty, not missing', () => {

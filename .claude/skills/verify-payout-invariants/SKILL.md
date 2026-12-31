@@ -51,7 +51,7 @@ Exit 0 when every rule passes, 1 when a rule fails, 2 when it could not run.
 | C2 the built `llms.txt` tables list every visible firm once, in its category, with the split and max account from `firms.json`. A missing built file fails | `tableRows`, rule C2 |
 | C3 built `llms-full.txt` profiles: split, max account, profit target, daily and max drawdown match `firms.json`. A missing built file fails | `profiles`, rule C3 |
 | C4 the compare guide has a card for every visible firm, with a split tag that matches `firms.json`. Nested `<li>` tags are read. A card for a name that is not a visible or hidden firm fails | `compareCards`, rule C4 |
-| C5 payout totals and counts on firm pages, and the homepage payout card, match `payouts.json` and `vanta.json`, in the site's own formats; a firm without tracked payouts says "None yet". Missing count rows or an empty homepage chart fail | `paidCard`, `homeBars`, `usd`, `big`, rule C5 |
+| C5 payout totals and counts on firm pages, and the homepage payout card, match `payouts.json` and `vanta.json`, in the site's own formats; a firm without tracked payouts says "None yet". Recipient counts come from the top card when it has them, otherwise from the per-wallet table. Missing count rows or an empty homepage chart fail | `paidCard`, `homeBars`, `usd`, `big`, rule C5 |
 | C6 the pass rate on the Hypernova page matches `dune.json` | rule C6 |
 | H1 hidden firms (for example DojiFunded, Iceberg) stay out of the homepage table, `llms.txt`, `llms-full.txt` profiles, `sitemap.xml`, `/discount-codes`, the compare guide and other pages, including blog posts | rule H1 |
 

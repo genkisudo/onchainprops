@@ -266,9 +266,70 @@ export function missingPayoutCountProblems(name, card, totals) {
   else if (totals?.payoutCount?.lifetime != null && card.stats['Payouts, 30 days'].small == null) {
     problems.push(`${name}: firm page has no lifetime payout count`);
   }
-  if (totals?.uniqueRecipients) {
-    if (!card.stats['Recipients, 30 days']) problems.push(`${name}: firm page has no "Recipients, 30 days" count`);
-    else if (card.stats['Recipients, 30 days'].small == null) problems.push(`${name}: firm page has no lifetime recipient count`);
+  return problems;
+}
+
+/** Per-wallet plans table that lists recipient counts, or null. */
+export function walletPlansTable(html) {
+  const tables = [...String(html ?? '').matchAll(/<table\b[^>]*class="[^"]*\btt-plans\b[^"]*"[\s\S]*?<\/table>/g)].map(([t]) => t);
+  return tables.find((t) => /Recipients, 30 days/.test(t) && /Recipients, lifetime/.test(t)) ?? null;
+}
+
+export function walletTableColumns(tableHtml) {
+  return [...tableHtml.matchAll(/<th\b[^>]*role="columnheader"[^>]*>([\s\S]*?)<\/th>/g)].map(([, h]) => text(h)).slice(1);
+}
+
+export function walletTableRow(tableHtml, label) {
+  const re = new RegExp(`<tr\\b[^>]*>\\s*<th\\b[^>]*role="rowheader"[^>]*>${label}</th>([\\s\\S]*?)</tr>`);
+  const m = re.exec(tableHtml);
+  if (!m) return null;
+  return [...m[1].matchAll(/<td\b[^>]*role="cell"[^>]*>[\s\S]*?<span>([\s\S]*?)<\/span>/g)].map(([, c]) => text(c));
+}
+
+/** Match a table header such as "0x4aab, HyperEVM" to a payout wallet, as live.js does. */
+export function payoutWalletForHeader(wallets, chains, header) {
+  const m = /^(0x[0-9a-fA-F]+),\s*(.+)$/.exec(String(header ?? '').trim());
+  if (!m) return null;
+  const prefix = m[1].toLowerCase();
+  const chainLabel = m[2].trim();
+  return (wallets ?? []).find((w) => w.role === 'payout' && w.show !== false
+    && String(w.address).toLowerCase().startsWith(prefix)
+    && ((chains?.[w.chain]?.name ?? w.chain) === chainLabel || w.chain === chainLabel.toLowerCase())) ?? null;
+}
+
+export function recipientCountProblems(name, card, html, firm, chains) {
+  const problems = [];
+  if (!firm?.totals?.uniqueRecipients) return problems;
+  const rc = card.stats['Recipients, 30 days'];
+  if (rc) {
+    if (rc.small == null) problems.push(`${name}: firm page has no lifetime recipient count`);
+    return problems;
+  }
+  const table = walletPlansTable(html);
+  if (!table) {
+    problems.push(`${name}: firm page has no "Recipients, 30 days" count`);
+    return problems;
+  }
+  const cols = walletTableColumns(table);
+  const d30 = walletTableRow(table, 'Recipients, 30 days');
+  const life = walletTableRow(table, 'Recipients, lifetime');
+  if (!cols.length || !d30 || !life) {
+    problems.push(`${name}: per-wallet table is missing recipient rows`);
+    return problems;
+  }
+  if (d30.length !== cols.length || life.length !== cols.length) {
+    problems.push(`${name}: per-wallet recipient cells do not match the table columns`);
+  }
+  for (let i = 0; i < cols.length; i++) {
+    const w = payoutWalletForHeader(firm.wallets, chains, cols[i]);
+    if (!w?.uniqueRecipients) {
+      problems.push(`${name}: no payout wallet matches column "${cols[i]}"`);
+      continue;
+    }
+    const want30 = n0(w.uniqueRecipients['30d']);
+    const wantLife = n0(w.uniqueRecipients.lifetime);
+    if (d30[i] !== want30) problems.push(`${name}: ${cols[i]} Recipients, 30 days shows "${d30[i]}", snapshot gives "${want30}"`);
+    if (life[i] !== wantLife) problems.push(`${name}: ${cols[i]} Recipients, lifetime shows "${life[i]}", snapshot gives "${wantLife}"`);
   }
   return problems;
 }
@@ -313,6 +374,7 @@ async function main() {
   const payouts = jsonIf(path.join(repo, 'payouts.json'));
   const vanta = jsonIf(path.join(repo, 'vanta.json'));
   const dune = jsonIf(path.join(repo, 'dune.json'));
+  const chains = jsonIf(path.join(repo, 'chains.json')) ?? jsonIf(path.join(repo, '_web/src/client/chains.json'));
 
   // ---- Per-feed rules, from feed-checks.js
   let feedChecksMissing = false;
@@ -427,6 +489,7 @@ async function main() {
         expect.push(['30 days', card.sum, big(t.paidOut['30d'])]);
         expect.push(['lifetime paid', card.stats['Lifetime paid']?.value, usd(t.paidOut.lifetime)]);
         problems.push(...missingPayoutCountProblems(f.name, card, t));
+        problems.push(...recipientCountProblems(f.name, card, html, shownPayout(f.name), chains));
         const pc = card.stats['Payouts, 30 days'];
         if (pc) {
           expect.push(['payouts 30 days', pc.value, n0(t.payoutCount['30d'])]);
