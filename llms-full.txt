@@ -22,7 +22,7 @@ The following table lists all tracked onchain prop firms:
 | Propr | BVI | 80% | $300,000 | On demand ($20 min; processed within 24h) | Hyperliquid | https://www.propr.xyz/ | https://onchainprops.xyz/firms/propr |
 | Vest Capital | TBC | Up to 95% | $100,000 | On demand ($1 min; credited in 24h) | Arbitrum / Base | https://next.vestmarkets.com/vest-capital | https://onchainprops.xyz/firms/vest-capital |
 | Bungee Funded Perps | TBC | 80% | $100,000 | On demand ($50 min; daily payout allowance) | Base / Hyperliquid | https://www.bungee.exchange/funded-perps | https://onchainprops.xyz/firms/bungee-funded-perps |
-| Carrot Funding | — | Up to 90% | $100,000 | On demand (USDC, $125 min before the split) | Hyperliquid | https://carrotfunding.io/ | https://onchainprops.xyz/firms/carrot-funding |
+| Carrot Funding | — | Up to 90% | $100,000 | On demand (100 USDC min) | Hyperliquid | https://carrotfunding.io/ | https://onchainprops.xyz/firms/carrot-funding |
 | Northbook | TBC | 80% (90% add-on) | $100,000 | On demand ($10 min; no waiting period) | Hyperliquid (prices only) | https://northbook.xyz/ | https://onchainprops.xyz/firms/northbook |
 | o2 Turbo | TBC | Up to 100% | $20,000 | Instant (Orders and positions must be closed) | Fuel | https://o2.app/ | https://onchainprops.xyz/firms/o2-turbo |
 | FUNDED by FOXIFY | BVI | 80% (70% automated) | $10,000 | At each level (Paid when points + profit target hit) | Arbitrum / Berachain / Hyperliquid | https://www.foxify.trade/ | https://onchainprops.xyz/firms/funded-by-foxify |
@@ -271,7 +271,7 @@ Last updated: 2026-12-01
 - Daily drawdown: 3-4%
 - Max drawdown: 3-8%
 - Max leverage: 5x
-- Payout frequency: On demand (USDC, $125 min before the split) (https://carrotfunding.io/rulebook/)
+- Payout frequency: On demand (100 USDC min) (https://carrotfunding.io/rulebook/)
 - Payout speed: Within 24h
 - Rules enforced onchain: No
 - Onchain analytics: Live
