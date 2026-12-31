@@ -17,6 +17,14 @@
 const fs = require('fs');
 const path = require('path');
 const { spawnSync, execFileSync } = require('child_process');
+const { isValidBalance } = require('./balance');
+const { isValidBuyback } = require('./buyback');
+const { isValidDune } = require('./dune');
+const { isValidFoxify } = require('./foxify');
+const { isValidHypernova } = require('./hypernova');
+const { isValidPropr } = require('./propr');
+const { isValidVanta } = require('./vanta');
+const { isValidVault } = require('./vault');
 
 const ROOT = __dirname;
 const STATUS_FILE = 'feed-status.json';
@@ -31,7 +39,18 @@ const DAILY_FEEDS = [
 ];
 const REPORT_FEEDS = ['payouts.json', 'carrot.json'];
 const ALL_FEEDS = [...DAILY_FEEDS, ...REPORT_FEEDS];
-const CONTENT_CHECKS = new Set(['duplicates', 'lifetimeDrop', 'windowOrder', 'passRate', 'unreadable']);
+const CONTENT_CHECKS = new Set(['duplicates', 'lifetimeDrop', 'windowOrder', 'passRate', 'unreadable', 'invalid']);
+const CLOCK_SKEW_MS = 10 * 60e3;
+const VALIDATORS = {
+  'balance.json': isValidBalance,
+  'buyback.json': isValidBuyback,
+  'dune.json': isValidDune,
+  'foxify.json': isValidFoxify,
+  'hypernova.json': isValidHypernova,
+  'propr.json': isValidPropr,
+  'vanta.json': isValidVanta,
+  'vault.json': isValidVault
+};
 
 const FILE_DATE = {
   'balance.json': 'updatedAt',
@@ -115,8 +134,10 @@ const duplicateRecent = (recent) => {
   return null;
 };
 
-const droppedUsd = (prev, next) => Number.isFinite(prev) && Number.isFinite(next) && next < prev - 1;
-const droppedCount = (prev, next) => Number.isFinite(prev) && Number.isFinite(next) && next < prev;
+const asAmount = (v) => (typeof v === 'number' ? v : (typeof v === 'string' && v.trim() !== '' ? Number(v) : NaN));
+const badAmount = (v) => !Number.isFinite(asAmount(v)) || asAmount(v) < 0;
+const droppedUsd = (prev, next) => Number.isFinite(asAmount(prev)) && Number.isFinite(asAmount(next)) && asAmount(next) < asAmount(prev) - 1;
+const droppedCount = (prev, next) => Number.isFinite(asAmount(prev)) && Number.isFinite(asAmount(next)) && asAmount(next) < asAmount(prev);
 
 const windowBreak = (pairs) => {
   for (const [label, a, b] of pairs) {
@@ -163,6 +184,25 @@ const contentChecks = (file, data, previous, extra = {}) => {
   if (!data || typeof data !== 'object') {
     fail('unreadable', `${file} is unreadable`);
     return { failed, errors };
+  }
+
+  const validator = VALIDATORS[file];
+  if (validator && !validator(data)) fail('invalid', `${file} failed its snapshot validator`);
+  if ((file === 'hypernova.json' || file === 'propr.json') && !(Array.isArray(data.days) && data.days.length > 0)) {
+    fail('invalid', `${file} days is empty`);
+  }
+  if (file === 'balance.json') {
+    if (!data.treasury || typeof data.treasury !== 'object') fail('invalid', 'balance.json treasury is missing');
+    if (!Array.isArray(data.positions) || data.positions.length === 0) fail('invalid', 'balance.json positions is empty');
+    for (const key of ['totalUsd', 'liquidUsd', 'stakedAlphaUsd']) {
+      if (data[key] !== undefined && badAmount(data[key])) fail('invalid', `balance.json ${key} is not a non-negative amount`);
+    }
+  }
+  if (file === 'buyback.json' && badAmount(data.buybackValueUsd)) {
+    fail('invalid', 'buyback.json buybackValueUsd is not a non-negative amount');
+  }
+  if (file === 'vault.json' && (badAmount(data.accountValueUsd) || asAmount(data.accountValueUsd) <= 0)) {
+    fail('invalid', 'vault.json accountValueUsd is not a positive amount');
   }
 
   if (file === 'payouts.json') {
@@ -356,6 +396,10 @@ const checkAll = ({
 
     const successMs = parseTime(lastSuccessAt);
     const staleLimit = file === 'payouts.json' ? null : FEED_STALE_H;
+    if (successMs != null && successMs - now > CLOCK_SKEW_MS) {
+      failedChecks.push('clockSkew');
+      errors.push(`${file}: last success ${lastSuccessAt} is more than 10 minutes ahead of now`);
+    }
     if (staleLimit != null && (successMs == null || now - successMs > staleLimit * H)) {
       failedChecks.push('stale');
       errors.push(`${file}: last success ${lastSuccessAt || 'unknown'} is more than ${staleLimit}h ago`);
@@ -421,9 +465,9 @@ const formatReport = (status) => {
   ].join('\n');
 };
 
-const loadResults = (dir) => {
+const loadResults = (dir, { ci = false } = {}) => {
   const out = {};
-  if (!dir || !fs.existsSync(dir)) return { results: out, resultsRequired: false };
+  if (!dir || !fs.existsSync(dir)) return { results: out, resultsRequired: Boolean(ci) };
   for (const file of DAILY_FEEDS) {
     const p = path.join(dir, file.replace(/\.json$/, '') + '.json');
     const alt = path.join(dir, file);
@@ -437,7 +481,7 @@ const loadResults = (dir) => {
 
 const gitShow = (file) => {
   try {
-    return execFileSync('git', ['show', `HEAD:${file}`], { cwd: ROOT, encoding: 'utf8' });
+    return execFileSync('git', ['show', `HEAD:${file}`], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
   } catch {
     return null;
   }
@@ -467,12 +511,13 @@ const loadWorking = () => {
   };
 };
 
-const runChecks = ({ now = Date.now(), write = false, restore = false } = {}) => {
+const runChecks = ({ now = Date.now(), write = false, restore = false, report = false, ci = false } = {}) => {
   const working = loadWorking();
+  const fromHead = write || restore || report;
   const previous = {};
-  for (const file of ALL_FEEDS) previous[file] = write || restore ? loadPrevious(file) : working.files[file];
-  const previousState = write || restore ? loadPrevious('payouts-state.json') : working.state;
-  const { results, resultsRequired } = write ? loadResults(resultsDir()) : { results: {}, resultsRequired: false };
+  for (const file of ALL_FEEDS) previous[file] = fromHead ? loadPrevious(file) : working.files[file];
+  const previousState = fromHead ? loadPrevious('payouts-state.json') : working.state;
+  const { results, resultsRequired } = write ? loadResults(resultsDir(), { ci }) : { results: {}, resultsRequired: false };
   const outcome = checkAll({
     now,
     files: working.files,
@@ -558,16 +603,20 @@ if (require.main === module) {
     process.exit(ALL_FEEDS.some((f) => !status.feeds?.[f]?.ok) ? 1 : 0);
   }
   if (argv[0] === '--report') {
-    const outcome = runChecks({ write: false, restore: false });
+    const outcome = runChecks({ write: false, restore: false, report: true });
     process.stdout.write(formatReport(outcome.status));
     process.exit(0);
   }
-  const outcome = runChecks({ write: true, restore: true });
+  const outcome = runChecks({
+    write: true,
+    restore: true,
+    ci: Boolean(process.env.CI || process.env.GITHUB_ACTIONS)
+  });
   process.stdout.write(formatReport(outcome.status));
 }
 
 module.exports = {
   DAILY_FEEDS, REPORT_FEEDS, ALL_FEEDS, STATUS_FILE,
   checkAll, contentChecks, formatReport, duplicateRecent, fetchFailed,
-  hiddenNames, rowCount, runChecks, recordFetch
+  hiddenNames, rowCount, runChecks, recordFetch, loadResults, loadPrevious
 };

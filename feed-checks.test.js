@@ -2,61 +2,39 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const os = require('node:os');
 const path = require('node:path');
+const { execFileSync } = require('node:child_process');
 const {
-  checkAll, contentChecks, duplicateRecent, fetchFailed, hiddenNames, DAILY_FEEDS
+  checkAll, contentChecks, duplicateRecent, fetchFailed, hiddenNames, DAILY_FEEDS,
+  loadResults, loadPrevious, runChecks
 } = require('./feed-checks.js');
 
 const NOW = Date.parse('2026-12-31T12:00:00Z');
 const iso = (ms) => new Date(ms).toISOString();
 const H = 3600e3;
+const clone = (v) => JSON.parse(JSON.stringify(v));
 
-const fresh = (over = {}) => ({
-  'balance.json': {
-    updatedAt: iso(NOW - 6 * H),
-    positions: [{}, {}],
-    treasury: { updatedAt: iso(NOW - 6 * H) }
-  },
-  'buyback.json': { updatedAt: iso(NOW - 20 * H), buybackValueUsd: 100 },
-  'dune.json': { updatedAt: iso(NOW - 10 * H), evalAccounts: 100, passedEvals: 20, passRatePct: 20 },
-  'foxify.json': {
-    updatedAt: iso(NOW - 6 * H),
-    month: { volumeUsd: 10, feesUsd: 1, trades: 2, journeys: 1 },
-    lifetime: { volumeUsd: 100, feesUsd: 10, trades: 20, journeys: 5 }
-  },
-  'hypernova.json': {
-    updatedAt: iso(NOW - 12 * H),
-    days: Array.from({ length: 30 }, () => ({})),
-    lifetime: { payoutsUsd: 50 },
-    passRatePct: 21
-  },
-  'propr.json': {
-    updatedAt: iso(NOW - 6 * H),
-    days: Array.from({ length: 30 }, () => ({})),
-    lifetime: { payoutsUsd: 80, payoutCount: 9 }
-  },
-  'vanta.json': {
-    updatedAt: iso(NOW - 6 * H),
-    onchain: { '7d': { usd: 10, count: 1 }, '30d': { usd: 20, count: 2 }, lifetime: { usd: 30, count: 3 } },
-    allRails: { usd: 40, count: 4 }
-  },
-  'vault.json': { asOf: iso(NOW - 6 * H), accountValueUsd: 1 },
-  'carrot.json': {
-    updatedAt: iso(NOW - 6 * H),
-    days: Array.from({ length: 30 }, () => ({})),
-    listed: { payoutUsd: 10, count: 2 }
-  },
-  'payouts.json': {
-    generatedAt: iso(NOW - 6 * H),
-    firms: {
-      Acme: {
-        totals: { paidOut: { '24h': 1, '7d': 7, '30d': 30, lifetime: 100 }, payoutCount: { lifetime: 10 } },
-        wallets: [{ chain: 'arbitrum', address: '0x' + 'a'.repeat(40), role: 'payout', lastSuccessAt: iso(NOW - 2 * H), error: null }]
-      }
+const stamp = (file, data, at) => {
+  if (file === 'vault.json') data.asOf = at;
+  else if (file === 'payouts.json') data.generatedAt = at;
+  else data.updatedAt = at;
+  if (file === 'balance.json' && data.treasury) data.treasury.updatedAt = at;
+  if (file === 'payouts.json') {
+    for (const firm of Object.values(data.firms || {})) {
+      for (const w of firm.wallets || []) w.lastSuccessAt = at;
     }
-  },
-  ...over
-});
+  }
+  return data;
+};
+
+const fresh = (over = {}) => {
+  const files = {};
+  for (const file of [...DAILY_FEEDS, 'carrot.json', 'payouts.json']) {
+    files[file] = stamp(file, clone(require(`./${file}`)), iso(NOW - 6 * H));
+  }
+  return { ...files, ...over };
+};
 
 const state = (recent = [{ id: '0xabc:1:0xfrom:0xto:1' }]) => ({
   wallets: { 'arbitrum:0x1': { recent } }
@@ -101,7 +79,7 @@ test('a fetch failure keeps lastSuccessAt and marks the daily feed failed', () =
     files,
     resultsRequired: true,
     results: Object.fromEntries(DAILY_FEEDS.map((file) => [file, {
-      exitCode: file === 'propr.json' ? 0 : 0,
+      exitCode: 0,
       attemptedAt: iso(NOW),
       stderr: file === 'propr.json'
         ? '::warning::propr.js: fetch failed (HTTP 404 from www.propr.xyz/gateway/v1/stats/payouts). Keeping the existing propr.json.\n'
@@ -119,12 +97,8 @@ test('a fetch failure keeps lastSuccessAt and marks the daily feed failed', () =
 
 test('bootstrap with no prior status uses now after a successful fetch, and the file date after a failure', () => {
   const files = fresh({
-    'buyback.json': { updatedAt: '2026-12-01T00:00:00.000Z', buybackValueUsd: 100 },
-    'propr.json': {
-      updatedAt: '2026-12-26T15:43:22.148Z',
-      days: Array.from({ length: 30 }, () => ({})),
-      lifetime: { payoutsUsd: 80, payoutCount: 9 }
-    }
+    'buyback.json': { ...fresh()['buyback.json'], updatedAt: '2026-12-01T00:00:00.000Z' },
+    'propr.json': { ...fresh()['propr.json'], updatedAt: '2026-12-26T15:43:22.148Z' }
   });
   const results = Object.fromEntries(DAILY_FEEDS.map((file) => [file, {
     exitCode: 0,
@@ -143,7 +117,7 @@ test('bootstrap with no prior status uses now after a successful fetch, and the 
 
 test('a successful fetch does not seed lastSuccessAt from a source date', () => {
   const files = fresh({
-    'dune.json': { updatedAt: '2026-12-01T00:00:00.000Z', evalAccounts: 100, passedEvals: 20, passRatePct: 20 }
+    'dune.json': { ...fresh()['dune.json'], updatedAt: '2026-12-01T00:00:00.000Z' }
   });
   const results = Object.fromEntries(DAILY_FEEDS.map((file) => [file, { exitCode: 0, attemptedAt: iso(NOW), stderr: '' }]));
   const out = run({ files, status: null, results, resultsRequired: true });
@@ -155,18 +129,22 @@ test('content failures restore only the daily feed, never payouts or carrot', ()
   const previous = fresh();
   const files = fresh({
     'hypernova.json': { ...previous['hypernova.json'], passRatePct: 140 },
-    'carrot.json': { ...previous['carrot.json'], listed: { payoutUsd: 1, count: 1 } },
+    'carrot.json': { ...previous['carrot.json'], listed: { ...previous['carrot.json'].listed, payoutUsd: 1, count: 1 } },
     'payouts.json': {
       ...previous['payouts.json'],
       firms: {
-        Acme: {
-          ...previous['payouts.json'].firms.Acme,
-          totals: { paidOut: { '24h': 9, '7d': 7, '30d': 30, lifetime: 100 }, payoutCount: { lifetime: 10 } }
+        ...previous['payouts.json'].firms,
+        Hypernova: {
+          ...previous['payouts.json'].firms.Hypernova,
+          totals: {
+            ...previous['payouts.json'].firms.Hypernova.totals,
+            paidOut: { ...previous['payouts.json'].firms.Hypernova.totals.paidOut, '24h': 9e12 }
+          }
         }
       }
     }
   });
-  const out = run({ files, previous });
+  const out = run({ files, previous, hidden: hiddenNames(require('./firms.json')) });
   assert.deepEqual(out.restores, ['hypernova.json']);
   assert.equal(out.status.feeds['hypernova.json'].ok, false);
   assert.ok(out.status.feeds['hypernova.json'].failedChecks.includes('passRate'));
@@ -178,17 +156,14 @@ test('content failures restore only the daily feed, never payouts or carrot', ()
 });
 
 test('payout and carrot failures are report-only and do not fail the daily job', () => {
+  const previous = fresh();
   const files = fresh();
-  files['payouts.json'] = {
-    ...files['payouts.json'],
-    firms: {
-      Acme: {
-        ...files['payouts.json'].firms.Acme,
-        wallets: [{ ...files['payouts.json'].firms.Acme.wallets[0], error: 'rpc down' }]
-      }
-    }
-  };
-  const out = run({ files, previous: fresh() });
+  const firm = Object.keys(files['payouts.json'].firms).find((name) =>
+    files['payouts.json'].firms[name].wallets?.some((w) => w.show !== false));
+  files['payouts.json'] = clone(files['payouts.json']);
+  files['payouts.json'].firms[firm].wallets = files['payouts.json'].firms[firm].wallets.map((w) =>
+    w.show === false ? w : { ...w, error: 'rpc down' });
+  const out = run({ files, previous, hidden: hiddenNames(require('./firms.json')) });
   assert.equal(out.status.feeds['payouts.json'].ok, false);
   assert.equal(out.dailyFailed, false);
   assert.equal(out.anyFailed, true);
@@ -196,16 +171,20 @@ test('payout and carrot failures are report-only and do not fail the daily job',
 });
 
 test('lifetime drop, window order, pass rate and duplicates are detected on fixtures', () => {
-  assert.ok(contentChecks('buyback.json', { buybackValueUsd: 90 }, { buybackValueUsd: 100 }).failed.includes('lifetimeDrop'));
-  assert.equal(contentChecks('buyback.json', { buybackValueUsd: 100 }, { buybackValueUsd: 100 }).failed.length, 0);
+  const buyback = fresh()['buyback.json'];
+  assert.ok(contentChecks('buyback.json', { ...buyback, buybackValueUsd: buyback.buybackValueUsd - 10 }, buyback).failed.includes('lifetimeDrop'));
+  assert.equal(contentChecks('buyback.json', buyback, buyback).failed.length, 0);
+  const foxify = fresh()['foxify.json'];
   assert.ok(contentChecks('foxify.json', {
-    month: { volumeUsd: 11, feesUsd: 1, trades: 2, journeys: 1 },
-    lifetime: { volumeUsd: 10, feesUsd: 10, trades: 20, journeys: 5 }
-  }, null).failed.includes('windowOrder'));
-  assert.ok(contentChecks('dune.json', { passRatePct: 20, evalAccounts: 10, passedEvals: 11 }, null).failed.includes('passRate'));
+    ...foxify,
+    month: { ...foxify.month, volumeUsd: foxify.lifetime.volumeUsd + 1 }
+  }, null).failed.length > 0);
+  const dune = fresh()['dune.json'];
+  assert.ok(contentChecks('dune.json', { ...dune, passRatePct: 140 }, null).failed.includes('passRate'));
+  const vanta = fresh()['vanta.json'];
   assert.ok(contentChecks('vanta.json', {
-    onchain: { '7d': { usd: 9, count: 1 }, '30d': { usd: 8, count: 1 }, lifetime: { usd: 10, count: 2 } },
-    allRails: { usd: 10, count: 2 }
+    ...vanta,
+    onchain: { ...vanta.onchain, '7d': { ...vanta.onchain['7d'], usd: vanta.onchain['30d'].usd + 1 } }
   }, null).failed.includes('windowOrder'));
   assert.equal(duplicateRecent([{ id: 'a' }, { id: 'a' }]), 'duplicate id a');
   assert.match(
@@ -216,6 +195,23 @@ test('lifetime drop, window order, pass rate and duplicates are detected on fixt
     /same transfer stored twice/
   );
   assert.equal(duplicateRecent([{ id: '0xabc:5:0xfrom:0xto:1' }, { id: '0xabc:6:0xfrom:0xto:1' }]), null);
+});
+
+test('malformed daily feeds fail content checks', () => {
+  const base = fresh();
+  const fails = (file, data) => {
+    const result = contentChecks(file, data, base[file]);
+    assert.ok(result.failed.length > 0, `${file} should fail: ${JSON.stringify(data)}`);
+  };
+  fails('vault.json', {});
+  fails('vault.json', { ...base['vault.json'], accountValueUsd: -1 });
+  fails('hypernova.json', { ...base['hypernova.json'], days: [] });
+  fails('propr.json', { ...base['propr.json'], days: [] });
+  fails('balance.json', { ...base['balance.json'], positions: [] });
+  const noTreasury = { ...base['balance.json'] };
+  delete noTreasury.treasury;
+  fails('balance.json', noTreasury);
+  fails('buyback.json', { ...base['buyback.json'], buybackValueUsd: String(base['buyback.json'].buybackValueUsd) });
 });
 
 test('stale uses lastSuccessAt against the given now, not the wall clock', () => {
@@ -238,11 +234,63 @@ test('stale uses lastSuccessAt against the given now, not the wall clock', () =>
   assert.equal(later.status.feeds['vault.json'].ok, true);
 });
 
+test('a lastSuccessAt more than 10 minutes ahead of now fails', () => {
+  const files = fresh();
+  const status = priorStatus(files, iso(NOW + 11 * 60e3));
+  const out = run({ files, status });
+  assert.equal(out.status.feeds['vault.json'].ok, false);
+  assert.ok(out.status.feeds['vault.json'].failedChecks.includes('clockSkew'));
+  const ok = run({ files, status: priorStatus(files, iso(NOW + 9 * 60e3)) });
+  assert.equal(ok.status.feeds['vault.json'].failedChecks.includes('clockSkew'), false);
+});
+
 test('runFeed warnings count as a fetch failure even when the exit code is 0', () => {
   assert.equal(fetchFailed({ exitCode: 0, stderr: '::warning::dune.js: fetch failed (timed out). Keeping the existing dune.json.\n' }), true);
   assert.equal(fetchFailed({ exitCode: 1, stderr: 'balance.js failed: no key' }), true);
   assert.equal(fetchFailed({ exitCode: 0, stderr: '::warning::treasury not updated: timeout\n' }), false);
   assert.equal(fetchFailed({ exitCode: 0, stderr: '' }), false);
+});
+
+test('a missing feed-results folder is a fetch failure only when ci is set', () => {
+  const missing = path.join(os.tmpdir(), `feed-results-missing-${process.pid}`);
+  assert.equal(fs.existsSync(missing), false);
+  assert.deepEqual(loadResults(missing, { ci: false }), { results: {}, resultsRequired: false });
+  assert.deepEqual(loadResults(missing, { ci: true }), { results: {}, resultsRequired: true });
+  const files = fresh();
+  const out = checkAll({
+    now: NOW,
+    files,
+    previous: files,
+    state: state(),
+    previousState: state(),
+    status: priorStatus(files),
+    results: {},
+    resultsRequired: true,
+    hidden: new Set()
+  });
+  for (const file of DAILY_FEEDS) {
+    assert.equal(out.status.feeds[file].ok, false, file);
+    assert.ok(out.status.feeds[file].failedChecks.includes('fetch'), file);
+  }
+});
+
+test('report mode loads the previous snapshot from HEAD', () => {
+  const head = JSON.parse(execFileSync('git', ['show', 'HEAD:buyback.json'], { encoding: 'utf8' }));
+  assert.deepEqual(loadPrevious('buyback.json'), head);
+  assert.equal(loadPrevious('no-such-feed.json'), null);
+
+  const file = path.join(__dirname, 'buyback.json');
+  const original = fs.readFileSync(file, 'utf8');
+  try {
+    const dropped = JSON.parse(original);
+    dropped.buybackValueUsd = Math.max(0, dropped.buybackValueUsd - 10);
+    fs.writeFileSync(file, JSON.stringify(dropped, null, 2) + '\n');
+    const outcome = runChecks({ now: NOW, write: false, restore: false, report: true });
+    assert.equal(outcome.status.feeds['buyback.json'].ok, false);
+    assert.ok(outcome.status.feeds['buyback.json'].failedChecks.includes('lifetimeDrop'));
+  } finally {
+    fs.writeFileSync(file, original);
+  }
 });
 
 test('committed snapshots pass content invariants and are not checked for staleness', () => {
