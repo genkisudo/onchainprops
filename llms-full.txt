@@ -204,10 +204,10 @@ Last updated: 2026-12-01
 - Chain / markets: the Hyperliquid chain
 - Profit split: 80%
 - Max account: $300,000
-- $100k evaluation price: From $450 (checked 2026-12-01)
-- Profit target: 9-12%
-- Daily drawdown: 3-5%
-- Max drawdown: 3-8%
+- $100k evaluation price: From $360 (checked 2026-12-31)
+- Profit target: 9-10%
+- Daily drawdown: 3%
+- Max drawdown: 3-6%
 - Payout frequency: On demand ($20 min; processed within 24h) (https://www.propr.xyz/rules)
 - Payout speed: Within 24h, often a few minutes
 - Rules enforced onchain: No
@@ -216,7 +216,7 @@ Last updated: 2026-12-01
 - Discount: 30% off first purchase with code ONCHAINPROPS
 - Payout wallets: ethereum USDC (payout; published by the firm) 0x6E810d5c33a4355cE1b4107F5722787bFD7AcF24; ethereum USDC (reserve; published by the firm) 0x0353f53BD55b8011BAD3dE1D939FF4D8335cbB1d
 - Other addresses (internal, not payout wallets, not counted as trader payouts): hyperliquid 0x3b9e9c9f82eb1C321535FD2Bc48d8DB9E8E8c503 (Hedging wallet; published by the firm)
-- Terms last checked: 2026-12-23
+- Terms last checked: 2026-12-31
 
 #### Vest Capital
 - Summary: funded accounts on the Vest Markets perp exchange across crypto, stocks, indices, and commodities, with 1-Step evaluations, instant funding and a static drawdown.
@@ -500,7 +500,7 @@ B-booking means your orders are executed against a simulated environment that mi
 ### How the Math of Prop Firm Evaluations Actually Works (Even With No Edge)
 - URL: https://onchainprops.xyz/blog/prop-firm-evaluation-math-no-edge
 - Category: Guides
-- Published: 2026-12-20
+- Published: 2026-12-20 (Updated: 2026-12-31)
 - TL;DR: A fixed fee caps what an evaluation can cost you, while a funded payout is uncapped. In a 200,000-run simulation, a no-edge trader risking half a $2,000 trailing drawdown passed 28.8% of evaluations, about $347 per funded account. That only works with fixed risk, no costs and perfect discipline, and real results will be worse.
 
 A prop firm evaluation is a bet with a capped downside: you can lose the fee and nothing more. The payout on the other side is not capped the same way. That asymmetry is why some traders treat evaluations as cheap tickets rather than precious accounts. [@EGarlandTrader laid out the math in a recent thread](https://x.com/EGarlandTrader/status/2134357345346158988). We re-ran it ourselves to see which numbers hold and which depend on the assumptions.
@@ -568,7 +568,7 @@ A static drawdown stays $2,000 below your starting balance. An end-of-day traili
 Static wins at every size. Check which one you are buying. For example, from our review pages:
 
 - [Hypernova](https://onchainprops.xyz/firms/hypernova): 1-step assessments with **static** drawdown of 3% to 8% depending on the risk tier, and a 3% to 5% daily loss limit.
-- [Propr](https://onchainprops.xyz/firms/propr): 1-step accounts use a **static** drawdown (6% Classic, 3% Turbo, 5% Pro). 2-step accounts use a **trailing** drawdown of 8% that stops at the starting balance.
+- [Propr](https://onchainprops.xyz/firms/propr): 1-step accounts use a **static** drawdown (6% Classic, 3% Turbo, 5% Pro, 5% 1-Step Max). 2-step accounts use a **trailing** drawdown of 8% that stops at the starting balance. Pro 1-Step and Classic 2-Step are no longer sold; accounts bought earlier keep those limits.
 - [Vanta Trading](https://onchainprops.xyz/firms/vanta-trading): Classic accounts have a 5% **static** max loss. Pro accounts switch to an 8% **end-of-day trailing** limit.
 
 ## How Consistency Rules Change the Math
@@ -1718,7 +1718,7 @@ Propr makes its hedging public, with onchain hedging on Hyperliquid, payouts and
 ### Polymarket Prop Firms: Funded Prediction Market Trading Compared
 - URL: https://onchainprops.xyz/blog/polymarket-prop-firms
 - Category: Guides
-- Published: 2026-10-29 (Updated: 2026-12-23)
+- Published: 2026-10-29 (Updated: 2026-12-31)
 - TL;DR: Polymarket prop firms sell a one-time evaluation on simulated event-contract accounts priced off live Polymarket order books, then pay 70–90% of profits on funded accounts. Live today are Funding Predicts, PolyFundr, PropMarket and FundMyPrediction. None publishes a treasury or payout wallet, so what you can check onchain is limited to your own payout transfer.
 
 Every week someone slides into my DMs with the same question: which Polymarket prop firm actually pays? Fair. A year ago this category barely existed. Now a handful of firms sell funded accounts on event contracts. I read every firm's site and docs so you don't have to. Here's what's live, what the rules say, and what you can check onchain.
@@ -1763,7 +1763,7 @@ Our review: [Funding Predicts](https://onchainprops.xyz/firms/funding-predicts) 
 - **Payouts:** 80% split, 90% as an add-on. $10 minimum. Decisions "within 24 hours." One-time KYC before your first payout. Payout method: not disclosed.
 - **Onchain:** nothing disclosed. Status is mixed. The homepage says "Now open." The FAQ banner still says "launching soon." Schrödinger's prop firm.
 
-**Not included:** Propr, a perps firm that now also sells a Predictions challenge on Polymarket Up/Down markets ([rulebook](https://www.propr.xyz/rules), [our review](https://onchainprops.xyz/firms/propr)). FundedPoly is winding down. PolyFunded's site is under maintenance.
+**Not included:** Propr, a perps firm that now also sells a Predictions challenge on Polymarket markets across crypto, sports, politics and more ([rulebook](https://www.propr.xyz/rules), [our review](https://onchainprops.xyz/firms/propr)). FundedPoly is winding down. PolyFunded's site is under maintenance.
 
 ## Risks I'd Weigh First
 

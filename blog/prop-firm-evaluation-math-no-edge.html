@@ -14,7 +14,7 @@
     <meta property="og:description" content="A no-edge trader can still pass about 29% of prop firm evaluations. We re-ran the simulation: pass rates, risk size, trailing drawdown and consistency rules.">
     <meta property="og:image" content="https://onchainprops.xyz/og-image.jpg">
     <meta property="article:published_time" content="2026-12-20">
-    <meta property="article:modified_time" content="2026-12-20">
+    <meta property="article:modified_time" content="2026-12-31">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@onchain_props">
     <meta name="twitter:title" content="Prop Firm Evaluation Math, Even With No Edge (2026)">
@@ -41,9 +41,9 @@
       "description": "A no-edge trader can still pass about 29% of prop firm evaluations. We re-ran the simulation: pass rates, risk size, trailing drawdown and consistency rules.",
       "inLanguage": "en",
       "articleSection": "Guides",
-      "wordCount": 1459,
+      "wordCount": 1477,
       "datePublished": "2026-12-20",
-      "dateModified": "2026-12-20",
+      "dateModified": "2026-12-31",
       "mainEntityOfPage": "https://onchainprops.xyz/blog/prop-firm-evaluation-math-no-edge",
       "image": "https://onchainprops.xyz/og-image.jpg",
       "isPartOf": {
@@ -160,7 +160,7 @@
                 <h1>How the Math of Prop Firm Evaluations Actually Works (Even With No Edge)</h1>
                 <div class="blog-card-meta article-meta">
                     <span>By OnchainProps</span><span aria-hidden="true">·</span>
-                    <time datetime="2026-12-20">Dec 20, 2026</time><span aria-hidden="true">·</span><span>8 min read</span>
+                    <time datetime="2026-12-20">Dec 20, 2026</time><span aria-hidden="true">·</span><span>Updated <time datetime="2026-12-31">Dec 31, 2026</time></span><span aria-hidden="true">·</span><span>8 min read</span>
                 </div>
             </header>
             <aside class="article-tldr" aria-label="Short answer"><strong>Short answer</strong><p>A fixed fee caps what an evaluation can cost you, while a funded payout is uncapped. In a 200,000-run simulation, a no-edge trader risking half a $2,000 trailing drawdown passed 28.8% of evaluations, about $347 per funded account. That only works with fixed risk, no costs and perfect discipline, and real results will be worse.</p></aside>
@@ -185,7 +185,7 @@
                 <p>A static drawdown stays $2,000 below your starting balance. An end-of-day trailing drawdown follows your best close upward, so every winning day that doesn't finish the job uses up room.</p>
                 <div class="table-scroll"><table class="prop-table"><thead><tr><th>Trader, risk</th><th>Static</th><th>Trailing</th></tr></thead><tbody><tr><td>No edge, $1,000</td><td>40.6%</td><td>28.8%</td></tr><tr><td>No edge, $250</td><td>43.0%</td><td>26.7%</td></tr><tr><td>Modest edge (45%), $1,000</td><td>51.7%</td><td>36.9%</td></tr><tr><td>Modest edge (45%), $250</td><td>79.2%</td><td>56.7%</td></tr></tbody></table></div>
                 <p>Static wins at every size. Check which one you are buying. For example, from our review pages:</p>
-                <ul><li><a href="../firms/hypernova">Hypernova</a>: 1-step assessments with <strong>static</strong> drawdown of 3% to 8% depending on the risk tier, and a 3% to 5% daily loss limit.</li><li><a href="../firms/propr">Propr</a>: 1-step accounts use a <strong>static</strong> drawdown (6% Classic, 3% Turbo, 5% Pro). 2-step accounts use a <strong>trailing</strong> drawdown of 8% that stops at the starting balance.</li><li><a href="../firms/vanta-trading">Vanta Trading</a>: Classic accounts have a 5% <strong>static</strong> max loss. Pro accounts switch to an 8% <strong>end-of-day trailing</strong> limit.</li></ul>
+                <ul><li><a href="../firms/hypernova">Hypernova</a>: 1-step assessments with <strong>static</strong> drawdown of 3% to 8% depending on the risk tier, and a 3% to 5% daily loss limit.</li><li><a href="../firms/propr">Propr</a>: 1-step accounts use a <strong>static</strong> drawdown (6% Classic, 3% Turbo, 5% Pro, 5% 1-Step Max). 2-step accounts use a <strong>trailing</strong> drawdown of 8% that stops at the starting balance. Pro 1-Step and Classic 2-Step are no longer sold; accounts bought earlier keep those limits.</li><li><a href="../firms/vanta-trading">Vanta Trading</a>: Classic accounts have a 5% <strong>static</strong> max loss. Pro accounts switch to an 8% <strong>end-of-day trailing</strong> limit.</li></ul>
                 <h2 id="how-consistency-rules-change-the-math">How Consistency Rules Change the Math</h2>
                 <p>A consistency rule caps how much of your total profit can come from one day. With two wins of $1,520 ($3,040 total), each day is exactly half, so a 50% rule costs nothing. Tighter caps force more winning days:</p>
                 <div class="table-scroll"><table class="prop-table"><thead><tr><th>Consistency cap</th><th>Pass rate</th><th>Average trades</th><th>Cost per funded</th></tr></thead><tbody><tr><td>None</td><td>28.8%</td><td>3.2</td><td>$347</td></tr><tr><td>50%</td><td>28.8%</td><td>3.2</td><td>$347</td></tr><tr><td>40%</td><td>17.8%</td><td>3.6</td><td>$561</td></tr><tr><td>30%</td><td>12.6%</td><td>3.9</td><td>$792</td></tr><tr><td>20%</td><td>4.8%</td><td>4.2</td><td>$2,076</td></tr></tbody></table></div>
