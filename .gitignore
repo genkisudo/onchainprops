@@ -27,6 +27,8 @@ wrangler.toml
 # Local-only tooling, drafts, and artifacts (not for the static site)
 /scripts/*
 !/scripts/check.sh
+!/scripts/verify-site.mjs
+!/scripts/verify-payout-invariants.mjs
 .github/workflows/doc_checker.yml
 campaign/
 test-results/
