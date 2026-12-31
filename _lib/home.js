@@ -38,6 +38,9 @@ const {
     ctaLink
 } = require('./helpers');
 
+// Year in the homepage CollectionPage/ItemList names; independent of lastUpdated.
+const HOME_TITLE_YEAR = '2027';
+
 // "Best for" labels: exactly one hand-set `bestFor: { label, check }` per visible firm in firms.json.
 // `check` names a data claim the build verifies, warning (never changing the label) when another
 // firm now beats it.
@@ -329,8 +332,8 @@ ${item.paragraphs.map((p) => `        <p>${p}</p>`).join('\n')}
         },
         'collection-schema': {
             '@context': 'https://schema.org', '@type': 'CollectionPage',
-            name: `Top Onchain Prop Trading Firms ${year}`,
-            headline: `Prop Firm Comparison: Onchain Payouts, Profit Splits and Prices ${year}`,
+            name: `Top Onchain Prop Trading Firms ${HOME_TITLE_YEAR}`,
+            headline: `Prop Firm Comparison: Onchain Payouts, Profit Splits and Prices ${HOME_TITLE_YEAR}`,
             description: `Onchain crypto, offchain crypto and prediction market prop firms compared in one table by profit split, $100k price, payout speed, profit target and max drawdown. Includes ${joinNames(tableFirms.map(({ f }) => f.name))}.`,
             url: SITE, datePublished: '2025-06-15', dateModified: siteContentDate,
             isPartOf: { '@id': WEBSITE_ID }, author: { '@id': ORG_ID }, publisher: { '@id': ORG_ID },
@@ -339,7 +342,7 @@ ${item.paragraphs.map((p) => `        <p>${p}</p>`).join('\n')}
         },
         'itemlist-schema': {
             '@context': 'https://schema.org', '@type': 'ItemList',
-            name: `Top Onchain Prop Trading Firms ${year}`,
+            name: `Top Onchain Prop Trading Firms ${HOME_TITLE_YEAR}`,
             description: 'Onchain proprietary trading platforms in the Crypto (onchain) tab of the homepage comparison table',
             url: `${SITE}/#firms`, numberOfItems: propFirms.length,
             itemListElement: propFirms.map((f, i) => ({
