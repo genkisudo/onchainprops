@@ -1,17 +1,6 @@
 {
-  "updatedAt": "2026-12-30T14:25:07.963Z",
+  "updatedAt": "2026-12-31T14:43:39.580Z",
   "days": [
-    {
-      "date": "2026-11-30",
-      "payoutUsd": 64355.68,
-      "payoutCount": 63,
-      "fundedAumUsd": 10820377.61,
-      "fundedTraders": 158,
-      "signups": 13791,
-      "paidUsers": 1963,
-      "fundedUsers": 666,
-      "revenueUsd": 61221.25
-    },
     {
       "date": "2026-12-01",
       "payoutUsd": 84829.72,
@@ -330,15 +319,26 @@
       "paidUsers": 2357,
       "fundedUsers": 835,
       "revenueUsd": 20379.5
+    },
+    {
+      "date": "2026-12-30",
+      "payoutUsd": 29776.73,
+      "payoutCount": 40,
+      "fundedAumUsd": 9084281.29,
+      "fundedTraders": 158,
+      "signups": 16599,
+      "paidUsers": 2365,
+      "fundedUsers": 839,
+      "revenueUsd": 45806
     }
   ],
   "lifetime": {
-    "payoutsUsd": 5849833.85,
-    "revenueUsd": 5945315.3,
-    "signups": 16535,
-    "paidUsers": 2357,
-    "fundedUsers": 835,
-    "payoutRecipients": 574
+    "payoutsUsd": 5879610.58,
+    "revenueUsd": 5991121.3,
+    "signups": 16599,
+    "paidUsers": 2365,
+    "fundedUsers": 839,
+    "payoutRecipients": 579
   },
   "passRatePct": 21,
   "topMarkets": [
@@ -348,7 +348,7 @@
     },
     {
       "symbol": "ETH",
-      "sharePct": 18
+      "sharePct": 18.1
     },
     {
       "symbol": "XYZ100",
