@@ -1,0 +1,3 @@
+# The ruleset on main requires a code owner's approval. Without this file, an approval
+# from anyone with write access would count.
+* @genkisudo
