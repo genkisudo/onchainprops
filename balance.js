@@ -4,7 +4,22 @@
 
 const fs = require('fs');
 const path = require('path');
-const { fetchJson } = require('./fetch-util');
+const { fetchJson, isIso } = require('./fetch-util');
+
+const isAmount = (v) => {
+    const n = typeof v === 'number' ? v : (typeof v === 'string' && v.trim() !== '' ? Number(v) : NaN);
+    return Number.isFinite(n) && n >= 0;
+};
+
+const isValidBalance = (d) => Boolean(
+    d && typeof d === 'object' && !Array.isArray(d) &&
+    typeof d.address === 'string' && isIso(d.updatedAt) &&
+    Array.isArray(d.positions) && d.positions.length > 0 &&
+    d.treasury && typeof d.treasury === 'object' && !Array.isArray(d.treasury) && isIso(d.treasury.updatedAt) &&
+    ['taoUsd', 'liquidTao', 'liquidUsd', 'reservedTao', 'stakedAlphaTao', 'stakedAlphaUsd', 'totalTao', 'totalUsd'].every((k) => isAmount(d[k])) &&
+    isAmount(d.treasury.totalTao) && isAmount(d.treasury.totalUsd) &&
+    isAmount(d.treasury.sn8AlphaTao) && isAmount(d.treasury.sn8AlphaUsd)
+);
 
 const ADDRESS = '5EBzTWPQxHR1f4fYMTvz1ohtworfFJvYgd5YXZofiQrEmuYn';
 // SN8 owner wallet. Kept apart from the reserve: most of it is Vanta's own alpha token
@@ -122,4 +137,4 @@ const main = async () => {
 };
 
 if (require.main === module) main().catch((e) => { console.error(`balance.js failed: ${e.message}`); process.exit(1); });
-module.exports = { compute, treasury, toScaled, fmt };
+module.exports = { compute, treasury, toScaled, fmt, isValidBalance };

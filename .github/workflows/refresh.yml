@@ -33,22 +33,26 @@ jobs:
           node-version: 22
 
       - name: Fetch Taostats reserve balance
-        continue-on-error: true
         env:
           TAOSTATS_API_KEY: ${{ secrets.TAOSTATS_API_KEY }}
-        run: node balance.js
+        run: node feed-checks.js --record balance.json -- node balance.js
 
       - name: Fetch public firm stats
         run: |
-          for s in buyback.js foxify.js hypernova.js propr.js vanta.js vault.js; do
-            node "$s" || echo "::warning::$s failed; keeping existing snapshot"
-          done
+          node feed-checks.js --record buyback.json -- node buyback.js
+          node feed-checks.js --record foxify.json -- node foxify.js
+          node feed-checks.js --record hypernova.json -- node hypernova.js
+          node feed-checks.js --record propr.json -- node propr.js
+          node feed-checks.js --record vanta.json -- node vanta.js
+          node feed-checks.js --record vault.json -- node vault.js
 
       - name: Run Hypernova Dune queries
-        continue-on-error: true
         env:
           DUNE_API_KEY: ${{ secrets.DUNE_API_KEY }}
-        run: node dune.js || echo "::warning::dune.js failed; keeping existing snapshot"
+        run: node feed-checks.js --record dune.json -- node dune.js
+
+      - name: Check feeds and restore last good daily snapshots
+        run: node feed-checks.js
 
       # Payout wallets are indexed by onchain-refresh.yml (every 6h, PR by default),
       # which shares this concurrency group. This job only reads the committed payouts.json.
@@ -77,7 +81,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           FEEDS="balance.json payouts.json payouts-state.json buyback.json dune.json foxify.json hypernova.json propr.json vanta.json vault.json"
-          CHANGED=$(git diff --name-only -- $FEEDS)
+          CHANGED=$(git diff --name-only -- $FEEDS feed-status.json)
           if [ -z "$CHANGED" ]; then echo "No feeds changed."; exit 0; fi
           for f in $CHANGED; do cp "$f" "$RUNNER_TEMP/$f"; done
           for i in 1 2 3; do
@@ -86,10 +90,39 @@ jobs:
             for f in $CHANGED; do cp "$RUNNER_TEMP/$f" "$f"; done
             node build.js
             key=$(tr -d '[:space:]' < _indexnow/key.txt)
-            git add $CHANGED index.html compare.html discount-codes.html script.js llms.txt llms-full.txt sitemap.xml feed.xml firms blog.html blog "${key}.txt"
+            git add $CHANGED feed-status.json index.html compare.html discount-codes.html script.js llms.txt llms-full.txt sitemap.xml feed.xml firms blog.html blog "${key}.txt"
             if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
             git commit -q -m "chore: daily stats refresh [skip ci]"
             git push -q origin HEAD:main && exit 0
             sleep $((i * 10))
           done
           exit 1
+
+      - name: Report feed status
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [ ! -f feed-status.json ]; then
+            echo "feed-status.json is missing" | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          node feed-checks.js --summary | tee -a "$GITHUB_STEP_SUMMARY"
+          node feed-checks.js --summary > "$RUNNER_TEMP/feed-status.md"
+          gh label create refresh-status --color B60205 --description "Daily refresh feed status" --force >/dev/null
+          ISSUE=$(gh issue list --label refresh-status --state open --json number --jq '.[0].number // empty')
+          if node feed-checks.js --any-failed; then
+            if [ -n "$ISSUE" ]; then
+              gh issue close "$ISSUE" --comment "All clear as of $(date -u +%FT%TZ)."
+            fi
+          else
+            if [ -n "$ISSUE" ]; then
+              gh issue edit "$ISSUE" --body-file "$RUNNER_TEMP/feed-status.md" --add-assignee "$GITHUB_REPOSITORY_OWNER"
+            else
+              gh issue create --title "Daily refresh: feed checks failed" --label refresh-status --assignee "$GITHUB_REPOSITORY_OWNER" --body-file "$RUNNER_TEMP/feed-status.md"
+            fi
+          fi
+          if ! node feed-checks.js --daily-failed; then
+            exit 1
+          fi
