@@ -20,7 +20,7 @@ import CalcCard from './CalcCard.astro';
     <div class="res-grid is-limited" data-reveal-group>
       <CalcCard />
       {resources.map((r, i) => (
-        <a class={`card${i >= 6 ? ' is-extra' : ''}${i >= 4 ? ' is-extra-m' : ''}`} href={r.url} data-rcat={r.cat} data-reveal style={`--i:${i < 4 ? i % 2 : i % 4};--stagger:.05s`} {...(r.url.startsWith('http') && !r.url.includes('onchainprops.xyz') ? { target: '_blank', rel: 'noopener' } : {})}>
+        <a class={`card${i >= 6 ? ' is-extra' : ''}${i >= 4 ? ' is-extra-m' : ''}`} href={r.url} data-rcat={r.cat} data-reveal style={`--i:${i < 4 ? i % 2 : i % 4};--stagger:.05s`} {...(r.url.startsWith('http') && !r.url.includes('onchainprops.xyz') ? { target: '_blank', rel: r.sponsored ? 'sponsored noopener' : 'noopener' } : {})}>
           <div><span class="tag">{r.tag}</span><h3 class="h4">{r.title}</h3></div>
           <div class="card-foot"><p class="t-s">{r.text}</p><span class="arrow" aria-hidden="true" set:html={arrow} /></div>
         </a>

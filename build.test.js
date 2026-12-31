@@ -197,7 +197,7 @@ test('about, disclaimer and privacy sitemap dates stay on the page edit, not the
         runBuild(dir);
         const lastmod = lastmodOf(fs.readFileSync(path.join(dir, 'sitemap.xml'), 'utf8'));
         assert.equal(lastmod.get(`${SITE}/`), '2099-01-01');
-        assert.equal(lastmod.get(`${SITE}/about.html`), '2026-12-20');
+        assert.equal(lastmod.get(`${SITE}/about.html`), '2026-12-29');
         assert.equal(lastmod.get(`${SITE}/disclaimer.html`), '2026-12-05');
         assert.equal(lastmod.get(`${SITE}/privacy.html`), '2026-12-13');
         assert.equal(lastmod.get(`${SITE}/compare.html`), '2099-01-01');
@@ -211,6 +211,7 @@ test('sitemap dates for hand-edited pages are not older than their last edit', (
     const sitemap = readTmp('sitemap.xml');
     const lastmodOf = (loc) => new RegExp(`<loc>${loc.replace(/[.]/g, '\\.')}</loc>\\s*<lastmod>([^<]+)</lastmod>`).exec(sitemap)?.[1];
     // Floors, not exact dates: bump the constants in build.js when you edit these pages by hand.
+    assert.ok(lastmodOf(`${SITE}/about.html`) >= '2026-12-29', 'about.html lastmod predates the growth-page rewrite');
     assert.ok(lastmodOf(`${SITE}/ev-calculator.html`) >= '2026-12-24', 'ev-calculator.html lastmod predates the page');
     assert.ok(lastmodOf(`${SITE}/tools/glitch`) >= '2026-12-23', 'tools/glitch lastmod predates the payout wording edit');
     assert.ok(lastmodOf(`${SITE}/resources`) >= '2026-12-09', 'resources lastmod predates the Trading Tools move');
