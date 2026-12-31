@@ -4,7 +4,7 @@ description: "Polymarket prop firms compared: evaluation rules, payout methods a
 seoTitle: "Polymarket Prop Firms Compared: Funded Accounts 2026"
 category: guides
 date: 2026-10-29
-updated: 2026-12-23
+updated: 2026-12-31
 tldr: Polymarket prop firms sell a one-time evaluation on simulated event-contract accounts priced off live Polymarket order books, then pay 70–90% of profits on funded accounts. Live today are Funding Predicts, PolyFundr, PropMarket and FundMyPrediction. None publishes a treasury or payout wallet, so what you can check onchain is limited to your own payout transfer.
 ---
 
@@ -50,7 +50,7 @@ Our review: [Funding Predicts](https://onchainprops.xyz/firms/funding-predicts) 
 - **Payouts:** 80% split, 90% as an add-on. $10 minimum. Decisions "within 24 hours." One-time KYC before your first payout. Payout method: not disclosed.
 - **Onchain:** nothing disclosed. Status is mixed. The homepage says "Now open." The FAQ banner still says "launching soon." Schrödinger's prop firm.
 
-**Not included:** Propr, a perps firm that now also sells a Predictions challenge on Polymarket Up/Down markets ([rulebook](https://www.propr.xyz/rules), [our review](https://onchainprops.xyz/firms/propr)). FundedPoly is winding down. PolyFunded's site is under maintenance.
+**Not included:** Propr, a perps firm that now also sells a Predictions challenge on Polymarket markets across crypto, sports, politics and more ([rulebook](https://www.propr.xyz/rules), [our review](https://onchainprops.xyz/firms/propr)). FundedPoly is winding down. PolyFunded's site is under maintenance.
 
 ## Risks I'd Weigh First
 

@@ -45,7 +45,7 @@ const DISCLAIMER_LASTMOD = '2026-12-05';
 const PRIVACY_LASTMOD = '2026-12-13';
 // Hand-written pages that also carry GEN blocks: last real edit (prose, CTAs or rows),
 // or lastUpdated if that is later. Bump the constant when you edit the page by hand.
-const COMPARE_LASTMOD = '2026-12-24';
+const COMPARE_LASTMOD = '2026-12-31';
 const DISCOUNT_CODES_LASTMOD = '2026-12-22';
 const RESOURCES_LASTMOD = '2026-12-09';
 const EV_CALCULATOR_LASTMOD = '2026-12-24';

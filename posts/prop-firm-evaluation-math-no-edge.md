@@ -4,6 +4,7 @@ description: "A no-edge trader can still pass about 29% of prop firm evaluations
 seoTitle: Prop Firm Evaluation Math, Even With No Edge (2026)
 category: guides
 date: 2026-12-20
+updated: 2026-12-31
 tldr: A fixed fee caps what an evaluation can cost you, while a funded payout is uncapped. In a 200,000-run simulation, a no-edge trader risking half a $2,000 trailing drawdown passed 28.8% of evaluations, about $347 per funded account. That only works with fixed risk, no costs and perfect discipline, and real results will be worse.
 ---
 
@@ -72,7 +73,7 @@ A static drawdown stays $2,000 below your starting balance. An end-of-day traili
 Static wins at every size. Check which one you are buying. For example, from our review pages:
 
 - [Hypernova](../firms/hypernova): 1-step assessments with **static** drawdown of 3% to 8% depending on the risk tier, and a 3% to 5% daily loss limit.
-- [Propr](../firms/propr): 1-step accounts use a **static** drawdown (6% Classic, 3% Turbo, 5% Pro). 2-step accounts use a **trailing** drawdown of 8% that stops at the starting balance.
+- [Propr](../firms/propr): 1-step accounts use a **static** drawdown (6% Classic, 3% Turbo, 5% Pro, 5% 1-Step Max). 2-step accounts use a **trailing** drawdown of 8% that stops at the starting balance. Pro 1-Step and Classic 2-Step are no longer sold; accounts bought earlier keep those limits.
 - [Vanta Trading](../firms/vanta-trading): Classic accounts have a 5% **static** max loss. Pro accounts switch to an 8% **end-of-day trailing** limit.
 
 ## How Consistency Rules Change the Math

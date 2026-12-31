@@ -33,7 +33,7 @@ Individual firm reviews are linked from the firm names in the tables below.
 
 ## Firms covered
 
-The directory currently lists **14 firms** in one comparison table on [the homepage](https://onchainprops.xyz/#firms), with tabs for **All**, **Crypto onchain**, **Crypto offchain** and **Prediction markets**. The snapshot below lists the same firms, grouped by tab. It was last updated on **26 December 2026** from [`firms.json`](https://onchainprops.xyz/firms.json). Terms change often, so check the live table and the firm’s review page before relying on a number.
+The directory currently lists **14 firms** in one comparison table on [the homepage](https://onchainprops.xyz/#firms), with tabs for **All**, **Crypto onchain**, **Crypto offchain** and **Prediction markets**. The snapshot below lists the same firms, grouped by tab. It was last updated on **31 December 2026** from [`firms.json`](https://onchainprops.xyz/firms.json). Terms change often, so check the live table and the firm’s review page before relying on a number.
 
 Payout totals are not listed here because they refresh every 6 hours. See the payout card on [the homepage](https://onchainprops.xyz/), the firm’s review page, or [`payouts.json`](https://onchainprops.xyz/payouts.json).
 
@@ -54,7 +54,7 @@ Firms whose trading runs on a blockchain venue, mostly Hyperliquid, with some on
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | [Hypernova](https://onchainprops.xyz/firms/hypernova) | Instant payouts | Hyperliquid / Arbitrum | Up to 90% | $400 | Instant | 9% | 3-7% |
 | [Vanta Trading](https://onchainprops.xyz/firms/vanta-trading) | Large accounts | Bittensor / Hyperliquid | Up to 100% | $549 | Scheduled | 10% | 5% |
-| [Propr](https://onchainprops.xyz/firms/propr) | API trading | Hyperliquid | 80% | $450 | Within 24h | 9% | 3-8% |
+| [Propr](https://onchainprops.xyz/firms/propr) | API trading | Hyperliquid | 80% | $360 | Within 24h | 9% | 3-6% |
 | [Vest Capital](https://onchainprops.xyz/firms/vest-capital) | Multi-asset trading | Arbitrum / Base | Up to 95% | — | Within 24h | None | 2-8% |
 | [Bungee Funded Perps](https://onchainprops.xyz/firms/bungee-funded-perps) | Base traders | Base / Hyperliquid | 80% | $360 | Within 24h | 9% | 3-6% |
 | [Carrot Funding](https://onchainprops.xyz/firms/carrot-funding) | Best price for $100k account | Hyperliquid | Up to 90% | $309 | Within 24h | 5% | 3-8% |

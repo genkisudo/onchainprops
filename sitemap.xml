@@ -12,7 +12,7 @@
   <!-- Compare Firms — long-form comparison article -->
   <url>
     <loc>https://onchainprops.xyz/compare.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -33,7 +33,7 @@
   <!-- Propr — firm review & evaluation details -->
   <url>
     <loc>https://onchainprops.xyz/firms/propr</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -142,14 +142,14 @@
   <!-- Blog — payout safety and onchain prop trading guides -->
   <url>
     <loc>https://onchainprops.xyz/blog.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <!-- How the Math of Prop Firm Evaluations Actually Works (Even With No Edge) -->
   <url>
     <loc>https://onchainprops.xyz/blog/prop-firm-evaluation-math-no-edge</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -212,7 +212,7 @@
   <!-- Polymarket Prop Firms: Funded Prediction Market Trading Compared -->
   <url>
     <loc>https://onchainprops.xyz/blog/polymarket-prop-firms</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
