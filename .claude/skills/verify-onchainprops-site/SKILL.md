@@ -1,7 +1,7 @@
 ---
 name: verify-onchainprops-site
 description: Manual skill, loaded only when asked. Opens the built site in a browser and checks pages, the firm table, copy buttons, affiliate links and internal links, with screenshots as evidence. Use only when asked to verify the site in a browser, or to check a pull request's pages before review.
-argument-hint: "[base URL, default http://127.0.0.1:4330]"
+argument-hint: "[base URL of the preview you started]"
 disable-model-invocation: true
 ---
 
@@ -18,12 +18,22 @@ Only report. Don't edit files, push, comment on GitHub or merge.
 1. For a pull request, get it in its own folder: `git fetch origin pull/<n>/head && git worktree add --detach "$(mktemp -d)/pr" FETCH_HEAD`. Don't run code from a fork.
 2. If `firms.json`, `faq.json` or `posts/` changed, run `node build.js` and check that it changes nothing that isn't committed.
 3. Run `bash scripts/check.sh`. Stop if it fails.
-4. Serve the build the way GitHub Pages does, in the background: `cd _web && npm run preview`. It listens on http://127.0.0.1:4330. Use `PORT=4331` if that port is taken.
+4. Serve the build you just made, in the background, on a free port. Record the PID, wait until it responds, and confirm it is serving `_web/dist`:
+
+```bash
+PORT=$(node -e 'const n=require("net").createServer(); n.listen(0,"127.0.0.1",()=>{console.log(n.address().port); n.close();})')
+(cd _web && PORT="$PORT" npm run preview) &
+PREVIEW_PID=$!
+for i in $(seq 1 50); do curl -sf "http://127.0.0.1:$PORT/" >/dev/null && break; sleep 0.1; done
+test "$(curl -sf "http://127.0.0.1:$PORT/" | sha256sum)" = "$(sha256sum < _web/dist/index.html)"
+```
+
+Use `http://127.0.0.1:$PORT` as the base URL. If the hash check fails, the preview is not the build you just made: stop.
 
 ## 2. Run the check
 
 ```bash
-node scripts/verify-site.mjs http://127.0.0.1:4330 /tmp/verify-site
+node scripts/verify-site.mjs "http://127.0.0.1:$PORT" /tmp/verify-site
 ```
 
 Options: `--repo <root>` (where `firms.json` is, default the repo that holds the script), `--firm <slug>` (default `hypernova`), `--blog <slug>` (default `what-is-hyperliquid`).
@@ -47,8 +57,8 @@ Pages: `/`, `/compare.html`, `/firms/hypernova`, `/blog/what-is-hyperliquid`, ea
 | Shared address | `/?type=prediction` opens already filtered |
 | Compare page | `/compare.html` is the comparison guide and has no filter or sort controls; the script records that and checks that its contents links jump to their sections |
 | Copy buttons | every visible `[data-copy]` button on `/compare.html` and `/discount-codes` says "Copied" and puts its code on the clipboard |
-| Affiliate links | on every page in `sitemap.xml` plus `404.html`, every link to a firm `website` of an `isAffiliate` firm in `firms.json`, every `ref=` link and `https://www.ether.fi/@327dc90e` has `sponsored` in `rel` |
-| Internal links | every same-site `href` and `src` on those pages returns 200, and a `#fragment` on a page points to an element with that id |
+| Affiliate links | on every page in `sitemap.xml` plus `404.html`, every link to a firm `website` of an `isAffiliate` firm in `firms.json`, every `ref=` link and `https://www.ether.fi/@327dc90e` has `sponsored` in `rel`. Finding 0 such links is a failure |
+| Internal links | every same-site `href` and `src` on those pages returns 200, including absolute `https://onchainprops.xyz` links, and a `#fragment` on a page points to an element with that id |
 
 Sideways overflow is recorded per page (`horizontalOverflow`) but does not fail the run. Look at the mobile screenshots for it.
 
@@ -65,4 +75,4 @@ From the output folder:
 
 ## 5. Report
 
-Say which build or pull request was checked, then list each failure from `summary.json` with the page and viewport, then anything the screenshots show that the checks don't cover. Attach the screenshots. Stop the preview server you started, and remove a worktree you added.
+Say which build or pull request was checked, then list each failure from `summary.json` with the page and viewport, then anything the screenshots show that the checks don't cover. Attach the screenshots. Kill the preview with `kill "$PREVIEW_PID"`, and remove a worktree you added.

@@ -4,6 +4,7 @@
  *
  *   node scripts/verify-payout-invariants.mjs [--repo <root>] [--dist <built site>] [--base <git ref>]
  *                                            [--now <ISO time>] [--json <file>] [--no-fail-on-stale]
+ *                                            [--payouts-report-only]
  *
  * Reads the data files, the built site (_web/dist, from the strict build) and llms.txt / llms-full.txt.
  * Read-only: it writes nothing in the repo.
@@ -166,26 +167,118 @@ export function checkC2(llms, visible) {
   return { problems, rows: listed.size };
 }
 
+/** Outer <li class="rev"> cards, including nested <li> tags inside each card. */
 export function compareCards(html) {
-  return [...html.matchAll(/<li class="rev"[\s\S]*?<\/li>/g)].map(([c]) => ({
-    name: text(/<h3 class="h4">([\s\S]*?)<\/h3>/.exec(c)?.[1] ?? ''),
-    tags: [...c.matchAll(/<ul class="tags">([\s\S]*?)<\/ul>/g)].flatMap(([, t]) => [...t.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(([, x]) => text(x))),
-  }));
+  const cards = [];
+  const open = /<li\b[^>]*\bclass="[^"]*\brev\b[^"]*"[^>]*>/g;
+  let m;
+  while ((m = open.exec(html))) {
+    const start = m.index;
+    let i = m.index + m[0].length;
+    let depth = 1;
+    while (i < html.length && depth > 0) {
+      const nextOpen = html.slice(i).search(/<li[\s>]/);
+      const nextClose = html.indexOf('</li>', i);
+      if (nextClose < 0) break;
+      const openAt = nextOpen < 0 ? -1 : i + nextOpen;
+      if (openAt >= 0 && openAt < nextClose) {
+        depth++;
+        i = openAt + 3;
+      } else {
+        depth--;
+        i = nextClose + 5;
+      }
+    }
+    const c = html.slice(start, i);
+    cards.push({
+      name: text(/<h3 class="h4">([\s\S]*?)<\/h3>/.exec(c)?.[1] ?? ''),
+      tags: [...c.matchAll(/<ul class="tags">([\s\S]*?)<\/ul>/g)].flatMap(([, t]) => [...t.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(([, x]) => text(x))),
+    });
+    open.lastIndex = i;
+  }
+  return cards;
 }
 
-export function checkC4(compare, visible) {
+export function checkC4(compare, visible, hidden = []) {
   const problems = [];
   const cards = compareCards(compare);
+  const hiddenNames = new Set(hidden.map((f) => f.name));
   for (const { key, count } of duplicateKeys(cards.map((c) => c.name))) problems.push(`compare guide lists "${key}" ${count} times`);
   for (const c of cards) {
     const f = visible.find((x) => x.name === c.name);
-    if (!f) continue; // hidden firms are covered by H1
-    const splitTag = c.tags.find((t) => /split/i.test(t));
+    if (!f) {
+      if (!hiddenNames.has(c.name)) problems.push(`compare guide lists "${c.name}", which is not a visible firm in firms.json`);
+      continue; // hidden firms are covered by H1
+    }
     const pcts = (s) => (norm(s).match(/\d+(?:\.\d+)?%/g) ?? []).join(',');
-    if (splitTag && pcts(splitTag) !== pcts(f.split)) problems.push(`${f.name}: compare tag "${splitTag}", firms.json split "${f.split}"`);
+    const splitTag = c.tags.find((t) => /split/i.test(t))
+      ?? c.tags.find((t) => norm(t).toLowerCase().includes(norm(f.split).toLowerCase()));
+    if (!splitTag) problems.push(`${f.name}: compare card has no split tag`);
+    else if (pcts(f.split) && pcts(splitTag) !== pcts(f.split)) problems.push(`${f.name}: compare tag "${splitTag}", firms.json split "${f.split}"`);
+    else if (!pcts(f.split) && !norm(splitTag).toLowerCase().includes(norm(f.split).toLowerCase())) {
+      problems.push(`${f.name}: compare tag "${splitTag}", firms.json split "${f.split}"`);
+    }
   }
   for (const f of visible) if (!cards.some((c) => c.name === f.name)) problems.push(`${f.name}: visible firm has no card in the compare guide`);
   return { problems, cards };
+}
+
+/** Split checkAll feed failures into daily content, stale, and payout/carrot buckets. */
+export function classifyFeedFailures(feeds) {
+  const content = [], stale = [], payout = [];
+  for (const [file, f] of Object.entries(feeds)) {
+    if (f.ok) continue;
+    const line = `${file}: ${(f.failedChecks || []).join(', ')}: ${f.error}`;
+    if (f.reportOnly) payout.push(line);
+    else if ((f.failedChecks || []).every((c) => c === 'stale')) stale.push(line);
+    else content.push(line);
+  }
+  return { content, stale, payout };
+}
+
+export function flagArg(args, name) {
+  const i = args.indexOf(name);
+  if (i < 0) return { present: false, value: null };
+  const value = args[i + 1];
+  if (value == null || value.startsWith('--')) return { present: true, value: null };
+  return { present: true, value };
+}
+
+/** True when git show failed because the path is not in that ref. */
+export function isNewFileAtRef(stderr) {
+  return /does not exist in|exists on disk, but not in/.test(String(stderr ?? ''));
+}
+
+export function readBaseFile(repo, baseRef, file) {
+  try {
+    const raw = execFileSync('git', ['show', `${baseRef}:${file}`], { cwd: repo, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+    return { status: 'ok', data: JSON.parse(raw) };
+  } catch (e) {
+    const stderr = `${e.stderr ?? ''} ${e.message ?? ''}`;
+    if (isNewFileAtRef(stderr)) return { status: 'new' };
+    return { status: 'error', error: stderr.trim() || String(e) };
+  }
+}
+
+export function missingPayoutCountProblems(name, card, totals) {
+  const problems = [];
+  if (!card.stats['Payouts, 30 days']) problems.push(`${name}: firm page has no "Payouts, 30 days" count`);
+  else if (totals?.payoutCount?.lifetime != null && card.stats['Payouts, 30 days'].small == null) {
+    problems.push(`${name}: firm page has no lifetime payout count`);
+  }
+  if (totals?.uniqueRecipients) {
+    if (!card.stats['Recipients, 30 days']) problems.push(`${name}: firm page has no "Recipients, 30 days" count`);
+    else if (card.stats['Recipients, 30 days'].small == null) problems.push(`${name}: firm page has no lifetime recipient count`);
+  }
+  return problems;
+}
+
+export function hiddenFirmLinkProblem(rel, html, firm) {
+  if (rel === `/firms/${firm.slug}.html`) return null;
+  const links = [...html.matchAll(new RegExp(`href="/firms/${firm.slug}(?:\\.html)?(?:#[^"]*)?"`, 'g'))].length;
+  if (!links) return null;
+  const inCompareCard = rel === '/compare.html' && compareCards(html).some((c) => c.name === firm.name);
+  return `${firm.name}: hidden, but ${rel} links to /firms/${firm.slug} ${links} time(s)${inCompareCard ? ' from its own card in the firm-by-firm list' : ''}`;
 }
 
 async function main() {
@@ -193,8 +286,12 @@ async function main() {
   const opt = (name, dflt) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : dflt; };
   const repo = path.resolve(opt('--repo', path.join(import.meta.dirname, '..')));
   const dist = path.resolve(opt('--dist', path.join(repo, '_web/dist')));
-  const baseRef = opt('--base', null);
-  const nowArg = opt('--now', null);
+  const baseFlag = flagArg(args, '--base');
+  if (baseFlag.present && baseFlag.value == null) { console.error('--base needs a git ref'); process.exit(2); }
+  const baseRef = baseFlag.value;
+  const nowFlag = flagArg(args, '--now');
+  if (nowFlag.present && nowFlag.value == null) { console.error('--now needs an ISO time'); process.exit(2); }
+  const nowArg = nowFlag.value;
   let now = Date.now();
   if (nowArg) {
     now = Date.parse(nowArg);
@@ -202,6 +299,7 @@ async function main() {
   }
   const jsonOut = opt('--json', null);
   const staleIsFailure = !args.includes('--no-fail-on-stale');
+  const payoutsReportOnly = args.includes('--payouts-report-only');
 
   const results = [];
   const rule = (id, title, status, details = [], extra = {}) => results.push({ id, title, status, details, ...extra });
@@ -232,26 +330,24 @@ async function main() {
     for (const f of fc.ALL_FEEDS) {
       previous[f] = files[f];
       if (baseRef) {
-        try { previous[f] = JSON.parse(execFileSync('git', ['show', `${baseRef}:${f}`], { cwd: repo, encoding: 'utf8' })); } catch { /* new file */ }
+        const prev = readBaseFile(repo, baseRef, f);
+        if (prev.status === 'error') { console.error(`Could not read ${f} at --base ${baseRef}: ${prev.error}`); process.exit(2); }
+        if (prev.status === 'ok') previous[f] = prev.data;
       }
     }
     const outcome = fc.checkAll({
       now, files, previous, state, previousState: state, status, results: {}, resultsRequired: false,
       hidden: fc.hiddenNames(firmsJson),
     });
-    const content = [], stale = [], reportOnly = [];
-    for (const [file, f] of Object.entries(outcome.status.feeds)) {
-      if (f.ok) continue;
-      const line = `${file}: ${(f.failedChecks || []).join(', ')}: ${f.error}`;
-      if (f.reportOnly) reportOnly.push(line);
-      else if ((f.failedChecks || []).every((c) => c === 'stale')) stale.push(line);
-      else content.push(line);
-    }
-    rule('F1', `Per-feed content rules (feed-checks.js checkAll: duplicates, window order, pass rate, clockSkew, lifetime drop${baseRef ? ' vs ' + baseRef : ''})`,
+    const { content, stale, payout } = classifyFeedFailures(outcome.status.feeds);
+    rule('F1', `Daily feed content rules (feed-checks.js checkAll: window order, pass rate, clockSkew, lifetime drop, snapshot validity${baseRef ? ' vs ' + baseRef : ''})`,
       content.length ? 'fail' : 'pass', content, { checkedAt: new Date(now).toISOString() });
-    rule('F2', 'Feed freshness (feed-checks.js: 48h per feed, 36h or error per shown payout wallet)',
+    rule('F2', 'Daily feed freshness (feed-checks.js: 48h per daily feed)',
       stale.length ? (staleIsFailure ? 'fail' : 'warn') : 'pass', stale, { checkedAt: new Date(now).toISOString() });
-    rule('F3', 'Report-only feeds in phase 1 (payouts, carrot)', reportOnly.length ? 'warn' : 'pass', reportOnly);
+    rule('F3', payoutsReportOnly
+      ? 'Payouts and carrot feed checks (report-only: --payouts-report-only)'
+      : 'Payouts and carrot feed checks (duplicates, window order, lifetime drop, shown-wallet freshness)',
+      payout.length ? (payoutsReportOnly ? 'warn' : 'fail') : 'pass', payout);
     results.push({ id: 'F-table', title: 'feed-checks.js report', status: 'info', details: fc.formatReport(outcome.status).split('\n') });
   }
 
@@ -266,18 +362,22 @@ async function main() {
     rule('C1', 'Homepage table: every visible firm once, same category and max drawdown as firms.json', problems.length ? 'fail' : 'pass', problems, { rows: rows.length });
   }
 
-  // C2 llms.txt comparison tables
-  const llms = readIf(path.join(dist, 'llms.txt')) ?? readIf(path.join(repo, 'llms.txt')) ?? '';
-  const llmsFull = readIf(path.join(dist, 'llms-full.txt')) ?? readIf(path.join(repo, 'llms-full.txt')) ?? '';
+  // C2 llms.txt comparison tables. Built copies only: a missing file is a failure, not a fallback to the repo root.
+  const llms = readIf(path.join(dist, 'llms.txt'));
+  const llmsFull = readIf(path.join(dist, 'llms-full.txt'));
   {
-    const { problems, rows } = checkC2(llms, visible);
-    rule('C2', 'llms.txt tables: every visible firm once, same category, split and max account as firms.json', problems.length ? 'fail' : 'pass', problems, { rows });
+    const problems = [];
+    if (llms == null) problems.push(`built llms.txt missing at ${path.join(dist, 'llms.txt')}`);
+    const checked = checkC2(llms ?? '', visible);
+    problems.push(...checked.problems);
+    rule('C2', 'llms.txt tables: every visible firm once, same category, split and max account as firms.json', problems.length ? 'fail' : 'pass', problems, { rows: checked.rows });
   }
 
   // C3 llms-full.txt profiles: terms
   {
-    const p = profiles(llmsFull);
     const problems = [];
+    if (llmsFull == null) problems.push(`built llms-full.txt missing at ${path.join(dist, 'llms-full.txt')}`);
+    const p = profiles(llmsFull ?? '');
     if (!p) problems.push('llms-full.txt: "Detailed Firm Profiles" section missing');
     else {
       const fields = [['Profit split', 'split'], ['Max account', 'maxAccount'], ['Profit target', 'profitTarget'], ['Daily drawdown', 'dailyDrawdown'], ['Max drawdown', 'maxDrawdown']];
@@ -297,8 +397,8 @@ async function main() {
 
   // C4 compare guide cards: split tag and max account tag agree with firms.json
   {
-    const { problems, cards } = checkC4(compare, visible);
-    rule('C4', 'Compare guide: every visible firm has a card, and its split tag matches firms.json', problems.length ? 'fail' : 'pass', problems, { cards: cards.length });
+    const { problems, cards } = checkC4(compare, visible, hidden);
+    rule('C4', 'Compare guide: every visible firm has a card with a split tag that matches firms.json', problems.length ? 'fail' : 'pass', problems, { cards: cards.length });
   }
 
   // C5 payout figures on firm pages and the homepage match the snapshots
@@ -326,6 +426,7 @@ async function main() {
         const t = shownPayout(f.name).totals;
         expect.push(['30 days', card.sum, big(t.paidOut['30d'])]);
         expect.push(['lifetime paid', card.stats['Lifetime paid']?.value, usd(t.paidOut.lifetime)]);
+        problems.push(...missingPayoutCountProblems(f.name, card, t));
         const pc = card.stats['Payouts, 30 days'];
         if (pc) {
           expect.push(['payouts 30 days', pc.value, n0(t.payoutCount['30d'])]);
@@ -349,6 +450,7 @@ async function main() {
     // homepage payout card
     const bars = homeBars(home);
     if (!bars) problems.push('homepage: payout card bars not found');
+    else if (bars.length === 0) problems.push('homepage: payout card bars are empty');
     else for (const b of bars) {
       let want = null;
       if (b.name === 'Vanta Trading' && vanta) want = usd(vanta.onchain['30d'].usd);
@@ -379,14 +481,13 @@ async function main() {
   // H1 hidden firms do not leak into lists
   {
     const problems = [];
-    const notes = [];
     const pages = [];
     const walk = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) walk(p); else if (p.endsWith('.html')) pages.push(p); } };
     walk(dist);
     const homeSlugs = homeRows(home).map((r) => r.href?.replace(/^\/firms\//, ''));
     // llms tables and profiles
-    const llmsNames = ['## Onchain Prop Firm Comparison', '### Prediction Markets Prop Firms', '### Crypto (offchain) Prop Firms'].flatMap((h) => (tableRows(llms, h) ?? []).map((r) => r[0]));
-    const prof = profiles(llmsFull) ?? {};
+    const llmsNames = ['## Onchain Prop Firm Comparison', '### Prediction Markets Prop Firms', '### Crypto (offchain) Prop Firms'].flatMap((h) => (tableRows(llms ?? '', h) ?? []).map((r) => r[0]));
+    const prof = profiles(llmsFull ?? '') ?? {};
     for (const f of hidden) {
       if (homeSlugs.includes(f.slug)) problems.push(`${f.name}: hidden, but listed in the homepage table`);
       if (llmsNames.includes(f.name)) problems.push(`${f.name}: hidden, but listed in an llms.txt table`);
@@ -400,20 +501,16 @@ async function main() {
         const pf = GROUPS.flatMap(([k]) => pub[k] ?? []).find((x) => x.name === f.name);
         if (pf && !pf.hidden) problems.push(`${f.name}: hidden in firms.json, but the published firms.json does not mark it hidden`);
       }
-      // links to the hidden firm's page from other pages
       for (const p of pages) {
         const rel = '/' + path.relative(dist, p);
-        if (rel === `/firms/${f.slug}.html`) continue;
         const html = fs.readFileSync(p, 'utf8');
-        const links = [...html.matchAll(new RegExp(`href="/firms/${f.slug}(?:\\.html)?(?:#[^"]*)?"`, 'g'))].length;
-        if (!links) continue;
-        const inCompareCard = rel === '/compare.html' && new RegExp(`<li class="rev"[\\s\\S]*?<h3 class="h4">${f.name}</h3>`).test(html);
-        (inCompareCard ? problems : notes).push(`${f.name}: hidden, but ${rel} links to /firms/${f.slug} ${links} time(s)${inCompareCard ? ' from its own card in the firm-by-firm list' : ''}`);
+        const problem = hiddenFirmLinkProblem(rel, html, f);
+        if (problem) problems.push(problem);
       }
-      const cards = [...compare.matchAll(/<li class="rev"[\s\S]*?<\/li>/g)].map(([c]) => text(/<h3 class="h4">([\s\S]*?)<\/h3>/.exec(c)?.[1] ?? ''));
-      if (cards.includes(f.name) && !problems.some((x) => x.startsWith(`${f.name}: hidden, but /compare.html`))) problems.push(`${f.name}: hidden, but has a card in the compare guide's firm-by-firm list`);
+      const cards = compareCards(compare);
+      if (cards.some((c) => c.name === f.name) && !problems.some((x) => x.startsWith(`${f.name}: hidden, but /compare.html`))) problems.push(`${f.name}: hidden, but has a card in the compare guide's firm-by-firm list`);
     }
-    rule('H1', 'Hidden firms stay out of the homepage table, llms.txt, llms-full.txt profiles, sitemap, discount page and firm lists', problems.length ? 'fail' : 'pass', problems, { notes, hidden: hidden.map((f) => f.name) });
+    rule('H1', 'Hidden firms stay out of the homepage table, llms.txt, llms-full.txt profiles, sitemap, discount page, compare guide and other pages', problems.length ? 'fail' : 'pass', problems, { hidden: hidden.map((f) => f.name) });
   }
 
   const failed = results.filter((r) => r.status === 'fail');

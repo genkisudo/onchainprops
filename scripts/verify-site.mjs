@@ -4,7 +4,7 @@
  *
  *   node scripts/verify-site.mjs <base URL> <output dir> [--repo <repo root>] [--firm hypernova] [--blog what-is-hyperliquid]
  *
- * Serve the strict build first (cd _web && npm run preview, http://127.0.0.1:4330).
+ * Serve the strict build first (see the verify-onchainprops-site skill: preview on a free port).
  * Opens home, compare, one firm page and one blog post at 1280x800 and 390x844, and checks:
  *   - no console errors or page errors, 0 CSP violations, <html> has class "js"
  *   - the firm table on the homepage: tabs, chips, search and sort change the rows, and the address follows
@@ -31,6 +31,9 @@ export const VIEWPORTS = [
   { name: 'mobile', width: 390, height: 844 },
 ];
 export const ETHERFI = 'https://www.ether.fi/@327dc90e';
+export const SITE_ORIGIN = 'https://onchainprops.xyz';
+export const OVERALL_TIMEOUT_MS = 10 * 60 * 1000;
+export const FETCH_TIMEOUT_MS = 15_000;
 
 /** Firm website URLs that are affiliate links, as finish.mjs decides it: isAffiliate firms, website field. */
 export function affiliateUrls(firms) {
@@ -70,12 +73,19 @@ export function sponsoredProblems(page, html, affiliates) {
   return problems;
 }
 
-/** Internal hrefs of a page, as written. */
+/** Internal hrefs of a page. Absolute https://onchainprops.xyz links count as internal paths. */
 export function internalHrefs(html) {
   const out = new Set();
   for (const m of html.matchAll(/\s(?:href|src)="([^"]*)"/g)) {
     const h = decode(m[1]).trim();
-    if (!h || /^(https?:|mailto:|tel:|data:|javascript:|\/\/)/i.test(h)) continue;
+    if (!h || /^(mailto:|tel:|data:|javascript:|\/\/)/i.test(h)) continue;
+    if (/^https?:\/\//i.test(h)) {
+      try {
+        const u = new URL(h);
+        if (u.origin === SITE_ORIGIN) out.add(`${u.pathname}${u.search}${u.hash}`);
+      } catch { /* ignore malformed URLs */ }
+      continue;
+    }
     out.add(h);
   }
   return [...out];
@@ -123,8 +133,16 @@ async function main() {
   const firms = JSON.parse(fs.readFileSync(path.join(repo, 'firms.json'), 'utf8'));
   const affiliates = affiliateUrls(firms);
   const { chromium, from } = await loadPlaywright();
+  fs.rmSync(out, { recursive: true, force: true });
   fs.mkdirSync(out, { recursive: true });
-  const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome', args: ['--no-sandbox', '--disable-gpu'] });
+
+  let browser;
+  const timeout = setTimeout(() => {
+    console.error(`verify-site timed out after ${OVERALL_TIMEOUT_MS}ms`);
+    Promise.resolve(browser?.close()).catch(() => {}).finally(() => process.exit(2));
+  }, OVERALL_TIMEOUT_MS);
+  try {
+  browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome', args: ['--no-sandbox', '--disable-gpu'] });
 
   const pages = [
     { name: 'home', path: '/' },
@@ -379,6 +397,7 @@ async function main() {
       const btns = bp.locator('[data-copy]');
       const n = await btns.count();
       let clicked = 0;
+      let copyFailed = false;
       const details = [];
       for (let i = 0; i < n; i++) {
         const b = btns.nth(i);
@@ -389,22 +408,26 @@ async function main() {
         const label = (await b.locator('.promo-btn').textContent().catch(() => ''))?.trim();
         const clip = await bp.evaluate(() => navigator.clipboard.readText()).catch((e) => 'clipboard error: ' + e.message);
         const ok = label === 'Copied' && clip === code;
-        if (!ok) fail(`copy button ${i + 1} on ${p} at ${v}: label "${label}", clipboard "${clip}", code "${code}"`);
+        if (!ok) {
+          copyFailed = true;
+          fail(`copy button ${i + 1} on ${p} at ${v}: label "${label}", clipboard "${clip}", code "${code}"`);
+        }
         details.push(`${code}: ${ok ? 'ok' : 'FAIL'}`);
         clicked++;
         if (clicked === 1) await shot(bp, `${slug(p)}-${vp.name}-copy`);
         await bp.waitForTimeout(1500);
       }
-      step(`copy buttons on ${p}`, v, n > 0 && clicked > 0, `${clicked} of ${n} clicked: ${details.join(', ')}`);
+      step(`copy buttons on ${p}`, v, n > 0 && clicked > 0 && !copyFailed, `${clicked} of ${n} clicked: ${details.join(', ')}`);
       await bp.close();
     }
     await ctx.close();
   }
   await browser.close();
+  browser = null;
 
   // 3. Affiliate links and internal links, over every page in the sitemap plus 404
   const get = async (p) => {
-    const r = await fetch(base + p, { redirect: 'manual' }).catch((e) => ({ status: 0, error: e.message }));
+    const r = await fetch(base + p, { redirect: 'manual', signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) }).catch((e) => ({ status: 0, error: e.message }));
     return r;
   };
   const sitemap = await (await get('/sitemap.xml')).text();
@@ -424,6 +447,7 @@ async function main() {
     affProblems.push(...sponsoredProblems(p, html, affiliates));
   }
   summary.affiliate = { pages: htmlOf.size, referralLinks: affLinks, distinctUrls: [...affSeen].sort(), problems: affProblems };
+  if (affLinks === 0) fail('no affiliate or referral links found');
   for (const x of affProblems) fail(x);
 
   const ids = new Map();
@@ -471,7 +495,11 @@ async function main() {
   console.log(`  screenshots: ${summary.screenshots.length} in ${out}`);
   if (summary.failures.length) { console.log(`${summary.failures.length} failure(s):`); for (const f of summary.failures) console.log('  - ' + f); }
   else console.log('All checks passed.');
-  process.exit(summary.ok ? 0 : 1);
+  process.exitCode = summary.ok ? 0 : 1;
+  } finally {
+    clearTimeout(timeout);
+    if (browser) await browser.close().catch(() => {});
+  }
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) {
