@@ -220,6 +220,8 @@ test('sitemap dates for hand-edited pages are not older than their last edit', (
     assert.ok(lastmodOf(`${SITE}/firms/breakout`) >= '2026-12-20', 'breakout lastmod predates its discount badge');
     assert.ok(lastmodOf(`${SITE}/firms/funding-predicts`) >= '2026-12-22', 'funding-predicts lastmod predates the rules fix');
     assert.ok(lastmodOf(`${SITE}/firms/hyrotrader`) >= '2026-12-22', 'hyrotrader lastmod predates the payout minimum fix');
+    assert.ok(lastmodOf(`${SITE}/firms/carrot-funding`) >= '2026-12-31', 'carrot-funding lastmod predates the payout minimum and daily limit edit');
+    assert.ok(lastmodOf(`${SITE}/firms/vest-capital`) >= '2026-12-31', 'vest-capital lastmod predates the funding round sentence');
     const newestPost = [...sitemap.matchAll(/\/blog\/[^<]+<\/loc>\s*<lastmod>([^<]+)/g)].map((m) => m[1]).sort().pop();
     assert.ok(newestPost && lastmodOf(`${SITE}/blog.html`) >= newestPost, `blog.html lastmod predates its newest post (${newestPost})`);
 });
