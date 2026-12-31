@@ -301,7 +301,7 @@
       "payoutSpeed": "Within 24h",
       "rulesOnchain": "No",
       "payoutFrequency": "on-demand",
-      "payoutNote": "100 USDC min",
+      "payoutNote": "USDC, $125 min before the split",
       "payoutSource": "https://carrotfunding.io/rulebook/",
       "maxLeverage": "5x",
       "payoutsVerified": "Yes",
