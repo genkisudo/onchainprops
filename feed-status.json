@@ -1,0 +1,107 @@
+{
+  "updatedAt": "2026-12-31T12:10:34.175Z",
+  "feeds": {
+    "balance.json": {
+      "workflow": "daily",
+      "reportOnly": false,
+      "lastAttemptAt": "2026-12-31T12:10:34.175Z",
+      "lastSuccessAt": "2026-12-30T14:36:38.428Z",
+      "ok": true,
+      "error": null,
+      "rowCount": 4,
+      "failedChecks": []
+    },
+    "buyback.json": {
+      "workflow": "daily",
+      "reportOnly": false,
+      "lastAttemptAt": "2026-12-31T12:10:34.175Z",
+      "lastSuccessAt": "2026-12-30T14:22:25.762Z",
+      "ok": true,
+      "error": null,
+      "rowCount": 1,
+      "failedChecks": []
+    },
+    "dune.json": {
+      "workflow": "daily",
+      "reportOnly": false,
+      "lastAttemptAt": "2026-12-31T12:10:34.175Z",
+      "lastSuccessAt": "2026-12-30T14:36:59.284Z",
+      "ok": true,
+      "error": null,
+      "rowCount": 1,
+      "failedChecks": []
+    },
+    "foxify.json": {
+      "workflow": "daily",
+      "reportOnly": false,
+      "lastAttemptAt": "2026-12-31T12:10:34.175Z",
+      "lastSuccessAt": "2026-12-30T14:36:57.055Z",
+      "ok": true,
+      "error": null,
+      "rowCount": 1,
+      "failedChecks": []
+    },
+    "hypernova.json": {
+      "workflow": "daily",
+      "reportOnly": false,
+      "lastAttemptAt": "2026-12-31T12:10:34.175Z",
+      "lastSuccessAt": "2026-12-30T14:25:07.963Z",
+      "ok": true,
+      "error": null,
+      "rowCount": 30,
+      "failedChecks": []
+    },
+    "propr.json": {
+      "workflow": "daily",
+      "reportOnly": false,
+      "lastAttemptAt": "2026-12-31T12:10:34.175Z",
+      "lastSuccessAt": "2026-12-26T15:43:22.148Z",
+      "ok": false,
+      "error": "propr.json: last success 2026-12-26T15:43:22.148Z is more than 48h ago",
+      "rowCount": 30,
+      "failedChecks": [
+        "stale"
+      ]
+    },
+    "vanta.json": {
+      "workflow": "daily",
+      "reportOnly": false,
+      "lastAttemptAt": "2026-12-31T12:10:34.175Z",
+      "lastSuccessAt": "2026-12-30T14:36:58.852Z",
+      "ok": true,
+      "error": null,
+      "rowCount": 590,
+      "failedChecks": []
+    },
+    "vault.json": {
+      "workflow": "daily",
+      "reportOnly": false,
+      "lastAttemptAt": "2026-12-31T12:10:34.175Z",
+      "lastSuccessAt": "2026-12-30T14:36:58.727Z",
+      "ok": true,
+      "error": null,
+      "rowCount": 1,
+      "failedChecks": []
+    },
+    "payouts.json": {
+      "workflow": "onchain",
+      "reportOnly": true,
+      "lastAttemptAt": "2026-12-31T12:10:34.175Z",
+      "lastSuccessAt": "2026-12-31T06:06:55.468Z",
+      "ok": true,
+      "error": null,
+      "rowCount": 7856,
+      "failedChecks": []
+    },
+    "carrot.json": {
+      "workflow": "onchain",
+      "reportOnly": true,
+      "lastAttemptAt": "2026-12-31T12:10:34.175Z",
+      "lastSuccessAt": "2026-12-31T06:06:55.408Z",
+      "ok": true,
+      "error": null,
+      "rowCount": 30,
+      "failedChecks": []
+    }
+  }
+}
