@@ -40,7 +40,7 @@ const PAYOUT_TIERS = {
 
 // Hand-written pages. lastmod is the last significant edit of the page itself.
 // siteContentDate tracks firm, payout, and post data and must not be used here.
-const ABOUT_LASTMOD = '2026-12-29';
+const ABOUT_LASTMOD = '2026-12-31';
 const DISCLAIMER_LASTMOD = '2026-12-05';
 const PRIVACY_LASTMOD = '2026-12-13';
 // Hand-written pages that also carry GEN blocks: last real edit (prose, CTAs or rows),

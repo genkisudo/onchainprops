@@ -15,7 +15,8 @@ const inline = (raw) => typo(esc(raw)
   .replace(/`([^`]+)`/g, '<code>$1</code>')
   .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
   .replace(/(^|[\s(])\*([^*\s][^*]*)\*(?=[\s).,;:!?]|$)/g, '$1<em>$2</em>')
-  .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, text, href) => {
+  .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, href) => {
+    const text = label.replace(/\\\*/g, '*'); // a backslash-escaped asterisk in a link label is a literal asterisk
     if (/^https?:\/\//.test(href) && !href.startsWith('https://onchainprops.xyz')) return `<a href="${href}" target="_blank" rel="${/[?&]ref=/.test(href) ? 'sponsored noopener' : 'noopener'}">${text}</a>`;
     if (/^(mailto:|#)/.test(href)) return `<a href="${href}">${text}</a>`;
     // links between pages: any form used in the posts becomes a path from the site root
