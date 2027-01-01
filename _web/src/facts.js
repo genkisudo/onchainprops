@@ -22,7 +22,7 @@ const SIDE_PLANS = { Breakout: ['Spark'] };
 /** What a review says differently from the firm's entry in firms.json. @returns {string[]} */
 export const factProblems = (f, page) => {
   const out = [], say = (field, text) => out.push(`${f.name}: ${field} is "${f[field]}" in firms.json, but ${text}`);
-  const all = same(texts([page.title, page.desc, page.lead, page.paid, page.terms, page.sections]).join(' ')).replace(/<[^>]+>/g, '');
+  const all = same(texts([page.title, page.desc, page.lead, page.verdict, page.paid, page.terms, page.sections]).join(' ')).replace(/<[^>]+>/g, '');
   const says = (n, unit) => new RegExp(`(^|[^\\d.])${String(n).replace('.', '\\.')}(\\s*-\\s*[\\d.]+)?${unit}`).test(all);
 
   const amounts = [...all.matchAll(/\$[\d.,]*\d[km]?/g)].map((m) => money(m[0]));

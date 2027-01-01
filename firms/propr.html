@@ -65,50 +65,42 @@
         "mainEntity": [
             {
                 "@type": "Question",
-                "name": "What is Propr?",
+                "name": "Does Propr pay out?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Propr is a perps prop firm built on Hyperliquid, operated by Propr Limited (BVI) and backed by SwissBorg. Trader accounts are simulated; Propr publishes its payouts, reserve wallets, hedging account, revenue and pass rates on its transparency page. It offers 140+ crypto, stock, index, and commodity perps."
+                    "text": "Yes. Payouts are on demand in onchain USDC from $20, with no maximum and no payout fee. We track those transfers from Propr's published payout wallet: a public record of outflows, not proof of who received them."
                 }
             },
             {
                 "@type": "Question",
-                "name": "What is the Propr profit split?",
+                "name": "How fast are Propr payouts and in what currency?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Funded traders keep 80% of all profits. The remaining 20% goes to Propr. The split is the same on every account size and challenge type (Classic, Turbo and 1-Step Max), with no tiers or conditions."
+                    "text": "The rulebook promises processing within 24 hours, often a few minutes, in onchain USDC. Close all positions first; each payout takes all available profit and resets the balance."
                 }
             },
             {
                 "@type": "Question",
-                "name": "How do Propr payouts work?",
+                "name": "What are Propr's drawdown rules?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Payouts are on demand in USDC onchain, from a $20 minimum, with no cap on amount or number of requests and no payout fees. Each payout sweeps all available profit and resets the balance to the starting amount; all positions must be closed first. The rulebook promises processing within 24 hours, and Propr publishes live payout times on its transparency page. Every payout is listed with its transaction hash at propr.xyz/transparency."
+                    "text": "On the main challenges, the daily loss limit is 3% of the start-of-day balance. 1-Step max drawdown is static: 6% on Classic, 3% on Turbo and 5% on 1-Step Max. Touching either limit, even intraday, breaches the account."
                 }
             },
             {
                 "@type": "Question",
-                "name": "Are Propr trades verifiable onchain?",
+                "name": "How much does a Propr challenge cost?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "All A-booked trades executed on Propr accounts are routed through Hyperliquid and are verifiable onchain. Every A-booked trade, including entries, exits, and liquidations, is recorded on Hyperliquid's blockchain. Traders can independently verify A-booked trade history onchain."
+                    "text": "Classic 1-Step and Turbo 1-Step run from $5,000 to $100,000. A $100,000 account costs from $360 on Turbo. Fees are one-time and non-refundable once the account is activated."
                 }
             },
             {
                 "@type": "Question",
-                "name": "Where is Propr available?",
+                "name": "Does Propr support API or bot trading?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Propr is open to traders in most countries, including the US and UK. It is not available in about 30 jurisdictions, including Russia, Belarus, Iran, North Korea, Nigeria, Pakistan, Bangladesh, Kazakhstan and Venezuela, the Crimea, Donetsk and Luhansk regions of Ukraine, or anywhere subject to OFAC sanctions."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "How does Propr decide who gets A-booked?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Propr uses an open-source algorithm published under XBorgLabs/ab-booking on GitHub. Every trader starts on B-book. The algorithm scores each trader on five dimensions — edge (Sharpe, profit factor, expectancy), behavior (sizing consistency, session regularity), risk (drawdown, tail risk), sample confidence (trade count, time in market), and market-relative returns. These combine into a composite score from 0 to 100. Routing is graduated: a score of ~70 sends roughly 50% of order flow live; 90 or above means 100% A-book. Red flags such as martingale patterns or a challenge passed in under 5 days can suppress A-booking independent of the score."
+                    "text": "Yes. Scalping, bots, AI agents and copy trading are allowed, and Propr has a REST and WebSocket API with Python and JavaScript SDKs. Hedging across Propr accounts or external exchanges, latency arbitrage and wash trading are banned."
                 }
             }
         ]
@@ -271,6 +263,10 @@
                 </section>
                 <!-- GEN:END firm-propr-stats -->
                 <div class="firm-detail-content">
+                    <h2>Is Propr worth it?</h2>
+                    <p>Propr is worth it for traders who want a Hyperliquid perps challenge with an 80% split, on-demand USDC payouts processed within 24 hours, and static drawdown of 3% to 6% on the main plans. A $100,000 account costs from $360, fees are one-time, and payouts leave a public onchain record you can check. It also fits API and bot traders: bots, AI agents and copy trading are allowed, with a REST and WebSocket API and Python and JavaScript SDKs.</p>
+                    <p>Checked <time datetime="2026-12-31">2026-12-31</time>. See <a href="../about.html#how-we-check">how OnchainProps checks firm terms and onchain payout records</a>.</p>
+
                     <h2>What Is Propr?</h2>
                     <p>Propr is a perps prop firm built on Hyperliquid, a decentralized perpetual futures exchange. It is run by Propr Limited (British Virgin Islands, Reg. No. 2211330), backed by SwissBorg, and launched on 14 April 2026. Trader accounts are simulated: your trades are signals, and Propr decides whether to copy them to Hyperliquid. What Propr makes public is the firm side: every payout, its reserve wallets, its hedging account, revenue and pass rates are on its <a href="https://www.propr.xyz/transparency" target="_blank" rel="noopener noreferrer">transparency page</a>.</p>
 
@@ -404,6 +400,40 @@
                     <h2>Propr KYC Verification and Refund Policy</h2>
                     <p>If your KYC verification is rejected, you will receive a notification with the reason. Common reasons include blurry documents, mismatched names, or unsupported document types.</p>
                     <p>All evaluation purchases are final and non-refundable. This applies whether you breach, fail to complete the evaluation, or choose not to trade. Review the full trading rules before purchasing to make sure the evaluation is right for you.</p>
+
+                    <h2>Frequently Asked Questions</h2>
+                    <div class="firm-faq">
+                        <details class="firm-faq-item">
+                            <summary class="firm-faq-question">Does Propr pay out?</summary>
+                            <div class="firm-faq-answer">
+                                <p>Yes. Payouts are on demand in onchain USDC from $20, with no maximum and no payout fee. We track those transfers from Propr's published payout wallet: a public record of outflows, not proof of who received them.</p>
+                            </div>
+                        </details>
+                        <details class="firm-faq-item">
+                            <summary class="firm-faq-question">How fast are Propr payouts and in what currency?</summary>
+                            <div class="firm-faq-answer">
+                                <p>The rulebook promises processing within 24 hours, often a few minutes, in onchain USDC. Close all positions first; each payout takes all available profit and resets the balance.</p>
+                            </div>
+                        </details>
+                        <details class="firm-faq-item">
+                            <summary class="firm-faq-question">What are Propr's drawdown rules?</summary>
+                            <div class="firm-faq-answer">
+                                <p>On the main challenges, the daily loss limit is 3% of the start-of-day balance. 1-Step max drawdown is static: 6% on Classic, 3% on Turbo and 5% on 1-Step Max. Touching either limit, even intraday, breaches the account.</p>
+                            </div>
+                        </details>
+                        <details class="firm-faq-item">
+                            <summary class="firm-faq-question">How much does a Propr challenge cost?</summary>
+                            <div class="firm-faq-answer">
+                                <p>Classic 1-Step and Turbo 1-Step run from $5,000 to $100,000. A $100,000 account costs from $360 on Turbo. Fees are one-time and non-refundable once the account is activated.</p>
+                            </div>
+                        </details>
+                        <details class="firm-faq-item">
+                            <summary class="firm-faq-question">Does Propr support API or bot trading?</summary>
+                            <div class="firm-faq-answer">
+                                <p>Yes. Scalping, bots, AI agents and copy trading are allowed, and Propr has a REST and WebSocket API with Python and JavaScript SDKs. Hedging across Propr accounts or external exchanges, latency arbitrage and wash trading are banned.</p>
+                            </div>
+                        </details>
+                    </div>
                 </div>
                 <a href="https://app.propr.xyz/r/ONCHAINPROPS" class="btn btn-primary" target="_blank"
                     rel="sponsored noopener noreferrer">Visit Propr ↗</a>

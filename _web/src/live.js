@@ -46,6 +46,7 @@ const row = (cat) => (f) => ({
   price: price(f.price100k), speed: speed(f.payoutSpeed), target: target(f.profitTarget), dd: f.maxDrawdown || '', cat,
   baseSplit: baseSplit(f.split), tracking: tracking(f),
   verified: f.payoutsVerified === 'Yes', url: f.website, max: f.maxAccount, hidden: !!f.hidden, code: f.discountCode || undefined,
+  lastVerified: f.lastVerified,
 });
 const all = [...db.propFirms.map(row('onchain')), ...db.cryptoPropFirms.map(row('offchain')), ...db.predictionMarketFirms.map(row('prediction'))];
 export const firms = all.filter((f) => !f.hidden);

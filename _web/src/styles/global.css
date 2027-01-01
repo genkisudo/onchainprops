@@ -880,6 +880,10 @@ html:not(.js) .show-all, html:not(.js) .res-more, html:not(.js) .burger, html:no
 .days-table :is(th, td) { padding: 6px 0; border-bottom: 1px solid var(--line); font-weight: 400; text-align: right; }
 .days-table th:first-child { text-align: left; }
 
+.review-verdict { padding: 0 0 64px; }
+.review-verdict .wrap { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.review-verdict .review-verdict-meta { font-size: 14px; line-height: 20px; color: var(--gray); }
+.review-verdict a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .article { padding-bottom: var(--sec); }
 .article .wrap { display: grid; grid-template-columns: 304px minmax(0, 760px); justify-content: space-between; gap: 32px; }
 .toc { position: sticky; top: 40px; align-self: start; transition: top var(--dur-ui) var(--ease); }
