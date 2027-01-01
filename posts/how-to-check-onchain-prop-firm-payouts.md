@@ -43,7 +43,7 @@ Our dashboards are on the [blockchain_explorators Dune profile](https://dune.com
 
 ## 4. Check Onchain Props
 
-This is what we do. [Onchain Props](https://onchainprops.xyz/) tracks onchain prop firms and checks the payout data for you. The [comparison table](https://onchainprops.xyz/#firms) shows which firms' payouts we track onchain and how fast each firm pays. Firm pages with payout data link to the real transfers on Etherscan or the chain explorer, so you can look at them yourself. Follow [@onchain_props](https://x.com/onchain_props) for updates.
+This is what we do. [Onchain Props](https://onchainprops.xyz/) tracks onchain prop firms and checks the payout data for you. The [comparison table](https://onchainprops.xyz/#firms) shows which firms' payouts we track onchain and how fast each firm pays. Firm pages with payout data link to the real transfers on Etherscan or the chain explorer, so you can look at them yourself. Start with [Propr's onchain payout records](../firms/propr) and [Hypernova's onchain payout records](../firms/hypernova), then match a recent transfer on the explorer. Follow [@onchain_props](https://x.com/onchain_props) for updates.
 
 ## 5. Check Their Discord
 
