@@ -7,6 +7,7 @@ import OnchainProof from '../../components/OnchainProof.astro';
 import HypernovaCharts from '../../components/HypernovaCharts.astro';
 import Article from '../../components/Article.astro';
 import Alternatives from '../../components/Alternatives.astro';
+import RelatedGuides from '../../components/RelatedGuides.astro';
 import Alerts from '../../components/Alerts.astro';
 import FirmSign from '../../components/FirmSign.astro';
 import { links, slug, firms } from '../../data.js';
@@ -56,6 +57,7 @@ const faqLd = qa && { '@context': 'https://schema.org', '@type': 'FAQPage', main
 {p.charts && <HypernovaCharts data={p.charts} />}
 <Article sections={p.sections} />
 <Alternatives items={p.alternatives} />
+<RelatedGuides />
 <Alerts
   kind="light"
   lines={['Rule changes and payouts at', `<em>${p.name}</em> and other firms, in one weekly email`]}

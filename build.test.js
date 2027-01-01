@@ -1324,3 +1324,50 @@ test('llms-full.txt blog text uses absolute onchainprops links, so relative post
     }
     assert.ok(llms.includes(`](${SITE}/firms/hypernova)`), 'llms-full.txt missing absolute ../firms link');
 });
+
+const RELATED_GUIDES = [
+    ['how-to-check-onchain-prop-firm-payouts', 'How to Check If an Onchain Prop Firm Is Still Paying Out (Red-Flag Checklist)'],
+    ['are-onchain-prop-firms-legit', 'Are Onchain Prop Firms Legit? How to Check a Payout Before You Buy a Challenge']
+];
+
+const relatedGuidesBlock = (html) => {
+    const m = /<section\b[^>]*aria-labelledby="related-guides-heading"[^>]*>[\s\S]*?<\/section>/.exec(html);
+    return m ? m[0] : null;
+};
+
+test('the payout-checking guide links to the Propr and Hypernova reviews', () => {
+    const html = readTmp('blog/how-to-check-onchain-prop-firm-payouts.html');
+    const links = anchors(html);
+    const propr = links.find((a) => a.href === '../firms/propr' || a.href === '../firms/propr.html');
+    const hypernova = links.find((a) => a.href === '../firms/hypernova' || a.href === '../firms/hypernova.html');
+    assert.ok(propr, 'payout-checking guide has no link to the Propr review');
+    assert.ok(hypernova, 'payout-checking guide has no link to the Hypernova review');
+    assert.match(html, />Propr's onchain payout records</);
+    assert.match(html, />Hypernova's onchain payout records</);
+    assert.doesNotMatch(html, />click here</i);
+});
+
+test('every visible firm page has a Related guides block with two existing guide links', () => {
+    const problems = [];
+    for (const f of allFirms().filter((x) => !x.hidden)) {
+        const page = `firms/${firmSlug(f)}.html`;
+        const html = readTmp(page);
+        const block = relatedGuidesBlock(html);
+        if (!block) {
+            problems.push(`${page}: missing Related guides block`);
+            continue;
+        }
+        if (!/>Related guides</.test(block)) problems.push(`${page}: Related guides heading missing`);
+        const links = anchors(block);
+        if (links.length !== 2) problems.push(`${page}: Related guides has ${links.length} links, expected 2`);
+        for (const [slug, title] of RELATED_GUIDES) {
+            const href = `../blog/${slug}`;
+            const link = links.find((a) => a.href === href || a.href === `${href}.html`);
+            if (!link) problems.push(`${page}: missing link to ${href}`);
+            else if (!block.includes(`>${title}<`)) problems.push(`${page}: anchor text for ${slug} is not the guide title`);
+            if (!fs.existsSync(path.join(tmp, 'blog', `${slug}.html`))) problems.push(`${href} does not exist`);
+        }
+        if (/>click here</i.test(block)) problems.push(`${page}: click here in Related guides`);
+    }
+    assert.deepEqual(problems, []);
+});

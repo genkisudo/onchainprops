@@ -39,6 +39,10 @@ const {
     newsletterForm,
     syncFooterDisclaimer
 } = require('./helpers');
+const { parseFrontmatter } = require('./blog');
+
+// Existing payout-safety guides linked from every firm page. Titles come from the posts.
+const RELATED_GUIDE_SLUGS = ['how-to-check-onchain-prop-firm-payouts', 'are-onchain-prop-firms-legit'];
 
 const FIRM_WEBPAGE_BEGIN = '<!-- GEN:BEGIN firm-webpage -->';
 const FIRM_WEBPAGE_END = '<!-- GEN:END firm-webpage -->';
@@ -513,6 +517,27 @@ ${cards}
 </section>`;
     };
 
+    const relatedGuide = (slug) => {
+        const src = read(`posts/${slug}.md`);
+        const m = /^---\n([\s\S]*?)\n---\n/.exec(src.replace(/\r/g, ''));
+        if (!m) throw new Error(`posts/${slug}.md: missing frontmatter`);
+        const title = parseFrontmatter(m[1], `posts/${slug}.md`).title;
+        if (!title) throw new Error(`posts/${slug}.md: frontmatter "title" is required`);
+        return { slug, title };
+    };
+    const relatedGuides = RELATED_GUIDE_SLUGS.map(relatedGuide);
+    const firmRelatedGuides = () => {
+        const items = relatedGuides.map((g) => `        <li><a href="../blog/${g.slug}" class="alt-all-link">${escHtml(g.title)}</a></li>`).join('\n');
+        return `<section class="firm-alternatives container" aria-labelledby="related-guides-heading">
+    <div class="alt-header">
+        <h2 id="related-guides-heading">Related guides</h2>
+    </div>
+    <ul>
+${items}
+    </ul>
+</section>`;
+    };
+
     const firmFooterExtrasBlock = (f) => {
         const slug = firmSlug(f);
         const alts = firmAlternatives(f);
@@ -522,7 +547,7 @@ ${newsletterForm(`firm-${slug}`, {
             lede: `Get a short weekly alert when ${escHtml(f.name)} or another tracked firm changes splits, drawdown rules, or misses a payout window. No shilling.`
         }).replace(/^/gm, '    ')}
 </section>`;
-        return [alts, nl].filter(Boolean).join('\n');
+        return [alts, firmRelatedGuides(), nl].filter(Boolean).join('\n');
     };
 
     const buildFirmPages = () => {
