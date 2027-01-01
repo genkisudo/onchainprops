@@ -248,9 +248,9 @@ Last updated: 2026-12-01
 - Profit split: 80%
 - Max account: $100,000
 - $100k evaluation price: From $280 (checked 2027-01-01)
-- Profit target: 9-12%
-- Daily drawdown: 3%
-- Max drawdown: 3-6%
+- Profit target: 6-9%
+- Daily drawdown: None
+- Max drawdown: 2-3%
 - Max leverage: 20x
 - Payout frequency: On demand ($50 min; daily payout allowance) (https://www.bungee.exchange/funded-perps/rules)
 - Payout speed: ~1 business day
