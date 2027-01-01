@@ -54,6 +54,15 @@ const faqLd = qa && { '@context': 'https://schema.org', '@type': 'FAQPage', main
 </Stats>
 {p.onchain && <OnchainProof data={p.onchain} />}
 {p.charts && <HypernovaCharts data={p.charts} />}
+{p.verdict && f.lastVerified && (
+  <section class="review-verdict" id="verdict" aria-labelledby="verdict-h">
+    <div class="wrap">
+      <h2 class="h3" id="verdict-h">Is {p.name} worth it?</h2>
+      <p class="t-xl gray" set:html={typeof p.verdict === 'string' ? p.verdict : p.verdict.html} />
+      <p class="review-verdict-meta">Checked <time datetime={f.lastVerified}>{f.lastVerified}</time>. See <a href="/about#how-we-check">how OnchainProps checks firm terms and onchain payout records</a>.</p>
+    </div>
+  </section>
+)}
 <Article sections={p.sections} />
 <Alternatives items={p.alternatives} />
 <Alerts
