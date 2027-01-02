@@ -36,7 +36,8 @@ const mdInline = (raw) => escHtml(raw)
         if (!/^(https?:\/\/|mailto:|\/|\.\.?\/|#|[\w-]+(\.html)?(#.*)?$)/.test(href)) return text;
         const ext = /^https?:\/\//.test(href) && !href.startsWith(SITE);
         const rel = /[?&]ref=/.test(href) ? 'sponsored noopener noreferrer' : 'noopener noreferrer';
-        return `<a href="${href}"${ext ? ` target="_blank" rel="${rel}"` : ''}>${text}</a>`;
+        // A backslash-escaped asterisk in a link label is a literal asterisk.
+        return `<a href="${href}"${ext ? ` target="_blank" rel="${rel}"` : ''}>${text.replace(/\\\*/g, '*')}</a>`;
     });
 
 const mdBlocks = (body) => {

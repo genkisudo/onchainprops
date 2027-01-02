@@ -197,7 +197,7 @@ test('about, disclaimer and privacy sitemap dates stay on the page edit, not the
         runBuild(dir);
         const lastmod = lastmodOf(fs.readFileSync(path.join(dir, 'sitemap.xml'), 'utf8'));
         assert.equal(lastmod.get(`${SITE}/`), '2099-01-01');
-        assert.equal(lastmod.get(`${SITE}/about.html`), '2026-12-29');
+        assert.equal(lastmod.get(`${SITE}/about.html`), '2026-12-31');
         assert.equal(lastmod.get(`${SITE}/disclaimer.html`), '2026-12-05');
         assert.equal(lastmod.get(`${SITE}/privacy.html`), '2026-12-13');
         assert.equal(lastmod.get(`${SITE}/compare.html`), '2099-01-01');
@@ -211,7 +211,7 @@ test('sitemap dates for hand-edited pages are not older than their last edit', (
     const sitemap = readTmp('sitemap.xml');
     const lastmodOf = (loc) => new RegExp(`<loc>${loc.replace(/[.]/g, '\\.')}</loc>\\s*<lastmod>([^<]+)</lastmod>`).exec(sitemap)?.[1];
     // Floors, not exact dates: bump the constants in build.js when you edit these pages by hand.
-    assert.ok(lastmodOf(`${SITE}/about.html`) >= '2026-12-29', 'about.html lastmod predates the growth-page rewrite');
+    assert.ok(lastmodOf(`${SITE}/about.html`) >= '2026-12-31', 'about.html lastmod predates the Vanta and Hypernova line removal');
     assert.ok(lastmodOf(`${SITE}/ev-calculator.html`) >= '2026-12-24', 'ev-calculator.html lastmod predates the page');
     assert.ok(lastmodOf(`${SITE}/tools/glitch`) >= '2026-12-23', 'tools/glitch lastmod predates the payout wording edit');
     assert.ok(lastmodOf(`${SITE}/resources`) >= '2026-12-09', 'resources lastmod predates the Trading Tools move');
@@ -1323,4 +1323,21 @@ test('llms-full.txt blog text uses absolute onchainprops links, so relative post
         assert.ok(llms.includes(`](${SITE}/blog/${slug})`), `llms-full.txt missing absolute link to /blog/${slug}`);
     }
     assert.ok(llms.includes(`](${SITE}/firms/hypernova)`), 'llms-full.txt missing absolute ../firms link');
+});
+
+test('blog link labels render a backslash-escaped asterisk as a plain asterisk', () => {
+    for (const file of ['blog/what-is-hyperliquid.html', 'feed.xml']) {
+        const text = readTmp(file);
+        assert.ok(/hip-3-deployer-actions[^>]*>HIP.3\*</.test(text) || /hip-3-deployer-actions[^&]*&gt;HIP.3\*&lt;/.test(text), `${file}: HIP-3* link label missing`);
+        assert.doesNotMatch(text, /HIP.3\\\*/, `${file}: stray backslash before the asterisk`);
+    }
+});
+
+test('live Astro blog renderer shows a backslash-escaped asterisk in a link label as a plain asterisk', () => {
+    // the Astro renderer reads posts relative to _web, as the live build runs it
+    const html = execFileSync(process.execPath, ['--input-type=module', '-e',
+        "const { default: posts } = await import('./src/articles/blog.js'); process.stdout.write(JSON.stringify(posts.find((p) => p.slug === 'what-is-hyperliquid')));"],
+        { cwd: path.join(__dirname, '_web'), encoding: 'utf8' });
+    assert.match(html, /hip-3-deployer-actions[^>]*>HIP.3\*</);
+    assert.doesNotMatch(html, /HIP.3\\\\\*/);
 });

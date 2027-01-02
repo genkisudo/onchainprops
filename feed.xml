@@ -651,7 +651,7 @@
 <h2 id="what-s-next-ai-agents-and-permissioned-markets">What's Next: AI Agents and Permissioned Markets</h2>
 <p>Onchain systems keep data and value at the same level of abstraction. That's exactly what AI agents need to trade on their own.</p>
 <p>The documented piece today is <a href="https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/nonces-and-api-wallets" target="_blank" rel="noopener noreferrer">API wallets</a>, which the docs also call "agent wallets." They let a separate key sign trades for an account. The robots already have a login.</p>
-<p>Next up is HIP-3 Star: permissioned markets aimed at institutions. The docs list <a href="https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/hip-3-deployer-actions" target="_blank" rel="noopener noreferrer">HIP-3\*</a> as testnet-only, adding "an allow-list and proxied user actions" on top of HIP-3. Serving regulated institutions is the stated direction, not a documented commitment.</p>
+<p>Next up is HIP-3 Star: permissioned markets aimed at institutions. The docs list <a href="https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/hip-3-deployer-actions" target="_blank" rel="noopener noreferrer">HIP-3*</a> as testnet-only, adding "an allow-list and proxied user actions" on top of HIP-3. Serving regulated institutions is the stated direction, not a documented commitment.</p>
 <p>Where it ends up is hard to predict. Even the team admits that.</p>
 <h2 id="faq">FAQ</h2>
 <h3 id="what-is-hyperliquid-in-simple-terms">What is Hyperliquid in simple terms?</h3>
