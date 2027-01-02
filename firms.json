@@ -301,11 +301,11 @@
       "payoutSpeed": "Within 24h",
       "rulesOnchain": "No",
       "payoutFrequency": "on-demand",
-      "payoutNote": "100 USDC min",
+      "payoutNote": "$125 min",
       "payoutSource": "https://carrotfunding.io/rulebook/",
       "maxLeverage": "5x",
       "payoutsVerified": "Yes",
-      "lastVerified": "2026-12-23",
+      "lastVerified": "2027-01-02",
       "updated": "2026-12-31",
       "pageHook": "trading on Hyperliquid with an onchain HyperEVM vault, published payout tx hashes, and NFT challenges.",
       "payoutWallets": [
